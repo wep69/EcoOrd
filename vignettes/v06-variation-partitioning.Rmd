@@ -1,0 +1,172 @@
+---
+title: "Variation Partitioning: Pure, Shared and Unexplained Fractions"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Variation Partitioning: Pure, Shared and Unexplained Fractions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+Variation partitioning [@borcard1992; @peresneto2006] decomposes
+the explained variation of a community table into the fractions
+attributable to two, three or four sets of explanatory variables:
+the pure effect of each set, the fractions shared between sets, and
+the residual. The fractions are computed on the **adjusted** $R^2$
+scale, and only the pure fractions are testable by permutation.
+This vignette covers the two-set case in detail, the extension to
+three and four sets, negative fractions, and the agronomic example
+of a cropping system versus blocks.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. define the pure, shared and residual fractions for two sets of
+   predictors;
+2. explain why shared fractions and the residual cannot be tested
+   by permutation;
+3. read the `EO_varpart()` fractions table, including the `Testable`
+   column;
+4. interpret a negative adjusted-$R^2$ fraction;
+5. extend the partition to three or four sets and read the combined
+   fractions.
+
+## The two-set partition, dune meadow
+
+Management (a 4-level factor) and the thickness of the A1 horizon
+(a continuous variable) are the two sets. The partition is fitted
+by partial RDA on Hellinger-transformed data:
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+```{r varpart}
+vp <- EO_varpart(dune, ~ Management, ~ A1, data = dune.env,
+                 permutations = 999, seed = 1)
+vp
+vp$fractions
+```
+
+The fractions, in adjusted $R^2$:
+
+| Fraction | Meaning | Adjusted $R^2$ |
+|:---------|:--------|---------------:|
+| [a] | pure Management | 0.1930 |
+| [b] | pure A1 | 0.0141 |
+| [c] | shared Management + A1 | 0.0322 |
+| [d] | residual (unexplained) | 0.7608 |
+
+Management alone explains 19.30% of the adjusted variation; A1
+alone explains 1.41%; the two share 3.22%; and 76.08% remains
+unexplained. The fractions sum to 1, including the residual -- that
+is a check, not a coincidence.
+
+## Which fractions can be tested?
+
+```{r varpart-tests}
+vp$tests
+```
+
+Only the pure fractions [a] and [b] are testable: each is the
+adjusted $R^2$ of a partial model (one set, controlling for the
+other), and a permutation test of that partial model is well
+defined. The shared fraction [c] is a difference between two
+models, not a model of its own, and the residual [d] is what is
+left over; neither has a permutation null. `EO_varpart()` marks
+them `Testable = FALSE` and reports $p$ = `NA` for them, rather
+than inventing a $p$-value. A shared fraction with a $p$-value
+attached to it in a paper is a sign that the method was not
+understood.
+
+## Negative fractions
+
+A fraction computed on the adjusted-$R^2$ scale can be negative.
+A small negative value (say, -0.01) means the set explains less
+than would be expected by chance given its degrees of freedom: it
+is sampling noise around zero, and it should be reported as a
+negative number, not truncated to zero. Truncating it would break
+the summation to 1 and hide the fact that the set carries no
+signal. A large negative fraction signals a problem with the
+model -- usually too many predictors for the number of sites, or
+collinear sets.
+
+## Three and four sets
+
+`EO_varpart()` accepts two to four explanatory tables. With three
+sets the fractions multiply (three pure, three pairwise shared, one
+triple shared, one residual); the `combined` component of the
+object gathers the fractions that share a label, and the same
+testability rule applies: only pure fractions are testable.
+
+## Agronomic example: cropping system versus blocks
+
+The soil-microbiota simulator (documented as simulated, seed
+20261210) is a randomised complete block design: 3 cropping systems
+x 4 blocks, 12 sites, 12 microbial taxa. Partitioning the community
+between system and block separates the treatment effect from the
+spatial heterogeneity the blocks were designed to capture:
+
+```{r varpart-soil}
+x_soil <- EcoOrd:::eo_sim_soil_dbc(seed = 20261210)
+env_soil <- data.frame(
+  System = factor(rep(c("Soja_milho", "Pastagem", "Mata_nativa"), each = 4)),
+  Block = factor(rep(1:4, 3)))
+vp_soil <- EO_varpart(x_soil, ~ System, ~ Block, data = env_soil,
+                      permutations = 999, seed = 1)
+vp_soil$fractions
+vp_soil$tests
+```
+
+If the pure block fraction were large, the blocks would be doing
+real work and the system effect would have to be read net of them;
+if the shared fraction were large, system and block would be
+confounded and the design, not the analysis, would be at fault.
+Here the fractions are read the same way as for the dune data, and
+the same testability rule applies.
+
+## Common mistakes
+
+1. **Testing the shared fraction.** It has no permutation null.
+   Report it, do not test it.
+2. **Partitioning on raw $R^2$.** Raw $R^2$ grows with the number of
+   predictors, so fractions from different sets are not comparable.
+   `EO_varpart()` uses adjusted $R^2$ throughout.
+3. **Truncating negative fractions to zero.** It breaks the
+   summation and hides the absence of signal.
+4. **Reading a large shared fraction as an interaction.** It is
+   confounding between the sets -- the predictors are correlated --
+   not an interaction effect. An interaction is a product term in a
+   model, and it belongs in v05, not here.
+5. **Four sets with 20 sites.** Each set costs degrees of freedom;
+   the adjusted $R^2$ will punish the partition, and the pure
+   fractions will be estimated with almost no information left.
+6. **Forgetting the residual.** A partition that explains 24% of
+   the variation leaves 76% unexplained. The residual is the
+   largest fraction in most ecological data, and it belongs in the
+   abstract, not in a footnote.
+
+## Reporting checklist
+
+- [ ] Sets defined, with variables and degrees of freedom each.
+- [ ] Transformation and engine (partial RDA on transformed data).
+- [ ] Fractions table in full, in adjusted $R^2$, summing to 1
+  with the residual.
+- [ ] Tests only for pure fractions, with permutations, seed and
+  Monte Carlo SE; shared and residual marked not testable.
+- [ ] Negative fractions reported as computed, not truncated.
+- [ ] The residual fraction stated as prominently as the explained
+  fractions.
+
+## References

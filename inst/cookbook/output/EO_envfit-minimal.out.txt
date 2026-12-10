@@ -1,0 +1,4 @@
+
+    variable        r2 p_value mc_se p_adj
+1   Moisture 0.5033881    0.01  0.01  0.02
+2 Management 0.5070400    0.01  0.01  0.02

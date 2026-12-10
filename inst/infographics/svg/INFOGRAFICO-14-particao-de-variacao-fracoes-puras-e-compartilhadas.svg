@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 14 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#9C4A78" font-weight="bold" text-anchor="end">RDA e particao de variacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Particao de variacao: fracoes puras e compartilhadas</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Quanto explica o ambiente, o espaco, o tempo — e quanto eles partilham</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#CC79A7" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A particao de variacao (Borcard et al. 1992; Peres-Neto et al. 2006) divide a variacao explicada</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">entre conjuntos de preditores: fracoes puras de cada conjunto e fracoes compartilhadas entre eles.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A fracao compartilhada nao pode ser atribuida a um so conjunto: ambiente e espaco, por exemplo,</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">costumam covariar.</text>
+<rect x="48" y="390" width="1104" height="450" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Particao de variacao: tres conjuntos de preditores</text>
+<circle cx="505" cy="634" r="85" fill="#0072B2" stroke="#0072B2" stroke-width="1"/>
+<circle cx="695" cy="634" r="85" fill="#009E73" stroke="#009E73" stroke-width="1"/>
+<circle cx="600" cy="564" r="85" fill="#CC79A7" stroke="#CC79A7" stroke-width="1"/>
+<text x="505" y="747" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#0072B2" font-weight="bold" text-anchor="middle">Ambiente [a]</text>
+<text x="695" y="747" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#009E73" font-weight="bold" text-anchor="middle">Espaco [b]</text>
+<text x="600" y="453" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#CC79A7" font-weight="bold" text-anchor="middle">Tempo [c]</text>
+<text x="600" y="614" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="bold" text-anchor="middle">compartilhada</text>
+<text x="72" y="764" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada fracao pura mede o que so aquele conjunto explica;</text>
+<text x="72" y="792" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">a parte compartilhada nao pode ser atribuida a um so</text>
+<text x="72" y="820" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">conjunto. Fracoes podem ser negativas (ruido).</text>
+<rect x="48" y="842" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="862" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="890" r="5" fill="#CC79A7"/>
+<text x="76" y="896" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Leia as fracoes puras para atribuir; a compartilhada e conjunta.</text>
+<circle cx="54" cy="925" r="5" fill="#CC79A7"/>
+<text x="76" y="931" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Fracoes negativas acontecem: sao ruido, nao variacao negativa.</text>
+<circle cx="54" cy="960" r="5" fill="#CC79A7"/>
+<text x="76" y="966" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Use o R2 ajustado em cada fracao, nao o bruto.</text>
+<rect x="48" y="997" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="1017" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1025" width="162" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="129" y="1053" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_varpart()</text>
+<rect x="224" y="1025" width="116" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="282" y="1053" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_rda()</text>
+<rect x="354" y="1025" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="424" y="1053" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_dbrda()</text>
+<text x="48" y="1093" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 12, 15.</text>
+<rect x="48" y="1119" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1153" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1153" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao some fracoes puras e compartilhadas como se fossem independentes.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v06</text>
+</svg>

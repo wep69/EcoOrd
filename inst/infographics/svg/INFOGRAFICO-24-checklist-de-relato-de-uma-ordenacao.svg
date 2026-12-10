@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#F0E442" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#F0E442" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 24 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#7A6E00" font-weight="bold" text-anchor="end">Interpretacao e relato</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Checklist de relato de uma ordenacao</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">O que o leitor precisa para reproduzir e julgar</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#F0E442" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Uma ordenacao bem relatada declara metodo, distancia ou transformacao, correcao de autovalores,</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">autovalores com % de inercia e broken-stick, contexto do bootstrap com B e semente, testes com</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">permutacoes e erro de Monte Carlo.</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A figura vai com alt text e a tabela textual (EO_table) como versao acessivel. EO_report_bundle()</text>
+<text x="48" y="366" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">junta tudo num HTML autocontido.</text>
+<rect x="48" y="419" width="1104" height="360" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="449" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Checklist de relato de uma ordenacao</text>
+<rect x="88" y="473" width="30" height="30" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<text x="103" y="496" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">X</text>
+<text x="138" y="496" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Metodo e distancia (ou transformacao) declarados</text>
+<rect x="88" y="519" width="30" height="30" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<text x="103" y="542" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">X</text>
+<text x="138" y="542" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Correcao de autovalores negativos, se aplicada</text>
+<rect x="88" y="565" width="30" height="30" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<text x="103" y="588" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">X</text>
+<text x="138" y="588" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Autovalores, % de inercia e broken-stick na tabela</text>
+<rect x="88" y="611" width="30" height="30" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<text x="103" y="634" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">X</text>
+<text x="138" y="634" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Contexto do bootstrap e B, semente e falhas</text>
+<rect x="88" y="657" width="30" height="30" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<text x="103" y="680" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">X</text>
+<text x="138" y="680" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Testes com permutacoes e erro de Monte Carlo</text>
+<rect x="88" y="703" width="30" height="30" rx="6" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<text x="103" y="726" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">X</text>
+<text x="138" y="726" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Figura com alt text e tabela textual (EO_table)</text>
+<rect x="48" y="781" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="801" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="829" r="5" fill="#F0E442"/>
+<text x="76" y="835" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Confira o checklist antes de enviar a figura.</text>
+<circle cx="54" cy="864" r="5" fill="#F0E442"/>
+<text x="76" y="870" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem a distancia, a ordenacao nao e reproduzivel.</text>
+<circle cx="54" cy="899" r="5" fill="#F0E442"/>
+<text x="76" y="905" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Guarde o diagnostico junto com a particao.</text>
+<rect x="48" y="936" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="956" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="964" width="231" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="164" y="992" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_report_bundle()</text>
+<rect x="293" y="964" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="362" y="992" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_table()</text>
+<rect x="446" y="964" width="231" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="562" y="992" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_plot_alt_text()</text>
+<text x="48" y="1032" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 03, 19.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v00, v08</text>
+</svg>

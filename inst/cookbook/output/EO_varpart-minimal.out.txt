@@ -1,0 +1,6 @@
+
+         fraction df adj_r_squared        F p_value      mc_se nperm testable
+1     [a] = X1|X2  3    0.19295586 2.521777    0.01 0.01000000    99     TRUE
+2     [b] = X2|X1  1    0.01409756 1.296487    0.18 0.03861229    99     TRUE
+3             [c]  0    0.03216823       NA      NA         NA    99    FALSE
+4 [d] = Residuals NA    0.76077835       NA      NA         NA    99    FALSE

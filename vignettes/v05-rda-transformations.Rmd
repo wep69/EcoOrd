@@ -1,0 +1,199 @@
+---
+title: "RDA on Transformed Data: Hellinger, Chord, Biplots and Forward Selection"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{RDA on Transformed Data: Hellinger, Chord, Biplots and Forward Selection}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+Redundancy analysis (RDA) is a linear constrained ordination: it
+regresses the community table on explanatory variables and ordinates
+the fitted values. Applied to raw counts, RDA uses Euclidean
+distances and suffers the double-zero problem. Applied to
+**transformed** data -- Hellinger or chord -- it preserves an
+ecologically meaningful distance while keeping the linear machinery,
+including species scores, biplots and partial RDA
+[@legendreGallagher2001]. This vignette covers the two
+transformations, the interpretation of an RDA, species--axis
+correlations, the biplot and triplot, environmental fitting, and
+forward selection of predictors with the double stopping criterion.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. explain why RDA needs a transformation for community data, and
+   which distance each transformation preserves;
+2. read an RDA: $R^2$, adjusted $R^2$, axis and term tables;
+3. interpret species--axis correlations and the biplot/triplot;
+4. fit environmental vectors and factors with multiplicity
+   correction;
+5. run forward selection with the double stopping criterion and read
+   the stopping reason.
+
+## The transformations
+
+- **Hellinger**: divide each value by its site total, then take the
+  square root. The Euclidean distance of the transformed table is
+  the Hellinger distance, which ignores double zeros and downweights
+  very abundant species.
+- **Chord**: divide each site vector by its Euclidean norm. The
+  Euclidean distance of the transformed table is the chord distance,
+  which standardises sites to the same total length.
+
+Both are from Legendre and Gallagher [-@legendreGallagher2001].
+Neither is a free choice to be made after seeing the results: the
+transformation decides which differences between sites count, and
+it must be chosen before the analysis, for ecological reasons.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+```{r rda}
+rd <- EO_rda(dune, ~ Management + A1, data = dune.env,
+             transform = "hellinger", permutations = 999, seed = 1)
+rd
+```
+
+$R^2 = 0.3856$ and adjusted $R^2 = 0.2218$; the global permutation
+test gives $F = 2.3538$, $p = 0.002$ (Monte Carlo SE 0.0014).
+Compare with the dbRDA of the same formula in v04 ($R^2 = 0.3742$,
+adjusted $R^2 = 0.2073$): the two methods agree closely here,
+which is reassuring, but they are not the same analysis -- dbRDA
+works on Bray-Curtis dissimilarities, RDA on Hellinger-transformed
+counts -- and they need not agree in general.
+
+```{r rda-terms}
+rd$terms_table
+rd$axis_table
+```
+
+RDA1 carries 17.51% of the total inertia (eigenvalue 0.0974), RDA2
+13.15% (0.0731), RDA3 4.80% and RDA4 3.10%. As in dbRDA, the third
+axis is below the 5% threshold, so a 3D plot is not justified.
+
+## The biplot and the triplot
+
+RDA, unlike PCoA, has genuine species scores, so the biplot draws
+sites and species together, and the triplot adds the environmental
+vectors:
+
+```{r rda-biplot, fig.cap="RDA biplot (Hellinger): sites, species and the A1 arrow. Scaling 1."}
+EO_biplot(rd, group = dune.env$Management)
+```
+
+Species scores in the biplot are correlations with the axes
+(Legendre and Gallagher [-@legendreGallagher2001], eq. 14), with a
+documented scale; they are not raw loadings. The arrow for A1 is
+drawn from the fitted coefficients, and its length is proportional
+to its contribution to the constrained axes.
+
+## Environmental fitting
+
+`EO_envfit()` fits vectors (continuous variables) and centroids
+(factors) onto an existing ordination, with permutation tests and a
+multiplicity correction across the family of tests (Holm by default):
+
+```{r envfit}
+ef <- EO_envfit(rd, dune.env[, c("A1", "Moisture")],
+                permutations = 999, seed = 1)
+ef
+ef$vectors
+```
+
+And on the PCoA of v01, the same call gives A1 $r^2 = 0.384$,
+$p = 0.02$, $p_{adj} = 0.02$ (99 permutations, seed 1): A1 aligns
+with the first axis, while Moisture, being a factor, is fitted as
+centroids rather than as a vector. A vector that is significant on
+an unconstrained ordination is a hypothesis about the gradient, not
+a test of the environment -- the test is the constrained ordination.
+
+```{r envfit-plot, fig.cap="RDA triplot: sites, species and the fitted environmental vectors (only p_adj < 0.05 drawn)."}
+EO_biplot(rd, envfit = ef, group = dune.env$Management)
+```
+
+By default `EO_plot()` draws only the significant vectors
+(`envfit_significant = TRUE`); non-significant arrows are not
+hidden to flatter the figure, they are omitted because they carry
+no evidence, and the rule is stated in the help page.
+
+## Forward selection with the double stopping criterion
+
+With several candidate predictors, forward selection adds them one
+at a time by permutation $p$-value, and stops on **either** of two
+criteria [@blanchet2008]: the next candidate is not significant at
+$\alpha$, **or** the adjusted $R^2$ of the model with it would
+exceed the adjusted $R^2$ of the full model. The second criterion is
+what prevents the inflation of adjusted $R^2$ that unconstrained
+forward selection produces. The stopping reason is recorded
+explicitly (`"p_exceeds_alpha"`, `"R2adj_exceeds_global"` or
+`"all_selected"`):
+
+```{r forward-sel}
+null <- EO_rda(dune, ~ 1, data = dune.env, transform = "hellinger",
+               permutations = 99, seed = 1)
+fs <- EO_forward_sel(null, ~ Management + A1 + Moisture,
+                     permutations = 999, seed = 1)
+fs
+fs$steps
+```
+
+Management is selected first ($F = 2.2842$, $p = 0.002$, adjusted
+$R^2 = 0.1686$), then Moisture ($F = 2.2196$, $p = 0.004$, adjusted
+$R^2 = 0.3233$); the procedure stops with reason
+`"p_exceeds_alpha"` and a global adjusted $R^2$ of 0.3373. A1 is
+not selected, although it is significant in the full model of the
+previous section: in the presence of Management and Moisture it
+adds nothing. That is the difference between a marginal test and a
+conditional selection, and it is why the selection and the full
+model must both be reported.
+
+## Common mistakes
+
+1. **RDA on raw counts.** Without a transformation, RDA is a
+   Euclidean method on a table where Euclidean distance is wrong.
+2. **Choosing the transformation after seeing the results.**
+   Hellinger and chord weight species differently; the choice is
+   ecological and must precede the analysis.
+3. **Reading species arrows as causal effects.** A species score is
+   a correlation with an axis, not an effect of the environment on
+   the species.
+4. **Forward selection without the second stopping criterion.**
+   Selecting by $p$-value alone inflates the adjusted $R^2$; the
+   double criterion exists for that reason.
+5. **Reporting the full model and the selected model as if they
+   agreed.** They answer different questions; report both, and the
+   stopping reason.
+6. **Drawing non-significant environmental arrows.** If the vector
+   is not significant after multiplicity correction, it does not
+   belong on the figure as evidence.
+
+## Reporting checklist
+
+- [ ] Transformation, with the distance it preserves and the reason
+  for choosing it.
+- [ ] $R^2$ and adjusted $R^2$, $F$, $p$, Monte Carlo SE,
+  permutations, seed.
+- [ ] Axis table and term table; constrained vs unconstrained inertia.
+- [ ] Biplot scaling (1 or 2); species scores described as
+  correlations with the axes.
+- [ ] `envfit`: variables fitted, permutations, multiplicity
+  correction, $r^2$, $p$ and $p_{adj}$.
+- [ ] Forward selection: starting model, scope, $\alpha$,
+  permutations, selected variables in order, stopping reason,
+  global adjusted $R^2$.
+
+## References

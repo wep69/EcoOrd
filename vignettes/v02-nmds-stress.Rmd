@@ -1,0 +1,183 @@
+---
+title: "NMDS and Stress: Preserving Rank Order, Not Magnitudes"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{NMDS and Stress: Preserving Rank Order, Not Magnitudes}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+Non-metric multidimensional scaling (NMDS) [@kruskal1964a;
+@kruskal1964b] places the sites in $k$ dimensions so that the
+**rank order** of the distances in the ordination matches the rank
+order of the dissimilarities as closely as possible. Unlike PCoA it
+has no eigenvalues, no percentage of inertia, and no unique
+solution: it is an iterative optimisation from random starts, and
+different starts can converge to different local minima. This
+vignette covers stress as the fit criterion, the distribution of
+stress across random starts, the choice of $k$, the Shepard diagram,
+and the honest reporting of an NMDS.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. define stress and interpret its magnitude;
+2. use the distribution of stress across starts to detect local minima;
+3. choose the number of dimensions $k$ from stress and interpretability;
+4. read a Shepard diagram and compute $R^2 = 1 - \mathrm{stress}^2$;
+5. state what NMDS cannot provide (eigenvalues, % inertia, tests).
+
+## Stress, in one paragraph
+
+Stress measures the mismatch between the dissimilarities and the
+distances in the ordination, after a monotone (rank-preserving)
+regression of one on the other. It is 0 for a perfect rank
+preservation and grows as the ordination distorts the ranks.
+Kruskal's rules of thumb, still the standard: below 0.05 excellent,
+0.05--0.10 good, 0.10--0.20 usable with caution, above 0.20 not to
+be trusted for interpretation. Stress is **not** a $p$-value and not
+a proportion of variance explained.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+## One fit is never enough: the stress distribution
+
+`EO_nmds()` runs the optimisation from `nstarts` random starts and
+keeps the best. `EO_nmds_stress()` runs the same distribution on
+purpose, so the reader can see whether the best solution is typical
+or a lucky outlier:
+
+```{r nmds-stress-dist}
+st <- EO_nmds_stress(dune, k = 2, nstarts = 20, seed = 1, distance = "bray")
+st
+st$summary
+```
+
+With $k = 2$ and 20 starts, the minimum stress is 0.1183, the median
+0.1193 and the maximum 0.2076. The best solution is not an outlier:
+most starts land near 0.12. If the median were far above the minimum,
+the reported solution would be a lucky local minimum and the
+ordination would not be reproducible. Note that the stress table
+inside the fitted object below is a second, independent set of
+random starts, so its maximum at $k = 2$ (0.2193) differs slightly
+from the one above (0.2076); the minimum and the median agree.
+
+The stress table inside the fitted object summarises $k = 1, 2, 3$
+side by side:
+
+```{r nmds-fit}
+nm <- EO_nmds(dune, k = 2, nstarts = 20, seed = 1, distance = "bray")
+nm
+nm$stress_table
+```
+
+At $k = 1$ the minimum stress is 0.2804 (median 0.5086): one
+dimension cannot represent these data. At $k = 2$ it is 0.1183
+(median 0.1193). At $k = 3$ it falls to 0.0723 (median 0.0764).
+The gain from $k = 2$ to $k = 3$ is real, and the 3D criterion in
+v00/v01 is met for NMDS (median stress at $k = 3$ below 0.10 and at
+least 25% below the median at $k = 2$); whether a third dimension is
+worth interpreting is a scientific decision, not a stress decision.
+
+## The Shepard diagram
+
+The Shepard diagram plots ordination distance against
+dissimilarity, with the monotone regression (`dhat`) as a step
+function. Points far from the steps are the pairs whose rank order
+the ordination distorts most:
+
+```{r nmds-shepard, fig.cap="Shepard diagram for the dune NMDS (k = 2). R^2 = 1 - stress^2 = 0.986."}
+EO_shepard(nm)
+```
+
+The non-metric $R^2$ is $1 - \mathrm{stress}^2 = 1 - 0.1183^2 =
+0.986$. It is the fit of the monotone regression, not a proportion
+of variance explained by the axes: NMDS axes have no eigenvalues
+and no percentages of inertia, and `EO_scree()` refuses an NMDS
+object for exactly that reason.
+
+## The ordination plot
+
+```{r nmds-plot, fig.cap="NMDS of the dune meadow (k = 2, stress = 0.1183). Axes are arbitrary: only relative positions are interpretable."}
+EO_plot(nm, group = dune.env$Management)
+```
+
+Two warnings belong on every NMDS figure. First, the axes are
+arbitrary: NMDS has no rotation, no reflection and no scale tied to
+variance, so "axis 1 explains..." is meaningless -- only relative
+positions of sites are interpretable. Second, the caption must carry
+the stress and $k$ (here, stress 0.1183, $k = 2$), because without
+them the figure cannot be judged.
+
+## NMDS in three dimensions, when justified
+
+Refit with $k = 3$ and check the justification: the median stress
+at $k = 3$ (0.0764) is below 0.10 and 36% below the median at
+$k = 2$ (0.1193), so the 3D plot is justified:
+
+```{r nmds-3d}
+nm3 <- EO_nmds(dune, k = 3, nstarts = 20, seed = 1, distance = "bray")
+nm3$stress
+p3 <- EO_plot_3d(nm3)
+class(p3)
+```
+
+With $k = 2$, the same call errors and asks for a refit with
+$k = 3$: a 3D plot of a 2D ordination has no third axis to draw.
+
+## Species in an NMDS plot
+
+Species scores in NMDS are weighted averages of the site scores
+(the same construction as in CA), added after the ordination. They
+are descriptive, not fitted:
+
+```{r nmds-species, fig.cap="NMDS with species as weighted averages of site scores (selective labels)."}
+EO_plot(nm, display = c("sites", "species"),
+        group = dune.env$Management)
+```
+
+## Common mistakes
+
+1. **Reporting one NMDS run.** Without the stress distribution
+   across starts, a local minimum looks identical to the global one.
+2. **Quoting "% variance explained" for NMDS axes.** There is no
+   such quantity; the fit statistic is stress, and $R^2 = 1 -
+   \mathrm{stress}^2$ is the monotone fit, not variance explained.
+3. **Interpreting the direction of an NMDS axis.** Axes are
+   arbitrary up to rotation and reflection; only relative positions
+   matter.
+4. **Choosing $k$ by stress alone.** A lower stress at $k = 3$ does
+   not oblige the analyst to interpret a third dimension; the
+   decision is stress **and** interpretability.
+5. **Comparing stress across different dissimilarities or different
+   numbers of sites.** Stress depends on both; it is comparable only
+   within the same data and distance.
+6. **Hiding a stress of 0.25.** A high stress is a result: the data
+   do not fit in $k$ dimensions. Increase $k$, change the distance,
+   or say so.
+
+## Reporting checklist
+
+- [ ] Dissimilarity, $k$, number of starts, seed.
+- [ ] Stress distribution across starts: minimum, median, maximum,
+  number converged.
+- [ ] Stress table for $k = 1, 2, 3$ (or the $k$ values considered).
+- [ ] Shepard diagram, or $R^2 = 1 - \mathrm{stress}^2$.
+- [ ] Caption with stress and $k$ on every NMDS figure.
+- [ ] No "% inertia" claimed for NMDS axes.
+
+## References

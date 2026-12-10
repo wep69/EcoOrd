@@ -1,0 +1,215 @@
+---
+title: "dbRDA and CAP: Constrained Ordination on Distances, and the Original CAP"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{dbRDA and CAP: Constrained Ordination on Distances, and the Original CAP}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+This vignette covers the two constrained methods that work on a
+dissimilarity matrix: distance-based redundancy analysis (dbRDA)
+[@legendreAnderson1999] and canonical analysis of principal
+coordinates (CAP) [@andersonWillis2003]. They answer different
+questions -- dbRDA tests whether the environment explains the
+community; CAP discriminates pre-defined groups -- and they are
+frequently confused with each other and with `vegan::capscale()`.
+The distinction is stated explicitly below, because it is the most
+consequential naming error in this area.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. fit and interpret a dbRDA: $R^2$, adjusted $R^2$, axis and term
+   tables, permutation tests with Monte Carlo standard errors;
+2. fit and interpret a CAP: choice of $m$, leave-one-out accuracy,
+   confusion matrix, canonical correlations;
+3. state, precisely, why CAP is not dbRDA and not
+   `vegan::capscale()`;
+4. choose $m$ without overfitting the discrimination;
+5. recognise when a 3D plot is refused, and why that refusal is a result.
+
+## dbRDA: does the environment explain the community?
+
+dbRDA runs a redundancy analysis on the principal coordinates of a
+dissimilarity matrix. The dissimilarity is ecologically chosen
+(Bray-Curtis here); the PCoA step and the correction for negative
+eigenvalues are the same as in v01, with Lingoes as the default.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+```{r dbrda}
+db <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
+               distance = "bray", permutations = 999, seed = 1)
+db
+```
+
+$R^2 = 0.3742$ and adjusted $R^2 = 0.2073$. The global permutation
+test gives $F = 2.2420$, $p = 0.002$, with a Monte Carlo standard
+error of 0.0014 (999 permutations). The axis table shows the
+constrained eigenvalues: dbRDA1 1.0619 (17.30% of the total
+inertia), dbRDA2 0.7743 (12.61%), dbRDA3 0.2619 (4.27%) and dbRDA4
+0.1986 (3.24%). The term table separates the two predictors:
+
+```{r dbrda-terms}
+db$terms_table
+db$axis_table
+```
+
+Management carries most of the constrained inertia (share 0.7659 of
+the constrained part); A1 carries 0.2341. Both terms are tested by
+permutation, each with its own Monte Carlo standard error. A term
+with a large share and a large $p$-value is not "important but
+non-significant": with 20 sites, the design can only support so
+many predictors, and the adjusted $R^2$ already accounts for that.
+
+The biplot shows sites, the fitted (linear combination) scores, and
+the environmental arrows:
+
+```{r dbrda-plot, fig.cap="dbRDA of the dune meadow (Bray-Curtis, Lingoes). Management and A1 as constraints."}
+EO_plot(db, group = dune.env$Management)
+```
+
+## The 3D refusal
+
+The third constrained axis holds 4.27% of the total inertia, below
+the 5% threshold and below its broken-stick expectation of 10.78%
+(as reported in the package validation, Phase 5).
+`EO_plot_3d()` therefore refuses to draw:
+
+```{r dbrda-3d-refusal}
+tryCatch(EO_plot_3d(db), error = function(e) conditionMessage(e))
+```
+
+The refusal is a result: the third axis carries no interpretable
+structure in these data. Drawing it anyway would be decoration.
+(The same criterion, applied to the dune PCoA in v01, allowed the
+3D plot: axis 3 there holds 9.10%.)
+
+## CAP: discriminating pre-defined groups
+
+CAP is a different question from dbRDA. Given groups defined
+**before** the analysis, CAP finds the linear combinations of the
+PCoA axes that best separate them, and validates the separation by
+leave-one-out cross-validation. The number of PCoA axes used, $m$,
+is chosen by the cross-validated accuracy, not by inertia.
+
+### CAP is not dbRDA, and not vegan::capscale()
+
+This must be explicit, because the names invite the confusion:
+
+- **CAP (Anderson and Willis 2003)** [@andersonWillis2003]:
+  PCoA of a dissimilarity matrix, then **linear discriminant
+  analysis** (LDA) on the first $m$ PCoA axes, with $m$ chosen by
+  leave-one-out classification success. It discriminates groups.
+- **dbRDA (Legendre and Anderson 1999)**
+  [@legendreAnderson1999]: RDA of the principal coordinates on
+  explanatory variables. It tests and partitions explained
+  variation. It does not classify.
+- **`vegan::capscale()`**: despite the name, it is dbRDA -- a
+  constrained ordination of dissimilarities, not the Anderson and
+  Willis method. Calling its output "CAP" misattributes the method,
+  the reference and the interpretation.
+
+`EO_cap()` implements the original Anderson and Willis CAP, and its
+`method_note` says so in the object itself:
+
+```{r cap}
+cp <- EO_cap(dune, grouping = dune.env$Management, distance = "bray",
+             permutations = 999, seed = 1)
+cp
+cp$method_note
+```
+
+## Choosing m by leave-one-out accuracy
+
+```{r cap-m}
+cp$accuracy_by_m
+```
+
+Accuracy rises from 0.40 at $m = 1$ to 0.60 at $m = 8$ and 0.80 at
+$m = 9$, then falls to 0.70 at $m = 10$. The chosen $m = 9$ gives
+80% leave-one-out accuracy. The non-monotone profile is the point:
+adding axes eventually adds noise, and the maximum, not the largest
+$m$, is the choice. Choosing $m$ by the apparent (resubstitution)
+accuracy instead would overfit: with enough axes, any grouping can
+be separated in-sample.
+
+The confusion matrix and the per-class accuracies show where the
+errors are:
+
+```{r cap-confusion}
+cp$confusion
+cp$per_class_accuracy
+```
+
+BF is the hardest group (66.67% correct, one site misclassified as
+NM), HF 80%, NM 83.33% and SF 83.33%. The canonical correlations
+are 0.997, 0.972 and 0.925, and the $m = 9$ axes explain 86.50% of
+the variation in the discriminant space (`variance_explained_m`).
+A high canonical correlation with a low leave-one-out accuracy
+would mean the discrimination does not generalise; here both are
+high, which is the pattern to report.
+
+```{r cap-plot, fig.cap="CAP of the dune meadow (m = 9, leave-one-out accuracy 80%). Canonical axes LD1 and LD2."}
+EO_plot(cp, group = dune.env$Management)
+```
+
+## Cailliez, again
+
+The same warning as in v01 applies: the Cailliez correction can
+inflate type I error in distance-based tests
+[@legendreAnderson1999; @mcardleAnderson2001]. `EO_dbrda()` and
+`EO_cap()` warn structurally (`EO_cailliez_warning`) when it is
+requested, and the default is Lingoes.
+
+## Common mistakes
+
+1. **Calling `vegan::capscale()` output "CAP".** It is dbRDA. The
+   reference, the question and the interpretation are different.
+2. **Using CAP to "discover" groups.** The groups must be defined
+   before the analysis. CAP validates a grouping; it does not find
+   one. (For group discovery, use an unconstrained ordination plus
+   a test such as PERMANOVA, v08.)
+3. **Choosing $m$ by resubstitution accuracy.** Always
+   leave-one-out, and report the whole accuracy profile, not just
+   the maximum.
+4. **Reporting raw $R^2$ for dbRDA.** Report the adjusted $R^2$;
+   raw $R^2$ increases with every predictor.
+5. **Interpreting a non-significant term by its share of constrained
+   inertia.** The share is descriptive; the permutation test is the
+   evidence.
+6. **Forcing a 3D plot after a refusal.** The refusal means the
+   third axis carries no structure.
+7. **More predictors than the design supports.** With 20 sites and
+   a 4-level factor plus a continuous predictor, the adjusted $R^2$
+   is already a warning: 0.3742 raw against 0.2073 adjusted.
+
+## Reporting checklist
+
+- [ ] dbRDA: distance, correction, $R^2$ and adjusted $R^2$, $F$,
+  $p$, Monte Carlo SE, permutations, seed; axis table and term
+  table.
+- [ ] CAP: grouping variable and how it was defined (before the
+  analysis), $m$ and the full leave-one-out accuracy profile,
+  confusion matrix, per-class accuracies, canonical correlations,
+  `variance_explained_m`.
+- [ ] Explicit statement that CAP is Anderson and Willis (2003),
+  not dbRDA and not `vegan::capscale()`.
+- [ ] 3D: justification value, or the refusal quoted.
+
+## References

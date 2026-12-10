@@ -1,0 +1,301 @@
+---
+title: "EcoOrd: Ordination for Ecological Data"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{EcoOrd: Ordination for Ecological Data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+`EcoOrd` orders sites and species from community (sites x species)
+tables, with the emphasis on **interpretation, diagnostics and
+auditable reporting**. It orchestrates the established engines of
+`vegan` [@vegan2026] and `ape` [@ape2019] and adds what those engines
+leave to the user: a pre-flight diagnostic, a consolidated
+interpretation table, a report of what a correction for negative
+eigenvalues changes, the original canonical analysis of principal
+coordinates of Anderson and Willis [-@andersonWillis2003], forward
+selection with the double stopping criterion of Blanchet, Legendre
+and Borcard [-@blanchet2008], bootstrap uncertainty in five contexts,
+and publication graphics with alternative text. The methods follow
+Legendre and Legendre [-@legendre2012], chapters 7, 9 and 11, and
+Borcard, Gillet and Legendre [-@borcard2018].
+
+Two methods are **excluded by design**: principal components analysis
+(PCA) and canonical correspondence analysis (CCA). PCA preserves
+Euclidean distances, which are inadequate for community data because
+of the double-zero problem; CCA imposes the chi-square geometry and
+the unimodal model. The methods in this package cover the same
+objectives without those imposed geometries.
+
+This vignette is the map of the package. The method vignettes are:
+
+| Vignette | Topic |
+|:---------|:------|
+| v01 | PCoA and dissimilarities |
+| v02 | NMDS and stress |
+| v03 | CA, DCA and the arch effect |
+| v04 | dbRDA and CAP |
+| v05 | RDA on transformed data |
+| v06 | Variation partitioning |
+| v07 | Uncertainty and bootstrap in five contexts |
+| v08 | Ecological case study (dune meadow) |
+| v09 | Agronomic case study (simulated DIC and DBC designs) |
+| v10 | State of the art and comparison with `vegan`, `ape` and `ade4` |
+
+## Learning objectives
+
+After working through this vignette, the reader should be able to:
+
+1. run `EO_preflight()` before any ordination and act on what it reports;
+2. choose between unconstrained (PCoA, NMDS, CA, DCA) and constrained
+   (dbRDA, CAP, RDA) methods for a stated question;
+3. read an `EO_table()` the way a reviewer would: eigenvalues,
+   percentage of inertia, broken-stick and Kaiser-Guttman criteria,
+   contributions and quality of representation;
+4. report an ordination with its uncertainty, not just its point estimate;
+5. produce a publication figure with `EO_plot()` and its alternative text;
+6. bundle method, tables, figures, tests and bootstrap intervals
+   into a self-contained HTML report with `EO_report_bundle()`.
+
+## The data used in this vignette
+
+The ecological examples use the dune meadow data shipped with
+`vegan`: 20 sites, 30 plant species, and the environmental data frame
+`dune.env` (management, soil moisture, thickness of the A1 horizon).
+They are real data, not simulated. The agronomic examples in v09 use
+the package's internal simulators, which are explicitly documented as
+simulated, with fixed seeds.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+dim(dune)
+head(dune.env)
+```
+
+## Step 1: pre-flight, before any ordination
+
+`EO_preflight()` is the analogue of a design audit: proportion of
+zeros, rare species, gradient length, and expected negative
+eigenvalues. Run it first; the recommendation it prints decides
+which methods are defensible.
+
+```{r preflight}
+pf <- EO_preflight(dune)
+pf
+```
+
+Reading the output: 67.2% of the entries are zeros, so the
+double-zero problem applies and Euclidean distances are out. The DCA
+axis 1 length is 3.70 SD, an intermediate gradient: CA/DCA and
+PCoA/NMDS with Bray-Curtis are both defensible, and the arch effect
+in CA must be checked. Bray-Curtis is semimetric here (5 negative
+eigenvalues in its PCoA), so a PCoA needs the Lingoes correction.
+
+## Step 2: one unconstrained ordination, read properly
+
+Principal coordinates analysis (PCoA) on Bray-Curtis dissimilarities
+with the Lingoes correction [@lingoes1971]:
+
+```{r pcoa}
+pc <- EO_pcoa(dune, correction = "lingoes", distance = "bray")
+pc
+```
+
+The correction constant is 0.0968 and 5 eigenvalues were negative
+before correction. The correction changes the scores only slightly:
+the Procrustes correlation between corrected and uncorrected scores
+is 0.9161, with a maximum per-axis difference of 0.11 on axis 13.
+`EO_table()` is the consolidated reading of the result:
+
+```{r pcoa-table}
+EO_table(pc)
+```
+
+Axis 1 carries 29.54% of the inertia, axis 2 18.23% and axis 3 9.10%.
+The broken-stick criterion retains axes 1 and 2 (broken-stick
+expectation for axis 3 is 10.49%, above 9.10%), while
+Kaiser-Guttman retains more. Report both criteria and say which one
+you used; do not report only the criterion that keeps the axes you
+like. The scree plot shows the same numbers:
+
+```{r pcoa-scree}
+EO_scree(pc)
+```
+
+## Step 3: a second, independent view of the same data
+
+NMDS preserves the rank order of the dissimilarities, not their
+magnitudes [@kruskal1964a; @kruskal1964b]. If PCoA and NMDS disagree
+about the grouping of sites, that disagreement is information, not a
+bug to hide.
+
+```{r nmds}
+nm <- EO_nmds(dune, k = 2, nstarts = 20, seed = 1, distance = "bray")
+nm
+```
+
+The stress is 0.1183. Values below 0.05 are excellent, 0.05--0.10
+good, 0.10--0.20 usable with caution, above 0.20 not to be trusted
+for interpretation. At 0.1183 the ordination is usable, and the
+Shepard diagram (v02) shows that the fit is good: $R^2 = 1 -
+\mathrm{stress}^2 = 0.986$.
+
+## Step 4: constrain the ordination by the environment
+
+Distance-based redundancy analysis [@legendreAnderson1999] tests
+whether management and the A1 horizon explain the community:
+
+```{r dbrda}
+db <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
+               distance = "bray", permutations = 999, seed = 1)
+db
+```
+
+$R^2 = 0.3742$ and adjusted $R^2 = 0.2073$: the environment explains
+about a fifth of the variation after correcting for the number of
+predictors. The global permutation test gives $F = 2.2420$,
+$p = 0.002$ (Monte Carlo SE 0.0014 with 999 permutations). Report the
+adjusted $R^2$, not the raw $R^2$, and always report the Monte Carlo
+standard error of a permutation $p$-value: a $p$ of 0.002 from 99
+permutations would carry a standard error of about 0.0045, which
+changes what the number means.
+
+## Step 5: how much is environment, how much is shared?
+
+Variation partitioning [@borcard1992; @peresneto2006] separates the
+pure effect of management, the pure effect of A1, and what they share:
+
+```{r varpart}
+vp <- EO_varpart(dune, ~ Management, ~ A1, data = dune.env,
+                 permutations = 999, seed = 1)
+vp$fractions
+```
+
+Management alone accounts for 0.1930 of the adjusted $R^2$, A1 alone
+for 0.0141, the shared fraction is 0.0322, and 0.7608 remains
+unexplained. The shared fraction cannot be tested by permutation --
+it is a difference of two models, not a model of its own -- and
+`EO_varpart()` marks it `Testable = FALSE` rather than inventing a
+$p$-value for it.
+
+## Step 6: uncertainty, not just point estimates
+
+Bootstrap confidence intervals for the site scores, in the
+`"sites"` context (resampling sites with replacement), with
+percentile intervals:
+
+```{r bootstrap}
+bt <- EO_bootstrap(pc, context = "sites", B = 99, seed = 1)
+bt
+head(bt$ci_scores, 4)
+```
+
+`B.used = 99` and `B.failed = 0`: every replicate refitted. The
+intervals are wide -- that is honest uncertainty from 20 sites, not
+a defect. The same call with `context = "species"`,
+`"strata"`, `"residuals"` or `"null"` measures something else; v07
+documents what each context measures and what it does **not**
+measure. And `EO_stability()` summarises, per axis, whether the
+bootstrap replicates agree with the reference ordination after
+Procrustes alignment:
+
+```{r stability}
+EO_stability(pc, B = 99, seed = 1)
+```
+
+## Step 7: the figure, with its text alternative
+
+```{r plot, fig.cap="PCoA of the dune meadow (Bray-Curtis, Lingoes correction), sites coloured by management."}
+p <- EO_plot(pc, group = dune.env$Management)
+p
+```
+
+Every `EO_plot()` carries an alternative text, and
+`EO_save_plot(alt.text = TRUE)` writes a `.alt.txt` sidecar next to
+the figure file. `EO_table()` is the textual version of the plot:
+a reader who cannot see the figure must be able to recover the
+numbers from the table.
+
+```{r alt-text}
+EO_plot_alt_text(p)
+```
+
+## Step 8: the report bundle
+
+`EO_report_bundle()` collects the whole analysis -- method,
+dissimilarity and correction, the consolidated `EO_table()`, the
+`EO_plot()` and `EO_scree()` figures, the permutation tests, the
+bootstrap intervals, the environmental fit, the pre-flight
+diagnostic and `sessionInfo()` -- into one self-contained HTML
+file. Raw data are never embedded by default. The bootstrap can be
+supplied (reused from a previous `EO_bootstrap()` call), computed
+inside the bundle, or skipped with `bootstrap = FALSE`:
+
+```{r report-bundle}
+f <- EO_report_bundle(pc, bootstrap = bt,
+                      group = dune.env$Management,
+                      file = file.path(tempdir(), "eo-report-pcoa.html"),
+                      overwrite = TRUE)
+file.exists(f)
+file.size(f)
+```
+
+Computational failures are recorded in the report instead of
+aborting it, and an existing output file is refused unless
+`overwrite = TRUE`. The bundle is the artefact to send to a
+collaborator or a reviewer: everything needed to judge the
+analysis, nothing that identifies the raw data unless explicitly
+requested.
+
+## Common mistakes
+
+1. **Fitting before the pre-flight.** A Euclidean distance on a
+   table with 67% zeros, or a CA on a gradient of 1 SD, is decided
+   before the first line of ordination code.
+2. **Reporting raw $R^2$ for a constrained ordination.** Raw $R^2$
+   grows with every predictor added. Report the adjusted $R^2$.
+3. **Reading a permutation $p$-value without its Monte Carlo error.**
+   With 99 permutations, $p = 0.01$ has a standard error of about
+   0.01. Use 999 permutations for reporting.
+4. **Calling `vegan::capscale()` output "CAP".** It is not: CAP is
+   the method of Anderson and Willis [-@andersonWillis2003], PCoA
+   followed by linear discriminant analysis. See v04.
+5. **Interpreting a 3D plot because it looks good.** `EO_plot_3d()`
+   refuses to draw unless the third axis carries relevant inertia
+   (v01, v05). A refusal is a result, not an error to work around.
+6. **Treating bootstrap intervals as a significance test of the
+   ordination.** They quantify the stability of scores and
+   eigenvalues; the hypothesis test is the permutation test.
+
+## Reporting checklist
+
+- [ ] Data: sites x species dimensions, proportion of zeros, rare
+  species, empty sites/species removed (if any).
+- [ ] Distance or transformation, with a reason (double-zero,
+  gradient length, semimetric behaviour).
+- [ ] Method, engine (`vegan`/`ape` version), correction applied and
+  its constant, number of negative eigenvalues before correction.
+- [ ] `EO_table()`: eigenvalues, % inertia, cumulative %, broken-stick
+  and Kaiser-Guttman decisions, and which criterion was used.
+- [ ] Constrained methods: $R^2$ **and** adjusted $R^2$, $F$, $p$,
+  Monte Carlo SE, number of permutations, seed.
+- [ ] NMDS: $k$, number of starts, stress distribution across starts,
+  convergence.
+- [ ] Bootstrap: context, $B$, `B.used`, `B.failed`, interval type,
+  seed, and what the context does not measure.
+- [ ] Figure: axes with % inertia, grouping variable, alternative
+  text or `.alt.txt` sidecar, `sessionInfo()`.
+
+## References

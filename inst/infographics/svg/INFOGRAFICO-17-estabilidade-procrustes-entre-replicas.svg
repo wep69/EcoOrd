@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 17 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F6E9E" font-weight="bold" text-anchor="end">Incerteza e bootstrap</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Estabilidade Procrustes entre replicas</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Alinhar antes de comparar: rotacao nao e instabilidade</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#56B4E9" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Replicas bootstrap podem vir rotacionadas ou refletidas: antes de comparar com a referencia,</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">EO_stability() alinha cada replica por Procrustes (rotacao, reflexao e escala).</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">So depois do alinhamento a distancia de Procrustes mede a instabilidade real da ordenacao.</text>
+<rect x="48" y="361" width="1104" height="380" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="391" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Estabilidade: Procrustes entre replicas e a referencia</text>
+<text x="298" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#0072B2" font-weight="bold" text-anchor="middle">Referencia</text>
+<line x1="168" y1="595" x2="428" y2="595" stroke="#CCCCCC" stroke-width="1.5"/>
+<line x1="168" y1="475" x2="168" y2="595" stroke="#CCCCCC" stroke-width="1.5"/>
+<circle cx="208" cy="505" r="10" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="258" cy="545" r="10" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="318" cy="495" r="10" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="368" cy="555" r="10" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="288" cy="575" r="10" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="798" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#009E73" font-weight="bold" text-anchor="middle">Replica bootstrap</text>
+<line x1="668" y1="595" x2="928" y2="595" stroke="#CCCCCC" stroke-width="1.5"/>
+<line x1="668" y1="475" x2="668" y2="595" stroke="#CCCCCC" stroke-width="1.5"/>
+<circle cx="708" cy="505" r="10" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="758" cy="545" r="10" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="818" cy="495" r="10" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="868" cy="555" r="10" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="788" cy="575" r="10" fill="#009E73" stroke="none" stroke-width="1"/>
+<line x1="448" y1="535" x2="628" y2="535" stroke="#CC79A7" stroke-width="2.5"/>
+<line x1="628" y1="535" x2="618" y2="541" stroke="#CC79A7" stroke-width="2.5"/>
+<line x1="628" y1="535" x2="618" y2="529" stroke="#CC79A7" stroke-width="2.5"/>
+<text x="538" y="505" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#CC79A7" font-weight="bold" text-anchor="middle">rotacao +</text>
+<text x="538" y="527" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#CC79A7" font-weight="bold" text-anchor="middle">escala</text>
+<text x="72" y="645" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Depois do alinhamento, a distancia de Procrustes mede</text>
+<text x="72" y="677" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">o quanto a replica se afastou da referencia. Eixos</text>
+<text x="72" y="709" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">instaveis sao sinalizados, nao escondidos.</text>
+<rect x="48" y="743" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="763" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="791" r="5" fill="#56B4E9"/>
+<text x="76" y="797" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Eixos instaveis sao sinalizados, nao escondidos.</text>
+<circle cx="54" cy="826" r="5" fill="#56B4E9"/>
+<text x="76" y="832" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare a estabilidade por eixo: o eixo 1 costuma ser estavel, os ultimos nem tanto.</text>
+<circle cx="54" cy="861" r="5" fill="#56B4E9"/>
+<text x="76" y="867" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sinais trocados entre replicas sao rotacao, nao erro.</text>
+<rect x="48" y="898" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="918" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="926" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#56B4E9" stroke-width="1.5"/>
+<text x="140" y="954" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_stability()</text>
+<rect x="247" y="926" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#56B4E9" stroke-width="1.5"/>
+<text x="340" y="954" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_bootstrap()</text>
+<text x="48" y="994" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 16, 18.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v07</text>
+</svg>

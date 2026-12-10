@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 18 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F6E9E" font-weight="bold" text-anchor="end">Incerteza e bootstrap</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Elipses de confianca bootstrap nos escores</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">A incerteza desenhada sobre a ordenacao</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#56B4E9" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">As elipses de EO_plot() vem da covariancia dos escores alinhados entre as replicas bootstrap, com</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">o quantil qui-quadrado do nivel escolhido e 2 graus de liberdade.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Elipse grande significa escore incerto; elipses sobrepostas significam grupos que o bootstrap nao</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">separa.</text>
+<rect x="48" y="390" width="1104" height="440" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Elipses de confianca bootstrap sobre os escores</text>
+<line x1="168" y1="604" x2="848" y2="604" stroke="#1A1A1A" stroke-width="1.5"/>
+<line x1="248" y1="734" x2="248" y2="474" stroke="#1A1A1A" stroke-width="1.5"/>
+<text x="848" y="632" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">Eixo 1</text>
+<polyline points="508,554 507,565 503,576 496,586 487,595 476,603 463,611 448,616 432,621 415,623 398,624 381,623 364,621 348,616 333,611 320,603 309,595 300,586 293,576 289,565 288,554 289,543 293,532 300,522 309,513 320,505 333,497 348,492 364,487 381,485 398,484 415,485 432,487 448,492 463,497 476,505 487,513 496,522 503,532 507,543 508,554" fill="none" stroke="#0072B2" stroke-width="2.5"/>
+<circle cx="368" cy="539" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="408" cy="574" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="423" cy="529" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="393" cy="584" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="428" cy="564" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="353" cy="579" r="9" fill="#0072B2" stroke="none" stroke-width="1"/>
+<polyline points="778,634 776,647 772,659 764,670 753,681 740,691 724,699 707,705 688,710 668,713 648,714 628,713 608,710 589,705 572,699 556,691 543,681 532,670 524,659 520,647 518,634 520,621 524,609 532,598 543,587 556,577 572,569 589,563 608,558 628,555 648,554 668,555 688,558 707,563 724,569 740,577 753,587 764,598 772,609 776,621 778,634" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="618" cy="619" r="9" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="658" cy="654" r="9" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="673" cy="609" r="9" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="643" cy="664" r="9" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="678" cy="644" r="9" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="603" cy="659" r="9" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="72" y="754" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">A elipse vem da covariancia dos escores alinhados</text>
+<text x="72" y="782" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">entre as replicas (qchisq do nivel, 2 gl). Elipse</text>
+<text x="72" y="810" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">grande = escore incerto: honestidade, nao defeito.</text>
+<rect x="48" y="832" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="852" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="880" r="5" fill="#56B4E9"/>
+<text x="76" y="886" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Leia a elipse, nao so o ponto: o ponto e a estimativa, a elipse e a duvida.</text>
+<circle cx="54" cy="915" r="5" fill="#56B4E9"/>
+<text x="76" y="921" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Poucas replicas (B pequeno) dao elipses instaveis.</text>
+<circle cx="54" cy="950" r="5" fill="#56B4E9"/>
+<text x="76" y="956" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Elipses honestamente grandes sao informacao, nao defeito da figura.</text>
+<rect x="48" y="987" width="10" height="24" rx="0" fill="#1F6E9E" stroke="none" stroke-width="1"/>
+<text x="68" y="1007" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F6E9E" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1015" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#56B4E9" stroke-width="1.5"/>
+<text x="112" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_plot()</text>
+<rect x="190" y="1015" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#56B4E9" stroke-width="1.5"/>
+<text x="282" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_bootstrap()</text>
+<text x="48" y="1083" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 16, 19.</text>
+<rect x="48" y="1109" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Elipse desenhada sem bootstrap por tras e decoracao: exija a origem.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v07</text>
+</svg>

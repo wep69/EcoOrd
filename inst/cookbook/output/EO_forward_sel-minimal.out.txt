@@ -1,0 +1,7 @@
+
+Step 1: best candidate Management, p = 0.0100, R2adj = 0.1686 (global R2adj = 0.3373)
+Step 2: best candidate Moisture, p = 0.0100, R2adj = 0.3233 (global R2adj = 0.3373)
+Step 3: best candidate A1, p = 0.1600, R2adj = 0.3373 (global R2adj = 0.3373)
+  step   variable df        F p_value mc_se        r2     r2adj
+1    1 Management  3 2.284187    0.01  0.01 0.2998597 0.1685833
+2    2   Moisture  3 2.219621    0.01  0.01 0.5370117 0.3233247

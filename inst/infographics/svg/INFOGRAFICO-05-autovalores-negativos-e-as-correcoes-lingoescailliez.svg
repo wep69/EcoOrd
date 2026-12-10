@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 05 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="end">PCoA e correcoes</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Autovalores negativos e as correcoes Lingoes/Cailliez</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Quando a distancia nao e euclidiana, parte da inercia e imaginaria</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#D55E00" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Distancias nao euclidianas (como Bray-Curtis) podem gerar autovalores negativos na PCoA: eixos</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">imaginarios, sem interpretacao geometrica e sem escores reais.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">As correcoes de Lingoes e de Cailliez somam uma constante a dissimilaridade para tornar todos os</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">autovalores nao negativos. EO_pcoa() relata quantos eixos eram imaginarios e o que a correcao</text>
+<text x="48" y="366" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">mudou nos escores.</text>
+<rect x="48" y="419" width="1104" height="400" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="449" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Autovalores negativos: a distancia nao e euclidiana</text>
+<text x="88" y="487" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#D55E00" font-weight="bold" text-anchor="start">Antes: autovalores com parte negativa</text>
+<rect x="108" y="547" width="56" height="126" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="136" y="537" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.42</text>
+<text x="136" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 1</text>
+<rect x="203" y="598" width="56" height="75" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="231" y="588" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.25</text>
+<text x="231" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 2</text>
+<rect x="298" y="643" width="56" height="30" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="326" y="633" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.10</text>
+<text x="326" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 3</text>
+<rect x="393" y="673" width="56" height="18" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="421" y="713" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#D55E00" font-weight="bold" text-anchor="middle">-0.06</text>
+<text x="421" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 4</text>
+<rect x="488" y="673" width="56" height="36" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="516" y="731" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#D55E00" font-weight="bold" text-anchor="middle">-0.12</text>
+<text x="516" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 5</text>
+<line x1="88" y1="673" x2="608" y2="673" stroke="#1A1A1A" stroke-width="2"/>
+<text x="88" y="777" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="normal" text-anchor="start">Eixos imaginarios nao tem</text>
+<text x="88" y="803" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="normal" text-anchor="start">interpretacao geometrica.</text>
+<text x="620" y="487" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#009E73" font-weight="bold" text-anchor="start">Depois: correcao (Lingoes / Cailliez)</text>
+<rect x="640" y="535" width="52" height="138" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="666" y="525" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.46</text>
+<text x="666" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 1</text>
+<rect x="730" y="589" width="52" height="84" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="756" y="579" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.28</text>
+<text x="756" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 2</text>
+<rect x="820" y="637" width="52" height="36" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="846" y="627" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.12</text>
+<text x="846" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 3</text>
+<rect x="910" y="664" width="52" height="9" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="936" y="654" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.03</text>
+<text x="936" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 4</text>
+<rect x="1000" y="670" width="52" height="3" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1026" y="660" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0.01</text>
+<text x="1026" y="745" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">eixo 5</text>
+<line x1="620" y1="673" x2="1100" y2="673" stroke="#1A1A1A" stroke-width="2"/>
+<text x="620" y="777" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#009E73" font-weight="normal" text-anchor="start">Todos &gt;= 0: escores reais.</text>
+<text x="620" y="803" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Valores ilustrativos.</text>
+<rect x="48" y="821" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="841" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="869" r="5" fill="#D55E00"/>
+<text x="76" y="875" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Verifique o relatorio de correcao em EO_table().</text>
+<circle cx="54" cy="904" r="5" fill="#D55E00"/>
+<text x="76" y="910" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Lingoes e o padrao; Cailliez e a alternativa quando Lingoes nao basta.</text>
+<circle cx="54" cy="939" r="5" fill="#D55E00"/>
+<text x="76" y="945" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem correcao, os eixos negativos sao descartados em silencio por muitos programas.</text>
+<rect x="48" y="976" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="996" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1004" width="312" height="40" rx="8" fill="#EAF3FA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="204" y="1032" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_pcoa(correction = ...)</text>
+<rect x="374" y="1004" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="443" y="1032" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_table()</text>
+<text x="48" y="1072" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 04, 07.</text>
+<rect x="48" y="1098" width="1104" height="98" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1132" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1132" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nunca interprete um eixo de autovalor negativo como gradiente: ele nao existe no</text>
+<text x="218" y="1158" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">espaco real.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v01</text>
+</svg>

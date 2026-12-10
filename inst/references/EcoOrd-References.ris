@@ -1,0 +1,338 @@
+TY  - BOOK
+AU  - Legendre, Pierre
+AU  - Legendre, Louis
+TI  - Numerical Ecology
+PB  - Elsevier
+ET  - 3rd
+SN  - 978-0-444-53868-0
+DO  - 10.1016/C2010-0-66470-4
+PY  - 2012
+ID  - legendre2012
+ER  - 
+
+TY  - JOUR
+AU  - Legendre, Pierre
+AU  - Gallagher, Eugene D.
+TI  - Ecologically meaningful transformations for ordination of species data
+JO  - Oecologia
+VL  - 129
+SP  - 271
+EP  - 280
+DO  - 10.1007/s004420100716
+PY  - 2001
+ID  - legendreGallagher2001
+ER  - 
+
+TY  - JOUR
+AU  - Legendre, Pierre
+AU  - Anderson, Marti J.
+TI  - Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments
+JO  - Ecological Monographs
+VL  - 69
+IS  - 1
+SP  - 1
+EP  - 24
+DO  - 10.1890/0012-9615(1999)069[0001:DBRATM]2.0.CO;2
+PY  - 1999
+ID  - legendreAnderson1999
+ER  - 
+
+TY  - JOUR
+AU  - Anderson, Marti J.
+AU  - Willis, Trevor J.
+TI  - Canonical analysis of principal coordinates: a useful method of constrained ordination for ecology
+JO  - Ecology
+VL  - 84
+IS  - 2
+SP  - 511
+EP  - 525
+DO  - 10.1890/0012-9658(2003)084[0511:CAOPCA]2.0.CO;2
+PY  - 2003
+ID  - andersonWillis2003
+ER  - 
+
+TY  - JOUR
+AU  - Anderson, Marti J.
+TI  - A new method for non-parametric multivariate analysis of variance
+JO  - Austral Ecology
+VL  - 26
+SP  - 32
+EP  - 46
+DO  - 10.1111/j.1442-9993.2001.01070.pp.x
+PY  - 2001
+ID  - anderson2001
+ER  - 
+
+TY  - JOUR
+AU  - McArdle, Brian H.
+AU  - Anderson, Marti J.
+TI  - Fitting multivariate models to community data: a comment on distance-based redundancy analysis
+JO  - Ecology
+VL  - 82
+IS  - 1
+SP  - 290
+EP  - 297
+DO  - 10.1890/0012-9658(2001)082[0290:FMMTCD]2.0.CO;2
+PY  - 2001
+ID  - mcardleAnderson2001
+ER  - 
+
+TY  - JOUR
+AU  - Borcard, Daniel
+AU  - Legendre, Pierre
+AU  - Drapeau, Pierre
+TI  - Partialling out the spatial component of ecological variation
+JO  - Ecology
+VL  - 73
+IS  - 3
+SP  - 1045
+EP  - 1055
+DO  - 10.2307/1940179
+PY  - 1992
+ID  - borcard1992
+ER  - 
+
+TY  - JOUR
+AU  - Peres-Neto, Pedro R.
+AU  - Legendre, Pierre
+AU  - Dray, St\'ephane
+AU  - Borcard, Daniel
+TI  - Variation partitioning of species data matrices: estimation and comparison of fractions
+JO  - Ecology
+VL  - 87
+SP  - 2614
+EP  - 2625
+DO  - 10.1890/0012-9658(2006)87[2614:VPOSDM]2.0.CO;2
+PY  - 2006
+ID  - peresneto2006
+ER  - 
+
+TY  - JOUR
+AU  - Blanchet, F. Guillaume
+AU  - Legendre, Pierre
+AU  - Borcard, Daniel
+TI  - Forward selection of explanatory variables
+JO  - Ecology
+VL  - 89
+IS  - 9
+SP  - 2623
+EP  - 2632
+DO  - 10.1890/07-0986.1
+PY  - 2008
+ID  - blanchet2008
+ER  - 
+
+TY  - JOUR
+AU  - Dray, St\'ephane
+AU  - Legendre, Pierre
+AU  - Peres-Neto, Pedro R.
+TI  - Spatial modelling: a comprehensive framework for principal coordinate analysis of neighbour matrices (PCNM)
+JO  - Ecological Modelling
+VL  - 196
+SP  - 483
+EP  - 493
+DO  - 10.1016/j.ecolmodel.2006.02.015
+PY  - 2006
+ID  - dray2006
+ER  - 
+
+TY  - JOUR
+AU  - Legendre, Pierre
+AU  - Borcard, Daniel
+AU  - Peres-Neto, Pedro R.
+TI  - Analyzing beta diversity: partitioning the spatial variation of community composition data
+JO  - Ecological Monographs
+VL  - 75
+SP  - 435
+EP  - 450
+DO  - 10.1890/05-0549
+PY  - 2005
+ID  - legendre2005
+ER  - 
+
+TY  - JOUR
+AU  - Gower, John C.
+TI  - Some distance properties of latent root and vector methods used in multivariate analysis
+JO  - Biometrika
+VL  - 53
+IS  - 3/4
+SP  - 325
+EP  - 338
+DO  - 10.1093/biomet/53.3-4.325
+PY  - 1966
+ID  - gower1966
+ER  - 
+
+TY  - JOUR
+AU  - Gower, John C.
+AU  - Legendre, Pierre
+TI  - Metric and Euclidean properties of dissimilarity coefficients
+JO  - Journal of Classification
+VL  - 3
+SP  - 5
+EP  - 48
+DO  - 10.1007/BF01896809
+PY  - 1986
+ID  - gowerLegendre1986
+ER  - 
+
+TY  - JOUR
+AU  - Kruskal, Joseph B.
+TI  - Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis
+JO  - Psychometrika
+VL  - 29
+IS  - 1
+SP  - 1
+EP  - 27
+DO  - 10.1007/BF02289565
+PY  - 1964
+ID  - kruskal1964a
+ER  - 
+
+TY  - JOUR
+AU  - Kruskal, Joseph B.
+TI  - Nonmetric multidimensional scaling: a numerical method
+JO  - Psychometrika
+VL  - 29
+IS  - 2
+SP  - 115
+EP  - 129
+DO  - 10.1007/BF02289694
+PY  - 1964
+ID  - kruskal1964b
+ER  - 
+
+TY  - JOUR
+AU  - Hill, Mark O.
+AU  - Gauch, Hugh G.
+TI  - Detrended correspondence analysis: an improved ordination technique
+JO  - Vegetatio
+VL  - 42
+SP  - 47
+EP  - 58
+DO  - 10.1007/BF00048870
+PY  - 1980
+ID  - hillGauch1980
+ER  - 
+
+TY  - JOUR
+AU  - Lingoes, James C.
+TI  - Some boundary conditions for a monotone analysis of symmetric matrices
+JO  - Psychometrika
+VL  - 36
+SP  - 195
+EP  - 203
+DO  - 10.1007/BF02291398
+PY  - 1971
+ID  - lingoes1971
+ER  - 
+
+TY  - JOUR
+AU  - Cailliez, Francis
+TI  - The analytical solution of the additive constant problem
+JO  - Psychometrika
+VL  - 48
+SP  - 305
+EP  - 308
+DO  - 10.1007/BF02294026
+PY  - 1983
+ID  - cailliez1983
+ER  - 
+
+TY  - JOUR
+AU  - Frontier, Serge
+TI  - Étude de la décroissance des valeurs propres dans une analyse en composantes principales: comparaison avec le modèle du bâton brisé
+JO  - Journal of Experimental Marine Biology and Ecology
+VL  - 25
+SP  - 67
+EP  - 75
+DO  - 10.1016/0022-0981(76)90076-9
+PY  - 1976
+ID  - frontier1976
+ER  - 
+
+TY  - BOOK
+AU  - Borcard, Daniel
+AU  - Gillet, Fran\c{c}ois
+AU  - Legendre, Pierre
+TI  - Numerical Ecology with R
+PB  - Springer
+ET  - 2nd
+DO  - 10.1007/978-3-319-71404-2
+PY  - 2018
+ID  - borcard2018
+ER  - 
+
+TY  - BOOK
+AU  - Efron, Bradley
+AU  - Tibshirani, Robert J.
+TI  - An Introduction to the Bootstrap
+PB  - Chapman & Hall
+SN  - 978-0-412-04231-7
+DO  - 10.1007/978-1-4899-4541-9
+PY  - 1993
+ID  - efronTibshirani1993
+ER  - 
+
+TY  - COMP
+AU  - Oksanen, Jari
+AU  - Simpson, Gavin L.
+AU  - Blanchet, F. Guillaume
+AU  - Kindt, Roeland
+AU  - Legendre, Pierre
+AU  - Minchin, Peter R.
+AU  - O'Hara, R.B.
+AU  - Solymos, Peter
+AU  - Stevens, M. Henry H.
+AU  - Szoecs, Eduard
+AU  - Wagner, Helene
+AU  - Bedward, Michael
+AU  - Bolker, Ben
+AU  - Borcard, Daniel
+AU  - Carvalho, Gustavo
+AU  - De Caceres, Miquel
+AU  - Durand, Sebastien
+AU  - Evangelista, Heloisa Beatriz Antoniazi
+AU  - Hannigan, Geoffrey
+AU  - Hill, Mark O.
+AU  - Lahti, Leo
+AU  - Martino, Cameron
+AU  - Ouellette, Marie-Helene
+AU  - Ribeiro Cunha, Eduardo
+AU  - Smith, Tyler
+AU  - Stier, Adrian
+AU  - Ter Braak, Cajo J.F.
+AU  - Weedon, James
+TI  - vegan: Community Ecology Package
+UR  - https://CRAN.R-project.org/package=vegan
+DO  - 10.32614/CRAN.package.vegan
+PY  - 2026
+ID  - vegan2026
+ER  - 
+
+TY  - JOUR
+AU  - Paradis, Emmanuel
+AU  - Schliep, Klaus
+TI  - ape 5.0: an environment for modern phylogenetics and evolutionary analyses in R
+JO  - Bioinformatics
+VL  - 35
+SP  - 526
+EP  - 528
+DO  - 10.1093/bioinformatics/bty633
+PY  - 2019
+ID  - ape2019
+ER  - 
+
+TY  - JOUR
+AU  - Dray, St\'ephane
+AU  - Dufour, Anne-B\'eatrice
+TI  - The ade4 Package: Implementing the Duality Diagram for Ecologists
+JO  - Journal of Statistical Software
+VL  - 22
+IS  - 4
+SP  - 1
+EP  - 20
+DO  - 10.18637/jss.v022.i04
+PY  - 2007
+ID  - ade42007
+ER  - 

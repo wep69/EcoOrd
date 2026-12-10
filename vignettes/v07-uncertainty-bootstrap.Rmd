@@ -1,0 +1,267 @@
+---
+title: "Uncertainty and Bootstrap: Five Contexts, Three Intervals, One Stability Summary"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Uncertainty and Bootstrap: Five Contexts, Three Intervals, One Stability Summary}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+An ordination without uncertainty is a point estimate presented as
+a fact. `EO_bootstrap()` provides bootstrap confidence intervals
+for site scores and eigenvalues, in five resampling contexts, with
+percentile, normal and BCa intervals; `EO_stability()` summarises,
+per axis, whether the bootstrap replicates agree with the reference
+ordination after Procrustes alignment. This vignette covers what
+each context measures, what it does **not** measure, how to read
+the intervals, and the two documented limitations of the bootstrap
+in this package: the optimistic NMDS stress bootstrap and the
+un-simulated coverage of the BCa interval and of contexts other
+than `"sites"`.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. choose a bootstrap context for a stated question, and say what
+   it does not measure;
+2. read `B.used`, `B.failed`, the interval columns and the
+   Procrustes alignment flags;
+3. compare percentile, normal and BCa intervals and know when BCa
+   is unavailable;
+4. read the per-axis stability summary;
+5. state the two documented limitations of the bootstrap in this
+   package.
+
+## The five contexts
+
+| Context | Unit resampled | What it measures | What it does NOT measure |
+|:--------|:---------------|:-----------------|:-------------------------|
+| `"sites"` | sites, with replacement | sampling uncertainty of scores and eigenvalues, given the sites at hand | uncertainty about unsampled environments; the method's bias |
+| `"species"` | species, with replacement | sensitivity of the ordination to the species set | sampling uncertainty of sites; it changes the dissimilarity itself |
+| `"strata"` | sites, within strata | sampling uncertainty without mixing environments (needs `strata`) | anything across strata; it assumes the strata are correct |
+| `"residuals"` | residuals of the constrained model | uncertainty of the constrained fit, given the model (RDA/dbRDA only) | misspecification of the model itself |
+| `"null"` | permutation null | the distribution of scores and eigenvalues when there is no structure | sampling uncertainty: it is a null distribution, not a confidence interval |
+
+The context is part of the result and must be reported with it:
+an interval without its context is uninterpretable, because the
+five contexts resample different things.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+pc <- EO_pcoa(dune, correction = "lingoes", distance = "bray")
+```
+
+## Context "sites": the default
+
+```{r boot-sites}
+bt <- EO_bootstrap(pc, context = "sites", B = 99, seed = 1)
+bt
+```
+
+`B.used = 99`, `B.failed = 0`: every replicate refitted. The
+intervals for the site scores:
+
+```{r boot-sites-ci}
+head(bt$ci_scores, 6)
+```
+
+Site 1 on axis 1 is estimated at -0.365, with a percentile interval
+of (-0.435, -0.155). The `n_used` column records how many replicates
+actually contained the site: 59 of 99 for site 1. A site resampled
+out of a replicate contributes no score to that replicate, and the
+interval is computed over the replicates that contain it. That is
+honest bookkeeping, not a defect.
+
+The eigenvalue intervals are read the same way:
+
+```{r boot-sites-eig}
+bt$ci_eigenvalues
+```
+
+Axis 1 (eigenvalue 1.8131) has a percentile interval of (1.284,
+2.438); axis 2 (1.1192) has (0.714, 1.549). The intervals overlap,
+which is expected with 20 sites: the ordering of axes 1 and 2 is
+not firmly established by these data, and the stability summary
+below says so per axis.
+
+## Interval types: percentile, normal, BCa
+
+```{r boot-types}
+bt_bca <- EO_bootstrap(pc, context = "sites", B = 99, type = "bca", seed = 1)
+head(bt_bca$ci_scores[, c("site", "axis", "estimate",
+                          "lower_percentile", "upper_percentile",
+                          "lower_bca", "upper_bca")], 4)
+bt_bca$bca_note
+```
+
+The percentile interval reads the quantiles of the bootstrap
+distribution directly. The normal interval centres on the estimate
+with the bootstrap standard error. The BCa interval corrects for
+bias and skewness using jackknife estimates, and is `NA` when the
+jackknife acceleration cannot be computed -- `bca_note` records
+why. **Coverage of the BCa interval was not simulated** in the
+validation of this package: only the percentile interval, in the
+`"sites"` context, has simulated coverage, and it was 1.000
+(100/100) for both PCoA and RDA -- conservative, above the nominal
+0.95, with a Monte Carlo standard error of 0.0000 at the boundary.
+A coverage of 1.000 means the intervals are too wide, not too
+narrow; the plausible cause, recorded in the Phase 4 report, is
+that the bootstrap correlation slightly underestimates the
+population correlation. Report the BCa interval as computed, but do
+not claim simulated coverage for it.
+
+## Context "species": sensitivity to the species set
+
+```{r boot-species}
+bt_sp <- EO_bootstrap(pc, context = "species", B = 99, seed = 1)
+bt_sp
+head(bt_sp$ci_eigenvalues, 3)
+```
+
+Resampling species changes the dissimilarity matrix itself, so the
+intervals measure how much the ordination depends on which species
+were recorded. A wide interval here with a narrow interval in the
+`"sites"` context means the ordination is stable to site sampling
+but sensitive to the species list -- a different conclusion from
+the reverse pattern, and the reason both contexts exist.
+
+## Context "strata": resampling without mixing environments
+
+Management defines four strata in the dune data. Resampling within
+strata keeps the design intact: no replicate mixes a BF site into
+an SF stratum.
+
+```{r boot-strata}
+bt_st <- EO_bootstrap(pc, context = "strata", B = 99, seed = 1,
+                      strata = dune.env$Management)
+bt_st
+head(bt_st$ci_eigenvalues, 3)
+```
+
+Use this context when the sites come from a designed sampling
+scheme (blocks, strata, regions) and a plain site bootstrap would
+break the design. The strata must be correct: resampling within
+wrong strata is worse than resampling without them.
+
+## Context "residuals": uncertainty of the constrained fit
+
+Only for constrained ordinations (RDA and dbRDA). The residuals of
+the fitted model are resampled and added back to the fitted values,
+so the intervals measure the uncertainty of the fit given the
+model -- not whether the model is right:
+
+```{r boot-residuals}
+rd <- EO_rda(dune, ~ Management + A1, data = dune.env,
+             transform = "hellinger", permutations = 99, seed = 1)
+bt_res <- EO_bootstrap(rd, context = "residuals", B = 99, seed = 1)
+bt_res
+head(bt_res$ci_eigenvalues, 3)
+```
+
+## Context "null": the permutation-null distribution
+
+The `"null"` context permutes the data under the null hypothesis of
+no structure (for constrained ordinations, the environmental rows;
+for unconstrained ordinations, each species column independently).
+Its output is a null distribution, **not** a confidence interval:
+it answers "how large would this eigenvalue be if there were no
+structure?", which is a different question from "how uncertain is
+this eigenvalue?". Do not report null quantiles as confidence
+limits.
+
+```{r boot-null}
+bt_null <- EO_bootstrap(pc, context = "null", B = 99, seed = 1)
+bt_null
+head(bt_null$ci_eigenvalues, 3)
+```
+
+## Stability: do the replicates agree with the reference?
+
+`EO_stability()` aligns each bootstrap replicate to the reference
+ordination by Procrustes rotation and reports, per axis, the
+correlation and the sum of squares, flagging axes below the
+thresholds (correlation 0.9, sum of squares 0.1 by default):
+
+```{r stability}
+st <- EO_stability(pc, B = 99, seed = 1)
+st
+st$per_axis
+```
+
+An unstable axis is signalled, not hidden: if axis 2 flips sign or
+rotates across replicates, the ordination plot of axes 1 and 2 is
+still drawable, but the interpretation of axis 2 must carry the
+warning. Axes whose eigenvalues are close together (degenerate
+axes, within 5% of each other) are flagged in the bootstrap object
+itself, because near-equal eigenvalues can rotate freely into each
+other.
+
+## Bootstrap ellipses on the plot
+
+The same bootstrap object draws confidence ellipses on the
+ordination plot, from the covariance of the aligned replicate
+scores:
+
+```{r boot-ellipses, fig.cap="PCoA with 95% bootstrap confidence ellipses (sites context, B = 99). Large, overlapping ellipses are honest uncertainty from 20 sites."}
+EO_plot(pc, group = dune.env$Management, bootstrap = bt)
+```
+
+Large, overlapping ellipses are honest uncertainty from 20 sites,
+not a plotting defect. If the ellipses are drawn from a bootstrap
+with `B = 19`, say so: the ellipse is only as good as the
+bootstrap behind it.
+
+## Documented limitations
+
+1. **NMDS stress bootstrap is optimistic.** Resampling sites with
+   replacement duplicates sites, and duplicated sites reduce the
+   stress of the replicates. The stress distribution from an NMDS
+   bootstrap is biased downwards; it is reported, with this warning,
+   and must not be read as the sampling distribution of stress.
+2. **Coverage was simulated only for the percentile interval, in
+   the `"sites"` context** (PCoA and RDA, 100/100, coverage 1.000).
+   The BCa interval and the other contexts have no simulated
+   coverage in this version. That is a limitation of the validation,
+   not of the intervals, and it is stated here so that no claim is
+   made that was not tested.
+
+## Common mistakes
+
+1. **Reporting an interval without its context.** The five
+   contexts measure different things.
+2. **Reading the `"null"` context as a confidence interval.** It is
+   a null distribution.
+3. **Hiding `B.failed`.** Failed replicates are information about
+   the stability of the refit; report `B.used` and `B.failed`
+   together.
+4. **Using $B = 19$ for a publication interval.** Small $B$ is for
+   learning the syntax. Intervals for reporting need $B$ in the
+   hundreds at least, and the seed recorded.
+5. **Claiming simulated coverage for BCa.** It was not simulated.
+6. **Ignoring the alignment flags.** A flipped or rotated axis
+   across replicates invalidates the axis interpretation, not the
+   plot.
+
+## Reporting checklist
+
+- [ ] Context, with what it measures and what it does not.
+- [ ] $B$, `B.used`, `B.failed`, interval type, level, seed.
+- [ ] `n_used` per site, where relevant.
+- [ ] Per-axis stability: correlations, sum of squares, flags.
+- [ ] BCa: `bca_note` quoted where intervals are `NA`; no coverage
+  claimed for BCa or for contexts other than `"sites"`.
+- [ ] NMDS stress bootstrap: the optimism warning stated.
+
+## References

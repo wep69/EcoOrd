@@ -1,0 +1,340 @@
+{
+  "EO_biplot": {
+    "rd": "man/EO_biplot.Rd",
+    "title": "Biplot and triplot",
+    "description": "`EO_biplot()` draws sites and species together (a biplot), and sites, species and environmental arrows together when `envfit` is supplied (a triplot). It is `EO_plot()` with `display = c(\"sites\", \"species\")` and the species labels selective by default; see `EO_plot()` for the palette, theme, arrow scale and labelling rules. For dbRDA, when `envfit` is `NULL`, the predictor biplot scores stored in the object are drawn as stored (vegan returns them in ordination units).",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 4.43,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_bootstrap": {
+    "rd": "man/EO_bootstrap.Rd",
+    "title": "Bootstrap uncertainty for ordinations",
+    "description": "`EO_bootstrap()` quantifies the uncertainty of an ordination by refitting it on bootstrap resamples of the data, in one of five contexts, and returns bootstrap confidence intervals for the eigenvalues and for the (Procrustes-aligned) site scores. The design follows `SK_bootstrap_ci()` (ScottKnottX): percentile, normal and BCa intervals, with `B.used`, `B.failed`, seed and method recorded.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.47,
+      "output_sha256": "93aa1da84359b703129109aedc0d97933f9b55259c6ccce830a464fd668c43c7",
+      "output_lines": 13
+    }
+  },
+  "EO_ca": {
+    "rd": "man/EO_ca.Rd",
+    "title": "Correspondence analysis (CA)",
+    "description": "`EO_ca()` runs an (unconstrained) correspondence analysis (Legendre & Legendre 2012, section 9.2) via `vegan::cca()` without constraints, and adds the interpretation quantities that the engine leaves dispersed: row and column weights, absolute and relative contributions of sites and species per axis, quality of representation (squared cosines), and the identification of rare species that dominate axes.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.19,
+      "output_sha256": "7c11a562e48f5d007d7f2a00c122c9595f3f9226ebf74f8e7b1aeb512d8caa2c",
+      "output_lines": 70
+    }
+  },
+  "EO_cap": {
+    "rd": "man/EO_cap.Rd",
+    "title": "Canonical analysis of principal coordinates (CAP)",
+    "description": "`EO_cap()` implements the original canonical analysis of principal coordinates of Anderson & Willis (2003): a principal coordinates analysis (PCoA), followed by a linear discriminant analysis (`MASS::lda()`) on the first `m` principal coordinate axes, with `m` chosen by leave-one-out cross-validated classification success. This is the CAP of the article, and it is **not** the method of `vegan::capscale()` / `vegan::dbrda()` (see Details).",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.18,
+      "output_sha256": "65026a6d0b3b4ba37dac51365cb4550fab7d43ca11a7d457a2e660e447c59435",
+      "output_lines": 12
+    }
+  },
+  "EO_contrib_plot": {
+    "rd": "man/EO_contrib_plot.Rd",
+    "title": "Contributions of species to the axes",
+    "description": "`EO_contrib_plot()` draws, for each plotted axis, the absolute contributions (`ctr`, share of the axis inertia) of the top species from `EO_table(what = \"species\")`. The numbers are exactly those of that table, which stays the accessible textual version of the figure.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 4.57,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_dbrda": {
+    "rd": "man/EO_dbrda.Rd",
+    "title": "Distance-based redundancy analysis (dbRDA)",
+    "description": "`EO_dbrda()` runs a distance-based redundancy analysis (Legendre & Anderson 1999) via `vegan::dbrda()`, and adds what the engine leaves dispersed: R-squared and adjusted R-squared, the contribution of each constrained axis and of each predictor, permutation tests of the global model and of each term, and the Monte Carlo standard error of every permutation p-value.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.05,
+      "output_sha256": "72d91f447fc3e5703b35c2b154ab13cc5d8e1737cb2ba51bb7404cac6846d5ec",
+      "output_lines": 41
+    }
+  },
+  "EO_dca": {
+    "rd": "man/EO_dca.Rd",
+    "title": "Detrended correspondence analysis (DCA)",
+    "description": "`EO_dca()` runs a detrended correspondence analysis (Hill & Gauch 1980; Legendre & Legendre 2012, section 9.2) via `vegan::decorana()`, and reports axis lengths (in standard deviation units), eigenvalues, site and species scores and the number of segments used for detrending.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.02,
+      "output_sha256": "ef626daa326d1a6a4902886a031572d286cc1e3b411741137b18a6e70d85eb73",
+      "output_lines": 11
+    }
+  },
+  "EO_dist_heatmap": {
+    "rd": "man/EO_dist_heatmap.Rd",
+    "title": "Ordered heatmap of a dissimilarity matrix",
+    "description": "`EO_dist_heatmap()` draws the dissimilarity matrix as a heatmap, with rows and columns ordered by the first-axis site scores of the ordination (sites with similar scores sit together), or, when `group` is given, by group and then by the first-axis score within the group. The fill is a white-to-blue gradient (Okabe-Ito blue, `#0072B2`). The numbers are the dissimilarities themselves; the ordering criterion is stated in the alt text and in the caption.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 4.26,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_envfit": {
+    "rd": "man/EO_envfit.Rd",
+    "title": "Fit environmental vectors and factors onto an ordination",
+    "description": "`EO_envfit()` fits environmental vectors (continuous variables) and factors (classification variables) onto an ordination via `vegan::envfit()`, and adds what the engine leaves dispersed: one table per type with the goodness of fit, the permutation p-value and its Monte Carlo standard error, and p-values adjusted for multiplicity.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.2,
+      "output_sha256": "ccacdc9096b18e8c70e96a3713bb4085a4a99bbbe2af4d4fea1e9ff143d071ca",
+      "output_lines": 4
+    }
+  },
+  "EO_forward_sel": {
+    "rd": "man/EO_forward_sel.Rd",
+    "title": "Forward selection of explanatory variables (Blanchet double criterion)",
+    "description": "`EO_forward_sel()` performs forward selection of explanatory variables for a redundancy analysis (RDA) or a distance-based RDA, with the double stopping criterion of Blanchet et al. (2008): selection stops when the permutation p-value of the best candidate exceeds `alpha`, **or** when the adjusted R-squared of the model with that candidate would exceed the adjusted R-squared of the global model (all candidate variables).",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.7,
+      "output_sha256": "88382347b2b45157450e57df13c85a39f80a62c4ca5994c8268381a91c04b643",
+      "output_lines": 7
+    }
+  },
+  "EO_nmds_stress": {
+    "rd": "man/EO_nmds_stress.Rd",
+    "title": "Distribution of NMDS stress over random starts",
+    "description": "`EO_nmds_stress()` runs `vegan::monoMDS()` from `nstarts` independent random starts at a fixed number of dimensions `k` and returns the distribution of the stress: minimum, quartiles, maximum and the number of converged starts. It is the standalone version of the stress distribution already reported inside `EO_nmds()` (`stress_table`, for k = 1, 2, 3) and inside `EO_bootstrap()` for NMDS (`stress_distribution`, stress over bootstrap replicates rather than over random starts).",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.26,
+      "output_sha256": "b8774c8f8a1db6878db3bf0a3b73359881b608c4c10c38693242dfb68ff57850",
+      "output_lines": 5
+    }
+  },
+  "EO_nmds": {
+    "rd": "man/EO_nmds.Rd",
+    "title": "Non-metric multidimensional scaling (NMDS)",
+    "description": "`EO_nmds()` runs non-metric multidimensional scaling (Kruskal 1964; Legendre & Legendre 2012, section 9.4) via `vegan::metaMDS()` for the reported solution, and adds the distribution of stress over random starts (via `vegan::monoMDS()`) for each number of dimensions, so the choice of `k` is documented rather than asserted.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 1.3,
+      "output_sha256": "af91ba4d7e6d1c72f21e81786a42d04dfd68032c894076ac690aec4fbd26b415",
+      "output_lines": 5
+    }
+  },
+  "EO_pcoa": {
+    "rd": "man/EO_pcoa.Rd",
+    "title": "Principal coordinates analysis (PCoA)",
+    "description": "`EO_pcoa()` runs a principal coordinates analysis (Gower 1966; Legendre & Legendre 2012, section 9.3) on any dissimilarity matrix, using `ape::pcoa()` as the engine, and adds what the engine does not report: how many eigenvalues were negative before the correction, the correction constant, and what the correction changed in the site scores.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 1.4,
+      "output_sha256": "5d9d96d8c7ca83dbbfc08e995bf03f577224fbcf2bc0005984578be227668a15",
+      "output_lines": 43
+    }
+  },
+  "EO_plot_3d": {
+    "rd": "man/EO_plot_3d.Rd",
+    "title": "Interactive 3D ordination plot (justified only)",
+    "description": "`EO_plot_3d()` draws an interactive 3D scatter of the first three axes with `plotly` (rotation, zoom, identification of sites on hover). A 3D plot is only justified when the third axis carries real information - see the criterion below; when it does not, the function refuses (or warns with `require_justification = FALSE`). With `interactive = FALSE`, or when `plotly` is not installed, a static `ggplot2` fallback is returned instead: axes 1 and 2, with the point size proportional to the (rescaled) third-axis score, so the third dimension stays visible in print.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.04,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_plot_alt_text": {
+    "rd": "man/EO_plot_alt_text.Rd",
+    "title": "Retrieve the alt text of an EcoOrd plot",
+    "description": "Returns the alternative text generated by `EO_plot()` (and the other `EO_*` plot functions) from the data the figure draws. The text is stored in the ggplot labels (`labs(alt =...)`) and as the `eo_alt_text` attribute, so it survives adding layers or themes with `+`; `EO_save_plot()` writes it to a sidecar `.alt.txt` file next to the figure.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3,
+      "output_sha256": "6e915cf168c6788555532f28b8cf5c4583cb0b4c374d22ced532ae0fc7b03136",
+      "output_lines": 2
+    }
+  },
+  "EO_plot": {
+    "rd": "man/EO_plot.Rd",
+    "title": "Ordination plot (2D)",
+    "description": "`EO_plot()` draws a publication-ready 2D ordination plot with `ggplot2`: site points coloured and shaped by group, species as points or arrows with selective labelling, environmental arrows with a documented scale, bootstrap confidence ellipses, and axes labelled with their percentage of inertia. The returned ggplot object is editable (add layers or themes with `+`); the alt text it carries (see `EO_plot_alt_text()`) and the consolidated table `EO_table()` - the accessible textual version of the figure - are the screen-reader alternatives.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 6.15,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_preflight": {
+    "rd": "man/EO_preflight.Rd",
+    "title": "Pre-flight diagnostic of a community matrix",
+    "description": "`EO_preflight()` inspects a community matrix (sites x species) *before* any ordination and reports the quantities that determine the choice of method (Legendre & Legendre 2012, chapters 7 and 9): the proportion of zeros, rare species, the length of the ecological gradient and the semimetricity of the Bray-Curtis dissimilarity.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.15,
+      "output_sha256": "33a215542b30f10b824ff7fa098a777257d24276f7dc357739d11d40e09f5899",
+      "output_lines": 16
+    }
+  },
+  "EO_rda": {
+    "rd": "man/EO_rda.Rd",
+    "title": "Redundancy analysis (RDA) on transformed community data",
+    "description": "`EO_rda()` runs a redundancy analysis (Legendre & Legendre 2012, chapter 11) on community data transformed as in Legendre & Gallagher (2001), via `vegan::rda()` on data transformed with `vegan::decostand()`, and adds what the engine leaves dispersed: R-squared and adjusted R-squared, the contribution of each constrained axis and of each predictor, permutation tests of the global model and of each term, species scores in both scalings with their scale documented, and the correlation of each species with each constrained axis.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.24,
+      "output_sha256": "3f2d07e8eee5702fe5b5756d352bca821874e3ab49856da2b0ed8b741163e57e",
+      "output_lines": 41
+    }
+  },
+  "EO_report_bundle": {
+    "rd": "man/EO_report_bundle.Rd",
+    "title": "Self-contained HTML report bundle for an ordination",
+    "description": "`EO_report_bundle()` writes a single self-contained HTML file with everything needed to read, check and reproduce an ordination: the method, dissimilarity and negative-eigenvalue correction, the consolidated `EO_table()` (eigenvalues, percentage of inertia, broken-stick and Kaiser-Guttman criteria, and species contributions for CA/DCA), the `EO_plot()` figure and the `EO_scree()` figure embedded as PNG data URIs, the permutation tests, the bootstrap intervals, the environmental fit, the pre-flight diagnostic, `sessionInfo()` and reproducibility metadata (package version, seed, `B.used`). The HTML is self-contained: figures are embedded as base64 PNG data URIs and the stylesheet is inline. No external file is required to read the report and no external URL is referenced.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 8.39,
+      "output_sha256": "e0407ad7ace8bc1c80ee3ddcc4f66206c44c1c719ec90201d01cac45fd228deb",
+      "output_lines": 6
+    }
+  },
+  "EO_save_plot": {
+    "rd": "man/EO_save_plot.Rd",
+    "title": "Save an EcoOrd plot for publication",
+    "description": "PDF and SVG are written as vector graphics (the `dpi` argument is ignored for them). Raster formats (PNG, TIFF, JPEG) default to 600 dpi; the requested resolution is written into the file metadata (PNG `pHYs` chunk, TIFF resolution tags), so a 7 x 5 in figure at 600 dpi is stored as 4200 x 3000 px. JPEG files written by the R jpeg device carry no dpi metadata (only the pixel dimensions are exact), so prefer PNG or TIFF when the journal checks dpi from the file. The default PDF device uses the standard PDF base-14 fonts (Helvetica), which are not embedded; for fully embedded fonts pass `device = grDevices::cairo_pdf`. TIFF files can be compressed with `compression = \"lzw\"`. Recommended sizes follow the usual journal columns: 3.5 in (89 mm, single column) or 7 in (178 mm, double column) wide.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 6.69,
+      "output_sha256": "0ad62ae671bb8357d9ce4b52dcbf527dd919fd98fd3fb7a4f9fef9992fbea924",
+      "output_lines": 2
+    }
+  },
+  "EO_scree": {
+    "rd": "man/EO_scree.Rd",
+    "title": "Scree plot with the broken-stick criterion",
+    "description": "`EO_scree()` draws the scree plot of an ordination: bars of the percentage of inertia per axis, the expected percentage under the broken-stick null model (Frontier 1976; Legendre & Legendre 2012, section 9.1) as a line, and the axes retained by the broken-stick criterion highlighted. The numbers are exactly those of `EO_table()` - the plot is a graphical view of that table, which stays the accessible textual version.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 7.48,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_shepard": {
+    "rd": "man/EO_shepard.Rd",
+    "title": "Shepard diagram of an NMDS solution",
+    "description": "`EO_shepard()` draws the Shepard diagram of an NMDS solution: observed dissimilarities against ordination distances (points), with the fitted monotone regression (disparities, `dhat`) as a step line. The subtitle reports the final stress and the non-metric fit `R^2 = 1 - stress^2` (Kruskal's stress-1 is the square root of the residual sum of squares of the monotone regression, so `1 - stress^2` is the share of the variation in the dissimilarities explained by the monotone fit). The numbers are those of the `EO_nmds` object, whose stress table in `EO_table()` stays the accessible textual version.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.69,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_lines": 1
+    }
+  },
+  "EO_stability": {
+    "rd": "man/EO_stability.Rd",
+    "title": "Stability of an ordination across bootstrap replicates",
+    "description": "`EO_stability()` summarises, per axis, how stable an ordination is across bootstrap replicates: the Procrustes sum of squares and the correlation of the aligned scores with the reference solution, and a flag for unstable axes. It takes either an `\"EO_bootstrap\"` object (from `EO_bootstrap()`) or an ordination object, in which case it runs `EO_bootstrap()` first with the arguments supplied in `...`.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.81,
+      "output_sha256": "50e0f76242c8c432c1805c765adc4a527621033f437809e786049f637af11070",
+      "output_lines": 11
+    }
+  },
+  "EO_table": {
+    "rd": "man/EO_table.Rd",
+    "title": "Consolidated interpretation table",
+    "description": "`EO_table()` builds the consolidated interpretation table of an ordination: eigenvalues, percentage of inertia, cumulative percentage, expected percentage under the broken-stick model, and whether each axis is retained by the broken-stick criterion and by the Kaiser-Guttman criterion. For CA and DCA it can also return the species contribution table; for NMDS it returns the stress-by-k table. `EO_table()` is the accessible textual version of the `EO_plot()` figures: every number a figure draws - eigenvalues and percentages of inertia (`EO_scree()`), stress (`EO_shepard()`), species contributions (`EO_contrib_plot()`), axis percentages (`EO_plot()`, `EO_biplot()`, `EO_plot_3d()`) - appears in the table, so the figures can be read without seeing them. The plot functions point back to the table in their documentation, and their alt text (see `EO_plot_alt_text()`) is built from the same numbers.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.23,
+      "output_sha256": "539b75f10535daf6b87b20a36c1e2bb834ed2ba7a73fabf066453a212dfb9369",
+      "output_lines": 62
+    }
+  },
+  "EO_test": {
+    "rd": "man/EO_test.Rd",
+    "title": "Permutation tests of community differences (PERMANOVA, ANOSIM, Mantel)",
+    "description": "`EO_test()` is the single dispatch point for the permutation tests of the package: PERMANOVA (`vegan::adonis2()`), ANOSIM (`vegan::anosim()`), the Mantel test and the partial Mantel test (`vegan::mantel()`, `vegan::mantel.partial()`). The test is chosen with `test =`, and every p-value is reported with its Monte Carlo standard error `sqrt(p * (1 - p) / nperm)`.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.83,
+      "output_sha256": "aed658f50a700e0ffcd238bc185a9df7863f898302c19f5370f3acd374f71890",
+      "output_lines": 5
+    }
+  },
+  "EO_varpart": {
+    "rd": "man/EO_varpart.Rd",
+    "title": "Variation partitioning",
+    "description": "`EO_varpart()` partitions the variation of a community matrix among 2 to 4 explanatory tables via `vegan::varpart()`, and adds permutation tests of the testable (pure) fractions, following Peres-Neto et al. (2006): each pure fraction is tested by a partial redundancy analysis of its table conditioned on all the other tables. Shared fractions and the residual are not testable, and this is stated, not hidden.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.94,
+      "output_sha256": "0512ecaad2ccca3458fdbe0a24f2ba05e1ecdf0d817ac1229f386edf46cadca0",
+      "output_lines": 6
+    }
+  }
+}

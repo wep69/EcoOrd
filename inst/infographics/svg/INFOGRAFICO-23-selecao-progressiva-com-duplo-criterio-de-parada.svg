@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#F0E442" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#F0E442" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 23 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#7A6E00" font-weight="bold" text-anchor="end">Interpretacao e relato</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Selecao progressiva com duplo criterio de parada</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Entrar variavel por variavel, parar antes de inflar o R2</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#F0E442" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A selecao progressiva (Blanchet et al. 2008) adiciona variaveis ambientais uma a uma, pelo maior</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">ganho, e para pelo duplo criterio: quando o ganho deixa de ser significativo ou o R2 ajustado para</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">de crescer.</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem o segundo criterio, o R2 ajustado infla com variaveis espurias.</text>
+<rect x="48" y="390" width="1104" height="340" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Selecao progressiva: entrar so com duplo criterio</text>
+<rect x="98" y="444" width="230" height="84" rx="8" fill="#CCCCCC" stroke="none" stroke-width="1"/>
+<text x="213" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Nulo</text>
+<text x="213" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">so o intercepto</text>
+<line x1="332" y1="486" x2="352" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="352" y1="486" x2="342" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="352" y1="486" x2="342" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="356" y="444" width="230" height="84" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="471" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">+ variavel</text>
+<text x="471" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">maior ganho</text>
+<line x1="590" y1="486" x2="610" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="610" y1="486" x2="600" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="610" y1="486" x2="600" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="614" y="444" width="230" height="84" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="729" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Duplo criterio</text>
+<text x="729" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">p e R2aj</text>
+<line x1="848" y1="486" x2="868" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="868" y1="486" x2="858" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="868" y1="486" x2="858" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="872" y="444" width="230" height="84" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="987" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Parar</text>
+<text x="987" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">sem ganho</text>
+<text x="88" y="584" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">O duplo criterio de Blanchet et al. (2008) para a</text>
+<text x="88" y="616" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">selecao quando o ganho deixa de ser significativo</text>
+<text x="88" y="648" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">OU quando o R2 ajustado para de crescer: sem isso,</text>
+<text x="88" y="680" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">o R2 ajustado infla com variaveis espurias.</text>
+<rect x="48" y="732" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="752" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="780" r="5" fill="#F0E442"/>
+<text x="76" y="786" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Declare o criterio de parada antes de selecionar.</text>
+<circle cx="54" cy="815" r="5" fill="#F0E442"/>
+<text x="76" y="821" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Variaveis selecionadas nao sao necessariamente causais.</text>
+<circle cx="54" cy="850" r="5" fill="#F0E442"/>
+<text x="76" y="856" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Confira a particao de variacao depois da selecao.</text>
+<rect x="48" y="887" width="10" height="24" rx="0" fill="#7A6E00" stroke="none" stroke-width="1"/>
+<text x="68" y="907" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#7A6E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="915" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="152" y="943" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_forward_sel()</text>
+<rect x="270" y="915" width="162" height="40" rx="8" fill="#EAF3FA" stroke="#F0E442" stroke-width="1.5"/>
+<text x="351" y="943" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_varpart()</text>
+<text x="48" y="983" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 14, 15.</text>
+<rect x="48" y="1009" width="1104" height="92" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Selecao progressiva sem duplo criterio e pesca de variaveis com nome bonito.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v05</text>
+</svg>

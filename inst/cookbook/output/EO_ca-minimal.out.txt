@@ -1,0 +1,70 @@
+
+EcoOrd correspondence analysis (CA)
+  Total inertia: 2.1153 
+  Eigenvalues (first 4 ): 0.5360, 0.4001, 0.2598, 0.1760 
+  Inertia explained by axis 1: 25.3%; axes 1-2: 44.3%
+  Axis CA1 dominated by rare species: Agrostol, Eleopalu, Juncarti, Ranuflam, Callcusp
+  Axis CA2 dominated by rare species: Airaprae, Anthodor, Empenigr, Hyporadi, Poatriv, Salirepe
+  Axis CA3 dominated by rare species: Alopgeni, Juncbufo, Planlanc, Sagiproc, Trifprat
+  Axis CA4 dominated by rare species: Elymrepe, Juncbufo, Lolipere, Rumeacet, Trifprat
+    species axis          ctr         cos2
+1  Achimill  CA1 3.597495e-02 6.262307e-02
+2  Agrostol  CA1 1.139917e-01 2.387539e-01
+3  Airaprae  CA1 1.373641e-02 2.618653e-02
+4  Alopgeni  CA1 1.575674e-02 2.147370e-02
+5  Anthodor  CA1 5.345607e-02 7.481437e-02
+6  Bellpere  CA1 8.857921e-03 2.085956e-02
+7  Bromhord  CA1 1.766800e-02 2.595487e-02
+8  Chenalbu  CA1 4.906770e-04 7.838777e-04
+9  Cirsarve  CA1 1.737098e-05 3.180607e-05
+10 Comapalu  CA1 4.003139e-02 4.726278e-02
+11 Eleopalu  CA1 2.118322e-01 2.797525e-01
+12 Elymrepe  CA1 9.733264e-03 1.183104e-02
+13 Empenigr  CA1 2.595416e-03 3.568611e-03
+14 Hyporadi  CA1 1.788048e-02 2.708267e-02
+15 Juncarti  CA1 7.979542e-02 9.963984e-02
+16 Juncbufo  CA1 2.355752e-04 2.886236e-04
+17 Lolipere  CA1 3.992355e-02 6.043823e-02
+18 Planlanc  CA1 5.003497e-02 8.371102e-02
+19  Poaprat  CA1 1.980182e-02 4.805268e-02
+20  Poatriv  CA1 5.674392e-03 1.578245e-02
+21 Ranuflam  CA1 9.265749e-02 1.901316e-01
+22 Rumeacet  CA1 2.089761e-02 3.938857e-02
+23 Sagiproc  CA1 7.216437e-07 9.488172e-07
+24 Salirepe  CA1 1.116073e-02 1.432990e-02
+25 Scorautu  CA1 5.630212e-03 1.317142e-02
+26 Trifprat  CA1 1.903253e-02 3.068172e-02
+27 Trifrepe  CA1 7.522883e-04 1.118422e-03
+28 Vicilath  CA1 4.173369e-03 7.023463e-03
+29 Bracruta  CA1 4.431470e-03 7.425214e-03
+30 Callcusp  CA1 1.037753e-01 1.351794e-01
+31 Achimill  CA2 4.178451e-04 7.273602e-04
+32 Agrostol  CA2 7.468514e-03 1.564269e-02
+33 Airaprae  CA2 1.716440e-01 3.272150e-01
+34 Alopgeni  CA2 5.022511e-02 6.844810e-02
+35 Anthodor  CA2 8.996156e-02 1.259056e-01
+36 Bellpere  CA2 5.978099e-03 1.407785e-02
+37 Bromhord  CA2 9.035872e-03 1.327399e-02
+38 Chenalbu  CA2 2.598953e-03 4.151940e-03
+39 Cirsarve  CA2 4.258784e-03 7.797787e-03
+40 Comapalu  CA2 3.968901e-03 4.685856e-03
+41 Eleopalu  CA2 1.089531e-02 1.438871e-02
+42 Elymrepe  CA2 5.215110e-02 6.339104e-02
+43 Empenigr  CA2 7.774595e-02 1.068981e-01
+44 Hyporadi  CA2 2.098760e-01 3.178886e-01
+45 Juncarti  CA2 6.518284e-04 8.139325e-04
+46 Juncbufo  CA2 2.197875e-02 2.692808e-02
+47 Lolipere  CA2 2.735523e-02 4.141168e-02
+48 Planlanc  CA2 5.874392e-03 9.828153e-03
+49  Poaprat  CA2 1.906884e-02 4.627398e-02
+50  Poatriv  CA2 6.701447e-02 1.863904e-01
+51 Ranuflam  CA2 4.813775e-03 9.877783e-03
+52 Rumeacet  CA2 4.278483e-03 8.064240e-03
+53 Sagiproc  CA2 2.155183e-05 2.833634e-05
+54 Salirepe  CA2 9.625240e-02 1.235840e-01
+55 Scorautu  CA2 2.978651e-02 6.968308e-02
+56 Trifprat  CA2 3.148569e-04 5.075704e-04
+57 Trifrepe  CA2 7.083295e-05 1.053068e-04
+58 Vicilath  CA2 2.012938e-03 3.387623e-03
+59 Bracruta  CA2 1.253260e-02 2.099918e-02
+60 Callcusp  CA2 1.174658e-02 1.530129e-02

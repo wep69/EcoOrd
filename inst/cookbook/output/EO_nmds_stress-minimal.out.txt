@@ -1,0 +1,5 @@
+
+  k nstarts stress_min stress_q25 stress_median stress_q75 stress_max
+1 2      10  0.1183186  0.1185559     0.1192678  0.1654853  0.1939202
+  n_converged
+1          10

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 13 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#9C4A78" font-weight="bold" text-anchor="end">RDA e particao de variacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">RDA com transformacao de Hellinger</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Transformar a tabela para a RDA nao sofrer o duplo-zero</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#CC79A7" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A RDA e linear e euclidiana: aplicada a contagens brutas, sofre o duplo-zero. A transformacao de</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Hellinger (raiz da proporcao por sitio) resolve isso antes da regressao.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Legendre &amp; Gallagher (2001): a distancia euclidiana sobre dados transformados por Hellinger e</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">ecologicamente defensavel.</text>
+<rect x="48" y="390" width="1104" height="380" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">RDA sem o duplo-zero: transformar antes de regredir</text>
+<rect x="140" y="444" width="280" height="84" rx="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="280" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Tabela bruta</text>
+<text x="280" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">contagens</text>
+<line x1="424" y1="486" x2="456" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="456" y1="486" x2="446" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="456" y1="486" x2="446" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="460" y="444" width="280" height="84" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="600" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Hellinger</text>
+<text x="600" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">raiz da proporcao</text>
+<line x1="744" y1="486" x2="776" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="776" y1="486" x2="766" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="776" y1="486" x2="766" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="780" y="444" width="280" height="84" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="920" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">RDA</text>
+<text x="920" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">Y transf. ~ ambiente</text>
+<text x="88" y="584" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">A transformacao de Hellinger da peso menor as especies</text>
+<text x="88" y="616" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">abundantes e torna a distancia euclidiana sobre os</text>
+<text x="88" y="648" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">dados transformados ecologicamente defensavel.</text>
+<rect x="88" y="674" width="1024" height="84" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="108" y="706" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Triplot: sitios + especies + setas ambientais</text>
+<text x="108" y="736" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">juntos, com escala documentada.</text>
+<rect x="48" y="772" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="792" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="820" r="5" fill="#CC79A7"/>
+<text x="76" y="826" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Transforme antes, nao depois: a RDA ve so os dados transformados.</text>
+<circle cx="54" cy="855" r="5" fill="#CC79A7"/>
+<text x="76" y="861" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O triplot mostra sitios, especies e setas ambientais juntos.</text>
+<circle cx="54" cy="890" r="5" fill="#CC79A7"/>
+<text x="76" y="896" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem transformacao, especies raras e zeros dominam a RDA.</text>
+<rect x="48" y="927" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="947" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="955" width="380" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="238" y="983" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_rda(transform = &quot;hellinger&quot;)</text>
+<rect x="442" y="955" width="150" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="518" y="983" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_biplot()</text>
+<text x="48" y="1023" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 01, 02.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v05</text>
+</svg>

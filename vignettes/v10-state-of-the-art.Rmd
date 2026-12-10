@@ -1,0 +1,203 @@
+---
+title: "State of the Art: What EcoOrd Adds to vegan, ape and ade4"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{State of the Art: What EcoOrd Adds to vegan, ape and ade4}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+This vignette is the state-of-the-art review for `EcoOrd`: which
+packages implement the methods, what each one does and does not do,
+what `EcoOrd` adds, and what it deliberately does not do. The
+package versions below were verified on CRAN on 2026-12-09 (Phase 1
+report, section 3); the numerical comparisons were executed in the
+package validation (Phases 2--5) against the installed versions
+(`vegan` 2.7-8, `ape` 5.8-1, `ade4` 1.7-24). Nothing in this vignette
+is claimed without that execution.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. name the engine behind each `EcoOrd` function;
+2. state what `EcoOrd` adds over calling the engine directly;
+3. choose between `EcoOrd`, `vegan`, `ape` and `ade4` for a given task;
+4. state the two documented cases where `EcoOrd` cannot validate
+   against a comparator (missing Suggests);
+5. state what the package excludes (PCA, CCA) and why.
+
+## The ecosystem, verified on CRAN 2026-12-09
+
+| Package | CRAN version | Role |
+|:--------|:-------------|:-----|
+| `vegan` | 2.7-8 | Main ordination and testing engine |
+| `ape` | 5.8-1 | `pcoa()` with Lingoes/Cailliez corrections; Mantel test |
+| `ade4` | 1.7-24 | Duality diagrams, `dudi.pco`, `dudi.coa`, Doubs data |
+| `adespatial` | 0.3-30 | MEM/dbMEM, forward selection, spatial partitioning |
+| `BiodiversityR` | 2.18-1 | `CAPdiscrim()` -- the original CAP |
+| `ecodist` | 2.1.3 | PCoA, NMDS, Mantel, dissimilarities |
+| `vegan3d` | 1.4-1 | 3D plots for `vegan` ordinations |
+| `ggvegan` | 0.2.1 | `ggplot2` for `vegan` objects |
+| `rdacca.hp` | 1.1-4 | Hierarchical and variation partitioning |
+| `ecodive` | GitHub only | `capda()` (original CAP) and `dbrda()` |
+
+## Method by method: engine and added value
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+| Method | Engine orchestrated | What `EcoOrd` adds |
+|:-------|:--------------------|:-------------------|
+| PCoA | `ape::pcoa()` | correction report (constant, negative eigenvalues, Procrustes effect on scores), consolidated `EO_table()` with broken-stick |
+| NMDS | `vegan::monoMDS()` | stress distribution across starts and $k$, Shepard $R^2$, convergence report |
+| CA | `vegan::cca()` | weights, contributions, $\cos^2$, rare-dominant flag |
+| DCA | `vegan::decorana()` | axis lengths in SD, retention logic for detrended axes |
+| dbRDA | `vegan::dbrda()` | term shares, Monte Carlo SE on every $p$, Cailliez warning |
+| CAP | original implementation (LDA on PCoA axes) | the Anderson and Willis [-@andersonWillis2003] method itself: `vegan` has no equivalent; `vegan::capscale()` is dbRDA |
+| RDA | `vegan::rda()` + `vegan::decostand()` | Hellinger/chord transforms with the distance preserved, species--axis correlations (Legendre and Gallagher [-@legendreGallagher2001], eq. 14) |
+| Variation partitioning | `vegan::varpart()` | normalised fraction names, explicit testability flags |
+| PERMANOVA / ANOSIM / Mantel | `vegan::adonis2()`, `vegan::anosim()`, `vegan::mantel()` | Monte Carlo SE on every $p$, unified interface |
+| envfit | `vegan::envfit()` | multiplicity correction across the family, vectors only if significant |
+| Forward selection | own implementation | double stopping criterion of Blanchet, Legendre and Borcard [-@blanchet2008] with the stopping reason recorded; `vegan::ordiR2step()` does not report the reason |
+| Bootstrap | own implementation | five contexts, Procrustes alignment, BCa, `B.used`/`B.failed`, stability summary |
+| Graphics | `ggplot2`, `plotly` | Okabe-Ito palette, 300/600 dpi and PDF/SVG themes, bootstrap ellipses, documented arrow scale, alternative text and `.alt.txt`, justified-only 3D |
+
+The design principle is orchestration, not reimplementation:
+estimation is delegated to the established engines, and `EcoOrd`
+adds interpretation, diagnostics and reporting around them. The
+one deliberate reimplementation is CAP, because the only CRAN
+engine for the original method depends on a graphical interface,
+and `ecodive::capda()` is not on CRAN.
+
+## Numerical agreement with the engines
+
+Agreement was checked in the validation (Phases 2 and 3) against
+the installed engines, with the parameterisations harmonised first.
+Examples, all executed:
+
+```{r agreement-pcoa}
+pc <- EO_pcoa(dune, correction = "lingoes", distance = "bray")
+head(EO_table(pc), 3)
+```
+
+- PCoA eigenvalues against `ape::pcoa()`: maximum difference 0
+  (after harmonising the correction).
+- dbRDA against `vegan::dbrda()`: $R^2 = 0.3742$, adjusted $R^2 =
+  0.2073$, identical; eigenvalues identical.
+- RDA (Hellinger) against `vegan::rda()`: $R^2 = 0.3856$,
+  adjusted $R^2 = 0.2218$, identical.
+- CAP against `BiodiversityR::CAPdiscrim()` and against an
+  independent pipeline: $m = 9$, 80% leave-one-out accuracy, the
+  same confusion matrix.
+- CA eigenvalues against `vegan::cca()`: 0.5360, 0.4001, 0.2598,
+  0.1760, identical.
+- Forward selection (RDA, Hellinger) against
+  `vegan::ordiR2step()`: the same selected set {Management,
+  Moisture}.
+
+Where `EcoOrd` and an engine disagree, the vignettes say so; where
+they agree, the agreement is a check on `EcoOrd`, not evidence
+about ecology.
+
+## The CAP naming problem, once more
+
+`vegan::capscale()` is dbRDA under another name. `BiodiversityR::
+CAPdiscrim()` and `ecodive::capda()` implement the original CAP of
+Anderson and Willis [-@andersonWillis2003]. `EcoOrd::EO_cap()`
+implements the original CAP and says so in its `method_note`. A
+paper that reports a "CAP" from `capscale()` misattributes the
+method; a reviewer who knows the distinction will ask, and the
+answer must be the method actually fitted.
+
+## What EcoOrd does not do
+
+- **PCA and CCA are excluded by design.** PCA preserves Euclidean
+  distances, which the double-zero problem makes inadequate for
+  community data; CCA imposes the chi-square geometry and the
+  unimodal model. The methods in this package cover the same
+  objectives without those imposed geometries.
+- **No supervised classification, neural networks or phylogenetic
+  ordination.** Those belong to a future package, if there is
+  demand.
+- **No reimplementation of the engines.** If `vegan` changes a
+  result, `EcoOrd` changes with it; the comparison tests in the
+  package exist to detect exactly that drift.
+
+## Documented limitations
+
+1. **Two Suggests do not install on the validation machine.**
+   `adespatial` needs the system library `libudunits2-dev`
+   (and, in chain, GDAL/GEOS for `sf`); `BiodiversityR` needs
+   Tcl/Tk, absent from this build of R. The two comparison tests
+   against them are skipped, and `R CMD check` needs
+   `_R_CHECK_FORCE_SUGGESTS_=false`. The CAP comparison against
+   `BiodiversityR::CAPdiscrim()` was done where the package was
+   available (Phase 3), and is recorded there.
+2. **HTML validation is skipped**: `tidy` is not installed on the
+   validation machine.
+3. **The 3D interactive plot is verified by structure**
+   (`plotly::plotly_build()`), not rendered: there is no WebGL
+   renderer on the validation machine. The static `ggplot2`
+   fallback is rendered and audited.
+4. **Bootstrap coverage was simulated only for the percentile
+   interval in the `"sites"` context** (1.000 in 100/100 for PCoA
+   and RDA). BCa and the other contexts have no simulated coverage.
+5. **NMDS stress bootstrap is optimistic** (duplicated sites lower
+   the stress of replicates); documented in v07.
+6. **DCA quality of representation is descriptive.** It is not a
+   test, and it is not presented as one.
+
+## When to use which package
+
+- **A single ordination, quickly:** `vegan` directly. It is the
+  engine, and for a one-off plot it is enough.
+- **A defensible, reportable analysis:** `EcoOrd`. The pre-flight,
+  the consolidated table, the correction report, the bootstrap and
+  the alternative text are the difference between a plot and a
+  report.
+- **Duality diagrams and the Doubs data for teaching:** `ade4`.
+- **Spatial partitioning (MEM/dbMEM):** `adespatial`, once
+  installed; `EcoOrd` does not implement spatial eigenvectors.
+- **The original CAP outside `EcoOrd`:** `BiodiversityR::
+  CAPdiscrim()`.
+
+## Common mistakes (state of the art)
+
+1. **Citing `vegan::capscale()` as Anderson and Willis (2003).**
+   It is Legendre and Anderson (1999).
+2. **Claiming novelty for a reimplementation.** `EcoOrd`
+   orchestrates; the novelty is in interpretation and reporting,
+   and the vignettes say so.
+3. **Comparing methods without harmonising parameterisations.**
+   A PCoA with and without a correction, or an RDA with and without
+   a transformation, are different analyses; their agreement or
+   disagreement means nothing until the parameterisation is fixed.
+4. **Treating a skipped comparison test as a passed one.** The two
+   skipped tests are recorded as skipped, with the reason, in every
+   validation report.
+
+## Reporting checklist (state of the art)
+
+- [ ] Engine and version for every method (`vegan` 2.7-8, `ape`
+  5.8-1, `ade4` 1.7-24 as installed here).
+- [ ] Parameterisation harmonised before any cross-engine
+  comparison; tolerance stated (1e-8 for eigenvalues).
+- [ ] CAP attributed to Anderson and Willis (2003), dbRDA to
+  Legendre and Anderson (1999), `capscale()` not called CAP.
+- [ ] Skipped comparisons listed with the reason, not omitted.
+- [ ] Exclusions (PCA, CCA) stated with the reason.
+
+## References

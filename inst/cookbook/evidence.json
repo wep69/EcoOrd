@@ -1,0 +1,283 @@
+{
+  "package": "EcoOrd",
+  "version": "0.5.0",
+  "version_source": "working copy ~/workspace/projects/EcoOrd/pkg (installed from source for this run)",
+  "validated_tarball": "release/EcoOrd_0.4.0.tar.gz (SHA-256 e905d5b54f59100facad2787112faa90adf8dcfa6c669cd19124c62889ffee9e)",
+  "version_note": "The working copy is 0.5.0 (EO_report_bundle added after the 0.4.0 tarball); the tarball has 25 exports, the working copy 26.",
+  "r_version": "R version 4.6.2 (2026-10-29)",
+  "lib": "/home/hatch/workspace/tmp/Rlib-6D",
+  "generated_at": "2026-12-09 22:42:10 +0000",
+  "examples": {
+    "EO_biplot": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 9.3,
+      "output_sha256": "79488488398f5f5aed236dd6e9f914599370d04dfe70fda61b8c83bf739b1088",
+      "output_lines": 8,
+      "output_tail": "\n\n\n\n",
+      "code_sha256": "d667c823c21691a4e3668aeb7e22179061884341ce1ac89b41e003a439993127",
+      "rd": "man/EO_biplot.Rd"
+    },
+    "EO_bootstrap": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.48,
+      "output_sha256": "64fed23c6bc827d572d3082d28e74436812bb3d31e9890c3fec07441fd6dca06",
+      "output_lines": 53,
+      "output_tail": "15      15 0.02970299   0.9850366              0\n16      16 0.05980464   0.9696367              1\n17      17 0.01478999   0.9925775              0\n18      18 0.05669518   0.9712388              0\n19      19 0.01693402   0.9914968              0",
+      "code_sha256": "8420eabf632be3ac32309c7ac5afb9454d4dc0e3bc0b3b9694b1a00995d6343b",
+      "rd": "man/EO_bootstrap.Rd"
+    },
+    "EO_ca": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.98,
+      "output_sha256": "e94f0d768dc7d0aa77da245a4a5b3d9039fbaeaf7749adae04808d2788601bc8",
+      "output_lines": 78,
+      "output_tail": "[1] \"W02\" \"W07\" \"W08\"\n\n\n\n[1] 0.9869146",
+      "code_sha256": "88257b7100f35472c01545aa63970eecf5c1d8dd95ecd8dc57cb90ce66489337",
+      "rd": "man/EO_ca.Rd"
+    },
+    "EO_cap": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 8.79,
+      "output_sha256": "0175b3c9f2101f1e63e00dbde5f683940788f2123144eb5733b621de65622be0",
+      "output_lines": 27,
+      "output_tail": "\n\n[1] 2\n\n[1] 1",
+      "code_sha256": "d6094723d53a529486571913825fd976cbd88154ab6b5b572acbc60de69647ab",
+      "rd": "man/EO_cap.Rd"
+    },
+    "EO_contrib_plot": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 8.8,
+      "output_sha256": "3f3feca4e6a1987158875b27af5ec2d457d2fde98d032a14a1c27d953e9d3b29",
+      "output_lines": 11,
+      "output_tail": "\n\nWarning message:\nIn vegan::decorana(x, iweigh = iweigh, iresc = rescaling, mk = segments,  :\n  residual bigger than tolerance on axis 1                        ",
+      "code_sha256": "ea0eb8d468a780557dbc7ee06a3762006deb68c1a0fe07cbd543dc171dcf3ce9",
+      "rd": "man/EO_contrib_plot.Rd"
+    },
+    "EO_dbrda": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3,
+      "output_sha256": "f583c9eca9551a1e51a1a80c3d19a3fbde0413feb82bfa3e12ce21346164427f",
+      "output_lines": 54,
+      "output_tail": "\n  df    sumsq        F p_value mc_se nperm\n1  3 1.748264 5.546673    0.01  0.01    99\n\n[1] 0.4541488",
+      "code_sha256": "dee22c6e71064c5c5f6417427c0a4d997589edadea3803f294711fa0374e92f2",
+      "rd": "man/EO_dbrda.Rd"
+    },
+    "EO_dca": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.71,
+      "output_sha256": "e527ce9f6b38275abb02b24d12b2702eb8de1ba1f1a107a9fdb375f022ad0557",
+      "output_lines": 23,
+      "output_tail": "\n    DCA1 \n5.129874 \n\n[1] 0.9955057",
+      "code_sha256": "270d06d198d0da68dc6d725feebdbbf459e98840c6fb298ea6b8ba4daa124228",
+      "rd": "man/EO_dca.Rd"
+    },
+    "EO_dist_heatmap": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 8.19,
+      "output_sha256": "79488488398f5f5aed236dd6e9f914599370d04dfe70fda61b8c83bf739b1088",
+      "output_lines": 8,
+      "output_tail": "\n\n\n\n",
+      "code_sha256": "fcb6a93c604c508faaa017139ad5f287295f368d256d003cf37dfaebc4a53ada",
+      "rd": "man/EO_dist_heatmap.Rd"
+    },
+    "EO_envfit": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.89,
+      "output_sha256": "4466626b56f888b107645a582d3126a3561637f4302ca630d331048e146227fb",
+      "output_lines": 19,
+      "output_tail": "\n\n\n  variable       r2 p_value mc_se p_adj      CA1         CA2\n1 gradient 0.975237    0.01  0.01  0.01 0.998609 -0.05272552",
+      "code_sha256": "cd03ac0b73cf50c702043c801758a5b395a16119225f0cbac702c7a00be2c663",
+      "rd": "man/EO_envfit.Rd"
+    },
+    "EO_forward_sel": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.69,
+      "output_sha256": "0fc2539466836be6043b36e5e977504b8ceb4aaa3d2003e90ce372608437534a",
+      "output_lines": 23,
+      "output_tail": "\nStep 1: best candidate Management, p = 0.0100, R2adj = 0.5286 (global R2adj = 0.5413)\nStep 2: best candidate N1, p = 0.2700, R2adj = 0.5413 (global R2adj = 0.5413)\n\n[1] \"Management\"",
+      "code_sha256": "e56dca38ccef9c637003a4ca27b9e05804709c9b92421d5f0140cb91220807bd",
+      "rd": "man/EO_forward_sel.Rd"
+    },
+    "EO_nmds_stress": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.51,
+      "output_sha256": "9af959b07ecbab1156fa074cb8c5a36a1564b327ef68da5bca9e668b66c18c33",
+      "output_lines": 19,
+      "output_tail": "\n  k nstarts stress_min stress_q25 stress_median stress_q75 stress_max\n1 2      10 0.02946006 0.02956246    0.03245602 0.03442438 0.03543047\n  n_converged\n1           1",
+      "code_sha256": "78eceeafb1657aac81e50a15be398277860a610d4892918fc4723f2996c08699",
+      "rd": "man/EO_nmds_stress.Rd"
+    },
+    "EO_nmds": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.47,
+      "output_sha256": "177cb32bf2f10f3f4fbc915780c13af4affacf5755864932202bd9d7ddc82689",
+      "output_lines": 13,
+      "output_tail": "[1] 0.06381913\n\n\n\n[1] 0.9855482",
+      "code_sha256": "b4a7c906490b9131bd6d4c5cdc378ca6372b0187593bb18499d11b499c2fd069",
+      "rd": "man/EO_nmds.Rd"
+    },
+    "EO_nmds-dontrun": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.76,
+      "output_sha256": "5ce296ae5e0d465893986b61d430f14433d87c794bc128a2e2c8ea9718b8d404",
+      "output_lines": 5,
+      "output_tail": "\n  k nstarts stress_min stress_median stress_max n_converged\n1 1      50 0.28044723    0.51632549 0.54679975          50\n2 2      50 0.11831855    0.11879319 0.19222411          49\n3 3      12 0.07226918    0.07641415 0.09447193          11",
+      "code_sha256": "be5f870d062b45af26f4e310155af27428907a8c2589b878628cd7549dfe5e40",
+      "rd": "man/EO_nmds.Rd",
+      "note": "example inside \\dontrun{} in the Rd file; executed separately here"
+    },
+    "EO_pcoa": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.17,
+      "output_sha256": "54b408f7cc58b2a5aa7cc642f6c90503884d1b4fd88ce24c468ebd14eb6922fe",
+      "output_lines": 51,
+      "output_tail": "[1] 0.9866105\n\n\n\n[1] 0.9623602",
+      "code_sha256": "fcd16f0b2ccccb103849a52432fcbf21165101dd4d96871a22531885077b9641",
+      "rd": "man/EO_pcoa.Rd"
+    },
+    "EO_plot_3d": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 9.38,
+      "output_sha256": "de61b9db6658fe549cba480aef43396d1efd5ebf2120f82e1febbe926bff4df9",
+      "output_lines": 8,
+      "output_tail": "\n\n\nWarning message:\nA 3D plot is not justified for this ordination (Third-axis inertia >= 5% or retained by broken-stick; axis-3 inertia 4.27%; broken-stick 10.78%). Use axes 1-2 with `EO_plot()`, or set `require_justification = FALSE` to draw it anyway. ",
+      "code_sha256": "021048154185bf206bbfabf1586bb6aca21928ea40013690d05185b5139c8ed7",
+      "rd": "man/EO_plot_3d.Rd"
+    },
+    "EO_plot_alt_text": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.77,
+      "output_sha256": "8bc72cbb951945b93437257d878c55563b8fce42bb6e4c5ca3c87cc26b25ecef",
+      "output_lines": 10,
+      "output_tail": "\n[1] \"EcoOrd figure: principal coordinates analysis (PCoA). 12 sites plotted on PCoA 1 (37.7%) by PCoA 2 (26.4%). Species are not drawn: EO_pcoa has no species scores, so species cannot be drawn.\"\n\n\nNULL",
+      "code_sha256": "03516a6aa8577443d8ced6b25dc876b1ec68a8cd7c650194c01a4f21eed3d9ec",
+      "rd": "man/EO_plot_alt_text.Rd"
+    },
+    "EO_plot": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 9.18,
+      "output_sha256": "5c210454b1facc1e317a759f6059324f793841eb23d1f549179b64d1584c55f8",
+      "output_lines": 10,
+      "output_tail": "\n\n\n\n",
+      "code_sha256": "1c904e5b906bc4829f458db2d74e09697c3a5db3a9057ebcc76efdb1b13e9caa",
+      "rd": "man/EO_plot.Rd"
+    },
+    "EO_preflight": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.11,
+      "output_sha256": "13f5c7b9175c637a2e712201613a5022bae11f60ef8f2907f2894b3d5e0442cb",
+      "output_lines": 41,
+      "output_tail": "\n[1] \"Long gradient (DCA axis 1 = 5.13 SD): unimodal species responses are expected; use DCA (EO_dca) or CA (EO_ca) with attention to rare species. Bray-Curtis is semimetric here (8 negative eigenvalue(s) in its PCoA); if you run a PCoA, apply the Lingoes correction (EO_pcoa(correction = \\\"lingoes\\\")).\"\nWarning message:\nIn vegan::decorana(x) :\n  residual bigger than tolerance on axis 1                        ",
+      "code_sha256": "b60ee08764a6cbff07b8e8ec70ea79978e433309d918b81f015f4c90a2dc8ac6",
+      "rd": "man/EO_preflight.Rd"
+    },
+    "EO_rda": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.17,
+      "output_sha256": "5591293eb0686e2fe00b634df06e55bbcaf6d41df139dd6e4ca15afc1d09329e",
+      "output_lines": 56,
+      "output_tail": "\n[1] 0.9658994\n\n      Sp01       Sp02       Sp03 \n-0.8677850 -0.9272076 -0.9683774 ",
+      "code_sha256": "71a501e1a1a4f47f310d4e3fd81e97eeea95e659b5b77115bee8899d5b730bef",
+      "rd": "man/EO_rda.Rd"
+    },
+    "EO_report_bundle": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 12.4,
+      "output_sha256": "e43f6e25407189ebe1782b74b4a7809bdc724141e6a56ceb9979d6c3d557178e",
+      "output_lines": 18,
+      "output_tail": "\nError : Output file already exists: /home/hatch/workspace/tmp/Rtmp/RtmpVWJKyR/eo-report-dca.html. Pass `overwrite = TRUE` to replace it.\nIn addition: Warning message:\nIn system(\"timedatectl\", intern = TRUE) :\n  running command 'timedatectl' had status 1",
+      "code_sha256": "e4c78ec19b06a24c60fed7506d17f3541e222f32f48498088051f31a729daddb",
+      "rd": "man/EO_report_bundle.Rd"
+    },
+    "EO_save_plot": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 7.86,
+      "output_sha256": "4f6e1c11cea4961e50d2be219c3b05ebbaa1e15fc5321ab6fc6c20175d5f2aa7",
+      "output_lines": 14,
+      "output_tail": "\n\n\n\n[1] FALSE",
+      "code_sha256": "1adab44553fcdc33537f8b5f827fbb20269bb2591d2aa7fb194d3b365a5954cc",
+      "rd": "man/EO_save_plot.Rd"
+    },
+    "EO_scree": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 9.7,
+      "output_sha256": "538d6440534fa5f615e8a26932792a82a2e4a33a97886e2d815eab8fc216d415",
+      "output_lines": 7,
+      "output_tail": "\n\n\n\n",
+      "code_sha256": "177af57df0144bb7d70fcfc5fa6027dc0c4cbcc8e19a1c9b640bc0e1bb80dfe6",
+      "rd": "man/EO_scree.Rd"
+    },
+    "EO_shepard": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 6.82,
+      "output_sha256": "538d6440534fa5f615e8a26932792a82a2e4a33a97886e2d815eab8fc216d415",
+      "output_lines": 7,
+      "output_tail": "\n\n\n\n",
+      "code_sha256": "31e986d3fe18e36af15deabbea0798ff7418bd29f71e7906186a0d14a1eef940",
+      "rd": "man/EO_shepard.Rd"
+    },
+    "EO_stability": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 4.47,
+      "output_sha256": "9f559369444faaa42fc00e8a06e501ec9f84493632db5c52866724b2f9bec749",
+      "output_lines": 27,
+      "output_tail": "\n\n\n[1] FALSE FALSE FALSE FALSE\nThere were 14 warnings (use warnings() to see them)",
+      "code_sha256": "6ef746d4ae10f68855425c78e9b4089459ed4e845ff7c7f8a466b1dd686aad5f",
+      "rd": "man/EO_stability.Rd"
+    },
+    "EO_table": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.05,
+      "output_sha256": "0e181b4772cb2a10633adc4e308b1e847181255eeb7e85ab29a8b49a5884edf9",
+      "output_lines": 82,
+      "output_tail": "  retained_broken_stick retained_kaiser_guttman\n1                  TRUE                    TRUE\n2                 FALSE                   FALSE\n3                 FALSE                   FALSE\n4                 FALSE                   FALSE",
+      "code_sha256": "cd91670ecb7144abd579bc5d3878a17a73917a57b67622a30868e1d651f1ed06",
+      "rd": "man/EO_table.Rd"
+    },
+    "EO_test": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.44,
+      "output_sha256": "bbcc82bff4b626d103a3fca66b5ea5235c06d35560a1c1ad80ee9f4211544a30",
+      "output_lines": 20,
+      "output_tail": "\n        r \n0.5767634 \n\n[1] 0.01",
+      "code_sha256": "36b573126ffde66f8a83d603c94b32b5e1a004373a4aae2b7ed6562712d1172b",
+      "rd": "man/EO_test.Rd"
+    },
+    "EO_varpart": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.03,
+      "output_sha256": "1be6468d9dd3a16e1d886ae5eeddd5283b36dcfe9c2ab6cded0e64d828d9a5bc",
+      "output_lines": 29,
+      "output_tail": "         fraction df adj_r_squared        F p_value      mc_se nperm testable\n1     [a] = X1|X2  1    0.05898881 4.161156    0.02 0.01407053    99     TRUE\n2     [b] = X2|X1  2    0.10275003 3.855108    0.01 0.01000000    99     TRUE\n3             [c]  0    0.33442714       NA      NA         NA    99    FALSE\n4 [d] = Residuals NA    0.50383402       NA      NA         NA    99    FALSE",
+      "code_sha256": "6bde7669456f76e4ed4ba924892d4d63d7536bcbb23a002699f5aa8b15230448",
+      "rd": "man/EO_varpart.Rd"
+    }
+  }
+}

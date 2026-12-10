@@ -1,0 +1,250 @@
+---
+title: "PCoA and Dissimilarities: Choosing the Distance, Correcting Negative Eigenvalues"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{PCoA and Dissimilarities: Choosing the Distance, Correcting Negative Eigenvalues}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+Principal coordinates analysis (PCoA) [@gower1966] takes a
+dissimilarity matrix and returns site scores in a Euclidean space
+that preserves those dissimilarities as well as possible. It is the
+only unconstrained ordination in this package that accepts **any**
+dissimilarity, which is also its main risk: the choice of distance
+decides most of the result, and a semimetric distance produces
+negative eigenvalues that must be handled, not ignored.
+
+This vignette covers: the double-zero problem and why Euclidean
+distance is wrong for community data; the distances `EO_pcoa()`
+accepts; negative eigenvalues and the Lingoes and Cailliez
+corrections; reading `EO_table()`; species as supplementary
+variables; the dissimilarity heatmap; and the criterion that decides
+whether a 3D plot is justified.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. explain the double-zero problem and choose a distance for a
+   community table;
+2. detect negative eigenvalues, apply a correction, and report what
+   the correction changed;
+3. read eigenvalues, percentages of inertia and the broken-stick
+   criterion in `EO_table()`;
+4. add species to a PCoA plot as supplementary variables, with the
+   scale documented;
+5. decide whether a third axis justifies a 3D plot.
+
+## The double-zero problem
+
+Two sites that both lack a species are not similar because of that
+absence: the species may be absent for different reasons, or simply
+unrecorded. A distance that counts shared absences as similarity
+(Euclidean distance, and the correlation-based distances) inflates
+the similarity of species-poor sites. Bray-Curtis dissimilarity
+ignores double zeros; so do Jaccard (on presence-absence) and the
+Hellinger and chord transformations used in v05. Legendre and
+Legendre [-@legendre2012, ch. 7] and Gower and Legendre
+[-@gowerLegendre1986] give the metric and Euclidean properties of
+each coefficient.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+pf <- EO_preflight(dune)
+pf$pct_zeros
+```
+
+The dune table is 67.2% zeros. Euclidean distance is not defensible
+here, and the pre-flight says so before any ordination is fitted.
+
+## PCoA without correction: see the negative eigenvalues first
+
+```{r pcoa-none}
+pc0 <- EO_pcoa(dune, correction = "none", distance = "bray")
+pc0
+```
+
+Bray-Curtis is semimetric: 5 eigenvalues are negative. Negative
+eigenvalues mean the dissimilarity cannot be represented exactly in
+a Euclidean space; the corresponding axes are imaginary and are not
+plotted. Ignoring them silently overstates the percentage of inertia
+of the real axes, because the denominator (the trace) is wrong.
+
+## Lingoes correction
+
+The Lingoes correction [@lingoes1971] adds a constant $c$ to the
+squared dissimilarities (except the diagonal) so that all
+eigenvalues become non-negative. `EO_pcoa()` reports the constant
+and what the correction did to the scores:
+
+```{r pcoa-lingoes}
+pc <- EO_pcoa(dune, correction = "lingoes", distance = "bray")
+pc
+pc$correction_constant
+pc$correction_effect$procrustes_correlation
+```
+
+The constant is 0.0968. The Procrustes correlation between the
+corrected and uncorrected site scores is 0.9161, so the correction
+moves the ordination moderately -- it is not cosmetic, and it is not
+negligible either. Report both numbers.
+
+## Cailliez: available, discouraged in testing
+
+The Cailliez correction [@cailliez1983] adds a constant to the
+dissimilarities themselves rather than to their squares. Legendre
+and Anderson [-@legendreAnderson1999] show that it can inflate type
+I error in distance-based tests, so `EO_pcoa()` emits a structured
+warning when it is used:
+
+```{r pcoa-cailliez}
+pc_c <- EO_pcoa(dune, correction = "cailliez", distance = "bray")
+pc_c$correction_constant
+```
+
+Prefer Lingoes unless there is a specific reason to use Cailliez,
+and say what that reason is.
+
+## Reading EO_table()
+
+```{r pcoa-table}
+tab <- EO_table(pc)
+tab
+```
+
+Axis 1: eigenvalue 1.8131, 29.54% of the inertia. Axis 2: 18.23%.
+Axis 3: 9.10%, below its broken-stick expectation of 10.49%, so the
+broken-stick criterion retains only axes 1 and 2. The
+Kaiser-Guttman criterion (eigenvalue above the mean) retains more
+axes; the two criteria disagree here, which is normal. State which
+criterion was used for retention, and do not cherry-pick the one
+that keeps the axes you want to discuss.
+
+The scree plot is the same table as a figure, with the broken-stick
+line drawn:
+
+```{r pcoa-scree}
+EO_scree(pc)
+```
+
+## The ordination plot
+
+```{r pcoa-plot, fig.cap="PCoA of the dune meadow (Bray-Curtis, Lingoes correction). Sites coloured and shaped by management."}
+EO_plot(pc, group = dune.env$Management)
+```
+
+Management separates along axis 1: the BF (bio-dynamic farming)
+sites sit to the left, the SF (standard farming) sites to the right.
+That is a visual impression; the test is in v04 (dbRDA) and v08
+(PERMANOVA). A plot is not a test.
+
+## Species as supplementary variables
+
+PCoA has no species scores of its own: the ordination is built from
+the dissimilarity matrix, not from the species table. `EO_plot()`
+therefore adds species as supplementary variables, correlating each
+species with each axis (the biplot of Legendre and Gallagher
+[-@legendreGallagher2001, eq. 14]). The scale is documented in the
+`EO_plot()` help page, and the default draws only the species,
+labelled selectively by contribution:
+
+```{r pcoa-species, fig.cap="PCoA with species as supplementary variables (selective labels, top 10 by contribution)."}
+EO_plot(pc, display = c("sites", "species"),
+        group = dune.env$Management)
+```
+
+Asking for species alone on a PCoA warns and draws only the sites,
+because there are no species scores to draw. That warning is
+deliberate: a silent fallback would mislead.
+
+## The dissimilarity heatmap
+
+The heatmap shows the dissimilarity matrix itself, ordered by the
+first-axis site scores, so block structure along the gradient
+becomes visible:
+
+```{r pcoa-heatmap, fig.cap="Bray-Curtis dissimilarities ordered by PCoA axis 1 scores."}
+EO_dist_heatmap(pc, group = dune.env$Management)
+```
+
+Read it as a pattern of blocks, not as a precise value per cell: the
+ordering criterion (first-axis score, within group) is stated in
+the alternative text of the figure.
+
+## Other distances
+
+The same call with a different distance is a sensitivity analysis,
+not a new result. Jaccard on presence-absence data, and the
+Hellinger distance on transformed counts, are the most common
+alternatives; the choice must be justified ecologically (which
+species differences the distance should emphasise), not by which
+one gives the prettiest plot.
+
+```{r pcoa-jaccard}
+pc_j <- EO_pcoa(dune, correction = "lingoes", distance = "jaccard")
+head(EO_table(pc_j), 3)
+```
+
+## When is a 3D plot justified?
+
+`EO_plot_3d()` draws the first three axes only when the third axis
+carries relevant inertia: for eigenvalue methods, axis 3 must hold
+at least 5% of the inertia **or** be retained by broken-stick. For
+the dune PCoA, axis 3 holds 9.10%, so the 3D plot is justified:
+
+```{r pcoa-3d}
+p3 <- EO_plot_3d(pc)
+class(p3)
+```
+
+The object is an interactive `plotly` widget (with a static
+`ggplot2` fallback for print). It is not printed here: an interactive
+widget does not belong in a static vignette, and the two plotted
+axes already carry the interpretation. The refusal case -- a third
+axis below the threshold -- is shown in v04 with dbRDA, where the
+call errors with a structured message instead of drawing a
+decorative third dimension.
+
+## Common mistakes
+
+1. **Euclidean distance on raw counts.** Shared absences become
+   similarity. Use Bray-Curtis, Jaccard, or a transformation (v05).
+2. **Ignoring negative eigenvalues.** With `correction = "none"`,
+   the percentages of inertia are computed on the wrong denominator.
+3. **Reporting Cailliez without a reason.** It inflates type I error
+   in distance-based tests; Lingoes is the default for a reason.
+4. **Reading species arrows on a PCoA as if they were CA species
+   scores.** They are correlations with the axes, computed after the
+   ordination, and their scale is documented, not arbitrary.
+5. **Keeping axes by the criterion that flatters the story.**
+   Broken-stick and Kaiser-Guttman disagree often; pre-register one.
+6. **A 3D plot for a third axis at 2%.** If the axis carries no
+   inertia, the third dimension is decoration.
+
+## Reporting checklist
+
+- [ ] Distance, with the ecological reason (double-zero, weighting
+  of abundant vs rare species).
+- [ ] Number of negative eigenvalues before correction, correction
+  used, correction constant, Procrustes correlation between
+  corrected and uncorrected scores.
+- [ ] `EO_table()`: eigenvalues, % inertia, cumulative %, broken-stick
+  values and retention decision, criterion used.
+- [ ] Species handling: supplementary correlations, scale, number of
+  labels drawn and selection rule.
+- [ ] If a 3D plot is shown: the justification value (axis 3 % or
+  broken-stick decision).
+
+## References

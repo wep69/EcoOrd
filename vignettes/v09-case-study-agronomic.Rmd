@@ -1,0 +1,275 @@
+---
+title: "Agronomic Case Study: Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Agronomic Case Study: Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+This vignette is the agronomic counterpart of v08, built on the
+package's internal simulators. **All three datasets here are
+simulated, with fixed seeds and a documented truth; they are
+teaching data, not field evidence.** The designs are the ones
+agronomists actually use: a completely randomised design (DIC) for
+the weed flora under three management systems, a randomised complete
+block design (DBC) for the soil microbiota under three cropping
+systems, and a 2 x 2 factorial for the diagnostic example, where
+the truth is known and the methods are checked against it.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. build a sites x species table from a DIC and a DBC design and
+   keep the design in the analysis;
+2. test a management effect on a community with PERMANOVA and
+   ANOSIM, and quantify it with dbRDA;
+3. partition a DBC community between system and block;
+4. use a factorial simulator with known truth to check that forward
+   selection recovers the true factors and ignores pure noise;
+5. state, in the report, that the data are simulated and give the seeds.
+
+## The simulators (read this first)
+
+`eo_sim_weed_dic()` and `eo_sim_soil_dbc()` are internal teaching
+simulators (called here as `EcoOrd:::eo_sim_weed_dic()`). Their
+truth is documented in their help text: which taxa respond to which
+treatment, the design, and the seed. Nothing in this vignette is
+field data, and no number below should be cited as an agronomic
+finding.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+```
+
+## Case 1: weed flora under three management systems (DIC)
+
+Twelve plots, completely randomised: 3 management systems x 4
+replicates, 10 weed taxa. The truth: taxa W01--W03 are favoured by
+conventional management, W04--W06 by no-till, W07--W08 by organic,
+and W09--W10 are generalists.
+
+```{r weed-data}
+x_weed <- EcoOrd:::eo_sim_weed_dic(seed = 20261209)
+dim(x_weed)
+env_weed <- data.frame(
+  Management = factor(rep(c("Convencional", "Plantio_direto", "Organico"),
+                          each = 4)))
+rownames(env_weed) <- rownames(x_weed)
+pf_weed <- EO_preflight(x_weed)
+pf_weed
+```
+
+The pre-flight first: the proportion of zeros and the gradient
+length decide the distance and the method, exactly as in v08. Then
+the unconstrained view and the test:
+
+```{r weed-pcoa}
+pc_weed <- EO_pcoa(x_weed, correction = "lingoes", distance = "bray")
+EO_table(pc_weed)
+EO_plot(pc_weed, group = env_weed$Management)
+```
+
+```{r weed-tests}
+pm_weed <- EO_test("permanova", x = x_weed,
+                   grouping = env_weed$Management,
+                   permutations = 999, seed = 1)
+pm_weed
+an_weed <- EO_test("anosim", x = x_weed, grouping = env_weed$Management,
+                   permutations = 999, seed = 1)
+an_weed
+```
+
+And the constrained quantification, dbRDA of the community on
+management:
+
+```{r weed-dbrda}
+db_weed <- EO_dbrda(x_weed, ~ Management, data = env_weed,
+                    distance = "bray", permutations = 999, seed = 1)
+db_weed$r_squared
+db_weed$adj_r_squared
+db_weed$global_test
+```
+
+In the package validation, this dbRDA gave $R^2 = 0.6143$,
+adjusted $R^2 = 0.5286$, $F = 7.1680$, $p = 0.002$: management
+explains about half of the community variation after adjustment.
+The check above is the executed value in this vignette; if it
+differs, the executed value governs, and the difference must be
+investigated, not edited away.
+
+The CAP discrimination (v04) completes the picture: with the
+groups defined by the design, leave-one-out accuracy measures
+whether the management systems are separable, not merely
+different on average. Here CAP chooses $m = 2$ with 100%
+leave-one-out accuracy: the three systems separate cleanly in
+this simulated example, which is expected given how the simulator
+was built, and is not evidence about real fields.
+
+```{r weed-cap}
+cp_weed <- EO_cap(x_weed, grouping = env_weed$Management,
+                  distance = "bray", permutations = 99, seed = 1)
+cp_weed$m
+cp_weed$loo_accuracy
+```
+
+## Case 2: soil microbiota under three cropping systems (DBC)
+
+Twelve sites, randomised complete blocks: 3 cropping systems x 4
+blocks, 12 microbial taxa. The truth: taxa M01--M04 are favoured by
+the soybean-maize rotation, M05--M08 by pasture, M09--M10 by native
+forest, M11--M12 are generalists, and a multiplicative block effect
+makes the blocks differ in overall fertility.
+
+```{r soil-data}
+x_soil <- EcoOrd:::eo_sim_soil_dbc(seed = 20261210)
+dim(x_soil)
+env_soil <- data.frame(
+  System = factor(rep(c("Soja_milho", "Pastagem", "Mata_nativa"), each = 4)),
+  Block = factor(rep(1:4, 3)))
+rownames(env_soil) <- rownames(x_soil)
+```
+
+In a DBC, the block is part of the design and must stay in the
+analysis: ignoring it confounds system with fertility, and testing
+system without blocks overstates the evidence. Variation
+partitioning (v06) separates the two:
+
+```{r soil-varpart}
+vp_soil <- EO_varpart(x_soil, ~ System, ~ Block, data = env_soil,
+                      permutations = 999, seed = 1)
+vp_soil$fractions
+vp_soil$tests
+```
+
+The pure system fraction is 0.8257 and the pure block fraction
+0.0836; the shared fraction is negative (-0.2404). The reason is
+verifiable: block alone has an adjusted $R^2$ of -0.2392 -- it
+explains less than chance -- while system alone has 0.6402 and the
+joint model 0.6413, so the shared fraction, computed as the sum of
+the single-set adjusted $R^2$ values minus the joint one, is
+-0.2404. As v06 explains, a negative fraction is reported as
+computed, not truncated: it means there is no shared variation to
+attribute, and the negative value records that block alone carries
+no signal. The residual is 0.3310. In this simulated example the
+system effect dominates, as the simulator intended; the block
+fraction is small but the blocks stay in the model because the
+design put them there.
+
+The RDA on chord-transformed data gives the same reading in the
+constrained framework, with species scores that name the taxa
+behind the system effect:
+
+```{r soil-rda}
+rd_soil <- EO_rda(x_soil, ~ System + Block, data = env_soil,
+                  transform = "chord", permutations = 999, seed = 1)
+rd_soil$r_squared
+rd_soil$adj_r_squared
+rd_soil$global_test
+EO_biplot(rd_soil, group = env_soil$System)
+```
+
+In the package validation, this RDA gave $R^2 = 0.8345$, adjusted
+$R^2 = 0.6965$, $F = 6.0486$, $p = 0.001$. The block term is in the
+model because the design put it there, not because it was
+significant: a design term is not dropped for non-significance.
+
+## Case 3: diagnostic -- the 2 x 2 factorial with known truth
+
+Twenty-four sites: irrigation (Irrigated/Dry) crossed with
+fertilisation (Fertilised/Unfertilised), 6 replicates, 12 species.
+The truth is documented: species S01--S03 respond to irrigation,
+S04--S06 to fertilisation, S07--S09 only to the Irrigated x
+Fertilised combination, and S10--S12 are generalists. The
+environment data frame also carries two pure-noise variables, N1
+and N2, that no species responds to. A variable-selection method
+should select the two factors and ignore the noise.
+
+```{r factorial-data}
+sim <- EcoOrd:::eo_sim_factorial(seed = 20261212)
+dim(sim$x)
+head(sim$env)
+sim$truth
+```
+
+First, the factorial dbRDA, which in the validation gave
+$R^2 = 0.4541$, adjusted $R^2 = 0.3723$, $F = 5.5467$,
+$p = 0.001$:
+
+```{r factorial-dbrda}
+db_f <- EO_dbrda(sim$x, ~ Irrigation * Fertiliser, data = sim$env,
+                 distance = "bray", permutations = 999, seed = 1)
+db_f$r_squared
+db_f$adj_r_squared
+db_f$global_test
+db_f$terms_table
+```
+
+Then forward selection from the null model, with the noise
+variables in the scope. The double stopping criterion (v05) is
+what is being tested here:
+
+```{r factorial-forward}
+null_f <- EO_rda(sim$x, ~ 1, data = sim$env, transform = "hellinger",
+                 permutations = 99, seed = 1)
+fs_f <- EO_forward_sel(null_f,
+                       ~ Irrigation + Fertiliser + N1 + N2,
+                       permutations = 999, seed = 1)
+fs_f
+fs_f$steps
+```
+
+In the package validation, forward selection recovered Irrigation
+and Fertiliser, stopped with reason `"p_exceeds_alpha"`, and never
+selected N1 or N2, at a global adjusted $R^2$ of 0.4810. That is
+the diagnostic working as designed: the method finds the true
+factors and ignores pure noise. If it selected N1 or N2, the
+method -- not the data -- would be at fault, and the vignette
+would say so.
+
+## Common mistakes (agronomic)
+
+1. **Dropping the block because it is "not significant".** The
+   block is a design term. It stays.
+2. **Analysing a DIC as if it were a DBC, or the reverse.** The
+   resampling and the model follow the randomisation, not the other
+   way round.
+3. **Testing management on the community and then testing each
+   species separately without multiplicity control.** The community
+   test and the species tests answer different questions; the
+   species tests need their own correction.
+4. **Citing simulated numbers as field evidence.** The seeds and
+   the word "simulated" belong in the same sentence as every
+   number in this vignette.
+5. **Fitting CAP to groups found by clustering the same data.**
+   The groups must come from the design. Post-hoc groups
+   discriminated by CAP are circular.
+
+## Reporting checklist (agronomic)
+
+- [ ] Design: DIC or DBC, factors, levels, replicates, experimental
+  unit; blocks stated and kept in the model.
+- [ ] Data: sites x species dimensions, counts (not percentages),
+  zeros, simulator name and seed, "simulated" stated.
+- [ ] Distance or transformation, with the reason.
+- [ ] PERMANOVA/ANOSIM: statistic, $p$, Monte Carlo SE,
+  permutations, seed; dispersion checked.
+- [ ] dbRDA/RDA: $R^2$ and adjusted $R^2$, $F$, $p$, MC SE, term table.
+- [ ] Variation partitioning (DBC): pure system, pure block, shared,
+  residual; only pure fractions tested.
+- [ ] Forward selection (diagnostic): scope, stopping reason,
+  selected variables in order, noise variables not selected.
+- [ ] Figures with % inertia or stress in the caption, grouping
+  variable stated, alternative text.
+
+## References

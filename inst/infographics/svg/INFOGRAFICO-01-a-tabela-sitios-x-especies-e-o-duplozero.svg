@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 01 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Fundamentos</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">A tabela sitios x especies e o duplo-zero</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Zeros em comum nao sao semelhanca — e o ponto de partida da ecologia numerica</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#0072B2" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tabelas de comunidade tem muitos zeros: a maioria das especies esta ausente na maioria dos sitios.</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Dois sitios que partilham a ausencia de uma especie nao sao semelhantes por isso.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">E o problema do duplo-zero (Legendre &amp; Legendre 2012, cap. 7): a medida de associacao precisa</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">ignorar 0 + 0, ou a ordenacao agrupa sitios pelo que eles nao tem.</text>
+<rect x="48" y="390" width="1104" height="440" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Tabela sitios x especies (valores ilustrativos)</text>
+<text x="163" y="462" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sitio</text>
+<text x="333" y="462" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">sp1</text>
+<text x="483" y="462" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">sp2</text>
+<text x="633" y="462" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">sp3</text>
+<text x="783" y="462" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">sp4</text>
+<text x="163" y="506" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">S1</text>
+<text x="333" y="506" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">5</text>
+<rect x="408" y="478" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="479" y="506" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<rect x="558" y="478" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="629" y="506" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<text x="783" y="506" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">2</text>
+<text x="163" y="550" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">S2</text>
+<text x="333" y="550" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">4</text>
+<rect x="408" y="522" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="479" y="550" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<rect x="558" y="522" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="629" y="550" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<text x="783" y="550" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">3</text>
+<text x="163" y="594" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">S3</text>
+<rect x="258" y="566" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="329" y="594" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<rect x="408" y="566" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="479" y="594" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<rect x="558" y="566" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="629" y="594" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<rect x="708" y="566" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="779" y="594" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<text x="163" y="638" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">S4</text>
+<rect x="258" y="610" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="329" y="638" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<text x="483" y="638" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">6</text>
+<text x="633" y="638" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="middle">1</text>
+<rect x="708" y="610" width="142" height="38" rx="6" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="779" y="638" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">0</text>
+<rect x="72" y="672" width="1056" height="62" rx="8" fill="#FDECEA" stroke="#D55E00" stroke-width="1.5"/>
+<text x="92" y="710" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">0 + 0 nao e semelhanca: dois sitios sem a especie</text>
+<rect x="72" y="748" width="1056" height="62" rx="8" fill="#EAF6F1" stroke="#009E73" stroke-width="1.5"/>
+<text x="92" y="786" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#009E73" font-weight="bold" text-anchor="start">Presenca conjunta sim: S1 e S2 partilham sp1 e sp4</text>
+<rect x="48" y="832" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="852" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="880" r="5" fill="#0072B2"/>
+<text x="76" y="886" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Conte zeros antes de escolher a distancia: eles dominam a tabela.</text>
+<circle cx="54" cy="915" r="5" fill="#0072B2"/>
+<text x="76" y="921" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Distancias como Bray-Curtis e Jaccard ignoram o duplo-zero.</text>
+<circle cx="54" cy="950" r="5" fill="#0072B2"/>
+<text x="76" y="956" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A distancia euclidiana bruta nao ignora — evite-a em dados de comunidade.</text>
+<rect x="48" y="987" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1007" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1015" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="140" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_preflight()</text>
+<rect x="247" y="1015" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="311" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_pcoa()</text>
+<rect x="388" y="1015" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="452" y="1043" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_nmds()</text>
+<text x="48" y="1083" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 02, 13.</text>
+<rect x="48" y="1109" width="1104" height="98" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Se a sua distancia trata 0 + 0 como semelhanca, os grupos formados podem ser</text>
+<text x="218" y="1169" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">artefato da ausencia.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v00, v01</text>
+</svg>

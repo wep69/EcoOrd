@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 10 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#8A6100" font-weight="bold" text-anchor="end">Metodos restritos</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">dbRDA: distancia + ambiente na mesma analise</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Testar o ambiente com a distancia ecologicamente correta</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#E69F00" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#8A6100" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#8A6100" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A dbRDA (Legendre &amp; Anderson 1999) faz a regressao dos escores de PCoA sobre as variaveis</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">ambientais: a comunidade entra pela dissimilaridade escolhida, e o ambiente, pelas variaveis</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">medidas.</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A inercia se divide em restrita (explicada pelo ambiente) e residual. O teste e por permutacao.</text>
+<rect x="48" y="390" width="1104" height="420" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">dbRDA: a distancia entra na regressao</text>
+<rect x="98" y="444" width="230" height="84" rx="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="213" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Dissimilaridade</text>
+<text x="213" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">Bray-Curtis etc.</text>
+<line x1="332" y1="486" x2="352" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="352" y1="486" x2="342" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="352" y1="486" x2="342" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="356" y="444" width="230" height="84" rx="8" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="471" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">PCoA</text>
+<text x="471" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">escores dos sitios</text>
+<line x1="590" y1="486" x2="610" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="610" y1="486" x2="600" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="610" y1="486" x2="600" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="614" y="444" width="230" height="84" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="729" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">RDA</text>
+<text x="729" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">escores ~ ambiente</text>
+<line x1="848" y1="486" x2="868" y2="486" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="868" y1="486" x2="858" y2="492" stroke="#1A1A1A" stroke-width="2"/>
+<line x1="868" y1="486" x2="858" y2="480" stroke="#1A1A1A" stroke-width="2"/>
+<rect x="872" y="444" width="230" height="84" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="987" y="476" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">Teste</text>
+<text x="987" y="504" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#FFFFFF" font-weight="normal" text-anchor="middle">permutacao</text>
+<text x="88" y="578" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">Inercia particionada (esquematico):</text>
+<rect x="88" y="614" width="620" height="54" rx="6" fill="#009E73" stroke="none" stroke-width="1"/>
+<rect x="708" y="614" width="380" height="54" rx="6" fill="#DDDDDD" stroke="none" stroke-width="1"/>
+<text x="398" y="648" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">restrita (ambiente)</text>
+<text x="898" y="648" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">residual</text>
+<text x="88" y="718" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">O R2 mede a fracao restrita; o R2 ajustado corrige</text>
+<text x="88" y="746" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">pelo numero de preditores (ver infografico 12).</text>
+<text x="88" y="774" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Sem distancia ecologica, seria uma RDA comum.</text>
+<rect x="48" y="812" width="10" height="24" rx="0" fill="#8A6100" stroke="none" stroke-width="1"/>
+<text x="68" y="832" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#8A6100" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="860" r="5" fill="#E69F00"/>
+<text x="76" y="866" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A distancia da dbRDA e a mesma da PCoA: declare-a.</text>
+<circle cx="54" cy="895" r="5" fill="#E69F00"/>
+<text x="76" y="901" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O R2 ajustado, nao o R2 bruto, e o numero a relatar.</text>
+<circle cx="54" cy="930" r="5" fill="#E69F00"/>
+<text x="76" y="936" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Eixos restritos sao combinacoes do ambiente; os demais, residuo.</text>
+<rect x="48" y="967" width="10" height="24" rx="0" fill="#8A6100" stroke="none" stroke-width="1"/>
+<text x="68" y="987" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#8A6100" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="995" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#E69F00" stroke-width="1.5"/>
+<text x="118" y="1023" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_dbrda()</text>
+<rect x="201" y="995" width="139" height="40" rx="8" fill="#EAF3FA" stroke="#E69F00" stroke-width="1.5"/>
+<text x="270" y="1023" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_table()</text>
+<rect x="354" y="995" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#E69F00" stroke-width="1.5"/>
+<text x="418" y="1023" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_test()</text>
+<text x="48" y="1063" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 12, 15.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v04</text>
+</svg>

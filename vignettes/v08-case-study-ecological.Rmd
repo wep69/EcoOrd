@@ -1,0 +1,230 @@
+---
+title: "Ecological Case Study: The Dune Meadow, from Question to Report"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Ecological Case Study: The Dune Meadow, from Question to Report}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+This vignette is a complete worked analysis of the dune meadow data
+(`vegan::dune`, `vegan::dune.env`): 20 sites, 30 plant species, four
+management regimes (BF, HF, NM, SF), soil moisture and thickness of
+the A1 horizon. It follows the workflow of v00 end to end and ends
+with a reporting checklist that can be copied into a manuscript.
+The numbers below are the executed values of this vignette; the
+frozen reference values from the package validation are cited where
+they agree.
+
+## The question
+
+Does management shape the plant community of the dune meadow, and
+how much of the community variation do management and soil (A1
+thickness) explain, jointly and separately?
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+## Step 1: pre-flight
+
+```{r preflight}
+pf <- EO_preflight(dune)
+pf
+```
+
+67.2% zeros (double-zero problem: no Euclidean distance), an
+intermediate gradient (DCA axis 1 = 3.70 SD: CA/DCA and PCoA/NMDS
+with Bray-Curtis are both defensible), and 5 negative eigenvalues
+for Bray-Curtis PCoA (Lingoes correction needed). The analysis plan
+follows from this, not from habit: Bray-Curtis throughout, CA and
+PCoA as unconstrained views, dbRDA and CAP as constrained views,
+variation partitioning for the joint question.
+
+## Step 2: unconstrained ordinations
+
+PCoA (Bray-Curtis, Lingoes) and NMDS ($k = 2$), side by side:
+
+```{r unconstrained}
+pc <- EO_pcoa(dune, correction = "lingoes", distance = "bray")
+EO_table(pc)
+nm <- EO_nmds(dune, k = 2, nstarts = 20, seed = 1, distance = "bray")
+nm$stress
+```
+
+PCoA axis 1 carries 29.54% of the inertia, axis 2 18.23%, axis 3
+9.10%; broken-stick retains axes 1 and 2. NMDS stress is 0.1183
+(usable with caution; $R^2 = 1 - 0.1183^2 = 0.986$ on the Shepard
+diagram). Both ordinations separate the management regimes along
+their first axis:
+
+```{r unconstrained-plots, fig.cap="PCoA (left, in the panel above) and NMDS of the dune meadow. Both separate management along the first axis."}
+EO_plot(pc, group = dune.env$Management)
+EO_plot(nm, group = dune.env$Management)
+```
+
+The agreement between a metric method (PCoA) and a rank-based
+method (NMDS) strengthens the reading: the grouping is in the data,
+not in the method.
+
+CA adds the species view, with the arch checked and found mild:
+
+```{r ca}
+ca <- EO_ca(dune)
+head(EO_table(ca), 3)
+EO_plot(ca, group = dune.env$Management)
+```
+
+Axis 1 eigenvalue 0.5360 (25.34% of total inertia 2.1153), axis 2
+0.4001 (18.92%). The curvature is visible but does not dominate;
+the DCA axis lengths (3.70, 3.12, 1.30, 1.48 SD) confirm an
+intermediate gradient.
+
+## Step 3: is the grouping real? PERMANOVA and ANOSIM
+
+```{r tests}
+pm <- EO_test("permanova", formula = dune ~ Management, data = dune.env,
+              permutations = 999, seed = 1)
+pm
+pm$table
+an <- EO_test("anosim", x = dune, grouping = dune.env$Management,
+              permutations = 999, seed = 1)
+an
+```
+
+PERMANOVA gives $F = 2.7672$, $p = 0.002$ (Monte Carlo SE 0.0014);
+ANOSIM gives $R = 0.2579$, $p = 0.011$ (Monte Carlo SE 0.0033).
+Both reject the null of no grouping at 999 permutations, seed 1.
+PERMANOVA and ANOSIM test the same grouping in different ways:
+PERMANOVA tests differences in centroids (and, with heterogeneous
+dispersion, in dispersion too) on the dissimilarity matrix; ANOSIM
+tests the rank order of within- versus between-group
+dissimilarities. Report both, with their Monte Carlo standard
+errors, and check dispersion before attributing a PERMANOVA result
+to centroids alone: a significant PERMANOVA with heterogeneous
+dispersion is a difference in spread, not necessarily in location.
+
+## Step 4: how much do management and soil explain?
+
+```{r constrained}
+db <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
+               distance = "bray", permutations = 999, seed = 1)
+db$r_squared
+db$adj_r_squared
+db$global_test
+vp <- EO_varpart(dune, ~ Management, ~ A1, data = dune.env,
+                 permutations = 999, seed = 1)
+vp$fractions
+```
+
+$R^2 = 0.3742$, adjusted $R^2 = 0.2073$; global test $F = 2.2420$,
+$p = 0.002$, Monte Carlo SE 0.0014. The partition attributes 0.1930
+to management alone, 0.0141 to A1 alone, 0.0322 to the shared
+fraction, and 0.7608 remains unexplained. Management matters; A1
+adds little once management is accounted for; most variation is
+unexplained, which is the normal state of community data and must
+be said plainly.
+
+Forward selection from the null model agrees: Management is
+selected first, then Moisture, and the procedure stops with reason
+`"p_exceeds_alpha"` at a global adjusted $R^2$ of 0.3373 (v05).
+
+## Step 5: can the groups be discriminated?
+
+CAP with $m$ chosen by leave-one-out accuracy (v04): $m = 9$,
+80% leave-one-out accuracy, per-class BF 66.67%, HF 80%, NM 83.33%,
+SF 83.33%, canonical correlations 0.997, 0.972 and 0.925. The
+groups are discriminable, and the discrimination generalises
+beyond the fitted sample -- which is what the leave-one-out
+validation establishes and what an in-sample separation would not.
+
+```{r cap}
+cp <- EO_cap(dune, grouping = dune.env$Management, distance = "bray",
+             permutations = 999, seed = 1)
+cp$m
+cp$loo_accuracy
+cp$confusion
+EO_plot(cp, group = dune.env$Management)
+```
+
+## Step 6: uncertainty
+
+Bootstrap intervals for the PCoA site scores (sites context,
+$B = 99$), and the stability summary:
+
+```{r bootstrap}
+bt <- EO_bootstrap(pc, context = "sites", B = 99, seed = 1)
+bt
+EO_stability(pc, B = 99, seed = 1)
+EO_plot(pc, group = dune.env$Management, bootstrap = bt)
+```
+
+The ellipses are wide: with 20 sites, the position of any one site
+is uncertain, even though the grouping is clear. Both statements
+are true at once, and both belong in the report.
+
+## Step 7: environmental fitting as a check
+
+```{r envfit}
+ef <- EO_envfit(pc, dune.env[, c("A1", "Moisture")],
+                permutations = 999, seed = 1)
+ef$vectors
+```
+
+A1 aligns with the first PCoA axis ($r^2 = 0.384$, $p = 0.012$,
+$p_{adj} = 0.012$, 999 permutations, seed 1); Moisture, a factor, is
+fitted as centroids. The envfit result is consistent with the
+dbRDA and the partition: management and soil act along the same
+first axis, and their shared fraction (0.0322) is small.
+
+## Interpretation, in one paragraph
+
+Management structures the dune meadow community: the unconstrained
+ordinations separate the regimes, PERMANOVA and ANOSIM reject the
+null of no grouping, dbRDA attributes an adjusted $R^2$ of 0.2073
+to management plus A1, the partition gives 0.1930 to management
+alone, and CAP discriminates the four regimes with 80%
+leave-one-out accuracy. A1 thickness contributes little beyond
+management. Three quarters of the variation remains unexplained,
+and the position of individual sites is uncertain (wide bootstrap
+ellipses). The conclusion is about the grouping and the explained
+fraction, not about any single site.
+
+## Reporting checklist (copy into the manuscript)
+
+- [ ] Data: 20 sites, 30 species, 67.2% zeros; `vegan::dune`,
+  `vegan::dune.env`; no sites or species removed.
+- [ ] Pre-flight: gradient 3.70 SD, Bray-Curtis semimetric (5
+  negative eigenvalues), Lingoes correction (constant 0.0968,
+  Procrustes correlation 0.9161).
+- [ ] PCoA: eigenvalues 1.8131/1.1192/0.5582, 29.54/18.23/9.10%,
+  broken-stick retains axes 1--2.
+- [ ] NMDS: $k = 2$, 20 starts, seed 1, stress 0.1183 (min/median/
+  max across starts), Shepard $R^2 = 0.986$.
+- [ ] CA: total inertia 2.1153, axis 1 eigenvalue 0.5360 (25.34%);
+  arch checked, mild; DCA axis lengths quoted.
+- [ ] PERMANOVA and ANOSIM: statistic, $p$, Monte Carlo SE,
+  permutations (999), seed; dispersion checked.
+- [ ] dbRDA: $R^2 = 0.3742$, adjusted $R^2 = 0.2073$, $F = 2.2420$,
+  $p = 0.002$, MC SE 0.0014; term table.
+- [ ] Variation partitioning: [a] 0.1930, [b] 0.0141, [c] 0.0322,
+  [d] 0.7608 (adjusted $R^2$); only [a] and [b] tested.
+- [ ] CAP: Anderson and Willis (2003), $m = 9$ by leave-one-out,
+  accuracy 80%, confusion matrix, per-class accuracies.
+- [ ] Bootstrap: context `"sites"`, $B = 99$, `B.used`, `B.failed`,
+  interval type, seed; stability per axis.
+- [ ] Figures with % inertia or stress in the caption, grouping
+  variable stated, alternative text via `EO_plot_alt_text()`.
+
+## References

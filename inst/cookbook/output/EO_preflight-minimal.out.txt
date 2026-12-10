@@ -1,0 +1,16 @@
+
+EcoOrd pre-flight diagnostic
+  Sites: 20   Species: 30 
+  Zeros: 67.2% of entries
+  Species per site: min 5, median 9.5, max 14
+  Rare species (< 5% of sites): 0
+  DCA axis 1 length: 3.70 SD
+  Negative eigenvalues (Bray-Curtis PCoA): 5 
+
+Recommendation:
+    Intermediate gradient (DCA axis 1 = 3.70 SD): CA/DCA and PCoA/NMDS with
+  Bray-Curtis are both defensible; compare them and check the arch effect
+  in CA. Many zeros (67.2%): the double-zero problem applies; avoid
+  Euclidean distances and use Bray-Curtis or Jaccard. Bray-Curtis is
+  semimetric here (5 negative eigenvalue(s) in its PCoA); if you run a
+  PCoA, apply the Lingoes correction (EO_pcoa(correction = "lingoes")).

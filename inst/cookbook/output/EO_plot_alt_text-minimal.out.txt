@@ -1,0 +1,2 @@
+
+[1] "EcoOrd figure: principal coordinates analysis (PCoA). 20 sites plotted on PCoA 1 (29.5%) by PCoA 2 (18.2%). Sites are coloured and shaped by group (BF, HF, NM, SF). Species are not drawn: EO_pcoa has no species scores, so species cannot be drawn."

@@ -1,0 +1,5 @@
+
+         Df SumOfSqs        R2        F Pr(>F) mc_se
+Model     3 1.468592 0.3416107 2.767243   0.01  0.01
+Residual 16 2.830430 0.6583893       NA     NA    NA
+Total    19 4.299022 1.0000000       NA     NA    NA

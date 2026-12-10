@@ -1,0 +1,213 @@
+---
+title: "CA and DCA: Correspondence Analysis, Rare Species and the Arch Effect"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{CA and DCA: Correspondence Analysis, Rare Species and the Arch Effect}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+Correspondence analysis (CA) orders sites and species jointly from
+the chi-square distances of the sites x species table, under a
+unimodal response model: each species has an optimum along the
+gradient, and sites are ordered by the species they contain
+[@legendre2012, ch. 9.2]. Detrended correspondence analysis (DCA)
+[@hillGauch1980] removes the arch artefact that CA produces on long
+gradients, and rescales the axes in units of species turnover
+(standard deviations). This vignette covers CA weights and
+contributions, the rare-species problem, the arch effect, DCA
+detrending and rescaling, axis lengths in SD, and the choice between
+CA and DCA.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. read a CA as a weighted ordination: row and column weights,
+   contributions and quality of representation;
+2. identify the species that dominate an axis, including rare ones;
+3. recognise the arch effect and decide when DCA is needed;
+4. interpret DCA axis lengths in standard deviations of turnover;
+5. choose between scaling 1 and scaling 2 in a biplot.
+
+## Correspondence analysis of the dune meadow
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+```{r ca}
+ca <- EO_ca(dune)
+ca
+head(EO_table(ca), 4)
+```
+
+Axis 1 has eigenvalue 0.5360, 25.34% of the total inertia of 2.1153;
+axis 2 has eigenvalue 0.4001 (18.92%), axis 3 0.2598 (12.28%) and
+axis 4 0.1760 (8.32%). The broken-stick criterion retains axes 1--3.
+Total inertia in CA is the chi-square statistic of the table divided
+by its grand total: it is a measure of association, not of variance,
+and it is not comparable with the inertia of a PCoA.
+
+## Weights, contributions and quality of representation
+
+In CA, sites and species are weighted by their marginal totals: a
+site with many individuals and a common species weigh more than a
+site with few individuals and a rare species. `EO_table()` reports,
+per axis, the contribution (ctr) of each species and site and its
+quality of representation ($\cos^2$):
+
+```{r ca-species}
+sp <- EO_table(ca, what = "species")
+head(sp[order(sp$ctr, decreasing = TRUE), ], 8)
+```
+
+The contribution plot shows the top species per axis, which is how
+an axis is named ecologically:
+
+```{r ca-contrib, fig.cap="Top species contributions per CA axis."}
+EO_contrib_plot(ca, axes = 1:2, top_n = 10)
+```
+
+A species with a large contribution to an axis and a high $\cos^2$
+on that axis is well represented there and drives the axis. A
+species with a large contribution but a low $\cos^2$ is spread
+across axes: it matters, but no single axis summarises it.
+
+## The rare-species problem
+
+Rare species have small weights but can have extreme scores: a
+species occurring at a single site sits at that site's position and
+can dominate an axis. `EO_ca()` flags the species that dominate
+each axis, so the analyst can check whether an axis is a gradient
+or a single rare species:
+
+```{r ca-rare}
+ca$rare_dominant
+```
+
+If an axis is dominated by one or two rare species, the honest
+responses are to downweight rare species, remove them with a
+documented rule, or report the axis as a rarity artefact -- not to
+rename the axis after the gradient you hoped to find.
+
+## The arch effect
+
+On a long gradient, the second CA axis is often a quadratic function
+of the first: sites arrange themselves along an arch (or horseshoe)
+in the plane of axes 1 and 2, and the second axis carries no
+independent ecological information. Plot the sites and look:
+
+```{r ca-plot, fig.cap="CA of the dune meadow, scaling 1 (sites as weighted averages of species). Note the curvature of the site cloud."}
+EO_plot(ca, group = dune.env$Management)
+```
+
+In the dune data the curvature is visible but mild: the gradient
+length is 3.70 SD (see below), an intermediate gradient. On a long
+gradient the arch dominates the plot, and the second axis must not
+be interpreted as a second environmental gradient.
+
+## DCA: detrending and rescaling
+
+DCA [@hillGauch1980] divides the first axis into segments and
+recentres the second axis within each segment, removing the arch,
+and rescales the axes so that one unit is approximately one standard
+deviation of species turnover. An axis length of 4 SD means
+(approximately) complete turnover along the axis; a length below
+about 3 SD means the gradient is short enough that linear methods
+are defensible.
+
+```{r dca}
+dc <- EO_dca(dune)
+dc
+head(EO_table(dc), 4)
+dc$axis_lengths
+```
+
+DCA axis 1 is 3.70 SD long, axis 2 is 3.12 SD, axis 3 is 1.30 SD and
+axis 4 is 1.48 SD. The first axis is therefore an intermediate
+gradient: turnover is substantial but not complete. Note that the
+DCA eigenvalues (0.5117, 0.3036, 0.1213, 0.1427) are not ordered
+after detrending -- axis 4 exceeds axis 3 -- and the broken-stick
+criterion does not apply to DCA in the same way: `EO_table()` marks
+retention accordingly, and the axis lengths, not the eigenvalues,
+are the primary diagnostic for DCA.
+
+```{r dca-plot, fig.cap="DCA of the dune meadow. Axes are rescaled in SD of species turnover."}
+EO_plot(dc, group = dune.env$Management)
+```
+
+## Scaling 1 versus scaling 2
+
+In a CA biplot, scaling 1 preserves the chi-square distances
+between **sites** (sites are the focus, species are weighted
+averages); scaling 2 preserves the chi-square distances between
+**species** (species are the focus, sites are weighted averages).
+`EO_plot()` and `EO_biplot()` take `scaling = 1` (the default) or
+`scaling = 2`. The choice changes the geometry of the plot and
+must be stated in the caption; a biplot read under the wrong
+scaling is misread.
+
+```{r ca-biplot, fig.cap="CA biplot, scaling 2: species distances are preserved, sites are weighted averages."}
+EO_biplot(ca, scaling = 2, group = dune.env$Management)
+```
+
+## When to use CA, when DCA, when neither
+
+- Gradient length (DCA axis 1) below ~3 SD: the response is
+  approximately linear; consider RDA on transformed data (v05)
+  instead of CA.
+- Gradient length 3--4 SD: CA and DCA are both defensible; compare
+  them and check the arch.
+- Gradient length above ~4 SD: DCA, and expect the arch in CA.
+- CA assumes unimodal responses and chi-square distances. If the
+  table is dominated by a few very abundant species, or if rare
+  species dominate the axes, check the weights before interpreting.
+
+The gradient length is available before any ordination, from
+`EO_preflight()`: it is the DCA axis 1 length, 3.70 SD for the dune
+data.
+
+## Common mistakes
+
+1. **Interpreting CA axis 2 as a second gradient when it is the
+   arch.** Plot the sites; if they form a horseshoe, axis 2 is a
+   mathematical artefact of axis 1.
+2. **Naming an axis after a rare species.** Check
+   `rare_dominant` and the contributions before naming anything.
+3. **Comparing CA inertia with PCoA inertia.** Total inertia in CA
+   is a chi-square quantity; the percentages are not comparable
+   across methods.
+4. **Using broken-stick retention on DCA as if it were CA.**
+   Detrending breaks the eigenvalue ordering; use axis lengths.
+5. **Reading a biplot without stating the scaling.** Scaling 1 and
+   scaling 2 preserve different distances.
+6. **Fitting CA to a table with empty sites or species.** A site
+   with no species has no position; `EO_ca()` refuses it, and the
+   refusal should be reported, not worked around by adding a
+   pseudocount silently.
+
+## Reporting checklist
+
+- [ ] Total inertia, eigenvalues and % inertia per axis, retention
+  criterion used.
+- [ ] Gradient length (DCA axis 1, in SD) and the decision it drove.
+- [ ] Species contributions and $\cos^2$ for the axes interpreted;
+  rare species dominating an axis named explicitly.
+- [ ] Arch check: stated, with the plot that supports it.
+- [ ] DCA: segments, rescaling, axis lengths; eigenvalues not
+  over-interpreted.
+- [ ] Biplot scaling (1 or 2) stated in the caption.
+
+## References

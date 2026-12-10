@@ -1,0 +1,11 @@
+
+  axis eigenvalue pct_inertia cum_pct_inertia broken_stick_pct
+1 DCA1  0.5116675   24.189299        24.18930         52.08333
+2 DCA2  0.3035891   14.352303        38.54160         27.08333
+3 DCA3  0.1212500    5.732145        44.27375         14.58333
+4 DCA4  0.1426635    6.744480        51.01823          6.25000
+  retained_broken_stick retained_kaiser_guttman
+1                 FALSE                   FALSE
+2                 FALSE                   FALSE
+3                 FALSE                   FALSE
+4                  TRUE                   FALSE

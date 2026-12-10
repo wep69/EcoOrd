@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 20 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="end">Graficos de publicacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Validacao: cobertura 1,000 e CAP com 80%</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Intervalos que cobrem e grupos que se acertam</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#000000" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Na validacao por simulacao, a cobertura dos intervalos bootstrap foi 1,000 em 100 de 100</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">intervalos, em PCoA e em RDA: conservadora, acima do nominal 0,95. So o IC percentil foi simulado.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Na CAP dune, com m = 9 eixos PCoA retidos, o acerto leave-one-out foi 80%.</text>
+<rect x="48" y="361" width="1104" height="480" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="391" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Validacao: cobertura bootstrap e acerto da CAP</text>
+<text x="88" y="429" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Cobertura dos ICs bootstrap (nivel nominal 0,95)</text>
+<line x1="108" y1="499" x2="1092" y2="499" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="108" y="487" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#D55E00" font-weight="bold" text-anchor="start">nominal 0,95</text>
+<rect x="248" y="492" width="150" height="143" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="323" y="482" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">1,000</text>
+<text x="323" y="661" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">PCoA</text>
+<rect x="568" y="492" width="150" height="143" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="643" y="482" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">1,000</text>
+<text x="643" y="661" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">RDA</text>
+<text x="108" y="691" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">100 de 100 intervalos cobriram o valor simulado,</text>
+<text x="108" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">em PCoA e em RDA: cobertura conservadora, acima</text>
+<text x="108" y="747" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">do nominal. So o IC percentil foi simulado.</text>
+<rect x="88" y="765" width="1024" height="84" rx="8" fill="#EAF3FA" stroke="#0072B2" stroke-width="1.5"/>
+<text x="108" y="799" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">CAP dune: m = 9 eixos PCoA retidos; acerto</text>
+<text x="108" y="831" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">leave-one-out = 80%.</text>
+<rect x="48" y="843" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="863" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="891" r="5" fill="#000000"/>
+<text x="76" y="897" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cobertura acima do nominal e conservadora: intervalos largos, nao errados.</text>
+<circle cx="54" cy="926" r="5" fill="#000000"/>
+<text x="76" y="932" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Leave-one-out valida a CAP; o acerto no proprio ajuste nao valida nada.</text>
+<circle cx="54" cy="961" r="5" fill="#000000"/>
+<text x="76" y="967" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">BCa e outros contextos de bootstrap nao foram simulados: nao afirme a cobertura deles.</text>
+<rect x="48" y="998" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="1018" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1026" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="140" y="1054" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_bootstrap()</text>
+<rect x="247" y="1026" width="116" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="305" y="1054" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_cap()</text>
+<rect x="377" y="1026" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="470" y="1054" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_stability()</text>
+<text x="48" y="1094" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 11, 16.</text>
+<rect x="48" y="1120" width="1104" height="98" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1154" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1154" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cobertura 1,000 em 100 replicas nao e garantia para outros dados: e o resultado</text>
+<text x="218" y="1180" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">desta simulacao.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE5-relatorio.md §2.2 e Fase 4 (cobertura simulada): bootstrap, cobertura 1,000 em 100/100 intervalos, em PCoA e</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">em RDA (IC percentil, nivel 0,95); CAP dune, m = 9, acerto leave-one-out = 80%.</text>
+<text x="48" y="1686" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v04, v07</text>
+</svg>

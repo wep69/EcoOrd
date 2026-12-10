@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 19 / 24</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="end">Graficos de publicacao</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">EO_plot(): sitios, especies e vetores ambientais</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Uma figura de publicacao em tres camadas legiveis</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#000000" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">EO_plot() desenha a ordenacao em ggplot2 editavel: sitios com cor e forma por grupo, especies</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">seletivas (no maximo 10, por contribuicao) e vetores ambientais com escala documentada.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A paleta e a Okabe-Ito, segura para daltonismo; o tema fixa tamanhos para 300 dpi, 600 dpi, PDF e</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">SVG.</text>
+<rect x="48" y="390" width="1104" height="450" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">EO_plot(): uma figura, tres camadas</text>
+<line x1="168" y1="614" x2="848" y2="614" stroke="#1A1A1A" stroke-width="1.5"/>
+<line x1="248" y1="754" x2="248" y2="474" stroke="#1A1A1A" stroke-width="1.5"/>
+<circle cx="368" cy="574" r="11" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="448" cy="524" r="11" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="508" cy="584" r="11" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="578" cy="494" r="11" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="668" cy="544" r="11" fill="#D55E00" stroke="none" stroke-width="1"/>
+<circle cx="728" cy="474" r="11" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<circle cx="548" cy="554" r="11" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="418" cy="484" r="11" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="248" y1="614" x2="628" y2="504" stroke="#D55E00" stroke-width="3"/>
+<line x1="628" y1="504" x2="620" y2="513" stroke="#D55E00" stroke-width="3"/>
+<line x1="628" y1="504" x2="616" y2="501" stroke="#D55E00" stroke-width="3"/>
+<text x="643" y="499" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="start">A1 (vetor ambiental)</text>
+<text x="508" y="464" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1A1A1A" font-weight="bold" text-anchor="start">sp. A</text>
+<text x="728" y="654" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1A1A1A" font-weight="bold" text-anchor="start">sp. B</text>
+<text x="72" y="774" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">1) Sitios com cor/forma por grupo  2) Especies</text>
+<text x="72" y="802" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">seletivas (max. 10)  3) Vetores ambientais com</text>
+<text x="72" y="830" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">escala documentada. Paleta Okabe-Ito.</text>
+<rect x="48" y="842" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="862" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="890" r="5" fill="#000000"/>
+<text x="76" y="896" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Vetores ambientais so aparecem com p ajustado &lt; 0,05 por padrao.</text>
+<circle cx="54" cy="925" r="5" fill="#000000"/>
+<text x="76" y="931" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A maior seta tem 60% do menor alcance do grafico: a escala e fixa.</text>
+<circle cx="54" cy="960" r="5" fill="#000000"/>
+<text x="76" y="966" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Eixos trazem a % de inercia; NMDS traz o stress no caption.</text>
+<rect x="48" y="997" width="10" height="24" rx="0" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="68" y="1017" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#000000" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1025" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="112" y="1053" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_plot()</text>
+<rect x="190" y="1025" width="150" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="265" y="1053" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_biplot()</text>
+<rect x="354" y="1025" width="185" height="40" rx="8" fill="#EAF3FA" stroke="#000000" stroke-width="1.5"/>
+<text x="446" y="1053" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_save_plot()</text>
+<text x="48" y="1093" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 06, 20.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v00, v08</text>
+</svg>
