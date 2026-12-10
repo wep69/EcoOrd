@@ -1,8 +1,8 @@
 # EcoOrd Example Cookbook
 
-One topic per public function (26 functions, EcoOrd 0.5.0 working
-copy, 2026-12-09; the validated tarball is 0.4.0 — see
-`working/FASE6D-relatorio.md`). Each topic gives the minimal
+One topic per public function (30 functions, EcoOrd 0.6.0 working
+copy, 2026-12-10; the validated tarball is 0.6.0 from Phase 7C — see
+`working/FASE7C-relatorio.md`). Each topic gives the minimal
 executable example — the ecological example of the Rd page, run
 verbatim — with its real captured output, and a pointer to the other
 two examples (agronomic and diagnostic) on the same Rd page.
@@ -12,9 +12,10 @@ pages with `tools::Rd2ex()` (`ex/*.R`), executed in R 4.6.2 against
 the installed working copy, and the outputs captured
 (`output/*-minimal.out.txt`). The evidence record is `evidence.json`:
 per-example status, exit code, elapsed time, SHA-256 of the code and
-of the captured output. All 27 Rd example files pass (26 functions +
+of the captured output. All 31 Rd example files pass (30 functions +
 the heavy NMDS example inside `\dontrun{}`, executed separately as
-`EO_nmds-dontrun`). No value in this cookbook was invented:
+`EO_nmds-dontrun`). `EO_forward_sel` has a fourth example (CCA),
+listed under its topic. No value in this cookbook was invented:
 every output block below is the captured output of the code above
 it, trimmed only in length (first 30 lines; the full output is in
 `output/`).
@@ -29,9 +30,9 @@ the topic says so explicitly.
 
 ## EO_biplot — Biplot and triplot
 
-`EO_biplot()` draws sites and species together (a biplot), and sites, species and environmental arrows together when `envfit` is supplied (a triplot). It is `EO_plot()` with `display = c("sites", "species")` and the species labels selective by default; see `EO_plot()` for the palette, theme, arrow scale and labelling rules. For dbRDA, when `envfit` is `NULL`, the predictor biplot scores stored in the object are drawn as stored (vegan returns them in ordination units).
+`EO_biplot()` draws sites and species together (a biplot), and sites, species and environmental arrows together when `envfit` is supplied (a triplot). It is `EO_plot()` with `display = c("sites", "species")` and the species labels selective by default; see `EO_plot()` for the palette, theme, arrow scale and labelling rules. For dbRDA, when `envfit` is `NULL`, the predictor biplot scores stored in the object are drawn as stored (vegan returns them in ordination units). For CCA, when `envfit` is `NULL`, the biplot scores stored in the object (scaling 2) are drawn as stored, giving the CCA triplot. For the nonlinear CCA the biplot scores of `EO_cca_nonlinear()` are drawn the same way (strategy 2: one arrow per original variable; strategy 1: one arrow per column of `X*`).
 
-Manual page: `man/EO_biplot.Rd`. Full Rd example: `ex/EO_biplot.R` (status **pass**, 9.3 s, output SHA-256 `79488488398f5f5a…`; see `evidence.json`).
+Manual page: `man/EO_biplot.Rd`. Full Rd example: `ex/EO_biplot.R` (status **pass**, 9.79 s, output SHA-256 `79488488398f5f5a…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -47,7 +48,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 4.43 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 6.31 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -61,7 +62,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 `EO_bootstrap()` quantifies the uncertainty of an ordination by refitting it on bootstrap resamples of the data, in one of five contexts, and returns bootstrap confidence intervals for the eigenvalues and for the (Procrustes-aligned) site scores. The design follows `SK_bootstrap_ci()` (ScottKnottX): percentile, normal and BCa intervals, with `B.used`, `B.failed`, seed and method recorded.
 
-Manual page: `man/EO_bootstrap.Rd`. Full Rd example: `ex/EO_bootstrap.R` (status **pass**, 5.48 s, output SHA-256 `64fed23c6bc827d5…`; see `evidence.json`).
+Manual page: `man/EO_bootstrap.Rd`. Full Rd example: `ex/EO_bootstrap.R` (status **pass**, 5.6 s, output SHA-256 `64fed23c6bc827d5…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -78,7 +79,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.47 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.8 s.
 
 Output:
 
@@ -107,7 +108,7 @@ Output:
 
 `EO_ca()` runs an (unconstrained) correspondence analysis (Legendre & Legendre 2012, section 9.2) via `vegan::cca()` without constraints, and adds the interpretation quantities that the engine leaves dispersed: row and column weights, absolute and relative contributions of sites and species per axis, quality of representation (squared cosines), and the identification of rare species that dominate axes.
 
-Manual page: `man/EO_ca.Rd`. Full Rd example: `ex/EO_ca.R` (status **pass**, 2.98 s, output SHA-256 `e94f0d768dc7d0aa…`; see `evidence.json`).
+Manual page: `man/EO_ca.Rd`. Full Rd example: `ex/EO_ca.R` (status **pass**, 3.29 s, output SHA-256 `e94f0d768dc7d0aa…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -122,7 +123,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.19 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.02 s.
 
 Output:
 
@@ -170,7 +171,7 @@ EcoOrd correspondence analysis (CA)
 
 `EO_cap()` implements the original canonical analysis of principal coordinates of Anderson & Willis (2003): a principal coordinates analysis (PCoA), followed by a linear discriminant analysis (`MASS::lda()`) on the first `m` principal coordinate axes, with `m` chosen by leave-one-out cross-validated classification success. This is the CAP of the article, and it is **not** the method of `vegan::capscale()` / `vegan::dbrda()` (see Details).
 
-Manual page: `man/EO_cap.Rd`. Full Rd example: `ex/EO_cap.R` (status **pass**, 8.79 s, output SHA-256 `0175b3c9f2101f1e…`; see `evidence.json`).
+Manual page: `man/EO_cap.Rd`. Full Rd example: `ex/EO_cap.R` (status **pass**, 8.59 s, output SHA-256 `0175b3c9f2101f1e…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -186,7 +187,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 5.18 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 4.63 s.
 
 Output:
 
@@ -210,11 +211,235 @@ Output:
 - **Diagnostic:** 2 x 2 factorial with known effects; the four combinations are well separated, so classification should be high
 
 
+## EO_cca — Canonical correspondence analysis (CCA), linear and partial
+
+`EO_cca()` runs a (linear) canonical correspondence analysis (ter Braak 1986; ter Braak & Verdonschot 1995; Legendre & Legendre 2012, section 11.4) via `vegan::cca()`, and adds the interpretation quantities that the engine leaves dispersed: the inertia partition (total / conditional / constrained / residual), site and species scores in scalings 1 and 2, canonical coefficients, intra-set correlations of the environmental variables with the axes, species-environment correlations, absolute and relative contributions and quality of representation (cos2) of sites, species and environmental variables, species optima and tolerances, the identification of rare species that dominate axes, and permutation tests of the global model, of each axis and of each term, every p-value with its Monte Carlo standard error.
+
+Manual page: `man/EO_cca.Rd`. Full Rd example: `ex/EO_cca.R` (status **pass**, 3.5 s, output SHA-256 `9abf7225916805cf…`; see `evidence.json`).
+
+### Minimal example (ecological)
+
+```r
+# Ecological example: dune meadow vegetation, CCA constrained by
+# management and thickness of the A1 horizon
+if (requireNamespace("vegan", quietly = TRUE)) {
+  data(dune, package = "vegan")
+  data(dune.env, package = "vegan")
+  eo <- EO_cca(dune, ~ Management + A1, data = dune.env,
+                permutations = 99, seed = 1)
+  eo
+  EO_table(eo)
+  EO_cca_species(eo)
+}
+```
+
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.05 s.
+
+Output:
+
+```
+     species axis      optimum   tolerance        N2 total_abundance occurrence
+1   Achimill CCA1  0.236320204 0.489677085  6.095238              16          7
+2   Agrostol CCA1 -0.180100104 0.734243466  9.142857              48         10
+3   Airaprae CCA1 -1.223838587 0.387844032  1.923077               5          2
+4   Alopgeni CCA1  0.268824026 0.377009702  6.612245              36          8
+5   Anthodor CCA1 -0.234983719 0.830167035  5.727273              21          6
+6   Bellpere CCA1  0.293868769 0.359198557  5.827586              13          6
+7   Bromhord CCA1  0.397106197 0.107855588  4.591837              15          5
+8   Chenalbu CCA1  0.409119987 0.000000000  1.000000               1          1
+9   Cirsarve CCA1  0.433925550 0.000000000  1.000000               2          1
+10  Comapalu CCA1 -1.041344036 0.064133474  2.000000               4          2
+11  Eleopalu CCA1 -0.777494073 0.477159272  4.562044              25          5
+12  Elymrepe CCA1  0.504157756 0.137841299  5.827586              26          6
+13  Empenigr CCA1 -1.443236303 0.000000000  1.000000               2          1
+14  Hyporadi CCA1 -1.010825638 0.727677280  2.454545               9          3
+15  Juncarti CCA1 -0.466503085 0.740140338  4.909091              18          5
+16  Juncbufo CCA1  0.416764939 0.015535469  3.755556              13          4
+17  Lolipere CCA1  0.340112636 0.296854447 10.512500              58         12
+18  Planlanc CCA1  0.125401983 0.439839904  6.377358              26          7
+19   Poaprat CCA1  0.293130975 0.354037979 12.800000              48         14
+20   Poatriv CCA1  0.371852833 0.236023148 11.372493              63         13
+21  Ranuflam CCA1 -0.703247416 0.691649748  5.444444              14          6
+22  Rumeacet CCA1  0.381634905 0.055874440  4.153846              18          5
+23  Sagiproc CCA1  0.050858596 0.712904366  6.060606              20          7
+24  Salirepe CCA1 -1.115678397 0.515744390  2.813953              11          3
+25  Scorautu CCA1 -0.159913143 0.721881629 15.187500              54         18
+26  Trifprat CCA1  0.362030343 0.069543682  2.454545               9          3
+27  Trifrepe CCA1  0.012295066 0.637479700 12.340782              47         16
+28  Vicilath CCA1 -0.072170359 0.311245027  2.666667               4          3
+29  Bracruta CCA1 -0.212401032 0.682122268 12.703704              49         15
+... [91 more lines; full output: output/EO_cca-minimal.out.txt]
+```
+
+### The other two examples (in the Rd page)
+
+- **Agronomic:** weed flora under three management systems (DIC), partial CCA with month as the nuisance covariable (simulated with a fixed seed); the conditional inertia is the part partialled out
+- **Diagnostic:** community simulated along a known gradient with known species optima; the first CCA axis should recover the gradient and the optima should recover the truth
+
+
+## EO_cca_compare — Difference test between the nonlinear and the linear CCA
+
+`EO_cca_compare()` tests whether the nonlinear CCA describes the data better than the linear CCA (Zhou et al. 2023, eq. 15). Both models can reject their own null hypothesis on nonlinear data (Table 2 of Zhou et al.: at alpha = 0.01 the linear CCA rejects in 96.8 alone does not justify reporting it instead of the linear CCA: only this difference test separates the two. The recommendation is therefore: use the NCCA only when this test rejects its null hypothesis of no difference at `alpha`.
+
+Manual page: `man/EO_cca_compare.Rd`. Full Rd example: `ex/EO_cca_compare.R` (status **pass**, 20.77 s, output SHA-256 `1dcd01047410aa1b…`; see `evidence.json`).
+
+### Minimal example (ecological)
+
+```r
+# Ecological example: spruce forest floor vegetation (varespec),
+# NCCA vs linear CCA on soil pH, humus depth and bare soil
+# (varechem); on this data the NCCA does not beat the linear
+# CCA, and the test says so -- that is the point of the test
+if (requireNamespace("vegan", quietly = TRUE)) {
+  data(varespec, package = "vegan")
+  data(varechem, package = "vegan")
+  eo_l <- EO_cca(varespec, ~ pH + Humdepth + Baresoil,
+                 data = varechem, permutations = 99, seed = 1)
+  eo_nl <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
+                            data = varechem, lambda = "min",
+                            nperm = 19, seed = 1)
+  cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+  cmp
+  cmp$ncca
+}
+```
+
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 13.19 s.
+
+Output:
+
+```
+EcoOrd nonlinear canonical correspondence analysis (NCCA)
+  Total variance var(Y*): 2.0832; explained var(Y-hat): 0.3931 (18.9%)
+  Axes: 7; eigenvalues (first 4): 0.2991, 0.0575, 0.0330, 0.0025
+  Nonlinear terms selected: 11 of 15 candidates (X_expand: 14 columns; X*: 8 columns)
+  Permutation test (eq. 14): F = 0.2326, p = 0.0000 (Monte Carlo SE 0.0000, 19 permutations)
+  Biplot strategy: strategy2 (scaling 2)
+  Difference test vs linear CCA (eq. 15): F = -0.0279, p = 0.3158 (19 permutations); No significant difference between the NCCA and the linear CCA
+  Recommendation: Keep the linear CCA: the NCCA does not describe the data significantly better.
+```
+
+### The other two examples (in the Rd page)
+
+- **Agronomic:** weed community against moisture and fertiliser
+- **Diagnostic:** community simulated with known nonlinear responses; the NCCA must beat the linear CCA here
+
+
+## EO_cca_nonlinear — Nonlinear canonical correspondence analysis (NCCA)
+
+`EO_cca_nonlinear()` runs a nonlinear canonical correspondence analysis (Zhou et al. 2023) with the five-step algorithm of the reference: chi-square transformation of the community matrix (eq. 1), an expanded explanatory matrix with nonlinear functions of the environmental variables, correlation screening, a LASSO per species (selection only - the fit is ordinary least squares, eq. 5), interactions by the improved heuristic optimal-quadratic approximation (cross terms only, eqs. 7-9), and axes from the fitted values (eq. 10), with biplot strategies 1 and 2 (eqs. 11-13) and the permutation test of eq. 14. The polynomial CCA (poly-CCA) of Makarenkov & Legendre (2002) is covered by the square term and the cross terms of step 3; there is no separate poly-CCA function, and "PCCA" is never used on its own in EcoOrd ("partial CCA" in full, "poly-CCA" for the polynomial CCA).
+
+Manual page: `man/EO_cca_nonlinear.Rd`. Full Rd example: `ex/EO_cca_nonlinear.R` (status **pass**, 16.5 s, output SHA-256 `2ba4701f486170bc…`; see `evidence.json`).
+
+### Minimal example (ecological)
+
+```r
+# Ecological example: spruce forest floor vegetation (varespec)
+# against soil pH, humus depth and bare soil (varechem) -- few
+# permutations so the example stays fast. `lambda = "min"` is
+# used here because `lambda.1se` retains almost nothing on this
+# sparse 44-species data. (The dune data cannot be used here:
+# its environmental variables are factors, and the NCCA needs
+# numeric variables.)
+if (requireNamespace("vegan", quietly = TRUE)) {
+  data(varespec, package = "vegan")
+  data(varechem, package = "vegan")
+  eo_nl <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
+                            data = varechem, lambda = "min",
+                            nperm = 19, seed = 1)
+  eo_nl
+  EO_table(eo_nl)
+  EO_table(eo_nl, what = "terms")
+}
+```
+
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 10.1 s.
+
+Output:
+
+```
+    species
+1  Callvulg
+2  Empenigr
+3  Rhodtome
+4  Vaccmyrt
+5  Vaccviti
+6  Pinusylv
+7  Descflex
+8  Betupube
+9  Vacculig
+10 Diphcomp
+11   Dicrsp
+12 Dicrfusc
+13 Dicrpoly
+14 Hylosple
+15 Pleuschr
+16 Polypili
+17 Polyjuni
+18 Polycomm
+19 Pohlnuta
+20 Ptilcili
+21 Barbhatc
+22 Cladarbu
+23 Cladrang
+24 Cladstel
+25 Cladunci
+26 Cladcocc
+27 Cladcorn
+28 Cladgrac
+29 Cladfimb
+... [105 more lines; full output: output/EO_cca_nonlinear-minimal.out.txt]
+```
+
+### The other two examples (in the Rd page)
+
+- **Agronomic:** weed community against soil moisture and fertiliser dose (simulated with a fixed seed); the responses are nonlinear in moisture, so nonlinear terms are selected
+- **Diagnostic:** community simulated with known nonlinear responses (sinusoidal and quadratic); the NCCA must beat the linear CCA in the difference test
+
+
+## EO_cca_species — Species optima and tolerances of a CCA
+
+`EO_cca_species()` returns, for each species and each constrained CCA axis, the optimum (weighted average of the scaling-1 weighted-average site scores, weighted by the species' relative abundance across sites) and the tolerance (weighted standard deviation of those scores, with the Hill correction of ter Braak & Verdonschot 1995, Box 1: with `N2 = 1 / sum(w^2)` the effective number of occurrences, the tolerance is `sqrt(var * N2 / (N2 - 1))` when `N2 > 1` and `sqrt(var)` otherwise). The optimum estimates the species' environmental optimum when its response is symmetric; the tolerance estimates its niche breadth.
+
+Manual page: `man/EO_cca_species.Rd`. Full Rd example: `ex/EO_cca_species.R` (status **pass**, 3.09 s, output SHA-256 `0faf8ed74baedc6b…`; see `evidence.json`).
+
+### Minimal example (ecological)
+
+```r
+# Ecological example: optima and tolerances of the dune species
+# on the management CCA axes
+if (requireNamespace("vegan", quietly = TRUE)) {
+  data(dune, package = "vegan")
+  data(dune.env, package = "vegan")
+  eo <- EO_cca(dune, ~ Management + A1, data = dune.env,
+                permutations = 99, seed = 1)
+  sp <- EO_cca_species(eo)
+  sp[sp$axis == "CCA1", ][order(-sp$tolerance[sp$axis == "CCA1"]), ][1:3, ]
+}
+```
+
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.3 s.
+
+Output:
+
+```
+    species axis    optimum tolerance       N2 total_abundance occurrence
+5  Anthodor CCA1 -0.2349837 0.8301670 5.727273              21          6
+15 Juncarti CCA1 -0.4665031 0.7401403 4.909091              18          5
+2  Agrostol CCA1 -0.1801001 0.7342435 9.142857              48         10
+```
+
+### The other two examples (in the Rd page)
+
+- **Agronomic:** optima of the weed flora on the partial-CCA axis (month partialled out)
+- **Diagnostic:** optima of the community simulated along a known gradient; the CCA1 optima should recover the known optima
+
+
 ## EO_contrib_plot — Contributions of species to the axes
 
 `EO_contrib_plot()` draws, for each plotted axis, the absolute contributions (`ctr`, share of the axis inertia) of the top species from `EO_table(what = "species")`. The numbers are exactly those of that table, which stays the accessible textual version of the figure.
 
-Manual page: `man/EO_contrib_plot.Rd`. Full Rd example: `ex/EO_contrib_plot.R` (status **pass**, 8.8 s, output SHA-256 `3f3feca4e6a19871…`; see `evidence.json`).
+Manual page: `man/EO_contrib_plot.Rd`. Full Rd example: `ex/EO_contrib_plot.R` (status **pass**, 7.89 s, output SHA-256 `3f3feca4e6a19871…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -228,7 +453,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 4.57 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 5.64 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -242,7 +467,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 `EO_dbrda()` runs a distance-based redundancy analysis (Legendre & Anderson 1999) via `vegan::dbrda()`, and adds what the engine leaves dispersed: R-squared and adjusted R-squared, the contribution of each constrained axis and of each predictor, permutation tests of the global model and of each term, and the Monte Carlo standard error of every permutation p-value.
 
-Manual page: `man/EO_dbrda.Rd`. Full Rd example: `ex/EO_dbrda.R` (status **pass**, 3 s, output SHA-256 `f583c9eca9551a1e…`; see `evidence.json`).
+Manual page: `man/EO_dbrda.Rd`. Full Rd example: `ex/EO_dbrda.R` (status **pass**, 2.9 s, output SHA-256 `f583c9eca9551a1e…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -258,7 +483,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.05 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.8 s.
 
 Output:
 
@@ -306,7 +531,7 @@ Output:
 
 `EO_dca()` runs a detrended correspondence analysis (Hill & Gauch 1980; Legendre & Legendre 2012, section 9.2) via `vegan::decorana()`, and reports axis lengths (in standard deviation units), eigenvalues, site and species scores and the number of segments used for detrending.
 
-Manual page: `man/EO_dca.Rd`. Full Rd example: `ex/EO_dca.R` (status **pass**, 2.71 s, output SHA-256 `e527ce9f6b38275a…`; see `evidence.json`).
+Manual page: `man/EO_dca.Rd`. Full Rd example: `ex/EO_dca.R` (status **pass**, 2.8 s, output SHA-256 `e527ce9f6b38275a…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -320,7 +545,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.02 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.77 s.
 
 Output:
 
@@ -347,7 +572,7 @@ Output:
 
 `EO_dist_heatmap()` draws the dissimilarity matrix as a heatmap, with rows and columns ordered by the first-axis site scores of the ordination (sites with similar scores sit together), or, when `group` is given, by group and then by the first-axis score within the group. The fill is a white-to-blue gradient (Okabe-Ito blue, `#0072B2`). The numbers are the dissimilarities themselves; the ordering criterion is stated in the alt text and in the caption.
 
-Manual page: `man/EO_dist_heatmap.Rd`. Full Rd example: `ex/EO_dist_heatmap.R` (status **pass**, 8.19 s, output SHA-256 `79488488398f5f5a…`; see `evidence.json`).
+Manual page: `man/EO_dist_heatmap.Rd`. Full Rd example: `ex/EO_dist_heatmap.R` (status **pass**, 8 s, output SHA-256 `79488488398f5f5a…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -361,7 +586,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 4.26 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 6.04 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -375,7 +600,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 `EO_envfit()` fits environmental vectors (continuous variables) and factors (classification variables) onto an ordination via `vegan::envfit()`, and adds what the engine leaves dispersed: one table per type with the goodness of fit, the permutation p-value and its Monte Carlo standard error, and p-values adjusted for multiplicity.
 
-Manual page: `man/EO_envfit.Rd`. Full Rd example: `ex/EO_envfit.R` (status **pass**, 3.89 s, output SHA-256 `4466626b56f888b1…`; see `evidence.json`).
+Manual page: `man/EO_envfit.Rd`. Full Rd example: `ex/EO_envfit.R` (status **pass**, 3.57 s, output SHA-256 `4466626b56f888b1…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -393,7 +618,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.2 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.7 s.
 
 Output:
 
@@ -411,9 +636,9 @@ Output:
 
 ## EO_forward_sel — Forward selection of explanatory variables (Blanchet double criterion)
 
-`EO_forward_sel()` performs forward selection of explanatory variables for a redundancy analysis (RDA) or a distance-based RDA, with the double stopping criterion of Blanchet et al. (2008): selection stops when the permutation p-value of the best candidate exceeds `alpha`, **or** when the adjusted R-squared of the model with that candidate would exceed the adjusted R-squared of the global model (all candidate variables).
+`EO_forward_sel()` performs forward selection of explanatory variables for a redundancy analysis (RDA), a distance-based RDA, or a canonical correspondence analysis (CCA), with the double stopping criterion of Blanchet et al. (2008): selection stops when the permutation p-value of the best candidate exceeds `alpha`, **or** when the adjusted R-squared of the model with that candidate would exceed the adjusted R-squared of the global model (all candidate variables).
 
-Manual page: `man/EO_forward_sel.Rd`. Full Rd example: `ex/EO_forward_sel.R` (status **pass**, 3.69 s, output SHA-256 `0fc2539466836be6…`; see `evidence.json`).
+Manual page: `man/EO_forward_sel.Rd`. Full Rd example: `ex/EO_forward_sel.R` (status **pass**, 4.05 s, output SHA-256 `b2b4ccce8552def5…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -432,7 +657,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.7 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.28 s.
 
 Output:
 
@@ -443,19 +668,23 @@ Step 3: best candidate A1, p = 0.1600, R2adj = 0.3373 (global R2adj = 0.3373)
   step   variable df        F p_value mc_se        r2     r2adj
 1    1 Management  3 2.284187    0.01  0.01 0.2998597 0.1685833
 2    2   Moisture  3 2.219621    0.01  0.01 0.5370117 0.3233247
+  marginal_eigenvalue conditional_eigenvalue
+1                  NA                     NA
+2                  NA                     NA
 ```
 
 ### The other two examples (in the Rd page)
 
 - **Agronomic:** 2 x 2 factorial, simulated with a fixed seed; the two factors should be selected, the noise variables not
 - **Diagnostic:** dbRDA forward selection on the weed flora
+- **CCA:** forward selection for the dune meadow vegetation; the steps carry the marginal and conditional eigenvalues
 
 
 ## EO_nmds — Non-metric multidimensional scaling (NMDS)
 
 `EO_nmds()` runs non-metric multidimensional scaling (Kruskal 1964; Legendre & Legendre 2012, section 9.4) via `vegan::metaMDS()` for the reported solution, and adds the distribution of stress over random starts (via `vegan::monoMDS()`) for each number of dimensions, so the choice of `k` is documented rather than asserted.
 
-Manual page: `man/EO_nmds.Rd`. Full Rd example: `ex/EO_nmds.R` (status **pass**, 3.47 s, output SHA-256 `177cb32bf2f10f3f…`; see `evidence.json`).
+Manual page: `man/EO_nmds.Rd`. Full Rd example: `ex/EO_nmds.R` (status **pass**, 3.11 s, output SHA-256 `177cb32bf2f10f3f…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -469,7 +698,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 1.3 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.58 s.
 
 Output:
 
@@ -490,7 +719,7 @@ Output:
 
 `EO_nmds_stress()` runs `vegan::monoMDS()` from `nstarts` independent random starts at a fixed number of dimensions `k` and returns the distribution of the stress: minimum, quartiles, maximum and the number of converged starts. It is the standalone version of the stress distribution already reported inside `EO_nmds()` (`stress_table`, for k = 1, 2, 3) and inside `EO_bootstrap()` for NMDS (`stress_distribution`, stress over bootstrap replicates rather than over random starts).
 
-Manual page: `man/EO_nmds_stress.Rd`. Full Rd example: `ex/EO_nmds_stress.R` (status **pass**, 3.51 s, output SHA-256 `9af959b07ecbab11…`; see `evidence.json`).
+Manual page: `man/EO_nmds_stress.Rd`. Full Rd example: `ex/EO_nmds_stress.R` (status **pass**, 3.2 s, output SHA-256 `9af959b07ecbab11…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -504,7 +733,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.26 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.66 s.
 
 Output:
 
@@ -525,7 +754,7 @@ Output:
 
 `EO_pcoa()` runs a principal coordinates analysis (Gower 1966; Legendre & Legendre 2012, section 9.3) on any dissimilarity matrix, using `ape::pcoa()` as the engine, and adds what the engine does not report: how many eigenvalues were negative before the correction, the correction constant, and what the correction changed in the site scores.
 
-Manual page: `man/EO_pcoa.Rd`. Full Rd example: `ex/EO_pcoa.R` (status **pass**, 3.17 s, output SHA-256 `54b408f7cc58b2a5…`; see `evidence.json`).
+Manual page: `man/EO_pcoa.Rd`. Full Rd example: `ex/EO_pcoa.R` (status **pass**, 2.93 s, output SHA-256 `54b408f7cc58b2a5…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -539,7 +768,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 1.4 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.92 s.
 
 Output:
 
@@ -587,7 +816,7 @@ Output:
 
 `EO_plot()` draws a publication-ready 2D ordination plot with `ggplot2`: site points coloured and shaped by group, species as points or arrows with selective labelling, environmental arrows with a documented scale, bootstrap confidence ellipses, and axes labelled with their percentage of inertia. The returned ggplot object is editable (add layers or themes with `+`); the alt text it carries (see `EO_plot_alt_text()`) and the consolidated table `EO_table()` - the accessible textual version of the figure - are the screen-reader alternatives.
 
-Manual page: `man/EO_plot.Rd`. Full Rd example: `ex/EO_plot.R` (status **pass**, 9.18 s, output SHA-256 `5c210454b1facc1e…`; see `evidence.json`).
+Manual page: `man/EO_plot.Rd`. Full Rd example: `ex/EO_plot.R` (status **pass**, 9.84 s, output SHA-256 `5c210454b1facc1e…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -602,7 +831,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 6.15 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 6.16 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -616,7 +845,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 `EO_plot_3d()` draws an interactive 3D scatter of the first three axes with `plotly` (rotation, zoom, identification of sites on hover). A 3D plot is only justified when the third axis carries real information - see the criterion below; when it does not, the function refuses (or warns with `require_justification = FALSE`). With `interactive = FALSE`, or when `plotly` is not installed, a static `ggplot2` fallback is returned instead: axes 1 and 2, with the point size proportional to the (rescaled) third-axis score, so the third dimension stays visible in print.
 
-Manual page: `man/EO_plot_3d.Rd`. Full Rd example: `ex/EO_plot_3d.R` (status **pass**, 9.38 s, output SHA-256 `de61b9db6658fe54…`; see `evidence.json`).
+Manual page: `man/EO_plot_3d.Rd`. Full Rd example: `ex/EO_plot_3d.R` (status **pass**, 9.79 s, output SHA-256 `de61b9db6658fe54…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -631,7 +860,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 3.04 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 5.54 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -645,7 +874,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 Returns the alternative text generated by `EO_plot()` (and the other `EO_*` plot functions) from the data the figure draws. The text is stored in the ggplot labels (`labs(alt =...)`) and as the `eo_alt_text` attribute, so it survives adding layers or themes with `+`; `EO_save_plot()` writes it to a sidecar `.alt.txt` file next to the figure.
 
-Manual page: `man/EO_plot_alt_text.Rd`. Full Rd example: `ex/EO_plot_alt_text.R` (status **pass**, 5.77 s, output SHA-256 `8bc72cbb951945b9…`; see `evidence.json`).
+Manual page: `man/EO_plot_alt_text.Rd`. Full Rd example: `ex/EO_plot_alt_text.R` (status **pass**, 6.01 s, output SHA-256 `8bc72cbb951945b9…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -660,7 +889,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 3 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 5.42 s.
 
 Output:
 
@@ -678,7 +907,7 @@ Output:
 
 `EO_preflight()` inspects a community matrix (sites x species) *before* any ordination and reports the quantities that determine the choice of method (Legendre & Legendre 2012, chapters 7 and 9): the proportion of zeros, rare species, the length of the ecological gradient and the semimetricity of the Bray-Curtis dissimilarity.
 
-Manual page: `man/EO_preflight.Rd`. Full Rd example: `ex/EO_preflight.R` (status **pass**, 3.11 s, output SHA-256 `13f5c7b9175c637a…`; see `evidence.json`).
+Manual page: `man/EO_preflight.Rd`. Full Rd example: `ex/EO_preflight.R` (status **pass**, 3.71 s, output SHA-256 `c98aeabe1863536c…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -690,7 +919,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.15 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.09 s.
 
 Output:
 
@@ -722,7 +951,7 @@ Recommendation:
 
 `EO_rda()` runs a redundancy analysis (Legendre & Legendre 2012, chapter 11) on community data transformed as in Legendre & Gallagher (2001), via `vegan::rda()` on data transformed with `vegan::decostand()`, and adds what the engine leaves dispersed: R-squared and adjusted R-squared, the contribution of each constrained axis and of each predictor, permutation tests of the global model and of each term, species scores in both scalings with their scale documented, and the correlation of each species with each constrained axis.
 
-Manual page: `man/EO_rda.Rd`. Full Rd example: `ex/EO_rda.R` (status **pass**, 3.17 s, output SHA-256 `5591293eb0686e2f…`; see `evidence.json`).
+Manual page: `man/EO_rda.Rd`. Full Rd example: `ex/EO_rda.R` (status **pass**, 2.83 s, output SHA-256 `5591293eb0686e2f…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -738,7 +967,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.24 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 2.91 s.
 
 Output:
 
@@ -786,7 +1015,7 @@ Output:
 
 `EO_report_bundle()` writes a single self-contained HTML file with everything needed to read, check and reproduce an ordination: the method, dissimilarity and negative-eigenvalue correction, the consolidated `EO_table()` (eigenvalues, percentage of inertia, broken-stick and Kaiser-Guttman criteria, and species contributions for CA/DCA), the `EO_plot()` figure and the `EO_scree()` figure embedded as PNG data URIs, the permutation tests, the bootstrap intervals, the environmental fit, the pre-flight diagnostic, `sessionInfo()` and reproducibility metadata (package version, seed, `B.used`). The HTML is self-contained: figures are embedded as base64 PNG data URIs and the stylesheet is inline. No external file is required to read the report and no external URL is referenced.
 
-Manual page: `man/EO_report_bundle.Rd`. Full Rd example: `ex/EO_report_bundle.R` (status **pass**, 12.4 s, output SHA-256 `e43f6e25407189eb…`; see `evidence.json`).
+Manual page: `man/EO_report_bundle.Rd`. Full Rd example: `ex/EO_report_bundle.R` (status **pass**, 12.28 s, output SHA-256 `cbe93b053c27f7d9…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -806,7 +1035,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 8.39 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 9.66 s.
 
 Output:
 
@@ -827,7 +1056,7 @@ Warning message:
 
 PDF and SVG are written as vector graphics (the `dpi` argument is ignored for them). Raster formats (PNG, TIFF, JPEG) default to 600 dpi; the requested resolution is written into the file metadata (PNG `pHYs` chunk, TIFF resolution tags), so a 7 x 5 in figure at 600 dpi is stored as 4200 x 3000 px. JPEG files written by the R jpeg device carry no dpi metadata (only the pixel dimensions are exact), so prefer PNG or TIFF when the journal checks dpi from the file. The default PDF device uses the standard PDF base-14 fonts (Helvetica), which are not embedded; for fully embedded fonts pass `device = grDevices::cairo_pdf`. TIFF files can be compressed with `compression = "lzw"`. Recommended sizes follow the usual journal columns: 3.5 in (89 mm, single column) or 7 in (178 mm, double column) wide.
 
-Manual page: `man/EO_save_plot.Rd`. Full Rd example: `ex/EO_save_plot.R` (status **pass**, 7.86 s, output SHA-256 `4f6e1c11cea4961e…`; see `evidence.json`).
+Manual page: `man/EO_save_plot.Rd`. Full Rd example: `ex/EO_save_plot.R` (status **pass**, 9.55 s, output SHA-256 `4f6e1c11cea4961e…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -846,7 +1075,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 6.69 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 7.3 s.
 
 Output:
 
@@ -864,7 +1093,7 @@ Output:
 
 `EO_scree()` draws the scree plot of an ordination: bars of the percentage of inertia per axis, the expected percentage under the broken-stick null model (Frontier 1976; Legendre & Legendre 2012, section 9.1) as a line, and the axes retained by the broken-stick criterion highlighted. The numbers are exactly those of `EO_table()` - the plot is a graphical view of that table, which stays the accessible textual version.
 
-Manual page: `man/EO_scree.Rd`. Full Rd example: `ex/EO_scree.R` (status **pass**, 9.7 s, output SHA-256 `538d6440534fa5f6…`; see `evidence.json`).
+Manual page: `man/EO_scree.Rd`. Full Rd example: `ex/EO_scree.R` (status **pass**, 10.13 s, output SHA-256 `538d6440534fa5f6…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -877,7 +1106,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 7.48 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 7.8 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -891,7 +1120,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 `EO_shepard()` draws the Shepard diagram of an NMDS solution: observed dissimilarities against ordination distances (points), with the fitted monotone regression (disparities, `dhat`) as a step line. The subtitle reports the final stress and the non-metric fit `R^2 = 1 - stress^2` (Kruskal's stress-1 is the square root of the residual sum of squares of the monotone regression, so `1 - stress^2` is the share of the variation in the dissimilarities explained by the monotone fit). The numbers are those of the `EO_nmds` object, whose stress table in `EO_table()` stays the accessible textual version.
 
-Manual page: `man/EO_shepard.Rd`. Full Rd example: `ex/EO_shepard.R` (status **pass**, 6.82 s, output SHA-256 `538d6440534fa5f6…`; see `evidence.json`).
+Manual page: `man/EO_shepard.Rd`. Full Rd example: `ex/EO_shepard.R` (status **pass**, 6.72 s, output SHA-256 `538d6440534fa5f6…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -905,7 +1134,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 5.69 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 5.89 s.
 
 No console output: the example returns a graphic object (a `ggplot2` object; `EO_plot_3d()` returns a `plotly` htmlwidget when the 3D criterion is met, otherwise the static `ggplot2` fallback). Render it in an interactive session or save it with `EO_save_plot()`.
 
@@ -919,7 +1148,7 @@ No console output: the example returns a graphic object (a `ggplot2` object; `EO
 
 `EO_stability()` summarises, per axis, how stable an ordination is across bootstrap replicates: the Procrustes sum of squares and the correlation of the aligned scores with the reference solution, and a flag for unstable axes. It takes either an `"EO_bootstrap"` object (from `EO_bootstrap()`) or an ordination object, in which case it runs `EO_bootstrap()` first with the arguments supplied in `...`.
 
-Manual page: `man/EO_stability.Rd`. Full Rd example: `ex/EO_stability.R` (status **pass**, 4.47 s, output SHA-256 `9f559369444faaa4…`; see `evidence.json`).
+Manual page: `man/EO_stability.Rd`. Full Rd example: `ex/EO_stability.R` (status **pass**, 4.7 s, output SHA-256 `9f559369444faaa4…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -934,7 +1163,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 3.81 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.7 s.
 
 Output:
 
@@ -961,7 +1190,7 @@ Output:
 
 `EO_table()` builds the consolidated interpretation table of an ordination: eigenvalues, percentage of inertia, cumulative percentage, expected percentage under the broken-stick model, and whether each axis is retained by the broken-stick criterion and by the Kaiser-Guttman criterion. For CA and DCA it can also return the species contribution table; for NMDS it returns the stress-by-k table. `EO_table()` is the accessible textual version of the `EO_plot()` figures: every number a figure draws - eigenvalues and percentages of inertia (`EO_scree()`), stress (`EO_shepard()`), species contributions (`EO_contrib_plot()`), axis percentages (`EO_plot()`, `EO_biplot()`, `EO_plot_3d()`) - appears in the table, so the figures can be read without seeing them. The plot functions point back to the table in their documentation, and their alt text (see `EO_plot_alt_text()`) is built from the same numbers.
 
-Manual page: `man/EO_table.Rd`. Full Rd example: `ex/EO_table.R` (status **pass**, 3.05 s, output SHA-256 `0e181b4772cb2a10…`; see `evidence.json`).
+Manual page: `man/EO_table.Rd`. Full Rd example: `ex/EO_table.R` (status **pass**, 3.45 s, output SHA-256 `0e181b4772cb2a10…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -977,7 +1206,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 3.23 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 4.29 s.
 
 Output:
 
@@ -1025,7 +1254,7 @@ Output:
 
 `EO_test()` is the single dispatch point for the permutation tests of the package: PERMANOVA (`vegan::adonis2()`), ANOSIM (`vegan::anosim()`), the Mantel test and the partial Mantel test (`vegan::mantel()`, `vegan::mantel.partial()`). The test is chosen with `test =`, and every p-value is reported with its Monte Carlo standard error `sqrt(p * (1 - p) / nperm)`.
 
-Manual page: `man/EO_test.Rd`. Full Rd example: `ex/EO_test.R` (status **pass**, 2.44 s, output SHA-256 `bbcc82bff4b626d1…`; see `evidence.json`).
+Manual page: `man/EO_test.Rd`. Full Rd example: `ex/EO_test.R` (status **pass**, 2.87 s, output SHA-256 `bbcc82bff4b626d1…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -1041,7 +1270,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.83 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 3.76 s.
 
 Output:
 
@@ -1062,7 +1291,7 @@ Total    19 4.299022 1.0000000       NA     NA    NA
 
 `EO_varpart()` partitions the variation of a community matrix among 2 to 4 explanatory tables via `vegan::varpart()`, and adds permutation tests of the testable (pure) fractions, following Peres-Neto et al. (2006): each pure fraction is tested by a partial redundancy analysis of its table conditioned on all the other tables. Shared fractions and the residual are not testable, and this is stated, not hidden.
 
-Manual page: `man/EO_varpart.Rd`. Full Rd example: `ex/EO_varpart.R` (status **pass**, 2.03 s, output SHA-256 `1be6468d9dd3a16e…`; see `evidence.json`).
+Manual page: `man/EO_varpart.Rd`. Full Rd example: `ex/EO_varpart.R` (status **pass**, 2.53 s, output SHA-256 `1be6468d9dd3a16e…`; see `evidence.json`).
 
 ### Minimal example (ecological)
 
@@ -1078,7 +1307,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
 }
 ```
 
-Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status **pass**, 2.94 s.
+Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status **pass**, 4.47 s.
 
 Output:
 

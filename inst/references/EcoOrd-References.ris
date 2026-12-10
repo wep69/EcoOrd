@@ -336,3 +336,77 @@ DO  - 10.18637/jss.v022.i04
 PY  - 2007
 ID  - ade42007
 ER  - 
+TY  - JOUR
+AU  - ter Braak, Cajo J. F.
+AU  - Verdonschot, Piet F. M.
+TI  - Canonical correspondence analysis and related multivariate methods in aquatic ecology
+JO  - Aquatic Sciences
+VL  - 57
+IS  - 3
+SP  - 255
+EP  - 289
+DO  - 10.1007/BF00877430
+PY  - 1995
+ID  - terBraakVerdonschot1995
+ER  - 
+
+TY  - JOUR
+AU  - Zhou, Leru
+AU  - Liu, Zhili
+AU  - Liu, Fei
+AU  - Peng, Jian
+AU  - Zhou, Tiejun
+TI  - Nonlinear canonical correspondence analysis and its application
+JO  - Scientific Reports
+VL  - 13
+SP  - 7518
+DO  - 10.1038/s41598-023-34515-y
+PY  - 2023
+ID  - zhou2023
+ER  - 
+
+TY  - JOUR
+AU  - Jiang, Min-Zhi
+AU  - Aguet, François
+AU  - Ardlie, Kristin
+AU  - Chen, Jiawen
+AU  - Cornell, Elaine
+AU  - Cruz, Dan
+AU  - Durda, Peter
+AU  - Gabriel, Stacey B.
+AU  - Gerszten, Robert E.
+AU  - Guo, Xiuqing
+AU  - Johnson, Craig W.
+AU  - Kasela, Silva
+AU  - Lange, Leslie A.
+AU  - Lappalainen, Tuuli
+AU  - Liu, Yongmei
+AU  - Reiner, Alex P.
+AU  - Smith, Josh
+AU  - Sofer, Tamar
+AU  - Taylor, Kent D.
+AU  - Tracy, Russell P.
+AU  - VanDenBerg, David J.
+AU  - Wilson, James G.
+AU  - Rich, Stephen S.
+AU  - Rotter, Jerome I.
+AU  - Love, Michael I.
+AU  - Raffield, Laura M.
+AU  - Li, Yun
+TI  - Canonical correlation analysis for multi-omics: Application to cross-cohort analysis
+JO  - PLOS Genetics
+VL  - 19
+IS  - 5
+SP  - e1010517
+DO  - 10.1371/journal.pgen.1010517
+PY  - 2023
+ID  - jiang2023
+ER  - 
+
+TY  - GEN
+AU  - Greenacre, Michael John
+TI  - Canonical Correspondence Analysis in Social Science Research
+DO  - 10.2139/ssrn.1435256
+PY  - 2009
+ID  - greenacre2009
+ER  - 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera os 24 infograficos SVG do EcoOrd 0.5.0 (subfase 6B, Fase 6).
+"""Gera os 28 infograficos SVG do EcoOrd 0.6.0 (subfase 6B, Fase 6; 25-28 na Fase 7E).
 
 Regra central: numeros SOMENTE de resultados ja registrados/congelados
 (FASE5-relatorio.md, valores confirmados pelo coordenador). Apenas 4
@@ -8,10 +8,10 @@ conceitual e esta marcado como ESQUEMATICO no infografico e no catalogo.
 
 Uso:  python3 generate_infographics.py
 Saidas (relativas a inst/infographics/):
-  svg/INFOGRAFICO-NN-titulo.svg   (24 arquivos)
+  svg/INFOGRAFICO-NN-titulo.svg   (28 arquivos)
   catalogo-infograficos.csv
   indice.html
-  atlas-infograficos.pdf          (24 paginas A4, uma por infografico)
+  atlas-infograficos.pdf          (28 paginas A4, uma por infografico)
 """
 import csv
 import os
@@ -37,6 +37,7 @@ THEMES = {
     "F": ("Incerteza e bootstrap", OI["sky_blue"], "#000000", "#1F6E9E"),
     "G": ("Graficos de publicacao", OI["black"], "#FFFFFF", OI["black"]),
     "H": ("Interpretacao e relato", OI["yellow"], "#000000", "#7A6E00"),
+    "I": ("CCA", OI["reddish_purple"], "#000000", "#9C4A78"),
 }
 
 # fontes dos numeros quantitativos (citadas nos infograficos e no catalogo)
@@ -53,6 +54,25 @@ SRC_VAL = ("FASE5-relatorio.md \u00a72.2 e Fase 4 (cobertura simulada): "
            "bootstrap, cobertura 1,000 em 100/100 intervalos, em PCoA e "
            "em RDA (IC percentil, nivel 0,95); CAP dune, m = 9, acerto "
            "leave-one-out = 80%.")
+SRC_CCA = ("FASE7A-relatorio.md \u00a74.1 e FASE7E (log 7E-probe-values.log): "
+           "CCA dune ~ Management + A1 (99 permutacoes, seed 1): inercia total "
+           "2,1153, restrita 0,7798 (36,9%), residual 1,3355; autovalores "
+           "0,3187 / 0,2372 / 0,1322 / 0,0917; teste global F = 2,1896, p = 0,01.")
+SRC_CCA_OPT = ("FASE7E (logs 7E-probe-values.log e 7E-probe2.log): "
+               "EO_cca_species() na CCA dune (99 permutacoes, seed 1): Airaprae "
+               "otimo CCA1 -1,2238, tolerancia 0,3878, N2 = 1,92, abundancia 5 em "
+               "2 sitios; Achimill otimo 0,2363, tolerancia 0,4897, N2 = 6,10, "
+               "abundancia 16 em 7 sitios.")
+SRC_CCA_PART = ("FASE7A-relatorio.md \u00a74.2 e FASE7E (log 7E-probe-values.log): "
+                "CCA parcial dune ~ Management + Condition(Moisture) (99 permutacoes, "
+                "seed 1): condicional 0,6283 (29,7%), restrita 0,3741 (17,7%), "
+                "residual 1,1129; autovalores 0,2278 / 0,0849 / 0,0614; "
+                "teste global F = 1,4565, p = 0,02.")
+SRC_NCCA = ("FASE7C-relatorio.md \u00a74.1/4.3 e FASE7E (log 7E-probe-values.log): "
+            "eo_sim_nonlinear (seed 20261210), NCCA 72,3% vs LCCA 46,8% da "
+            "variancia de Y*, teste eq. 14 F = 2,6159, p = 0,0000, diferenca "
+            "F = 0,9218, p = 0,0000; varespec (lambda = \"min\", nperm = 19): "
+            "NCCA 18,9% vs LCCA 21,1%, diferenca F = -0,0279, p = 0,3158.")
 
 INFOS = [
     dict(num=1, theme="A", title="A tabela sitios x especies e o duplo-zero",
@@ -483,6 +503,85 @@ INFOS = [
          cuidado=None,
          vignettes=["v00", "v08"],
          ver_tambem=[3, 19]),
+    dict(num=25, theme="I", title="CCA: a geometria da correspondencia canonica",
+         subtitle="Gradientes sinteticos que maximizam a separacao de nichos",
+         diagram=dg.d_cca_geometry,
+         fundamento=[
+             "A CCA extrai gradientes sinteticos --- combinacoes lineares das "
+             "variaveis ambientais --- que maximizam a separacao de nichos "
+             "entre as especies, medida como a variancia ponderada dos "
+             "centroides das especies (ter Braak & Verdonschot 1995).",
+             "O autovalor do eixo e a separacao de nichos alcancada; acima "
+             "de 0,30 o gradiente e forte (regra pratica). A inercia se "
+             "decompoe em total, condicional, restrita e residual."],
+         leitura=[
+             "Leia a particao antes dos eixos: quanto da inercia total e restrita?",
+             "CCA1 forte (> 0,30) e um gradiente forte; os demais eixos sao mais fracos.",
+             "O teste global de permutacao vem com erro de Monte Carlo e semente."],
+         funcoes=["EO_cca()", "EO_table(what = \"eigenvalues\")", "EO_plot()"],
+         cuidado="A parte restrita nao e a historia toda: o residual costuma ser a maior parte da inercia.",
+         vignettes=["v11"],
+         ver_tambem=[9, 26, 27],
+         tipo="quantitativo", fonte=SRC_CCA),
+    dict(num=26, theme="I", title="Centroide e tolerancia: o otimo e a amplitude de nicho",
+         fname="infografico-26-centroide-e-tolerancia.svg",  # 7F: nome curto em minusculas; o nome gerado pelo slug tinha 101 bytes no tarball (> 100) e gerava NOTE de caminho nao portavel
+         subtitle="Cada especie tem um otimo e uma tolerancia em cada eixo",
+         diagram=dg.d_centroid_tolerance,
+         fundamento=[
+             "O centroide (media ponderada) de uma especie estima seu otimo "
+             "ambiental quando a resposta e simetrica; o desvio padrao "
+             "ponderado estima sua tolerancia, a amplitude de nicho.",
+             "Otimos e tolerancias estao em unidades de escore do eixo, nao "
+             "nas unidades da variavel ambiental --- e uma tolerancia zero "
+             "de uma unica ocorrencia nao e informacao sobre o nicho."],
+         leitura=[
+             "Compare otimos com tolerancias: um otimo extremo com N2 baixo e fragil.",
+             "Especies raras podem dominar eixos: confira o sinalizador antes de interpretar.",
+             "EO_cca_species() devolve otimo, tolerancia, N2, abundancia e ocorrencia."],
+         funcoes=["EO_cca_species()", "EO_table(what = \"optima\")"],
+         cuidado="Nunca relate um otimo como valor da variavel ambiental: ele esta em unidades de escore.",
+         vignettes=["v11"],
+         ver_tambem=[25, 22],
+         tipo="quantitativo", fonte=SRC_CCA_OPT),
+    dict(num=27, theme="I", title="CCA parcial: parcializar o incomodo antes de explicar",
+         subtitle="Condition() tira a covariable; o resto e o efeito de interesse",
+         diagram=dg.d_partial_cca,
+         fundamento=[
+             "Na CCA parcial cada gradiente sintetico deve ser nao "
+             "correlacionado com as covariables --- o mesmo mecanismo dos "
+             "eixos subsequentes. Ela isola o efeito de interesse (por "
+             "exemplo, nutrientes) do ruido (por exemplo, sazonalidade).",
+             "A decomposicao ganha uma parte condicional: o que foi "
+             "parcializado sai antes da parte restrita ser ajustada."],
+         leitura=[
+             "Reporte a parte condicional junto com a restrita e a residual.",
+             "Se a parte restrita cai muito ao parcializar, parte do efeito era a covariable.",
+             "Parcializar um bloco de categorias incomodas (Greenacre) libera os demais eixos."],
+         funcoes=["EO_cca()", "EO_forward_sel()"],
+         cuidado="Sem a parte condicional, uma CCA parcial e uninterpreavel; e a parcial nao corrige correlacao alta entre covariable e variavel de interesse.",
+         vignettes=["v11"],
+         ver_tambem=[25, 14],
+         tipo="quantitativo", fonte=SRC_CCA_PART),
+    dict(num=28, theme="I", title="NCCA: a CCA nao linear e o teste de diferenca",
+         subtitle="Cinco funcoes, triagem, LASSO --- e so o teste eq. 15 recomenda",
+         diagram=dg.d_ncca,
+         fundamento=[
+             "A CCA linear ainda supoe relacao linear apos a transformacao "
+             "qui-quadrado. A NCCA (Zhou et al. 2023) expande as variaveis "
+             "com cinco funcoes nao lineares, tria por correlacao, seleciona "
+             "por LASSO por especie e funde interacoes.",
+             "O teste eq. 14 testa o ajuste da NCCA --- e rejeita tambem em "
+             "dados lineares. So o teste de diferenca (eq. 15) decide entre "
+             "NCCA e CCA linear."],
+         leitura=[
+             "Compare sempre as duas variancias explicadas, NCCA e linear.",
+             "Se nenhum termo passa na triagem, a funcao recusa --- nunca cai em silencio para a linear.",
+             "Reporte funcoes, alfa, lambda e a estrategia de biplot (1 ou 2)."],
+         funcoes=["EO_cca_nonlinear()", "EO_cca_compare()", "EO_table(what = \"terms\")"],
+         cuidado="Um teste eq. 14 significativo nao e recomendacao de usar a NCCA: em dados lineares ele tambem rejeita em 50 de 50.",
+         vignettes=["v12"],
+         ver_tambem=[25, 23],
+         tipo="quantitativo", fonte=SRC_NCCA),
 ]
 
 
@@ -506,7 +605,7 @@ def render(info):
     d.rect(0, 0, W, 10, fill=theme_color)
     y = 52
     d.rect(MARGIN, y - 26, 250, 40, fill=theme_color, r=8)
-    d.text(MARGIN + 125, y + 2, f"INFOGRAFICO {info['num']:02d} / 24", size=20,
+    d.text(MARGIN + 125, y + 2, f"INFOGRAFICO {info['num']:02d} / 28", size=20,
            weight="bold", fill=theme_fg, anchor="middle")
     d.text(W - MARGIN, y + 2, theme_name, size=20, weight="bold",
            fill=theme_text, anchor="end")
@@ -581,7 +680,7 @@ def render(info):
                      max_w=CW, leading=22, fill=MUTED)
     fy += 6
     vig = ", ".join(info["vignettes"])
-    d.text(MARGIN, fy, f"EcoOrd 0.5.0  \u00b7  inst/infographics  "
+    d.text(MARGIN, fy, f"EcoOrd 0.6.0  \u00b7  inst/infographics  "
            f"\u00b7  Vinheta(s): {vig}", size=16, fill=MUTED)
     if y > H - 150:
         print(f"AVISO: infografico {info['num']:02d} estourou o layout "
@@ -594,7 +693,7 @@ def main():
     names = []
     for info in INFOS:
         svg, sl = render(info)
-        fname = f"INFOGRAFICO-{info['num']:02d}-{sl}.svg"
+        fname = info.get("fname") or f"INFOGRAFICO-{info['num']:02d}-{sl}.svg"
         with open(os.path.join(SVG_DIR, fname), "w", encoding="utf-8") as f:
             f.write(svg)
         names.append(fname)
@@ -640,7 +739,7 @@ def main():
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Infograficos \u2014 EcoOrd 0.5.0</title>
+<title>Infograficos \u2014 EcoOrd 0.6.0</title>
 <style>
 body {{ font-family: DejaVu Sans, sans-serif; margin: 0 auto; max-width: 1100px;
   padding: 24px; color: #1a1a1a; }}
@@ -656,17 +755,17 @@ h2 {{ font-size: 20px; margin: 8px 0 4px; }} h2 a {{ color: #0072B2; }}
 </style>
 </head>
 <body>
-<h1>Infograficos \u2014 EcoOrd 0.5.0</h1>
-<p class="lead">24 infograficos SVG editaveis (subfase 6B, Fase 6). Diagramas
-conceituais estao marcados como ESQUEMATICO; os 4 quantitativos usam somente
-numeros ja registrados (FASE5-relatorio.md, valores confirmados pelo
+<h1>Infograficos \u2014 EcoOrd 0.6.0</h1>
+<p class="lead">28 infograficos SVG editaveis (24 da subfase 6B, Fase 6, mais 25--28 da Fase 7E, CCA). Diagramas
+conceituais estao marcados como ESQUEMATICO; os 8 quantitativos usam somente
+numeros ja registrados (FASE5-relatorio.md, FASE7A-relatorio.md, FASE7C-relatorio.md e logs 7E, valores confirmados pelo
 coordenador) e citam a fonte no proprio infografico e no catalogo
 (<a href="catalogo-infograficos.csv">catalogo-infograficos.csv</a>). Atlas em
-PDF: <a href="atlas-infograficos.pdf">atlas-infograficos.pdf</a> (24 paginas
+PDF: <a href="atlas-infograficos.pdf">atlas-infograficos.pdf</a> (28 paginas
 A4, uma por infografico).</p>
 {''.join(rows)}
 <p class="meta">Gerado por scripts/generate_infographics.py \u00b7
-EcoOrd 0.5.0 \u00b7 2026-12-09</p>
+EcoOrd 0.6.0 \u00b7 2026-12-10</p>
 </body>
 </html>
 """

@@ -166,6 +166,32 @@ eo_report_method_rows <- function(object) {
   if (!is.null(object$k)) add("NMDS dimensions (k)", object$k)
   if (!is.null(object$transform)) add("Data transformation", object$transform)
   if (!is.null(object$m)) add("CAP axes retained (m)", object$m)
+  if (!is.null(object$functions)) {
+    add("Nonlinear functions", paste(object$functions, collapse = ", "))
+  }
+  if (!is.null(object$alpha)) add("Screening alpha", object$alpha)
+  if (!is.null(object$lambda_choice)) {
+    add("LASSO lambda", object$lambda_choice)
+  }
+  if (!is.null(object$biplot_strategy)) {
+    add("Biplot strategy", object$biplot_strategy)
+  }
+  if (!is.null(object$var_explained) && !is.null(object$tot_variance)) {
+    add("Explained variance (share of total)",
+        paste0(eo_report_fmt_num(object$var_explained), " (",
+               sprintf("%.1f%%", 100 * object$var_explained /
+                         object$tot_variance), ")"))
+  }
+  if (!is.null(object$perm_test)) {
+    add("Permutation test p-value (eq. 14)",
+        paste0(eo_report_fmt_num(object$perm_test$p_value), " (",
+               object$perm_test$nperm_done, " permutations)"))
+  }
+  if (!is.null(object$comparison)) {
+    add("Difference test vs linear CCA p-value (eq. 15)",
+        paste0(eo_report_fmt_num(object$comparison$p_value), "; ",
+               object$comparison$conclusion))
+  }
   if (!is.null(object$loo_percent)) {
     add("CAP leave-one-out accuracy (%)", eo_report_fmt_num(object$loo_percent))
   }
@@ -212,7 +238,7 @@ eo_report_method_rows <- function(object) {
 #' included, and with how many rows and columns.
 #'
 #' **Bootstrap.** When `bootstrap` is `NULL` and the ordination class
-#' supports `EO_bootstrap()` (PCoA, NMDS, CA, DCA, dbRDA, RDA), the
+#' supports `EO_bootstrap()` (PCoA, NMDS, CA, DCA, dbRDA, RDA, CCA), the
 #' intervals are computed with `context = "sites"`, `B` replicates of
 #' type `type` at `level`, with `seed`. Pass an `EO_bootstrap` object
 #' to reuse intervals already computed, or `FALSE` to skip the
@@ -222,7 +248,7 @@ eo_report_method_rows <- function(object) {
 #'
 #' **Tests, environmental fit and pre-flight.** Pass `EO_test()`,
 #' `EO_envfit()` and `EO_preflight()` objects in `test`, `envfit` and
-#' `preflight` to include them. For dbRDA and RDA objects the global
+#' `preflight` to include them. For dbRDA, RDA and CCA objects the global
 #' and by-term permutation tests stored in the object are also
 #' reported, even without `test`.
 #'
@@ -237,8 +263,8 @@ eo_report_method_rows <- function(object) {
 #' saved on entry and restored on exit.
 #'
 #' @param object An ordination object of class `"EO_pcoa"`,
-#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-#'   `"EO_rda"`.
+#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+#'   `"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.
 #' @param test An `"EO_test"` object from `EO_test()`, or `NULL`
 #'   (default: no separate test section).
 #' @param bootstrap An `"EO_bootstrap"` object from `EO_bootstrap()`
@@ -326,7 +352,7 @@ EO_report_bundle <- function(object,
                              overwrite = FALSE,
                              width = 7, height = 5, dpi = 150) {
   allowed <- c("EO_pcoa", "EO_nmds", "EO_ca", "EO_dca", "EO_dbrda",
-               "EO_cap", "EO_rda")
+               "EO_cap", "EO_rda", "EO_cca", "EO_cca_nonlinear")
   if (!inherits(object, allowed)) {
     stop("`EO_report_bundle()` accepts ordination objects of class ",
          paste0('"', allowed, '"', collapse = ", "), "; got ",
@@ -437,7 +463,7 @@ EO_report_bundle <- function(object,
     sec$table <- paste0("<h2>Consolidated table</h2>\n",
                         eo_report_table_html(tab, caption = "EO_table(): eigenvalues and retention criteria"))
   }
-  if (inherits(object, c("EO_ca", "EO_dca"))) {
+  if (inherits(object, c("EO_ca", "EO_dca", "EO_cca_nonlinear"))) {
     sp_tab <- tryCatch(EO_table(object, what = "species"),
                        error = function(e) e)
     if (inherits(sp_tab, "error")) {
@@ -502,7 +528,8 @@ EO_report_bundle <- function(object,
     if (length(B.used) != 1L || is.na(B.used)) B.used <- NA_integer_
     boot_note <- bt$bca_note
   } else if (inherits(object, c("EO_pcoa", "EO_nmds", "EO_ca", "EO_dca",
-                                "EO_dbrda", "EO_rda"))) {
+                                "EO_dbrda", "EO_rda", "EO_cca",
+                                "EO_cca_nonlinear"))) {
     bt <- tryCatch(
       EO_bootstrap(object, context = "sites", B = B, type = type,
                    level = level, seed = seed),
@@ -557,6 +584,29 @@ EO_report_bundle <- function(object,
     if (!is.null(test$table)) {
       test_html <- paste0(test_html,
                           eo_report_table_html(test$table, caption = "Permutation test table"))
+    }
+  } else if (!is.null(object$perm_test)) {
+    pt <- data.frame(
+      statistic = "pseudo-F (eq. 14)",
+      F = object$perm_test$F,
+      p_value = object$perm_test$p_value,
+      mc_se = object$perm_test$mc_se,
+      nperm = object$perm_test$nperm_done,
+      stringsAsFactors = FALSE)
+    test_html <- paste0(test_html,
+                        "<p>Permutation test stored in the ordination object (nonlinear CCA, eq. 14).</p>\n",
+                        eo_report_table_html(pt, caption = "Permutation test (eq. 14)"))
+    if (!is.null(object$comparison)) {
+      ct <- data.frame(
+        statistic = "pseudo-F of the difference (eq. 15)",
+        F = object$comparison$F,
+        p_value = object$comparison$p_value,
+        mc_se = object$comparison$mc_se,
+        nperm = object$comparison$nperm_done,
+        conclusion = object$comparison$conclusion,
+        stringsAsFactors = FALSE)
+      test_html <- paste0(test_html,
+                          eo_report_table_html(ct, caption = "Difference test vs linear CCA (eq. 15)"))
     }
   } else if (!is.null(object$global_test)) {
     test_html <- paste0(test_html,

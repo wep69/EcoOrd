@@ -1,5 +1,112 @@
 # EcoOrd NEWS
 
+## EcoOrd 0.6.0 (2026-12-10)
+
+* Sixth release: canonical correspondence analysis, linear and
+  partial, with forward selection (Phases 7A/7B), and nonlinear
+  canonical correspondence analysis (Phase 7C). Four new exported
+  functions in total; the API change is the reason for the
+  minor-version bump from 0.5.0. Version 0.6.0 is kept for the
+  whole of Phase 7 (7A/7B and 7C): the 7A tarball was a validated
+  intermediate, never published, so 0.6.0 is the first published
+  version carrying the CCA work.
+* `EO_cca()`: linear and partial canonical correspondence analysis
+  (ter Braak 1986; ter Braak & Verdonschot 1995) via `vegan::cca()`,
+  with `Condition()` in the formula for partial CCA. It reports the
+  inertia partition (total / conditional / constrained / residual),
+  site and species scores in scalings 1 (Hill) and 2 (biplot),
+  canonical coefficients, intra-set and species-environment
+  correlations, absolute and relative contributions and cos2 of
+  sites, species and environmental variables, species optima and
+  tolerances (Hill/N2 correction), the rare-species flag of
+  `EO_ca()`, and global / by-axis / by-term permutation tests, every
+  p-value with its Monte Carlo standard error. Eigenvalues above
+  0.30 are flagged as strong gradients. The object stores the
+  fitted values and the chi-square transformed response that the
+  Phase 7C difference test will need.
+* `EO_cca_species()`: species optima and tolerances per species and
+  constrained axis.
+* `EO_forward_sel()` extended to CCA: each step records the marginal
+  effect (sum of the constrained eigenvalues with the variable
+  alone) and the conditional effect ("extra fit", gain in the sum
+  of the constrained eigenvalues), with a Monte Carlo permutation
+  test at each step and the explicit warning that the tests do not
+  control the global type I error rate (Miller 1990); the Blanchet
+  double stopping criterion still applies. Conditioning variables
+  stay in every trial model and are never candidates.
+* Integration: `EO_table()` gains methods for `EO_cca`
+  (`what = "eigenvalues"`, `"species"` and `"optima"`);
+  `EO_plot()` / `EO_biplot()` draw the CCA triplot (sites, species,
+  environmental arrows from the stored scaling-2 biplot scores) in
+  scalings 1 and 2; `EO_contrib_plot()` and `EO_plot_3d()` accept
+  `EO_cca`; `EO_bootstrap()` and `EO_stability()` accept `EO_cca`
+  in the `"sites"`, `"species"` and `"strata"` contexts -- the
+  `"residuals"` context is explicitly refused for CCA (a CCA has
+  no residuals in the chi-square / distance space to resample);
+  `EO_report_bundle()` accepts `EO_cca`; `EO_preflight()` now
+  signals that a gradient above 4 SD suggests CCA when
+  environmental variables are available to test.
+* Scope reversal, documented: the original proposal excluded CCA
+  ("CCA deliberately out of scope"); on 2026-12-10 the exclusion
+  was reversed for the linear and partial CCA, justified by the
+  proposal `Proposta-CCA-EcoOrd.md` (ter Braak & Verdonschot 1995;
+  Greenacre, stacked tables): CCA is the direct ordination for
+  long gradients with unimodal responses, the case in which
+  RDA/dbRDA are inadequate. PCA stays out of scope. The README and
+  the documentation of `EO_cca()` and `EO_cap()` now state
+  explicitly that CAP (Anderson & Willis 2003, PCoA + LDA) is a
+  different method from CCA; "PCCA" is never used on its own
+  ("partial CCA" in full, "poly-CCA" for the polynomial CCA).
+* Verification: `EO_cca()` matches `vegan::cca()` to 1e-8 on
+  eigenvalues and scores (up to sign), the partial CCA matches
+  `vegan::cca()` with `Condition()`, and with a single categorical
+  restriction the CCA eigenvalue equals the first eigenvalue of
+  the CA of the group-aggregated table (Greenacre's stacked
+  tables, columns stacked).
+* `EO_cca_nonlinear()`: nonlinear canonical correspondence
+  analysis (Zhou et al. 2023) with an original five-step engine
+  (there is no CRAN engine for NCCA or for poly-CCA to
+  orchestrate): chi-square transformation, expansion with the
+  five nonlinear functions (`x^2`, `(x+1)^-3`, `log(x+1)`,
+  `sin(x)`, `sqrt(x+1)`), correlation screening with the `n - 1`
+  cap, LASSO selection per species (`glmnet::cv.glmnet()`,
+  `lambda.1se`; the LASSO only selects, the fit is OLS),
+  cross-term interactions by the improved heuristic
+  optimal-quadratic approximation, axes from the fitted values
+  with the standard CCA scores (validated against
+  `vegan::cca()` to 1e-14 in the linear case), biplot strategies
+  1 and 2, and the permutation test of eq. 14. The function
+  refuses -- never falling back silently to the linear CCA --
+  when no nonlinear term is selected, when the LASSO selects
+  nothing for any species, or when `n - 1 - m <= 0`.
+* `EO_cca_compare()`: difference test between the nonlinear and
+  the linear CCA (Zhou et al. 2023, eq. 15, permutation
+  pseudo-F). The NCCA is recommended only when this test
+  rejects; the result is attached to the NCCA object and shown
+  by its `print()` / `summary()`.
+* Integration: `EO_table()` gains a method for
+  `EO_cca_nonlinear` (`what = "eigenvalues"`, `"species"` and
+  `"terms"` -- the per-species selected terms with adjusted R^2
+  before and after the interactions, the auditable equivalent
+  of Table 6 of Zhou et al. 2023); `EO_plot()` / `EO_biplot()`,
+  `EO_scree()`, `EO_contrib_plot()` and `EO_plot_3d()` accept
+  NCCA objects; `EO_bootstrap()` and `EO_stability()` accept
+  NCCA objects in the `"sites"`, `"species"` and `"strata"`
+  contexts -- the `"residuals"` context is explicitly refused
+  for the NCCA as for the CCA; `EO_report_bundle()` accepts
+  NCCA objects. `glmnet (>= 5.2)` is a new `Imports`
+  dependency. "PCCA" is never used on its own ("partial CCA"
+  in full, "poly-CCA" for the polynomial CCA).
+* Verification (Phase 7C): simulation in the design of Zhou et
+  al. (2023), Tables 1-2 (see `working/sim-zhou-7C.R` and the
+  Phase 7C report for the numbers); on data simulated with
+  known nonlinear responses the NCCA explains 72.3% of the
+  total variance against 46.8% for the linear CCA and wins the
+  difference test, while on data simulated with linear responses
+  it does not win. The spider data of Zhou et al. could not be
+  reproduced: the raw data are not shipped with the article and
+  were not recovered (see the Phase 7C report).
+
 ## EcoOrd 0.5.0 (2026-12-09)
 
 * Fifth release: report bundle and validation executor (Phase 6C). One

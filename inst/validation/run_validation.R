@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# EcoOrd validation executor (Phase 6C) ---------------------------------------
+# EcoOrd validation executor (Phase 6C, updated Phase 7E for API 0.6.0) -------
 #
 # Usage (from a shell):
 #   Rscript run_validation.R --profile static|smoke|full \
@@ -11,8 +11,10 @@
 #            no vignette rendering. Fast.
 #   smoke  - static + install of an independent copy into a fresh library,
 #            essential test files, and numeric spot-checks (dune PCoA
-#            percentages and NMDS stress against the frozen values, and
-#            EO_report_bundle() end to end). If the install fails, the
+#            percentages and NMDS stress against the frozen values, dune CCA
+#            constrained share 36.9% and partial-CCA conditional share 29.7%
+#            against the Phase 7E frozen values, and EO_report_bundle()
+#            end to end). If the install fails, the
 #            numeric checks still run via pkgload::load_all() on the
 #            copy and are recorded as smoke-r-loadall - evidence for
 #            the numbers, explicitly NOT a substitute for the install.
@@ -225,20 +227,20 @@ static_checks <- function(pkg) {
        paste0("LICENSE present: ", lic, "; excluded from tarball via .Rbuildignore: ", lic.excluded,
               " (GitHub detects the licence from the repo root; the tarball ships without it)."))
 
-  # Vignettes: 11 expected (Phase 6A scope). Record the actual count.
+  # Vignettes: 13 expected (Phases 6A + 7E scope, v00-v12). Record the actual count.
   vig.dir <- file.path(pkg, "vignettes")
   vig <- if (dir.exists(vig.dir)) list.files(vig.dir, pattern = "[.]Rmd$") else character()
   note("static-vignettes",
-       if (length(vig) >= 11L) "PASS" else "FAIL",
-       paste(length(vig), "vignettes found (expected 11, Phase 6A scope).",
-             if (length(vig) < 11L) "Pending Phase 6A; the full profile cannot build them yet." else ""))
+       if (length(vig) >= 13L) "PASS" else "FAIL",
+       paste(length(vig), "vignettes found (expected 13, Phases 6A + 7E scope).",
+             if (length(vig) < 13L) "Pending Phases 6A/7E; the full profile cannot build them yet." else ""))
 
-  # Infographics: 24 SVG expected (Phase 6B scope).
+  # Infographics: 28 SVG expected (Phases 6B + 7E scope).
   svg <- list.files(file.path(pkg, "inst", "infographics"), pattern = "[.]svg$",
                     recursive = TRUE)
   note("static-infographics",
-       if (length(svg) >= 24L) "PASS" else "FAIL",
-       paste(length(svg), "SVG infographics found (expected 24, Phase 6B scope)."))
+       if (length(svg) >= 28L) "PASS" else "FAIL",
+       paste(length(svg), "SVG infographics found (expected 28, Phases 6B + 7E scope)."))
 
   # Cheatsheets and Cookbook (Phase 6D/6E scope): count PDFs/Markdown
   # artefacts shipped in inst/ or vignettes/.
@@ -246,7 +248,7 @@ static_checks <- function(pkg) {
                    ignore.case = TRUE)
   note("static-cheatsheets",
        if (length(cs) >= 9L) "PASS" else "FAIL",
-       paste(length(cs), "cheatsheet/cookbook artefacts found (expected 8 cheatsheets + Cookbook, Phases 6D/6E).",
+       paste(length(cs), "cheatsheet/cookbook artefacts found (expected 9 cheatsheets + Cookbook, Phases 6D/6E/7E).",
              if (length(cs) < 9L) "Pending Phases 6D/6E." else ""))
 
   # Test files parse.
@@ -318,6 +320,12 @@ smoke_r_script <- function() {
     "nm <- EO_nmds(dune, distance = 'bray', k = 2, nstarts = 5, seed = 1)",
     "cat('NMDS stress:', sprintf('%.4f', nm$stress), '\\n')",
     "stopifnot(abs(nm$stress - 0.1183) < 0.0001)",
+    "cc <- EO_cca(dune, ~ Management + A1, data = dune.env, permutations = 19, seed = 1)",
+    "cat('CCA constrained share:', sprintf('%.4f', cc$constrained_inertia / cc$total_inertia), '\\n')",
+    "stopifnot(abs(cc$constrained_inertia / cc$total_inertia - 0.3687) < 0.001)",
+    "pc <- EO_cca(dune, ~ Management + Condition(Moisture), data = dune.env, permutations = 19, seed = 1)",
+    "cat('Partial CCA conditional share:', sprintf('%.4f', pc$conditional_inertia / pc$total_inertia), '\\n')",
+    "stopifnot(abs(pc$conditional_inertia / pc$total_inertia - 0.2970) < 0.001)",
     "bt <- EO_bootstrap(eo, context = 'sites', B = 19, seed = 1)",
     "stopifnot(bt$B.used == 19L)",
     "f <- EO_report_bundle(eo, bootstrap = bt, group = dune.env$Management,",
@@ -356,7 +364,7 @@ smoke_checks <- function(pkg.copy, workdir, tag) {
     txt <- paste(readLines(r.log, warn = FALSE), collapse = "\n")
     ok <- ec == 0L && grepl("SMOKE-R-OK", txt, fixed = TRUE)
     note("smoke-r", if (ok) "PASS" else "FAIL",
-         if (ok) "Numeric spot-checks (dune PCoA 29.54/18.23/9.10, broken-stick 10.49, NMDS stress 0.1183, bootstrap B.used 19) and EO_report_bundle() end to end passed on the installed copy."
+         if (ok) "Numeric spot-checks (dune PCoA 29.54/18.23/9.10, broken-stick 10.49, NMDS stress 0.1183, CCA constrained share 0.3687, partial-CCA conditional share 0.2970, bootstrap B.used 19) and EO_report_bundle() end to end passed on the installed copy."
          else paste("smoke R script exit", ec, "- see", basename(r.log)))
   } else {
     # Fallback: evidence for the numbers via load_all, explicitly NOT
@@ -522,7 +530,7 @@ if (profile == "full" && isTRUE(copy.ok)) {
       st <- paste0(n.err, " ERROR / ", n.warn, " WARNING / ", n.note, " NOTE")
       note("full-check", if (n.err == "0" && n.warn == "0") "PASS" else "FAIL",
            paste("R CMD check --as-cran status:", st,
-                 "(expected 0 ERROR / 0 WARNING and 3-4 NOTEs: new submission + 404 URLs, unused Imports, HTML validation skipped, plus, on a loaded machine, the slow-example timing NOTE for EO_biplot with elapsed > 5 s).",
+                 "(expected 0 ERROR / 0 WARNING and 4 NOTEs: new submission + 404 URLs, unused Imports (graphics, methods, permute), HTML validation skipped without tidy, plus, on a loaded machine, the slow-example timing NOTE for EO_cca_compare (7.914 s) and EO_cca_nonlinear (5.473 s) in Phase 7C).",
                  "Check exit code:", ec2))
       note("full-check-manual",
            if (grepl("checking PDF version of manual.*OK", txt)) "PASS" else "FAIL",

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 25 / 28</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#9C4A78" font-weight="bold" text-anchor="end">CCA</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">CCA: a geometria da correspondencia canonica</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Gradientes sinteticos que maximizam a separacao de nichos</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#CC79A7" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A CCA extrai gradientes sinteticos --- combinacoes lineares das variaveis ambientais --- que</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">maximizam a separacao de nichos entre as especies, medida como a variancia ponderada dos</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">centroides das especies (ter Braak &amp; Verdonschot 1995).</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O autovalor do eixo e a separacao de nichos alcancada; acima de 0,30 o gradiente e forte (regra</text>
+<text x="48" y="366" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">pratica). A inercia se decompoe em total, condicional, restrita e residual.</text>
+<rect x="48" y="419" width="1104" height="480" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="449" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">CCA dune: a particao da inercia e os autovalores</text>
+<text x="88" y="487" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Inercia total 2,1153: restrita 0,7798 (36,9%) + residual 1,3355</text>
+<rect x="88" y="523" width="900" height="54" rx="6" fill="#DDDDDD" stroke="none" stroke-width="1"/>
+<rect x="88" y="523" width="332" height="54" rx="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="248" y="557" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">restrita 36,9%</text>
+<text x="550" y="557" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">residual 63,1%</text>
+<text x="88" y="613" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Autovalores restritos (eixo 1 forte: &gt; 0,30)</text>
+<rect x="248" y="675" width="110" height="118" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="303" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0,3187</text>
+<text x="303" y="819" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">CCA1</text>
+<rect x="468" y="705" width="110" height="88" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="523" y="695" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0,2372</text>
+<text x="523" y="819" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">CCA2</text>
+<rect x="688" y="744" width="110" height="49" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="743" y="734" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0,1322</text>
+<text x="743" y="819" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">CCA3</text>
+<rect x="908" y="759" width="110" height="34" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="963" y="749" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">0,0917</text>
+<text x="963" y="819" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">CCA4</text>
+<text x="88" y="849" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">CCA1 carrega 40,9% da inercia restrita; eixos 1-2, 71,3%.</text>
+<text x="88" y="877" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Teste global: F = 2,1896, p = 0,01 (99 permutacoes).</text>
+<rect x="48" y="901" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="921" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="949" r="5" fill="#CC79A7"/>
+<text x="76" y="955" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Leia a particao antes dos eixos: quanto da inercia total e restrita?</text>
+<circle cx="54" cy="984" r="5" fill="#CC79A7"/>
+<text x="76" y="990" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">CCA1 forte (&gt; 0,30) e um gradiente forte; os demais eixos sao mais fracos.</text>
+<circle cx="54" cy="1019" r="5" fill="#CC79A7"/>
+<text x="76" y="1025" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O teste global de permutacao vem com erro de Monte Carlo e semente.</text>
+<rect x="48" y="1056" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="1076" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1084" width="116" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="106" y="1112" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_cca()</text>
+<rect x="178" y="1084" width="369" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="362" y="1112" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_table(what = &quot;eigenvalues&quot;)</text>
+<rect x="561" y="1084" width="128" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="625" y="1112" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_plot()</text>
+<text x="48" y="1152" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 09, 26, 27.</text>
+<rect x="48" y="1178" width="1104" height="98" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1212" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1212" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">A parte restrita nao e a historia toda: o residual costuma ser a maior parte da</text>
+<text x="218" y="1238" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">inercia.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE7A-relatorio.md §4.1 e FASE7E (log 7E-probe-values.log): CCA dune ~ Management + A1 (99 permutacoes, seed 1):</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">inercia total 2,1153, restrita 0,7798 (36,9%), residual 1,3355; autovalores 0,3187 / 0,2372 / 0,1322 / 0,0917; teste global</text>
+<text x="48" y="1680" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">F = 2,1896, p = 0,01.</text>
+<text x="48" y="1708" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.6.0  ·  inst/infographics  ·  Vinheta(s): v11</text>
+</svg>

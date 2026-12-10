@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 28 / 28</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#9C4A78" font-weight="bold" text-anchor="end">CCA</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">NCCA: a CCA nao linear e o teste de diferenca</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Cinco funcoes, triagem, LASSO --- e so o teste eq. 15 recomenda</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#CC79A7" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">A CCA linear ainda supoe relacao linear apos a transformacao qui-quadrado. A NCCA (Zhou et al.</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">2023) expande as variaveis com cinco funcoes nao lineares, tria por correlacao, seleciona por</text>
+<text x="48" y="298" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">LASSO por especie e funde interacoes.</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O teste eq. 14 testa o ajuste da NCCA --- e rejeita tambem em dados lineares. So o teste de</text>
+<text x="48" y="366" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">diferenca (eq. 15) decide entre NCCA e CCA linear.</text>
+<rect x="48" y="419" width="1104" height="480" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="449" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">NCCA: quando o nao linear vence --- e quando nao vence</text>
+<text x="88" y="487" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Simulacao nao linear (28 sitios, 8 especies): variancia explicada</text>
+<rect x="308" y="585" width="150" height="108" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="383" y="575" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">72,3%</text>
+<text x="383" y="719" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">NCCA</text>
+<rect x="628" y="623" width="150" height="70" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="703" y="613" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="middle">46,8%</text>
+<text x="703" y="719" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">LCCA</text>
+<text x="108" y="749" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#0072B2" font-weight="bold" text-anchor="start">Diferenca: F = 0,9218, p = 0,0000 (0/19) --- use a NCCA.</text>
+<rect x="88" y="793" width="1024" height="118" rx="8" fill="#EAF6F1" stroke="#009E73" stroke-width="1.5"/>
+<text x="108" y="827" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#009E73" font-weight="bold" text-anchor="start">Varespec (contra-exemplo honesto): NCCA 18,9% vs LCCA 21,1%;</text>
+<text x="108" y="859" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#009E73" font-weight="bold" text-anchor="start">diferenca F = -0,0279, p = 0,3158 --- fique com a CCA linear.</text>
+<text x="108" y="891" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">So o teste de diferenca (eq. 15) recomenda; o teste eq. 14, nao.</text>
+<rect x="48" y="901" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="921" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="949" r="5" fill="#CC79A7"/>
+<text x="76" y="955" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare sempre as duas variancias explicadas, NCCA e linear.</text>
+<circle cx="54" cy="984" r="5" fill="#CC79A7"/>
+<text x="76" y="990" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Se nenhum termo passa na triagem, a funcao recusa --- nunca cai em silencio para a linear.</text>
+<circle cx="54" cy="1019" r="5" fill="#CC79A7"/>
+<text x="76" y="1025" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Reporte funcoes, alfa, lambda e a estrategia de biplot (1 ou 2).</text>
+<rect x="48" y="1056" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="1076" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1084" width="231" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="164" y="1112" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_cca_nonlinear()</text>
+<rect x="293" y="1084" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="397" y="1112" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_cca_compare()</text>
+<rect x="515" y="1084" width="300" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="665" y="1112" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_table(what = &quot;terms&quot;)</text>
+<text x="48" y="1152" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 25, 23.</text>
+<rect x="48" y="1178" width="1104" height="98" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1212" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1212" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Um teste eq. 14 significativo nao e recomendacao de usar a NCCA: em dados lineares</text>
+<text x="218" y="1238" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">ele tambem rejeita em 50 de 50.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE7C-relatorio.md §4.1/4.3 e FASE7E (log 7E-probe-values.log): eo_sim_nonlinear (seed 20261210), NCCA 72,3% vs</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">LCCA 46,8% da variancia de Y*, teste eq. 14 F = 2,6159, p = 0,0000, diferenca F = 0,9218, p = 0,0000; varespec (lambda =</text>
+<text x="48" y="1680" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">&quot;min&quot;, nperm = 19): NCCA 18,9% vs LCCA 21,1%, diferenca F = -0,0279, p = 0,3158.</text>
+<text x="48" y="1708" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.6.0  ·  inst/infographics  ·  Vinheta(s): v12</text>
+</svg>

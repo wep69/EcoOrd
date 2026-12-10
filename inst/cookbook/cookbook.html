@@ -21,6 +21,71 @@
       vertical-align: middle;
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="cookbook.css" />
 </head>
@@ -34,99 +99,352 @@
 id="toc-ecoord-example-cookbook">EcoOrd Example Cookbook</a>
 <ul>
 <li><a href="#eo_biplot-biplot-and-triplot"
-id="toc-eo_biplot-biplot-and-triplot">EO_biplot — Biplot and
-triplot</a></li>
+id="toc-eo_biplot-biplot-and-triplot">EO_biplot — Biplot and triplot</a>
+<ul>
+<li><a href="#minimal-example-ecological"
+id="toc-minimal-example-ecological">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page"
+id="toc-the-other-two-examples-in-the-rd-page">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_bootstrap-bootstrap-uncertainty-for-ordinations"
 id="toc-eo_bootstrap-bootstrap-uncertainty-for-ordinations">EO_bootstrap
-— Bootstrap uncertainty for ordinations</a></li>
+— Bootstrap uncertainty for ordinations</a>
+<ul>
+<li><a href="#minimal-example-ecological-1"
+id="toc-minimal-example-ecological-1">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-1"
+id="toc-the-other-two-examples-in-the-rd-page-1">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_ca-correspondence-analysis-ca"
 id="toc-eo_ca-correspondence-analysis-ca">EO_ca — Correspondence
-analysis (CA)</a></li>
+analysis (CA)</a>
+<ul>
+<li><a href="#minimal-example-ecological-2"
+id="toc-minimal-example-ecological-2">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-2"
+id="toc-the-other-two-examples-in-the-rd-page-2">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_cap-canonical-analysis-of-principal-coordinates-cap"
 id="toc-eo_cap-canonical-analysis-of-principal-coordinates-cap">EO_cap —
-Canonical analysis of principal coordinates (CAP)</a></li>
+Canonical analysis of principal coordinates (CAP)</a>
+<ul>
+<li><a href="#minimal-example-ecological-3"
+id="toc-minimal-example-ecological-3">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-3"
+id="toc-the-other-two-examples-in-the-rd-page-3">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
+<li><a
+href="#eo_cca-canonical-correspondence-analysis-cca-linear-and-partial"
+id="toc-eo_cca-canonical-correspondence-analysis-cca-linear-and-partial">EO_cca
+— Canonical correspondence analysis (CCA), linear and partial</a>
+<ul>
+<li><a href="#minimal-example-ecological-4"
+id="toc-minimal-example-ecological-4">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-4"
+id="toc-the-other-two-examples-in-the-rd-page-4">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
+<li><a
+href="#eo_cca_compare-difference-test-between-the-nonlinear-and-the-linear-cca"
+id="toc-eo_cca_compare-difference-test-between-the-nonlinear-and-the-linear-cca">EO_cca_compare
+— Difference test between the nonlinear and the linear CCA</a>
+<ul>
+<li><a href="#minimal-example-ecological-5"
+id="toc-minimal-example-ecological-5">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-5"
+id="toc-the-other-two-examples-in-the-rd-page-5">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
+<li><a
+href="#eo_cca_nonlinear-nonlinear-canonical-correspondence-analysis-ncca"
+id="toc-eo_cca_nonlinear-nonlinear-canonical-correspondence-analysis-ncca">EO_cca_nonlinear
+— Nonlinear canonical correspondence analysis (NCCA)</a>
+<ul>
+<li><a href="#minimal-example-ecological-6"
+id="toc-minimal-example-ecological-6">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-6"
+id="toc-the-other-two-examples-in-the-rd-page-6">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
+<li><a href="#eo_cca_species-species-optima-and-tolerances-of-a-cca"
+id="toc-eo_cca_species-species-optima-and-tolerances-of-a-cca">EO_cca_species
+— Species optima and tolerances of a CCA</a>
+<ul>
+<li><a href="#minimal-example-ecological-7"
+id="toc-minimal-example-ecological-7">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-7"
+id="toc-the-other-two-examples-in-the-rd-page-7">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_contrib_plot-contributions-of-species-to-the-axes"
 id="toc-eo_contrib_plot-contributions-of-species-to-the-axes">EO_contrib_plot
-— Contributions of species to the axes</a></li>
+— Contributions of species to the axes</a>
+<ul>
+<li><a href="#minimal-example-ecological-8"
+id="toc-minimal-example-ecological-8">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-8"
+id="toc-the-other-two-examples-in-the-rd-page-8">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_dbrda-distance-based-redundancy-analysis-dbrda"
 id="toc-eo_dbrda-distance-based-redundancy-analysis-dbrda">EO_dbrda —
-Distance-based redundancy analysis (dbRDA)</a></li>
+Distance-based redundancy analysis (dbRDA)</a>
+<ul>
+<li><a href="#minimal-example-ecological-9"
+id="toc-minimal-example-ecological-9">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-9"
+id="toc-the-other-two-examples-in-the-rd-page-9">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_dca-detrended-correspondence-analysis-dca"
 id="toc-eo_dca-detrended-correspondence-analysis-dca">EO_dca — Detrended
-correspondence analysis (DCA)</a></li>
+correspondence analysis (DCA)</a>
+<ul>
+<li><a href="#minimal-example-ecological-10"
+id="toc-minimal-example-ecological-10">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-10"
+id="toc-the-other-two-examples-in-the-rd-page-10">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_dist_heatmap-ordered-heatmap-of-a-dissimilarity-matrix"
 id="toc-eo_dist_heatmap-ordered-heatmap-of-a-dissimilarity-matrix">EO_dist_heatmap
-— Ordered heatmap of a dissimilarity matrix</a></li>
+— Ordered heatmap of a dissimilarity matrix</a>
+<ul>
+<li><a href="#minimal-example-ecological-11"
+id="toc-minimal-example-ecological-11">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-11"
+id="toc-the-other-two-examples-in-the-rd-page-11">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_envfit-fit-environmental-vectors-and-factors-onto-an-ordination"
 id="toc-eo_envfit-fit-environmental-vectors-and-factors-onto-an-ordination">EO_envfit
-— Fit environmental vectors and factors onto an ordination</a></li>
+— Fit environmental vectors and factors onto an ordination</a>
+<ul>
+<li><a href="#minimal-example-ecological-12"
+id="toc-minimal-example-ecological-12">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-12"
+id="toc-the-other-two-examples-in-the-rd-page-12">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_forward_sel-forward-selection-of-explanatory-variables-blanchet-double-criterion"
 id="toc-eo_forward_sel-forward-selection-of-explanatory-variables-blanchet-double-criterion">EO_forward_sel
 — Forward selection of explanatory variables (Blanchet double
-criterion)</a></li>
+criterion)</a>
+<ul>
+<li><a href="#minimal-example-ecological-13"
+id="toc-minimal-example-ecological-13">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-13"
+id="toc-the-other-two-examples-in-the-rd-page-13">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_nmds-non-metric-multidimensional-scaling-nmds"
 id="toc-eo_nmds-non-metric-multidimensional-scaling-nmds">EO_nmds —
-Non-metric multidimensional scaling (NMDS)</a></li>
+Non-metric multidimensional scaling (NMDS)</a>
+<ul>
+<li><a href="#minimal-example-ecological-14"
+id="toc-minimal-example-ecological-14">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-14"
+id="toc-the-other-two-examples-in-the-rd-page-14">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_nmds_stress-distribution-of-nmds-stress-over-random-starts"
 id="toc-eo_nmds_stress-distribution-of-nmds-stress-over-random-starts">EO_nmds_stress
-— Distribution of NMDS stress over random starts</a></li>
+— Distribution of NMDS stress over random starts</a>
+<ul>
+<li><a href="#minimal-example-ecological-15"
+id="toc-minimal-example-ecological-15">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-15"
+id="toc-the-other-two-examples-in-the-rd-page-15">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_pcoa-principal-coordinates-analysis-pcoa"
 id="toc-eo_pcoa-principal-coordinates-analysis-pcoa">EO_pcoa — Principal
-coordinates analysis (PCoA)</a></li>
+coordinates analysis (PCoA)</a>
+<ul>
+<li><a href="#minimal-example-ecological-16"
+id="toc-minimal-example-ecological-16">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-16"
+id="toc-the-other-two-examples-in-the-rd-page-16">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_plot-ordination-plot-2d"
-id="toc-eo_plot-ordination-plot-2d">EO_plot — Ordination plot
-(2D)</a></li>
+id="toc-eo_plot-ordination-plot-2d">EO_plot — Ordination plot (2D)</a>
+<ul>
+<li><a href="#minimal-example-ecological-17"
+id="toc-minimal-example-ecological-17">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-17"
+id="toc-the-other-two-examples-in-the-rd-page-17">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_plot_3d-interactive-3d-ordination-plot-justified-only"
 id="toc-eo_plot_3d-interactive-3d-ordination-plot-justified-only">EO_plot_3d
-— Interactive 3D ordination plot (justified only)</a></li>
+— Interactive 3D ordination plot (justified only)</a>
+<ul>
+<li><a href="#minimal-example-ecological-18"
+id="toc-minimal-example-ecological-18">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-18"
+id="toc-the-other-two-examples-in-the-rd-page-18">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_plot_alt_text-retrieve-the-alt-text-of-an-ecoord-plot"
 id="toc-eo_plot_alt_text-retrieve-the-alt-text-of-an-ecoord-plot">EO_plot_alt_text
-— Retrieve the alt text of an EcoOrd plot</a></li>
+— Retrieve the alt text of an EcoOrd plot</a>
+<ul>
+<li><a href="#minimal-example-ecological-19"
+id="toc-minimal-example-ecological-19">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-19"
+id="toc-the-other-two-examples-in-the-rd-page-19">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_preflight-pre-flight-diagnostic-of-a-community-matrix"
 id="toc-eo_preflight-pre-flight-diagnostic-of-a-community-matrix">EO_preflight
-— Pre-flight diagnostic of a community matrix</a></li>
+— Pre-flight diagnostic of a community matrix</a>
+<ul>
+<li><a href="#minimal-example-ecological-20"
+id="toc-minimal-example-ecological-20">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-20"
+id="toc-the-other-two-examples-in-the-rd-page-20">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_rda-redundancy-analysis-rda-on-transformed-community-data"
 id="toc-eo_rda-redundancy-analysis-rda-on-transformed-community-data">EO_rda
-— Redundancy analysis (RDA) on transformed community data</a></li>
+— Redundancy analysis (RDA) on transformed community data</a>
+<ul>
+<li><a href="#minimal-example-ecological-21"
+id="toc-minimal-example-ecological-21">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-21"
+id="toc-the-other-two-examples-in-the-rd-page-21">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_report_bundle-self-contained-html-report-bundle-for-an-ordination"
 id="toc-eo_report_bundle-self-contained-html-report-bundle-for-an-ordination">EO_report_bundle
-— Self-contained HTML report bundle for an ordination</a></li>
+— Self-contained HTML report bundle for an ordination</a>
+<ul>
+<li><a href="#minimal-example-ecological-22"
+id="toc-minimal-example-ecological-22">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-22"
+id="toc-the-other-two-examples-in-the-rd-page-22">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_save_plot-save-an-ecoord-plot-for-publication"
 id="toc-eo_save_plot-save-an-ecoord-plot-for-publication">EO_save_plot —
-Save an EcoOrd plot for publication</a></li>
+Save an EcoOrd plot for publication</a>
+<ul>
+<li><a href="#minimal-example-ecological-23"
+id="toc-minimal-example-ecological-23">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-23"
+id="toc-the-other-two-examples-in-the-rd-page-23">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_scree-scree-plot-with-the-broken-stick-criterion"
 id="toc-eo_scree-scree-plot-with-the-broken-stick-criterion">EO_scree —
-Scree plot with the broken-stick criterion</a></li>
+Scree plot with the broken-stick criterion</a>
+<ul>
+<li><a href="#minimal-example-ecological-24"
+id="toc-minimal-example-ecological-24">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-24"
+id="toc-the-other-two-examples-in-the-rd-page-24">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_shepard-shepard-diagram-of-an-nmds-solution"
 id="toc-eo_shepard-shepard-diagram-of-an-nmds-solution">EO_shepard —
-Shepard diagram of an NMDS solution</a></li>
+Shepard diagram of an NMDS solution</a>
+<ul>
+<li><a href="#minimal-example-ecological-25"
+id="toc-minimal-example-ecological-25">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-25"
+id="toc-the-other-two-examples-in-the-rd-page-25">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_stability-stability-of-an-ordination-across-bootstrap-replicates"
 id="toc-eo_stability-stability-of-an-ordination-across-bootstrap-replicates">EO_stability
-— Stability of an ordination across bootstrap replicates</a></li>
+— Stability of an ordination across bootstrap replicates</a>
+<ul>
+<li><a href="#minimal-example-ecological-26"
+id="toc-minimal-example-ecological-26">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-26"
+id="toc-the-other-two-examples-in-the-rd-page-26">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_table-consolidated-interpretation-table"
 id="toc-eo_table-consolidated-interpretation-table">EO_table —
-Consolidated interpretation table</a></li>
+Consolidated interpretation table</a>
+<ul>
+<li><a href="#minimal-example-ecological-27"
+id="toc-minimal-example-ecological-27">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-27"
+id="toc-the-other-two-examples-in-the-rd-page-27">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a
 href="#eo_test-permutation-tests-of-community-differences-permanova-anosim-mantel"
 id="toc-eo_test-permutation-tests-of-community-differences-permanova-anosim-mantel">EO_test
 — Permutation tests of community differences (PERMANOVA, ANOSIM,
-Mantel)</a></li>
+Mantel)</a>
+<ul>
+<li><a href="#minimal-example-ecological-28"
+id="toc-minimal-example-ecological-28">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-28"
+id="toc-the-other-two-examples-in-the-rd-page-28">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 <li><a href="#eo_varpart-variation-partitioning"
 id="toc-eo_varpart-variation-partitioning">EO_varpart — Variation
-partitioning</a></li>
+partitioning</a>
+<ul>
+<li><a href="#minimal-example-ecological-29"
+id="toc-minimal-example-ecological-29">Minimal example
+(ecological)</a></li>
+<li><a href="#the-other-two-examples-in-the-rd-page-29"
+id="toc-the-other-two-examples-in-the-rd-page-29">The other two examples
+(in the Rd page)</a></li>
+</ul></li>
 </ul></li>
 </ul>
 </nav>
 <h1 id="ecoord-example-cookbook">EcoOrd Example Cookbook</h1>
-<p>One topic per public function (26 functions, EcoOrd 0.5.0 working
-copy, 2026-12-09; the validated tarball is 0.4.0 — see
-<code>working/FASE6D-relatorio.md</code>). Each topic gives the minimal
+<p>One topic per public function (30 functions, EcoOrd 0.6.0 working
+copy, 2026-12-10; the validated tarball is 0.6.0 from Phase 7C — see
+<code>working/FASE7C-relatorio.md</code>). Each topic gives the minimal
 executable example — the ecological example of the Rd page, run verbatim
 — with its real captured output, and a pointer to the other two examples
 (agronomic and diagnostic) on the same Rd page.</p>
@@ -136,11 +454,12 @@ from the Rd pages with <code>tools::Rd2ex()</code>
 copy, and the outputs captured (<code>output/*-minimal.out.txt</code>).
 The evidence record is <code>evidence.json</code>: per-example status,
 exit code, elapsed time, SHA-256 of the code and of the captured output.
-All 27 Rd example files pass (26 functions + the heavy NMDS example
+All 31 Rd example files pass (30 functions + the heavy NMDS example
 inside <code>\dontrun{}</code>, executed separately as
-<code>EO_nmds-dontrun</code>). No value in this cookbook was invented:
-every output block below is the captured output of the code above it,
-trimmed only in length (first 30 lines; the full output is in
+<code>EO_nmds-dontrun</code>). <code>EO_forward_sel</code> has a fourth
+example (CCA), listed under its topic. No value in this cookbook was
+invented: every output block below is the captured output of the code
+above it, trimmed only in length (first 30 lines; the full output is in
 <code>output/</code>).</p>
 <p><strong>Note on plot functions.</strong> Examples that return a
 graphic object (<code>EO_plot()</code>, <code>EO_biplot()</code>,
@@ -160,23 +479,28 @@ and the species labels selective by default; see <code>EO_plot()</code>
 for the palette, theme, arrow scale and labelling rules. For dbRDA, when
 <code>envfit</code> is <code>NULL</code>, the predictor biplot scores
 stored in the object are drawn as stored (vegan returns them in
-ordination units).</p>
+ordination units). For CCA, when <code>envfit</code> is
+<code>NULL</code>, the biplot scores stored in the object (scaling 2)
+are drawn as stored, giving the CCA triplot. For the nonlinear CCA the
+biplot scores of <code>EO_cca_nonlinear()</code> are drawn the same way
+(strategy 2: one arrow per original variable; strategy 1: one arrow per
+column of <code>X*</code>).</p>
 <p>Manual page: <code>man/EO_biplot.Rd</code>. Full Rd example:
-<code>ex/EO_biplot.R</code> (status <strong>pass</strong>, 9.3 s, output
-SHA-256 <code>79488488398f5f5a…</code>; see
+<code>ex/EO_biplot.R</code> (status <strong>pass</strong>, 9.79 s,
+output SHA-256 <code>79488488398f5f5a…</code>; see
 <code>evidence.json</code>).</p>
 <h3 id="minimal-example-ecological">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: RDA triplot of the dune vegetation (Hellinger)
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_rda(dune, ~ Management + A1, data = dune.env)
-  ef &lt;- EO_envfit(eo, dune.env[, c(&quot;A1&quot;, &quot;Moisture&quot;)],
-                  permutations = 99, seed = 1)
-  EO_biplot(eo, group = dune.env$Management, envfit = ef)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 4.43 s.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: RDA triplot of the dune vegetation (Hellinger)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_rda</span>(dune, <span class="sc">~</span> Management <span class="sc">+</span> A1, <span class="at">data =</span> dune.env)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  ef <span class="ot">&lt;-</span> <span class="fu">EO_envfit</span>(eo, dune.env[, <span class="fu">c</span>(<span class="st">&quot;A1&quot;</span>, <span class="st">&quot;Moisture&quot;</span>)],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_biplot</span>(eo, <span class="at">group =</span> dune.env<span class="sc">$</span>Management, <span class="at">envfit =</span> ef)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 6.31 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
@@ -200,22 +524,22 @@ follows <code>SK_bootstrap_ci()</code> (ScottKnottX): percentile, normal
 and BCa intervals, with <code>B.used</code>, <code>B.failed</code>, seed
 and method recorded.</p>
 <p>Manual page: <code>man/EO_bootstrap.Rd</code>. Full Rd example:
-<code>ex/EO_bootstrap.R</code> (status <strong>pass</strong>, 5.48 s,
+<code>ex/EO_bootstrap.R</code> (status <strong>pass</strong>, 5.6 s,
 output SHA-256 <code>64fed23c6bc827d5…</code>; see
 <code>evidence.json</code>).</p>
 <h3 id="minimal-example-ecological-1">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: PCoA of the dune meadow vegetation,
-# sites bootstrap, percentile intervals
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  bt &lt;- EO_bootstrap(eo, context = &quot;sites&quot;, B = 19, seed = 1)
-  bt
-  bt$ci_eigenvalues
-  bt$ci_scores[bt$ci_scores$axis == 1, ][1:3, ]
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.47 s.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: PCoA of the dune meadow vegetation,</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># sites bootstrap, percentile intervals</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  bt <span class="ot">&lt;-</span> <span class="fu">EO_bootstrap</span>(eo, <span class="at">context =</span> <span class="st">&quot;sites&quot;</span>, <span class="at">B =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  bt</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  bt<span class="sc">$</span>ci_eigenvalues</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  bt<span class="sc">$</span>ci_scores[bt<span class="sc">$</span>ci_scores<span class="sc">$</span>axis <span class="sc">==</span> <span class="dv">1</span>, ][<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.8 s.</p>
 <p>Output:</p>
 <pre><code>  site axis    estimate    boot_se n_used       lower       upper
 1    1    1 -0.36459688 0.06172739     16 -0.41988517 -0.22753423
@@ -248,20 +572,20 @@ column weights, absolute and relative contributions of sites and species
 per axis, quality of representation (squared cosines), and the
 identification of rare species that dominate axes.</p>
 <p>Manual page: <code>man/EO_ca.Rd</code>. Full Rd example:
-<code>ex/EO_ca.R</code> (status <strong>pass</strong>, 2.98 s, output
+<code>ex/EO_ca.R</code> (status <strong>pass</strong>, 3.29 s, output
 SHA-256 <code>e94f0d768dc7d0aa…</code>; see
 <code>evidence.json</code>).</p>
 <h3 id="minimal-example-ecological-2">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_ca(dune)
-  summary(eo)
-  EO_table(eo)
-  EO_table(eo, what = &quot;species&quot;)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.19 s.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_ca</span>(dune)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>(eo)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo, <span class="at">what =</span> <span class="st">&quot;species&quot;</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.02 s.</p>
 <p>Output:</p>
 <pre><code>EcoOrd correspondence analysis (CA)
   Total inertia: 2.1153 
@@ -314,21 +638,21 @@ and it is <strong>not</strong> the method of
 <code>vegan::capscale()</code> / <code>vegan::dbrda()</code> (see
 Details).</p>
 <p>Manual page: <code>man/EO_cap.Rd</code>. Full Rd example:
-<code>ex/EO_cap.R</code> (status <strong>pass</strong>, 8.79 s, output
+<code>ex/EO_cap.R</code> (status <strong>pass</strong>, 8.59 s, output
 SHA-256 <code>0175b3c9f2101f1e…</code>; see
 <code>evidence.json</code>).</p>
 <h3 id="minimal-example-ecological-3">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation, groups = Management
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_cap(dune, grouping = dune.env$Management,
-                distance = &quot;bray&quot;, permutations = 99, seed = 1)
-  eo
-  eo$accuracy_by_m
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 5.18 s.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, groups = Management</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_cap</span>(dune, <span class="at">grouping =</span> dune.env<span class="sc">$</span>Management,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  eo<span class="sc">$</span>accuracy_by_m</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 4.63 s.</p>
 <p>Output:</p>
 <pre><code>    m accuracy percent
 1   1      0.4      40
@@ -351,6 +675,260 @@ four combinations are well separated, so classification should be
 high</li>
 </ul>
 <h2
+id="eo_cca-canonical-correspondence-analysis-cca-linear-and-partial">EO_cca
+— Canonical correspondence analysis (CCA), linear and partial</h2>
+<p><code>EO_cca()</code> runs a (linear) canonical correspondence
+analysis (ter Braak 1986; ter Braak &amp; Verdonschot 1995; Legendre
+&amp; Legendre 2012, section 11.4) via <code>vegan::cca()</code>, and
+adds the interpretation quantities that the engine leaves dispersed: the
+inertia partition (total / conditional / constrained / residual), site
+and species scores in scalings 1 and 2, canonical coefficients,
+intra-set correlations of the environmental variables with the axes,
+species-environment correlations, absolute and relative contributions
+and quality of representation (cos2) of sites, species and environmental
+variables, species optima and tolerances, the identification of rare
+species that dominate axes, and permutation tests of the global model,
+of each axis and of each term, every p-value with its Monte Carlo
+standard error.</p>
+<p>Manual page: <code>man/EO_cca.Rd</code>. Full Rd example:
+<code>ex/EO_cca.R</code> (status <strong>pass</strong>, 3.5 s, output
+SHA-256 <code>9abf7225916805cf…</code>; see
+<code>evidence.json</code>).</p>
+<h3 id="minimal-example-ecological-4">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, CCA constrained by</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># management and thickness of the A1 horizon</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_cca</span>(dune, <span class="sc">~</span> Management <span class="sc">+</span> A1, <span class="at">data =</span> dune.env,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_cca_species</span>(eo)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.05 s.</p>
+<p>Output:</p>
+<pre><code>     species axis      optimum   tolerance        N2 total_abundance occurrence
+1   Achimill CCA1  0.236320204 0.489677085  6.095238              16          7
+2   Agrostol CCA1 -0.180100104 0.734243466  9.142857              48         10
+3   Airaprae CCA1 -1.223838587 0.387844032  1.923077               5          2
+4   Alopgeni CCA1  0.268824026 0.377009702  6.612245              36          8
+5   Anthodor CCA1 -0.234983719 0.830167035  5.727273              21          6
+6   Bellpere CCA1  0.293868769 0.359198557  5.827586              13          6
+7   Bromhord CCA1  0.397106197 0.107855588  4.591837              15          5
+8   Chenalbu CCA1  0.409119987 0.000000000  1.000000               1          1
+9   Cirsarve CCA1  0.433925550 0.000000000  1.000000               2          1
+10  Comapalu CCA1 -1.041344036 0.064133474  2.000000               4          2
+11  Eleopalu CCA1 -0.777494073 0.477159272  4.562044              25          5
+12  Elymrepe CCA1  0.504157756 0.137841299  5.827586              26          6
+13  Empenigr CCA1 -1.443236303 0.000000000  1.000000               2          1
+14  Hyporadi CCA1 -1.010825638 0.727677280  2.454545               9          3
+15  Juncarti CCA1 -0.466503085 0.740140338  4.909091              18          5
+16  Juncbufo CCA1  0.416764939 0.015535469  3.755556              13          4
+17  Lolipere CCA1  0.340112636 0.296854447 10.512500              58         12
+18  Planlanc CCA1  0.125401983 0.439839904  6.377358              26          7
+19   Poaprat CCA1  0.293130975 0.354037979 12.800000              48         14
+20   Poatriv CCA1  0.371852833 0.236023148 11.372493              63         13
+21  Ranuflam CCA1 -0.703247416 0.691649748  5.444444              14          6
+22  Rumeacet CCA1  0.381634905 0.055874440  4.153846              18          5
+23  Sagiproc CCA1  0.050858596 0.712904366  6.060606              20          7
+24  Salirepe CCA1 -1.115678397 0.515744390  2.813953              11          3
+25  Scorautu CCA1 -0.159913143 0.721881629 15.187500              54         18
+26  Trifprat CCA1  0.362030343 0.069543682  2.454545               9          3
+27  Trifrepe CCA1  0.012295066 0.637479700 12.340782              47         16
+28  Vicilath CCA1 -0.072170359 0.311245027  2.666667               4          3
+29  Bracruta CCA1 -0.212401032 0.682122268 12.703704              49         15
+... [91 more lines; full output: output/EO_cca-minimal.out.txt]</code></pre>
+<h3 id="the-other-two-examples-in-the-rd-page-4">The other two examples
+(in the Rd page)</h3>
+<ul>
+<li><strong>Agronomic:</strong> weed flora under three management
+systems (DIC), partial CCA with month as the nuisance covariable
+(simulated with a fixed seed); the conditional inertia is the part
+partialled out</li>
+<li><strong>Diagnostic:</strong> community simulated along a known
+gradient with known species optima; the first CCA axis should recover
+the gradient and the optima should recover the truth</li>
+</ul>
+<h2
+id="eo_cca_compare-difference-test-between-the-nonlinear-and-the-linear-cca">EO_cca_compare
+— Difference test between the nonlinear and the linear CCA</h2>
+<p><code>EO_cca_compare()</code> tests whether the nonlinear CCA
+describes the data better than the linear CCA (Zhou et al. 2023, eq.
+15). Both models can reject their own null hypothesis on nonlinear data
+(Table 2 of Zhou et al.: at alpha = 0.01 the linear CCA rejects in 96.8
+alone does not justify reporting it instead of the linear CCA: only this
+difference test separates the two. The recommendation is therefore: use
+the NCCA only when this test rejects its null hypothesis of no
+difference at <code>alpha</code>.</p>
+<p>Manual page: <code>man/EO_cca_compare.Rd</code>. Full Rd example:
+<code>ex/EO_cca_compare.R</code> (status <strong>pass</strong>, 20.77 s,
+output SHA-256 <code>1dcd01047410aa1b…</code>; see
+<code>evidence.json</code>).</p>
+<h3 id="minimal-example-ecological-5">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: spruce forest floor vegetation (varespec),</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># NCCA vs linear CCA on soil pH, humus depth and bare soil</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (varechem); on this data the NCCA does not beat the linear</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># CCA, and the test says so -- that is the point of the test</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(varespec, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(varechem, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  eo_l <span class="ot">&lt;-</span> <span class="fu">EO_cca</span>(varespec, <span class="sc">~</span> pH <span class="sc">+</span> Humdepth <span class="sc">+</span> Baresoil,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                 <span class="at">data =</span> varechem, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  eo_nl <span class="ot">&lt;-</span> <span class="fu">EO_cca_nonlinear</span>(varespec, <span class="sc">~</span> pH <span class="sc">+</span> Humdepth <span class="sc">+</span> Baresoil,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                            <span class="at">data =</span> varechem, <span class="at">lambda =</span> <span class="st">&quot;min&quot;</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                            <span class="at">nperm =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  cmp <span class="ot">&lt;-</span> <span class="fu">EO_cca_compare</span>(eo_l, eo_nl, <span class="at">nperm =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  cmp</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  cmp<span class="sc">$</span>ncca</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 13.19 s.</p>
+<p>Output:</p>
+<pre><code>EcoOrd nonlinear canonical correspondence analysis (NCCA)
+  Total variance var(Y*): 2.0832; explained var(Y-hat): 0.3931 (18.9%)
+  Axes: 7; eigenvalues (first 4): 0.2991, 0.0575, 0.0330, 0.0025
+  Nonlinear terms selected: 11 of 15 candidates (X_expand: 14 columns; X*: 8 columns)
+  Permutation test (eq. 14): F = 0.2326, p = 0.0000 (Monte Carlo SE 0.0000, 19 permutations)
+  Biplot strategy: strategy2 (scaling 2)
+  Difference test vs linear CCA (eq. 15): F = -0.0279, p = 0.3158 (19 permutations); No significant difference between the NCCA and the linear CCA
+  Recommendation: Keep the linear CCA: the NCCA does not describe the data significantly better.</code></pre>
+<h3 id="the-other-two-examples-in-the-rd-page-5">The other two examples
+(in the Rd page)</h3>
+<ul>
+<li><strong>Agronomic:</strong> weed community against moisture and
+fertiliser</li>
+<li><strong>Diagnostic:</strong> community simulated with known
+nonlinear responses; the NCCA must beat the linear CCA here</li>
+</ul>
+<h2
+id="eo_cca_nonlinear-nonlinear-canonical-correspondence-analysis-ncca">EO_cca_nonlinear
+— Nonlinear canonical correspondence analysis (NCCA)</h2>
+<p><code>EO_cca_nonlinear()</code> runs a nonlinear canonical
+correspondence analysis (Zhou et al. 2023) with the five-step algorithm
+of the reference: chi-square transformation of the community matrix (eq.
+1), an expanded explanatory matrix with nonlinear functions of the
+environmental variables, correlation screening, a LASSO per species
+(selection only - the fit is ordinary least squares, eq. 5),
+interactions by the improved heuristic optimal-quadratic approximation
+(cross terms only, eqs. 7-9), and axes from the fitted values (eq. 10),
+with biplot strategies 1 and 2 (eqs. 11-13) and the permutation test of
+eq. 14. The polynomial CCA (poly-CCA) of Makarenkov &amp; Legendre
+(2002) is covered by the square term and the cross terms of step 3;
+there is no separate poly-CCA function, and “PCCA” is never used on its
+own in EcoOrd (“partial CCA” in full, “poly-CCA” for the polynomial
+CCA).</p>
+<p>Manual page: <code>man/EO_cca_nonlinear.Rd</code>. Full Rd example:
+<code>ex/EO_cca_nonlinear.R</code> (status <strong>pass</strong>, 16.5
+s, output SHA-256 <code>2ba4701f486170bc…</code>; see
+<code>evidence.json</code>).</p>
+<h3 id="minimal-example-ecological-6">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: spruce forest floor vegetation (varespec)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># against soil pH, humus depth and bare soil (varechem) -- few</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># permutations so the example stays fast. `lambda = &quot;min&quot;` is</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># used here because `lambda.1se` retains almost nothing on this</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># sparse 44-species data. (The dune data cannot be used here:</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># its environmental variables are factors, and the NCCA needs</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># numeric variables.)</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(varespec, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(varechem, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  eo_nl <span class="ot">&lt;-</span> <span class="fu">EO_cca_nonlinear</span>(varespec, <span class="sc">~</span> pH <span class="sc">+</span> Humdepth <span class="sc">+</span> Baresoil,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>                            <span class="at">data =</span> varechem, <span class="at">lambda =</span> <span class="st">&quot;min&quot;</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>                            <span class="at">nperm =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>  eo_nl</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo_nl)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo_nl, <span class="at">what =</span> <span class="st">&quot;terms&quot;</span>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 10.1 s.</p>
+<p>Output:</p>
+<pre><code>    species
+1  Callvulg
+2  Empenigr
+3  Rhodtome
+4  Vaccmyrt
+5  Vaccviti
+6  Pinusylv
+7  Descflex
+8  Betupube
+9  Vacculig
+10 Diphcomp
+11   Dicrsp
+12 Dicrfusc
+13 Dicrpoly
+14 Hylosple
+15 Pleuschr
+16 Polypili
+17 Polyjuni
+18 Polycomm
+19 Pohlnuta
+20 Ptilcili
+21 Barbhatc
+22 Cladarbu
+23 Cladrang
+24 Cladstel
+25 Cladunci
+26 Cladcocc
+27 Cladcorn
+28 Cladgrac
+29 Cladfimb
+... [105 more lines; full output: output/EO_cca_nonlinear-minimal.out.txt]</code></pre>
+<h3 id="the-other-two-examples-in-the-rd-page-6">The other two examples
+(in the Rd page)</h3>
+<ul>
+<li><strong>Agronomic:</strong> weed community against soil moisture and
+fertiliser dose (simulated with a fixed seed); the responses are
+nonlinear in moisture, so nonlinear terms are selected</li>
+<li><strong>Diagnostic:</strong> community simulated with known
+nonlinear responses (sinusoidal and quadratic); the NCCA must beat the
+linear CCA in the difference test</li>
+</ul>
+<h2
+id="eo_cca_species-species-optima-and-tolerances-of-a-cca">EO_cca_species
+— Species optima and tolerances of a CCA</h2>
+<p><code>EO_cca_species()</code> returns, for each species and each
+constrained CCA axis, the optimum (weighted average of the scaling-1
+weighted-average site scores, weighted by the species’ relative
+abundance across sites) and the tolerance (weighted standard deviation
+of those scores, with the Hill correction of ter Braak &amp; Verdonschot
+1995, Box 1: with <code>N2 = 1 / sum(w^2)</code> the effective number of
+occurrences, the tolerance is <code>sqrt(var * N2 / (N2 - 1))</code>
+when <code>N2 &gt; 1</code> and <code>sqrt(var)</code> otherwise). The
+optimum estimates the species’ environmental optimum when its response
+is symmetric; the tolerance estimates its niche breadth.</p>
+<p>Manual page: <code>man/EO_cca_species.Rd</code>. Full Rd example:
+<code>ex/EO_cca_species.R</code> (status <strong>pass</strong>, 3.09 s,
+output SHA-256 <code>0faf8ed74baedc6b…</code>; see
+<code>evidence.json</code>).</p>
+<h3 id="minimal-example-ecological-7">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: optima and tolerances of the dune species</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># on the management CCA axes</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_cca</span>(dune, <span class="sc">~</span> Management <span class="sc">+</span> A1, <span class="at">data =</span> dune.env,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  sp <span class="ot">&lt;-</span> <span class="fu">EO_cca_species</span>(eo)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  sp[sp<span class="sc">$</span>axis <span class="sc">==</span> <span class="st">&quot;CCA1&quot;</span>, ][<span class="fu">order</span>(<span class="sc">-</span>sp<span class="sc">$</span>tolerance[sp<span class="sc">$</span>axis <span class="sc">==</span> <span class="st">&quot;CCA1&quot;</span>]), ][<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.3 s.</p>
+<p>Output:</p>
+<pre><code>    species axis    optimum tolerance       N2 total_abundance occurrence
+5  Anthodor CCA1 -0.2349837 0.8301670 5.727273              21          6
+15 Juncarti CCA1 -0.4665031 0.7401403 4.909091              18          5
+2  Agrostol CCA1 -0.1801001 0.7342435 9.142857              48         10</code></pre>
+<h3 id="the-other-two-examples-in-the-rd-page-7">The other two examples
+(in the Rd page)</h3>
+<ul>
+<li><strong>Agronomic:</strong> optima of the weed flora on the
+partial-CCA axis (month partialled out)</li>
+<li><strong>Diagnostic:</strong> optima of the community simulated along
+a known gradient; the CCA1 optima should recover the known optima</li>
+</ul>
+<h2
 id="eo_contrib_plot-contributions-of-species-to-the-axes">EO_contrib_plot
 — Contributions of species to the axes</h2>
 <p><code>EO_contrib_plot()</code> draws, for each plotted axis, the
@@ -359,25 +937,25 @@ the top species from <code>EO_table(what = "species")</code>. The
 numbers are exactly those of that table, which stays the accessible
 textual version of the figure.</p>
 <p>Manual page: <code>man/EO_contrib_plot.Rd</code>. Full Rd example:
-<code>ex/EO_contrib_plot.R</code> (status <strong>pass</strong>, 8.8 s,
+<code>ex/EO_contrib_plot.R</code> (status <strong>pass</strong>, 7.89 s,
 output SHA-256 <code>3f3feca4e6a19871…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-4">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: species contributions of the CA of the dune
-# vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_ca(dune)
-  EO_contrib_plot(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 4.57 s.</p>
+<h3 id="minimal-example-ecological-8">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: species contributions of the CA of the dune</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># vegetation</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_ca</span>(dune)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_contrib_plot</span>(eo)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 5.64 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
 the static <code>ggplot2</code> fallback). Render it in an interactive
 session or save it with <code>EO_save_plot()</code>.</p>
-<h3 id="the-other-two-examples-in-the-rd-page-4">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-8">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> species contributions of the DCA of the
@@ -394,21 +972,21 @@ contribution of each constrained axis and of each predictor, permutation
 tests of the global model and of each term, and the Monte Carlo standard
 error of every permutation p-value.</p>
 <p>Manual page: <code>man/EO_dbrda.Rd</code>. Full Rd example:
-<code>ex/EO_dbrda.R</code> (status <strong>pass</strong>, 3 s, output
+<code>ex/EO_dbrda.R</code> (status <strong>pass</strong>, 2.9 s, output
 SHA-256 <code>f583c9eca9551a1e…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-5">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation, Bray-Curtis, Lingoes
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_dbrda(dune, ~ Management + A1, data = dune.env,
-                  distance = &quot;bray&quot;, permutations = 99, seed = 1)
-  eo
-  EO_table(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.05 s.</p>
+<h3 id="minimal-example-ecological-9">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, Bray-Curtis, Lingoes</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_dbrda</span>(dune, <span class="sc">~</span> Management <span class="sc">+</span> A1, <span class="at">data =</span> dune.env,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>                  <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.8 s.</p>
 <p>Output:</p>
 <pre><code>     axis eigenvalue pct_inertia cum_pct_inertia broken_stick_pct
 1  dbRDA1 1.06185904  17.2998983        17.29990       18.6723140
@@ -441,7 +1019,7 @@ if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
 8                   TRUE                    TRUE
 9                   TRUE                   FALSE
 ... [10 more lines; full output: output/EO_dbrda-minimal.out.txt]</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-5">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-9">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> weed flora under three management
@@ -457,19 +1035,19 @@ correspondence analysis (DCA)</h2>
 deviation units), eigenvalues, site and species scores and the number of
 segments used for detrending.</p>
 <p>Manual page: <code>man/EO_dca.Rd</code>. Full Rd example:
-<code>ex/EO_dca.R</code> (status <strong>pass</strong>, 2.71 s, output
+<code>ex/EO_dca.R</code> (status <strong>pass</strong>, 2.8 s, output
 SHA-256 <code>e527ce9f6b38275a…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-6">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation (gradient ~3.7 SD)
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_dca(dune)
-  eo
-  EO_table(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.02 s.</p>
+<h3 id="minimal-example-ecological-10">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation (gradient ~3.7 SD)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_dca</span>(dune)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.77 s.</p>
 <p>Output:</p>
 <pre><code>  axis eigenvalue pct_inertia cum_pct_inertia broken_stick_pct
 1 DCA1  0.5116675   24.189299        24.18930         52.08333
@@ -481,7 +1059,7 @@ if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
 2                 FALSE                   FALSE
 3                 FALSE                   FALSE
 4                  TRUE                   FALSE</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-6">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-10">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> soil microbiota under three cropping
@@ -500,25 +1078,25 @@ within the group. The fill is a white-to-blue gradient (Okabe-Ito blue,
 <code>#0072B2</code>). The numbers are the dissimilarities themselves;
 the ordering criterion is stated in the alt text and in the caption.</p>
 <p>Manual page: <code>man/EO_dist_heatmap.Rd</code>. Full Rd example:
-<code>ex/EO_dist_heatmap.R</code> (status <strong>pass</strong>, 8.19 s,
+<code>ex/EO_dist_heatmap.R</code> (status <strong>pass</strong>, 8 s,
 output SHA-256 <code>79488488398f5f5a…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-7">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: Bray-Curtis heatmap of the dune vegetation,
-# ordered by the first PCoA axis
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  EO_dist_heatmap(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 4.26 s.</p>
+<h3 id="minimal-example-ecological-11">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: Bray-Curtis heatmap of the dune vegetation,</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ordered by the first PCoA axis</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_dist_heatmap</span>(eo)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 6.04 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
 the static <code>ggplot2</code> fallback). Render it in an interactive
 session or save it with <code>EO_save_plot()</code>.</p>
-<h3 id="the-other-two-examples-in-the-rd-page-7">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-11">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> heatmap of the soil microbiota (DBC),
@@ -536,28 +1114,28 @@ one table per type with the goodness of fit, the permutation p-value and
 its Monte Carlo standard error, and p-values adjusted for
 multiplicity.</p>
 <p>Manual page: <code>man/EO_envfit.Rd</code>. Full Rd example:
-<code>ex/EO_envfit.R</code> (status <strong>pass</strong>, 3.89 s,
+<code>ex/EO_envfit.R</code> (status <strong>pass</strong>, 3.57 s,
 output SHA-256 <code>4466626b56f888b1…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-8">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: fit the dune environment onto a dbRDA
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_dbrda(dune, ~ Management + A1, data = dune.env,
-                  distance = &quot;bray&quot;, permutations = 99, seed = 1)
-  ef &lt;- EO_envfit(eo, dune.env[, c(&quot;A1&quot;, &quot;Moisture&quot;, &quot;Management&quot;)],
-                   permutations = 99, seed = 1)
-  ef$vectors
-  ef$factors
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.2 s.</p>
+<h3 id="minimal-example-ecological-12">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: fit the dune environment onto a dbRDA</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_dbrda</span>(dune, <span class="sc">~</span> Management <span class="sc">+</span> A1, <span class="at">data =</span> dune.env,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>                  <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  ef <span class="ot">&lt;-</span> <span class="fu">EO_envfit</span>(eo, dune.env[, <span class="fu">c</span>(<span class="st">&quot;A1&quot;</span>, <span class="st">&quot;Moisture&quot;</span>, <span class="st">&quot;Management&quot;</span>)],</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  ef<span class="sc">$</span>vectors</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  ef<span class="sc">$</span>factors</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.7 s.</p>
 <p>Output:</p>
 <pre><code>    variable        r2 p_value mc_se p_adj
 1   Moisture 0.5033881    0.01  0.01  0.02
 2 Management 0.5070400    0.01  0.01  0.02</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-8">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-12">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> fit management onto a PCoA of the weed
@@ -570,45 +1148,52 @@ id="eo_forward_sel-forward-selection-of-explanatory-variables-blanchet-double-cr
 — Forward selection of explanatory variables (Blanchet double
 criterion)</h2>
 <p><code>EO_forward_sel()</code> performs forward selection of
-explanatory variables for a redundancy analysis (RDA) or a
-distance-based RDA, with the double stopping criterion of Blanchet et
-al. (2008): selection stops when the permutation p-value of the best
-candidate exceeds <code>alpha</code>, <strong>or</strong> when the
-adjusted R-squared of the model with that candidate would exceed the
-adjusted R-squared of the global model (all candidate variables).</p>
+explanatory variables for a redundancy analysis (RDA), a distance-based
+RDA, or a canonical correspondence analysis (CCA), with the double
+stopping criterion of Blanchet et al. (2008): selection stops when the
+permutation p-value of the best candidate exceeds <code>alpha</code>,
+<strong>or</strong> when the adjusted R-squared of the model with that
+candidate would exceed the adjusted R-squared of the global model (all
+candidate variables).</p>
 <p>Manual page: <code>man/EO_forward_sel.Rd</code>. Full Rd example:
-<code>ex/EO_forward_sel.R</code> (status <strong>pass</strong>, 3.69 s,
-output SHA-256 <code>0fc2539466836be6…</code>; see
+<code>ex/EO_forward_sel.R</code> (status <strong>pass</strong>, 4.05 s,
+output SHA-256 <code>b2b4ccce8552def5…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-9">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: forward selection for the dune meadow
-# vegetation (Hellinger RDA)
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  null &lt;- EO_rda(dune, ~ 1, data = dune.env,
-                  transform = &quot;hellinger&quot;, permutations = 99, seed = 1)
-  eo &lt;- EO_forward_sel(null, ~ Management + A1 + Moisture,
-                        permutations = 99, seed = 1)
-  eo
-  eo$steps
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.7 s.</p>
+<h3 id="minimal-example-ecological-13">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: forward selection for the dune meadow</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># vegetation (Hellinger RDA)</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  null <span class="ot">&lt;-</span> <span class="fu">EO_rda</span>(dune, <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> dune.env,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>                  <span class="at">transform =</span> <span class="st">&quot;hellinger&quot;</span>, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_forward_sel</span>(null, <span class="sc">~</span> Management <span class="sc">+</span> A1 <span class="sc">+</span> Moisture,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>                        <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  eo<span class="sc">$</span>steps</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.28 s.</p>
 <p>Output:</p>
 <pre><code>Step 1: best candidate Management, p = 0.0100, R2adj = 0.1686 (global R2adj = 0.3373)
 Step 2: best candidate Moisture, p = 0.0100, R2adj = 0.3233 (global R2adj = 0.3373)
 Step 3: best candidate A1, p = 0.1600, R2adj = 0.3373 (global R2adj = 0.3373)
   step   variable df        F p_value mc_se        r2     r2adj
 1    1 Management  3 2.284187    0.01  0.01 0.2998597 0.1685833
-2    2   Moisture  3 2.219621    0.01  0.01 0.5370117 0.3233247</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-9">The other two examples
+2    2   Moisture  3 2.219621    0.01  0.01 0.5370117 0.3233247
+  marginal_eigenvalue conditional_eigenvalue
+1                  NA                     NA
+2                  NA                     NA</code></pre>
+<h3 id="the-other-two-examples-in-the-rd-page-13">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> 2 x 2 factorial, simulated with a fixed
 seed; the two factors should be selected, the noise variables not</li>
 <li><strong>Diagnostic:</strong> dbRDA forward selection on the weed
 flora</li>
+<li><strong>CCA:</strong> forward selection for the dune meadow
+vegetation; the steps carry the marginal and conditional
+eigenvalues</li>
 </ul>
 <h2 id="eo_nmds-non-metric-multidimensional-scaling-nmds">EO_nmds —
 Non-metric multidimensional scaling (NMDS)</h2>
@@ -619,25 +1204,25 @@ distribution of stress over random starts (via
 <code>vegan::monoMDS()</code>) for each number of dimensions, so the
 choice of <code>k</code> is documented rather than asserted.</p>
 <p>Manual page: <code>man/EO_nmds.Rd</code>. Full Rd example:
-<code>ex/EO_nmds.R</code> (status <strong>pass</strong>, 3.47 s, output
+<code>ex/EO_nmds.R</code> (status <strong>pass</strong>, 3.11 s, output
 SHA-256 <code>177cb32bf2f10f3f…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-10">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation, Bray-Curtis, k = 2
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_nmds(dune, distance = &quot;bray&quot;, k = 2, nstarts = 5, seed = 1)
-  eo
-  EO_table(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 1.3 s.</p>
+<h3 id="minimal-example-ecological-14">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, Bray-Curtis, k = 2</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_nmds</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">nstarts =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.58 s.</p>
 <p>Output:</p>
 <pre><code>  k nstarts stress_min stress_median stress_max n_converged
 1 1       5 0.29360560    0.47979873  0.5345162           5
 2 2       5 0.11831855    0.11831855  0.1192679           5
 3 3       3 0.07641412    0.08506861  0.0867403           2</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-10">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-14">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> weed flora under three management
@@ -658,25 +1243,25 @@ inside <code>EO_nmds()</code> (<code>stress_table</code>, for k = 1, 2,
 (<code>stress_distribution</code>, stress over bootstrap replicates
 rather than over random starts).</p>
 <p>Manual page: <code>man/EO_nmds_stress.Rd</code>. Full Rd example:
-<code>ex/EO_nmds_stress.R</code> (status <strong>pass</strong>, 3.51 s,
+<code>ex/EO_nmds_stress.R</code> (status <strong>pass</strong>, 3.2 s,
 output SHA-256 <code>9af959b07ecbab11…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-11">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: stress distribution of the dune NMDS, k = 2
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  st &lt;- EO_nmds_stress(dune, distance = &quot;bray&quot;, k = 2, nstarts = 10, seed = 1)
-  st
-  st$summary
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.26 s.</p>
+<h3 id="minimal-example-ecological-15">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: stress distribution of the dune NMDS, k = 2</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">EO_nmds_stress</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">nstarts =</span> <span class="dv">10</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  st</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  st<span class="sc">$</span>summary</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.66 s.</p>
 <p>Output:</p>
 <pre><code>  k nstarts stress_min stress_q25 stress_median stress_q75 stress_max
 1 2      10  0.1183186  0.1185559     0.1192678  0.1654853  0.1939202
   n_converged
 1          10</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-11">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-15">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> stress distribution of the weed flora
@@ -694,19 +1279,19 @@ engine does not report: how many eigenvalues were negative before the
 correction, the correction constant, and what the correction changed in
 the site scores.</p>
 <p>Manual page: <code>man/EO_pcoa.Rd</code>. Full Rd example:
-<code>ex/EO_pcoa.R</code> (status <strong>pass</strong>, 3.17 s, output
+<code>ex/EO_pcoa.R</code> (status <strong>pass</strong>, 2.93 s, output
 SHA-256 <code>54b408f7cc58b2a5…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-12">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation, Bray-Curtis, Lingoes
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  eo
-  EO_table(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 1.4 s.</p>
+<h3 id="minimal-example-ecological-16">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, Bray-Curtis, Lingoes</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.92 s.</p>
 <p>Output:</p>
 <pre><code>     axis eigenvalue pct_inertia cum_pct_inertia broken_stick_pct
 1   PCoA1 1.81305186  29.5383959        29.53840       17.9886983
@@ -739,7 +1324,7 @@ if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
 7                  FALSE                   FALSE
 8                  FALSE                   FALSE
 ... [12 more lines; full output: output/EO_pcoa-minimal.out.txt]</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-12">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-16">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> soil microbiota under three cropping
@@ -758,26 +1343,26 @@ carries (see <code>EO_plot_alt_text()</code>) and the consolidated table
 <code>EO_table()</code> - the accessible textual version of the figure -
 are the screen-reader alternatives.</p>
 <p>Manual page: <code>man/EO_plot.Rd</code>. Full Rd example:
-<code>ex/EO_plot.R</code> (status <strong>pass</strong>, 9.18 s, output
+<code>ex/EO_plot.R</code> (status <strong>pass</strong>, 9.84 s, output
 SHA-256 <code>5c210454b1facc1e…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-13">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: PCoA of the dune meadow vegetation, sites
-# coloured by management
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  EO_plot(eo, group = dune.env$Management)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 6.15 s.</p>
+<h3 id="minimal-example-ecological-17">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: PCoA of the dune meadow vegetation, sites</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># coloured by management</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_plot</span>(eo, <span class="at">group =</span> dune.env<span class="sc">$</span>Management)</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 6.16 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
 the static <code>ggplot2</code> fallback). Render it in an interactive
 session or save it with <code>EO_save_plot()</code>.</p>
-<h3 id="the-other-two-examples-in-the-rd-page-13">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-17">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> RDA triplot of the soil microbiota
@@ -799,26 +1384,26 @@ installed, a static <code>ggplot2</code> fallback is returned instead:
 axes 1 and 2, with the point size proportional to the (rescaled)
 third-axis score, so the third dimension stays visible in print.</p>
 <p>Manual page: <code>man/EO_plot_3d.Rd</code>. Full Rd example:
-<code>ex/EO_plot_3d.R</code> (status <strong>pass</strong>, 9.38 s,
+<code>ex/EO_plot_3d.R</code> (status <strong>pass</strong>, 9.79 s,
 output SHA-256 <code>de61b9db6658fe54…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-14">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: interactive 3D PCoA of the dune vegetation --
-# axis 3 carries 9.1% of the inertia, so the 3D plot is justified
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  EO_plot_3d(eo, group = dune.env$Management)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 3.04 s.</p>
+<h3 id="minimal-example-ecological-18">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: interactive 3D PCoA of the dune vegetation --</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># axis 3 carries 9.1% of the inertia, so the 3D plot is justified</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_plot_3d</span>(eo, <span class="at">group =</span> dune.env<span class="sc">$</span>Management)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 5.54 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
 the static <code>ggplot2</code> fallback). Render it in an interactive
 session or save it with <code>EO_save_plot()</code>.</p>
-<h3 id="the-other-two-examples-in-the-rd-page-14">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-18">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> static fallback of the 3D PCoA of the
@@ -840,23 +1425,23 @@ attribute, so it survives adding layers or themes with <code>+</code>;
 <code>EO_save_plot()</code> writes it to a sidecar <code>.alt.txt</code>
 file next to the figure.</p>
 <p>Manual page: <code>man/EO_plot_alt_text.Rd</code>. Full Rd example:
-<code>ex/EO_plot_alt_text.R</code> (status <strong>pass</strong>, 5.77
+<code>ex/EO_plot_alt_text.R</code> (status <strong>pass</strong>, 6.01
 s, output SHA-256 <code>8bc72cbb951945b9…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-15">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: alt text of a PCoA plot of the dune vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  p &lt;- EO_plot(eo, group = dune.env$Management)
-  EO_plot_alt_text(p)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 3 s.</p>
+<h3 id="minimal-example-ecological-19">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: alt text of a PCoA plot of the dune vegetation</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">EO_plot</span>(eo, <span class="at">group =</span> dune.env<span class="sc">$</span>Management)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_plot_alt_text</span>(p)</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 5.42 s.</p>
 <p>Output:</p>
 <pre><code>[1] &quot;EcoOrd figure: principal coordinates analysis (PCoA). 20 sites plotted on PCoA 1 (29.5%) by PCoA 2 (18.2%). Sites are coloured and shaped by group (BF, HF, NM, SF). Species are not drawn: EO_pcoa has no species scores, so species cannot be drawn.&quot;</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-15">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-19">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> alt text survives adding a layer with
@@ -874,17 +1459,17 @@ and 9): the proportion of zeros, rare species, the length of the
 ecological gradient and the semimetricity of the Bray-Curtis
 dissimilarity.</p>
 <p>Manual page: <code>man/EO_preflight.Rd</code>. Full Rd example:
-<code>ex/EO_preflight.R</code> (status <strong>pass</strong>, 3.11 s,
-output SHA-256 <code>13f5c7b9175c637a…</code>; see
+<code>ex/EO_preflight.R</code> (status <strong>pass</strong>, 3.71 s,
+output SHA-256 <code>c98aeabe1863536c…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-16">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation (vegan::dune)
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  EO_preflight(dune)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.15 s.</p>
+<h3 id="minimal-example-ecological-20">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation (vegan::dune)</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_preflight</span>(dune)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.09 s.</p>
 <p>Output:</p>
 <pre><code>EcoOrd pre-flight diagnostic
   Sites: 20   Species: 30 
@@ -901,7 +1486,7 @@ Recommendation:
   Euclidean distances and use Bray-Curtis or Jaccard. Bray-Curtis is
   semimetric here (5 negative eigenvalue(s) in its PCoA); if you run a
   PCoA, apply the Lingoes correction (EO_pcoa(correction = &quot;lingoes&quot;)).</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-16">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-20">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> weed flora under three management
@@ -922,21 +1507,21 @@ tests of the global model and of each term, species scores in both
 scalings with their scale documented, and the correlation of each
 species with each constrained axis.</p>
 <p>Manual page: <code>man/EO_rda.Rd</code>. Full Rd example:
-<code>ex/EO_rda.R</code> (status <strong>pass</strong>, 3.17 s, output
+<code>ex/EO_rda.R</code> (status <strong>pass</strong>, 2.83 s, output
 SHA-256 <code>5591293eb0686e2f…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-17">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation, Hellinger
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_rda(dune, ~ Management + A1, data = dune.env,
-                transform = &quot;hellinger&quot;, permutations = 99, seed = 1)
-  eo
-  EO_table(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.24 s.</p>
+<h3 id="minimal-example-ecological-21">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, Hellinger</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_rda</span>(dune, <span class="sc">~</span> Management <span class="sc">+</span> A1, <span class="at">data =</span> dune.env,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">transform =</span> <span class="st">&quot;hellinger&quot;</span>, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo)</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 2.91 s.</p>
 <p>Output:</p>
 <pre><code>   axis   eigenvalue pct_inertia cum_pct_inertia broken_stick_pct
 1  RDA1 0.0973659077  17.5149471        17.51495       18.6723140
@@ -969,7 +1554,7 @@ if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
 8                   TRUE                    TRUE
 9                   TRUE                   FALSE
 ... [10 more lines; full output: output/EO_rda-minimal.out.txt]</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-17">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-21">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> soil microbiota under three cropping
@@ -994,29 +1579,29 @@ self-contained: figures are embedded as base64 PNG data URIs and the
 stylesheet is inline. No external file is required to read the report
 and no external URL is referenced.</p>
 <p>Manual page: <code>man/EO_report_bundle.Rd</code>. Full Rd example:
-<code>ex/EO_report_bundle.R</code> (status <strong>pass</strong>, 12.4
-s, output SHA-256 <code>e43f6e25407189eb…</code>; see
+<code>ex/EO_report_bundle.R</code> (status <strong>pass</strong>, 12.28
+s, output SHA-256 <code>cbe93b053c27f7d9…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-18">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: PCoA of the dune meadow vegetation, with a
-# small bootstrap (B = 19) so the example stays fast
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  bt &lt;- EO_bootstrap(eo, context = &quot;sites&quot;, B = 19, seed = 1)
-  f &lt;- EO_report_bundle(eo, bootstrap = bt,
-                        group = dune.env$Management,
-                        file = file.path(tempdir(), &quot;eo-report-pcoa.html&quot;),
-                        overwrite = TRUE)
-  file.exists(f)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 8.39 s.</p>
+<h3 id="minimal-example-ecological-22">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: PCoA of the dune meadow vegetation, with a</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co"># small bootstrap (B = 19) so the example stays fast</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  bt <span class="ot">&lt;-</span> <span class="fu">EO_bootstrap</span>(eo, <span class="at">context =</span> <span class="st">&quot;sites&quot;</span>, <span class="at">B =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">EO_report_bundle</span>(eo, <span class="at">bootstrap =</span> bt,</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>                        <span class="at">group =</span> dune.env<span class="sc">$</span>Management,</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>                        <span class="at">file =</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;eo-report-pcoa.html&quot;</span>),</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>                        <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.exists</span>(f)</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 9.66 s.</p>
 <p>Output:</p>
 <pre><code>[1] TRUE
 Warning message:</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-18">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-22">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> RDA of the soil microbiota (DBC), with
@@ -1052,27 +1637,27 @@ with <code>compression = "lzw"</code>. Recommended sizes follow the
 usual journal columns: 3.5 in (89 mm, single column) or 7 in (178 mm,
 double column) wide.</p>
 <p>Manual page: <code>man/EO_save_plot.Rd</code>. Full Rd example:
-<code>ex/EO_save_plot.R</code> (status <strong>pass</strong>, 7.86 s,
+<code>ex/EO_save_plot.R</code> (status <strong>pass</strong>, 9.55 s,
 output SHA-256 <code>4f6e1c11cea4961e…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-19">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: save a PCoA plot of the dune vegetation as PNG
-# at 300 dpi, with the .alt.txt sidecar
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  p &lt;- EO_plot(eo, group = dune.env$Management)
-  f &lt;- file.path(tempdir(), &quot;dune-pcoa.png&quot;)
-  EO_save_plot(p, f, dpi = 300)
-  file.exists(f)
-  file.exists(sub(&quot;\\.png$&quot;, &quot;.alt.txt&quot;, f))
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 6.69 s.</p>
+<h3 id="minimal-example-ecological-23">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: save a PCoA plot of the dune vegetation as PNG</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="co"># at 300 dpi, with the .alt.txt sidecar</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> <span class="fu">EO_plot</span>(eo, <span class="at">group =</span> dune.env<span class="sc">$</span>Management)</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;dune-pcoa.png&quot;</span>)</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_save_plot</span>(p, f, <span class="at">dpi =</span> <span class="dv">300</span>)</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.exists</span>(f)</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.exists</span>(<span class="fu">sub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.png$&quot;</span>, <span class="st">&quot;.alt.txt&quot;</span>, f))</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 7.3 s.</p>
 <p>Output:</p>
 <pre><code>[1] TRUE</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-19">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-23">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> save a soil-microbiota plot as PDF
@@ -1090,24 +1675,24 @@ criterion highlighted. The numbers are exactly those of
 <code>EO_table()</code> - the plot is a graphical view of that table,
 which stays the accessible textual version.</p>
 <p>Manual page: <code>man/EO_scree.Rd</code>. Full Rd example:
-<code>ex/EO_scree.R</code> (status <strong>pass</strong>, 9.7 s, output
-SHA-256 <code>538d6440534fa5f6…</code>; see
+<code>ex/EO_scree.R</code> (status <strong>pass</strong>, 10.13 s,
+output SHA-256 <code>538d6440534fa5f6…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-20">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: scree plot of the PCoA of the dune vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  EO_scree(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 7.48 s.</p>
+<h3 id="minimal-example-ecological-24">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: scree plot of the PCoA of the dune vegetation</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_scree</span>(eo)</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 7.8 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
 the static <code>ggplot2</code> fallback). Render it in an interactive
 session or save it with <code>EO_save_plot()</code>.</p>
-<h3 id="the-other-two-examples-in-the-rd-page-20">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-24">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> scree plot of the PCoA of the soil
@@ -1128,25 +1713,25 @@ variation in the dissimilarities explained by the monotone fit). The
 numbers are those of the <code>EO_nmds</code> object, whose stress table
 in <code>EO_table()</code> stays the accessible textual version.</p>
 <p>Manual page: <code>man/EO_shepard.Rd</code>. Full Rd example:
-<code>ex/EO_shepard.R</code> (status <strong>pass</strong>, 6.82 s,
+<code>ex/EO_shepard.R</code> (status <strong>pass</strong>, 6.72 s,
 output SHA-256 <code>538d6440534fa5f6…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-21">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: Shepard diagram of the NMDS of the dune
-# vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_nmds(dune, distance = &quot;bray&quot;, k = 2, nstarts = 5, seed = 1)
-  EO_shepard(eo)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 5.69 s.</p>
+<h3 id="minimal-example-ecological-25">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: Shepard diagram of the NMDS of the dune</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># vegetation</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_nmds</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">k =</span> <span class="dv">2</span>, <span class="at">nstarts =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_shepard</span>(eo)</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 5.89 s.</p>
 <p>No console output: the example returns a graphic object (a
 <code>ggplot2</code> object; <code>EO_plot_3d()</code> returns a
 <code>plotly</code> htmlwidget when the 3D criterion is met, otherwise
 the static <code>ggplot2</code> fallback). Render it in an interactive
 session or save it with <code>EO_save_plot()</code>.</p>
-<h3 id="the-other-two-examples-in-the-rd-page-21">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-25">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> Shepard diagram of the NMDS of the weed
@@ -1165,20 +1750,20 @@ and a flag for unstable axes. It takes either an
 an ordination object, in which case it runs <code>EO_bootstrap()</code>
 first with the arguments supplied in <code>...</code>.</p>
 <p>Manual page: <code>man/EO_stability.Rd</code>. Full Rd example:
-<code>ex/EO_stability.R</code> (status <strong>pass</strong>, 4.47 s,
+<code>ex/EO_stability.R</code> (status <strong>pass</strong>, 4.7 s,
 output SHA-256 <code>9f559369444faaa4…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-22">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: stability of the PCoA of dune, sites bootstrap
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  st &lt;- EO_stability(eo, context = &quot;sites&quot;, B = 19, seed = 1)
-  st
-  st$per_axis
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 3.81 s.</p>
+<h3 id="minimal-example-ecological-26">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: stability of the PCoA of dune, sites bootstrap</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  st <span class="ot">&lt;-</span> <span class="fu">EO_stability</span>(eo, <span class="at">context =</span> <span class="st">&quot;sites&quot;</span>, <span class="at">B =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>  st</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>  st<span class="sc">$</span>per_axis</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.7 s.</p>
 <p>Output:</p>
 <pre><code>  axis eigenvalue procrustes_ss_mean procrustes_ss_min procrustes_ss_max
 1    1  1.8130519        0.008202366      0.0007231216        0.05441528
@@ -1190,7 +1775,7 @@ if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
 2 0.9810199 0.9084070 0.9996862           19              0    FALSE
 3 0.8981392 0.4946705 0.9949491           19              1     TRUE
 4 0.7955990 0.4603465 0.9954732           19              6     TRUE</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-22">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-26">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> stability of the NMDS of weed flora
@@ -1217,21 +1802,21 @@ read without seeing them. The plot functions point back to the table in
 their documentation, and their alt text (see
 <code>EO_plot_alt_text()</code>) is built from the same numbers.</p>
 <p>Manual page: <code>man/EO_table.Rd</code>. Full Rd example:
-<code>ex/EO_table.R</code> (status <strong>pass</strong>, 3.05 s, output
+<code>ex/EO_table.R</code> (status <strong>pass</strong>, 3.45 s, output
 SHA-256 <code>0e181b4772cb2a10…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-23">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: PCoA and CA of the dune meadow vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  eo_pcoa &lt;- EO_pcoa(dune, distance = &quot;bray&quot;, correction = &quot;lingoes&quot;)
-  EO_table(eo_pcoa)
-  eo_ca &lt;- EO_ca(dune)
-  EO_table(eo_ca)
-  EO_table(eo_ca, what = &quot;species&quot;)
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 3.23 s.</p>
+<h3 id="minimal-example-ecological-27">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: PCoA and CA of the dune meadow vegetation</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  eo_pcoa <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo_pcoa)</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>  eo_ca <span class="ot">&lt;-</span> <span class="fu">EO_ca</span>(dune)</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo_ca)</span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EO_table</span>(eo_ca, <span class="at">what =</span> <span class="st">&quot;species&quot;</span>)</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 4.29 s.</p>
 <p>Output:</p>
 <pre><code>    species axis          ctr         cos2
 1  Achimill  CA1 3.597495e-02 6.262307e-02
@@ -1264,7 +1849,7 @@ if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
 28 Vicilath  CA1 4.173369e-03 7.023463e-03
 29 Bracruta  CA1 4.431470e-03 7.425214e-03
 ... [31 more lines; full output: output/EO_table-minimal.out.txt]</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-23">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-27">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> NMDS stress table for the weed flora
@@ -1285,27 +1870,27 @@ The test is chosen with <code>test =</code>, and every p-value is
 reported with its Monte Carlo standard error
 <code>sqrt(p * (1 - p) / nperm)</code>.</p>
 <p>Manual page: <code>man/EO_test.Rd</code>. Full Rd example:
-<code>ex/EO_test.R</code> (status <strong>pass</strong>, 2.44 s, output
+<code>ex/EO_test.R</code> (status <strong>pass</strong>, 2.87 s, output
 SHA-256 <code>bbcc82bff4b626d1…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-24">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: PERMANOVA of the dune meadow vegetation
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_test(&quot;permanova&quot;, formula = dune ~ Management,
-                data = dune.env, permutations = 99, seed = 1)
-  eo
-  eo$table
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.83 s.</p>
+<h3 id="minimal-example-ecological-28">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: PERMANOVA of the dune meadow vegetation</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_test</span>(<span class="st">&quot;permanova&quot;</span>, <span class="at">formula =</span> dune <span class="sc">~</span> Management,</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> dune.env, <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>  eo<span class="sc">$</span>table</span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 3.76 s.</p>
 <p>Output:</p>
 <pre><code>         Df SumOfSqs        R2        F Pr(&gt;F) mc_se
 Model     3 1.468592 0.3416107 2.767243   0.01  0.01
 Residual 16 2.830430 0.6583893       NA     NA    NA
 Total    19 4.299022 1.0000000       NA     NA    NA</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-24">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-28">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> ANOSIM of the weed flora under three
@@ -1324,28 +1909,28 @@ fraction is tested by a partial redundancy analysis of its table
 conditioned on all the other tables. Shared fractions and the residual
 are not testable, and this is stated, not hidden.</p>
 <p>Manual page: <code>man/EO_varpart.Rd</code>. Full Rd example:
-<code>ex/EO_varpart.R</code> (status <strong>pass</strong>, 2.03 s,
+<code>ex/EO_varpart.R</code> (status <strong>pass</strong>, 2.53 s,
 output SHA-256 <code>1be6468d9dd3a16e…</code>; see
 <code>evidence.json</code>).</p>
-<h3 id="minimal-example-ecological-25">Minimal example (ecological)</h3>
-<pre class="r"><code># Ecological example: dune meadow vegetation, Management vs A1
-if (requireNamespace(&quot;vegan&quot;, quietly = TRUE)) {
-  data(dune, package = &quot;vegan&quot;)
-  data(dune.env, package = &quot;vegan&quot;)
-  eo &lt;- EO_varpart(dune, ~ Management, ~ A1, data = dune.env,
-                    permutations = 99, seed = 1)
-  eo
-  eo$tests
-}</code></pre>
-<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.5.0: status
-<strong>pass</strong>, 2.94 s.</p>
+<h3 id="minimal-example-ecological-29">Minimal example (ecological)</h3>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ecological example: dune meadow vegetation, Management vs A1</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;vegan&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>  eo <span class="ot">&lt;-</span> <span class="fu">EO_varpart</span>(dune, <span class="sc">~</span> Management, <span class="sc">~</span> A1, <span class="at">data =</span> dune.env,</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">permutations =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  eo</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>  eo<span class="sc">$</span>tests</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Executed in R version 4.6.2 (2026-10-29), EcoOrd 0.6.0: status
+<strong>pass</strong>, 4.47 s.</p>
 <p>Output:</p>
 <pre><code>         fraction df adj_r_squared        F p_value      mc_se nperm testable
 1     [a] = X1|X2  3    0.19295586 2.521777    0.01 0.01000000    99     TRUE
 2     [b] = X2|X1  1    0.01409756 1.296487    0.18 0.03861229    99     TRUE
 3             [c]  0    0.03216823       NA      NA         NA    99    FALSE
 4 [d] = Residuals NA    0.76077835       NA      NA         NA    99    FALSE</code></pre>
-<h3 id="the-other-two-examples-in-the-rd-page-25">The other two examples
+<h3 id="the-other-two-examples-in-the-rd-page-29">The other two examples
 (in the Rd page)</h3>
 <ul>
 <li><strong>Agronomic:</strong> soil microbiota (DBC), cropping system

@@ -27,6 +27,21 @@
 #'   \item{`EO_table()`}{Consolidated interpretation table.}
 #' }
 #'
+#' @section Functions (Phase 7A/7B):
+#' \describe{
+#'   \item{`EO_cca()`}{Canonical correspondence analysis, linear and
+#'     partial (ter Braak 1986; ter Braak & Verdonschot 1995).}
+#'   \item{`EO_cca_species()`}{Species optima and tolerances of a CCA.}
+#' }
+#'
+#' @section Functions (Phase 7C):
+#' \describe{
+#'   \item{`EO_cca_nonlinear()`}{Nonlinear canonical correspondence
+#'     analysis (Zhou et al. 2023), with its own five-step engine.}
+#'   \item{`EO_cca_compare()`}{Difference test between the nonlinear
+#'     and the linear CCA (Zhou et al. 2023, eq. 15).}
+#' }
+#'
 #' @references
 #' Legendre P, Legendre L (2012). *Numerical Ecology*. 3rd English ed.
 #' Elsevier. ISBN 978-0-444-53868-0.

@@ -1,6 +1,6 @@
-# EcoOrd — Verificação de DOIs (Fase 6D)
+# EcoOrd — Verificação de DOIs (Fases 6D e 7E)
 
-Verificação de todos os DOIs do pacote contra o Crossref (`api.crossref.org`) em 2026-12-09. Registros brutos: `../doi-verification.json`, `../doi-verification-2.json`, `../doi-verification-3.json`. Companheiro de referências: `EcoOrd-References.md` (+ `.bib` e `.ris`).
+Verificação de todos os DOIs do pacote contra o Crossref (`api.crossref.org`) em 2026-12-09 (Fase 6D, 24 DOIs) e 2026-12-10 (Fase 7E, 4 DOIs). Registros brutos: `../doi-verification.json`, `../doi-verification-2.json`, `../doi-verification-3.json` (6D) e `working/logs/7E-doi-verification.json` (7E). Companheiro de referências: `EcoOrd-References.md` (+ `.bib` e `.ris`).
 
 ## 1. Status por DOI
 
@@ -32,8 +32,12 @@ Verificação de todos os DOIs do pacote contra o Crossref (`api.crossref.org`) 
 | 24 | Dray & Dufour (2007, ade4) | `10.18637/jss.v022.i04` | verified | The
                     <b>ade4</b>
                     (2007), v. 22 |
+| 25 | ter Braak & Verdonschot (1995) | `10.1007/BF00877430` | verified | Canonical correspondence analysis and related multivariate methods in aquatic ecology (1995), v. 57, p. 255-289 |
+| 26 | Zhou et al. (2023) | `10.1038/s41598-023-34515-y` | verified | Nonlinear canonical correspondence analysis and its application (2023), v. 13, art. 7518 |
+| 27 | Jiang et al. (2023) | `10.1371/journal.pgen.1010517` | verified | Canonical correlation analysis for multi-omics: Application to cross-cohort analysis (2023), v. 19, e1010517 |
+| 28 | Greenacre (2009) | `10.2139/ssrn.1435256` | verified | Canonical Correspondence Analysis in Social Science Research (2009), posted-content (SSRN) |
 
-Total: 24 DOIs verificados, 0 falhas. (Os dois DOIs antigos e errados não entram na contagem: ver §2.)
+Total: 28 DOIs verificados, 0 falhas. (Os dois DOIs antigos e errados não entram na contagem: ver §2.)
 
 ## 2. Correções (antes / depois + fonte da verificação)
 
@@ -56,6 +60,13 @@ As duas correções foram feitas na Fase 2; esta fase as **re-verificou** consul
 - **Gower & Legendre (1986):** `10.1007/BF01896809` — consulta bibliográfica no Crossref e fetch direto do DOI: “Metric and Euclidean properties of dissimilarity coefficients”, *Journal of Classification* 3: 5–48, 1986.
 - **Legendre & Legendre (2012, livro):** `10.1016/C2010-0-66470-4` — filtro por ISBN `isbn:9780444538680` no Crossref; o tipo é registrado como edited-book, mas o ISBN confere. Os capítulos têm DOIs com o prefixo `10.1016/B978-0-444-53868-0`.
 - **Efron & Tibshirani (1993):** `10.1007/978-1-4899-4541-9` — registro Crossref: título, ano 1993, e lista de ISBNs inclui o ISBN original Chapman & Hall 978-0-412-04231-7.
+
+### Fase 7E (2026-12-10, CCA)
+
+- **ter Braak & Verdonschot (1995):** `10.1007/BF00877430` — “Canonical correspondence analysis and related multivariate methods in aquatic ecology”, *Aquatic Sciences* 57(3), 255–289, 1995.
+- **Zhou et al. (2023):** `10.1038/s41598-023-34515-y` — “Nonlinear canonical correspondence analysis and its application”, *Scientific Reports* 13, 7518, 2023.
+- **Jiang et al. (2023):** `10.1371/journal.pgen.1010517` — “Canonical correlation analysis for multi-omics: Application to cross-cohort analysis”, *PLOS Genetics* 19(5), e1010517, 2023. Registro Crossref com 27 autores.
+- **Greenacre (2009):** `10.2139/ssrn.1435256` — “Canonical Correspondence Analysis in Social Science Research”, tipo posted-content (SSRN), ano 2009 no Crossref. Fetch direto de `doi.org/10.2139/ssrn.1435256` falhou em 2026-12-10 (curl 000); o registro Crossref é a fonte autoritativa.
 
 ## 4. Pendências
 

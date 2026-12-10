@@ -66,15 +66,16 @@ should be interpreted with the full distribution (minimum and
 maximum are reported), not only with the flag. A flagged axis is
 reported, never hidden.
 
-**Limitations.** Stability is defined for the six ordination
+**Limitations.** Stability is defined for the seven ordination
 classes accepted by `EO_bootstrap()`; it works at least for PCoA
-and NMDS, and for CA, DCA, dbRDA and RDA on the same footing (the
+and NMDS, and for CA, DCA, dbRDA, RDA and CCA on the same footing (the
 same aligned-score machinery). For NMDS, a high stress (above
 about 0.2) makes the configuration itself unstable, so an
 unstable flag there usually means the NMDS solution -- not only
 the axis -- should be reconsidered (more dimensions, another
-dissimilarity). For dbRDA and RDA only the constrained axes are
-assessed (unconstrained axes are not part of the fitted model).
+dissimilarity). For dbRDA, RDA, CCA and NCCA only the constrained
+axes are assessed (unconstrained axes are not part of the fitted
+model; the NCCA has no unconstrained axes at all).
 For `context = "null"` the stability summary describes the null
 distribution, not the stability of the observed ordination, and
 the flags should not be read as instability of the data.

@@ -8,6 +8,8 @@
 \alias{EO_table.EO_dca}
 \alias{EO_table.EO_dbrda}
 \alias{EO_table.EO_rda}
+\alias{EO_table.EO_cca}
+\alias{EO_table.EO_cca_nonlinear}
 \alias{EO_table.EO_cap}
 \alias{EO_table.EO_varpart}
 \alias{EO_table.EO_forward_sel}
@@ -28,6 +30,10 @@ EO_table(object, ...)
 
 \method{EO_table}{EO_rda}(object, what = c("eigenvalues", "species"), axes = 1:2, ...)
 
+\method{EO_table}{EO_cca}(object, what = c("eigenvalues", "species", "optima"), axes = 1:2, ...)
+
+\method{EO_table}{EO_cca_nonlinear}(object, what = c("eigenvalues", "species", "terms"), axes = 1:2, ...)
+
 \method{EO_table}{EO_cap}(object, what = c("eigenvalues", "species"), axes = 1:2, ...)
 
 \method{EO_table}{EO_varpart}(object, what = c("eigenvalues", "species"), axes = 1:2, ...)
@@ -39,16 +45,23 @@ EO_table(object, ...)
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`,
 `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_rda"`,
-`"EO_cap"`, `"EO_varpart"` or `"EO_forward_sel"`. For
-`"EO_cap"` the table is the classification accuracy by `m`;
-for `"EO_varpart"` the fractions table; for
-`"EO_forward_sel"` the selection steps.}
+`"EO_cca"`, `"EO_cca_nonlinear"`, `"EO_cap"`, `"EO_varpart"`
+or `"EO_forward_sel"`. For `"EO_cap"` the table is the
+classification accuracy by `m`; for `"EO_varpart"` the
+fractions table; for `"EO_forward_sel"` the selection steps
+(for CCA, with the marginal and conditional eigenvalues of
+each step).}
 
 \item{...}{Ignored.}
 
-\item{what}{What to tabulate: `"eigenvalues"` (default) or
-`"species"` (species contributions; only for `"EO_ca"` and
-`"EO_dca"`).}
+\item{what}{What to tabulate: `"eigenvalues"` (default),
+`"species"` (species contributions; only for `"EO_ca"`,
+`"EO_dca"`, `"EO_rda"`, `"EO_cca"` and
+`"EO_cca_nonlinear"`) or `"optima"` (species optima and
+tolerances; only for `"EO_cca"`) or `"terms"` (selected
+nonlinear terms per species with adjusted R^2 before and
+after the interactions; only for `"EO_cca_nonlinear"`,
+the auditable equivalent of Table 6 of Zhou et al. 2023).}
 
 \item{axes}{Axes included in the species table (default `1:2`).}
 }
@@ -59,6 +72,10 @@ A data frame. For `what = "eigenvalues"`, one row per axis
   `retained_kaiser_guttman`. For `what = "species"`, one row per
   species and axis with `species`, `axis`, `ctr` (absolute
   contribution, proportion) and `cos2` (quality of representation).
+  For `what = "optima"` (CCA only), the `EO_cca_species()` table.
+  For `what = "terms"` (NCCA only), one row per species with the
+  selected terms, the number of terms, the adjusted R^2 before
+  and after the interactions and the number of joins.
   For `"EO_nmds"`, the stress-by-k table (`k`, `nstarts`,
   `stress_min`, `stress_median`, `stress_max`, `n_converged`).
 }

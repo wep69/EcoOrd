@@ -18,8 +18,8 @@ EO_biplot(
 }
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`,
-`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-`"EO_rda"`.}
+`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+`"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.}
 
 \item{axes}{Integer vector of the two axes to plot (default `c(1, 2)`).}
 
@@ -51,7 +51,12 @@ species and environmental arrows together when `envfit` is supplied
 and the species labels selective by default; see `EO_plot()` for the
 palette, theme, arrow scale and labelling rules. For dbRDA, when
 `envfit` is `NULL`, the predictor biplot scores stored in the object
-are drawn as stored (vegan returns them in ordination units).
+are drawn as stored (vegan returns them in ordination units). For
+CCA, when `envfit` is `NULL`, the biplot scores stored in the
+object (scaling 2) are drawn as stored, giving the CCA triplot.
+For the nonlinear CCA the biplot scores of `EO_cca_nonlinear()`
+are drawn the same way (strategy 2: one arrow per original
+variable; strategy 1: one arrow per column of `X*`).
 }
 \details{
 The arrow scale is documented in `EO_plot()`: envfit arrows are

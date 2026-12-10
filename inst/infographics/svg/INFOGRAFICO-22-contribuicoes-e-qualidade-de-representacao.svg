@@ -2,7 +2,7 @@
 <rect width="1200" height="1700" fill="#FFFFFF"/>
 <rect x="0" y="0" width="1200" height="10" rx="0" fill="#F0E442" stroke="none" stroke-width="1"/>
 <rect x="48" y="26" width="250" height="40" rx="8" fill="#F0E442" stroke="none" stroke-width="1"/>
-<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 22 / 24</text>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 22 / 28</text>
 <text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#7A6E00" font-weight="bold" text-anchor="end">Interpretacao e relato</text>
 <text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Contribuicoes e qualidade de representacao</text>
 <text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Quem faz o eixo — e quem so passa por ele</text>
@@ -50,5 +50,5 @@
 <rect x="48" y="1578" width="210" height="38" rx="8" fill="#E8E8E8" stroke="none" stroke-width="1"/>
 <text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
 <text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual; sem numeros de resultados.</text>
-<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v03, v08</text>
+<text x="48" y="1642" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.6.0  ·  inst/infographics  ·  Vinheta(s): v03, v08</text>
 </svg>

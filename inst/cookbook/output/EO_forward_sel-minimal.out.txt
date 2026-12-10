@@ -5,3 +5,6 @@ Step 3: best candidate A1, p = 0.1600, R2adj = 0.3373 (global R2adj = 0.3373)
   step   variable df        F p_value mc_se        r2     r2adj
 1    1 Management  3 2.284187    0.01  0.01 0.2998597 0.1685833
 2    2   Moisture  3 2.219621    0.01  0.01 0.5370117 0.3233247
+  marginal_eigenvalue conditional_eigenvalue
+1                  NA                     NA
+2                  NA                     NA

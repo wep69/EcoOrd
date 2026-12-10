@@ -150,6 +150,29 @@ eo_axis_info <- function(object, axes) {
                 note = "DCA contributions are descriptive (rescaled scores).",
                 caption = "DCA contributions are descriptive (rescaled scores)."))
   }
+  if (inherits(object, "EO_cca")) {
+    tab <- EO_table(object)
+    pct <- pct_of(tab, axes)
+    lab <- sprintf("%s (%.1f%%)", tab$axis[axes], pct)
+    return(list(labels = lab, short = tab$axis[axes], pct = pct,
+                method = "canonical correspondence analysis (CCA)",
+                note = paste0("Percentages are of total inertia; the ",
+                              "constrained share of each axis is in ",
+                              "EO_table()."),
+                caption = ""))
+  }
+  if (inherits(object, "EO_cca_nonlinear")) {
+    tab <- EO_table(object)
+    pct <- pct_of(tab, axes)
+    lab <- sprintf("%s (%.1f%%)", tab$axis[axes], pct)
+    return(list(labels = lab, short = tab$axis[axes], pct = pct,
+                method = paste0("nonlinear canonical correspondence ",
+                                "analysis (NCCA, Zhou et al. 2023)"),
+                note = paste0("Percentages are of total variance; the ",
+                              "biplot strategy is ",
+                              object$biplot_strategy, "."),
+                caption = ""))
+  }
   if (inherits(object, c("EO_dbrda", "EO_rda"))) {
     tab <- EO_table(object)
     pct <- pct_of(tab, axes)
@@ -212,6 +235,19 @@ eo_plot_site_scores <- function(object, axes, scaling = 1) {
     mat <- object$site_scores
   } else if (inherits(object, "EO_ca")) {
     mat <- if (scaling == 1L) object$site_scores1 else object$site_scores2
+  } else if (inherits(object, "EO_cca")) {
+    mat <- if (scaling == 1L) object$site_scores1 else object$site_scores2
+    ## Only the constrained axes are stored; recover the requested axes
+    ## (constrained, then unconstrained) from the fit.
+    if (max(axes) > ncol(mat) && !is.null(object$fit)) {
+      mat <- vegan::scores(object$fit, display = "sites",
+                           scaling = scaling, choices = axes)
+      from_fit <- TRUE
+    }
+  } else if (inherits(object, "EO_cca_nonlinear")) {
+    ## The NCCA stores all its axes; there is no vegan fit to recover
+    ## more from.
+    mat <- if (scaling == 1L) object$site_scores1 else object$site_scores2
   } else if (inherits(object, "EO_dbrda")) {
     mat <- object$site_scores
     ## Only the first two axes are stored (vegan::scores() defaults to
@@ -273,6 +309,18 @@ eo_plot_species_scores <- function(object, axes, scaling = 1) {
     mat <- if (scaling == 1L) object$species_scores1 else object$species_scores2
   } else if (inherits(object, "EO_dca")) {
     mat <- object$species_scores
+  } else if (inherits(object, "EO_cca")) {
+    mat <- if (scaling == 1L) object$species_scores1 else object$species_scores2
+    if (!is.null(mat) && max(axes) > ncol(mat) && !is.null(object$fit)) {
+      mat <- vegan::scores(object$fit, display = "species",
+                           scaling = scaling, choices = axes)
+      out <- as.matrix(mat)
+      info <- eo_axis_info(object, axes)
+      colnames(out) <- info$short
+      return(out)
+    }
+  } else if (inherits(object, "EO_cca_nonlinear")) {
+    mat <- if (scaling == 1L) object$species_scores1 else object$species_scores2
   } else if (inherits(object, "EO_rda")) {
     mat <- if (scaling == 1L) object$species_scores1 else object$species_scores2
     if (!is.null(mat) && max(axes) > ncol(mat) && !is.null(object$fit)) {
@@ -589,6 +637,48 @@ eo_env_arrows <- function(object, envfit, site_scores, axes,
     attr(out, "arrow_scale") <- 1
     return(out)
   }
+  if (inherits(object, "EO_cca") && !is.null(object$biplot_scores)) {
+    ## CCA triplot arrows: the biplot scores stored in the object
+    ## (scaling 2, vegan convention), drawn as stored. Only the
+    ## constrained axes carry arrows.
+    bp <- as.matrix(object$biplot_scores)
+    if (ncol(bp) < 2L || max(axes) > ncol(bp)) return(NULL)
+    out <- data.frame(
+      variable = rownames(bp),
+      x = bp[, axes[1L]],
+      y = bp[, axes[2L]],
+      r2 = NA_real_,
+      p_value = NA_real_,
+      p_adj = NA_real_,
+      source = "biplot",
+      stringsAsFactors = FALSE
+    )
+    attr(out, "arrow_scale") <- 1
+    return(out)
+  }
+  if (inherits(object, "EO_cca_nonlinear") && !is.null(object$biplot_scores)) {
+    ## NCCA triplot arrows: the scaling-2 biplot scores stored in the
+    ## object. With strategy 2 each arrow is an original variable and
+    ## its coordinate is the multiple correlation of eq. 11 of Zhou
+    ## et al. (2023); with strategy 1 each arrow is a column of X*
+    ## and its coordinate is the weighted correlation with the axis.
+    ## The arrows are correlations (not regression coefficients), so
+    ## they are drawn as stored, without the envfit rescaling.
+    bp <- as.matrix(object$biplot_scores)
+    if (ncol(bp) < 2L || max(axes) > ncol(bp)) return(NULL)
+    out <- data.frame(
+      variable = rownames(bp),
+      x = bp[, axes[1L]],
+      y = bp[, axes[2L]],
+      r2 = NA_real_,
+      p_value = NA_real_,
+      p_adj = NA_real_,
+      source = "biplot",
+      stringsAsFactors = FALSE
+    )
+    attr(out, "arrow_scale") <- 1
+    return(out)
+  }
   NULL
 }
 
@@ -714,7 +804,7 @@ eo_build_alt_text <- function(info, n_sites, group = NULL,
   }
   if (!is.null(arrows) && nrow(arrows) > 0L) {
     src <- if (all(arrows$source == "biplot")) {
-      "Predictor biplot arrows (dbRDA, drawn in ordination units as returned by vegan)"
+      "Predictor biplot arrows (drawn in ordination units as returned by vegan)"
     } else {
       paste0("Environmental arrows (envfit; arrow length = direction times ",
              "sqrt(R-squared), rescaled so the longest arrow spans 60% of ",
@@ -785,7 +875,14 @@ eo_build_alt_text <- function(info, n_sites, group = NULL,
 #' smaller plot range. With `envfit_significant = TRUE` (default) only
 #' arrows with adjusted p < 0.05 are drawn. For dbRDA, when `envfit` is
 #' `NULL`, the predictor biplot scores stored in the object are drawn
-#' as stored (vegan returns them in ordination units).
+#' as stored (vegan returns them in ordination units). For CCA, when
+#' `envfit` is `NULL`, the biplot scores stored in the object
+#' (scaling 2) are drawn as stored, giving the CCA triplot (sites,
+#' species, environmental arrows); only the constrained axes carry
+#' arrows. For the nonlinear CCA the same holds with the biplot
+#' scores of `EO_cca_nonlinear()`: with biplot strategy 2 each arrow
+#' is an original variable (multiple correlation, eq. 11 of Zhou et
+#' al. 2023), with strategy 1 each arrow is a column of `X*`.
 #'
 #' **Bootstrap ellipses.** Pass an `"EO_bootstrap"` object in
 #' `bootstrap`: for each site, the covariance of its aligned bootstrap
@@ -795,15 +892,15 @@ eo_build_alt_text <- function(info, n_sites, group = NULL,
 #' fewer than 10 finite draws are skipped. Ellipses follow the group
 #' colour when `group` is given.
 #'
-#' **Scaling.** `scaling = 1` (default) uses scaling-1 scores for CA
-#' and RDA (distances between sites are approximations of their
+#' **Scaling.** `scaling = 1` (default) uses scaling-1 scores for CA,
+#' CCA and RDA (distances between sites are approximations of their
 #' dissimilarities; species scores are weighted averages); `scaling = 2`
 #' uses scaling-2 scores (species correlations). It is ignored for the
 #' other methods.
 #'
 #' @param object An ordination object of class `"EO_pcoa"`,
-#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-#'   `"EO_rda"`.
+#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+#'   `"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.
 #' @param axes Integer vector of the two axes to plot (default `c(1, 2)`).
 #' @param display What to draw: `"sites"`, `"species"`, or both
 #'   (default).
@@ -1308,7 +1405,8 @@ EO_save_plot <- function(plot, filename, width = 7, height = 5,
 #' by `m`).
 #'
 #' @param object An ordination object of class `"EO_pcoa"`, `"EO_ca"`,
-#'   `"EO_dca"`, `"EO_dbrda"` or `"EO_rda"`.
+#'   `"EO_dca"`, `"EO_dbrda"`, `"EO_rda"`, `"EO_cca"` or
+#'   `"EO_cca_nonlinear"`.
 #' @param max_axes Maximum number of axes drawn (default 10).
 #' @param ... Ignored.
 #'
@@ -1484,7 +1582,12 @@ EO_shepard <- function(object, ...) {
 #' and the species labels selective by default; see `EO_plot()` for the
 #' palette, theme, arrow scale and labelling rules. For dbRDA, when
 #' `envfit` is `NULL`, the predictor biplot scores stored in the object
-#' are drawn as stored (vegan returns them in ordination units).
+#' are drawn as stored (vegan returns them in ordination units). For
+#' CCA, when `envfit` is `NULL`, the biplot scores stored in the
+#' object (scaling 2) are drawn as stored, giving the CCA triplot.
+#' For the nonlinear CCA the biplot scores of `EO_cca_nonlinear()`
+#' are drawn the same way (strategy 2: one arrow per original
+#' variable; strategy 1: one arrow per column of `X*`).
 #'
 #' @details
 #' The arrow scale is documented in `EO_plot()`: envfit arrows are
@@ -1495,8 +1598,8 @@ EO_shepard <- function(object, ...) {
 #' warns and draws sites only (dbRDA with its biplot arrows).
 #'
 #' @param object An ordination object of class `"EO_pcoa"`,
-#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-#'   `"EO_rda"`.
+#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+#'   `"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.
 #' @param axes Integer vector of the two axes to plot (default `c(1, 2)`).
 #' @param scaling Scaling for CA/RDA: `1` or `2`.
 #' @param envfit An `"EO_envfit"` object whose arrows are drawn, or
@@ -1700,13 +1803,13 @@ EO_dist_heatmap <- function(object, group = NULL, ...) {
 #' that table, which stays the accessible textual version of the figure.
 #'
 #' @details
-#' Species contributions are available for CA, DCA and RDA. For DCA
+#' Species contributions are available for CA, DCA, RDA, CCA and NCCA. For DCA
 #' they are descriptive (the scores are rescaled, so the contributions
 #' are not CA contributions; see `EO_dca()`). PCoA, NMDS, dbRDA and CAP
 #' have no species contributions and are refused with a message.
 #'
-#' @param object An ordination object of class `"EO_ca"`, `"EO_dca"` or
-#'   `"EO_rda"`.
+#' @param object An ordination object of class `"EO_ca"`, `"EO_dca"`,
+#'   `"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.
 #' @param axes Axes to plot (default `1:2`).
 #' @param top_n Number of top species per axis (default 10).
 #' @param ... Ignored.
@@ -1740,10 +1843,11 @@ EO_dist_heatmap <- function(object, group = NULL, ...) {
 #'
 #' @export
 EO_contrib_plot <- function(object, axes = 1:2, top_n = 10, ...) {
-  if (!inherits(object, c("EO_ca", "EO_dca", "EO_rda"))) {
+  if (!inherits(object, c("EO_ca", "EO_dca", "EO_rda", "EO_cca",
+                      "EO_cca_nonlinear"))) {
     stop("`EO_contrib_plot()` needs an object of class \"EO_ca\", ",
-         "\"EO_dca\" or \"EO_rda\": this object has no species ",
-         "contributions.", call. = FALSE)
+         "\"EO_dca\", \"EO_rda\", \"EO_cca\" or \"EO_cca_nonlinear\": ",
+         "this object has no species contributions.", call. = FALSE)
   }
   tab <- EO_table(object, what = "species", axes = axes)
   axes_lab <- unique(tab$axis)
@@ -1791,7 +1895,7 @@ EO_contrib_plot <- function(object, axes = 1:2, top_n = 10, ...) {
 #' information. The criterion is registered here and in the report, one
 #' per method family:
 #'
-#' * Eigenvalue methods (PCoA, CA, DCA, dbRDA, RDA): the third axis is
+#' * Eigenvalue methods (PCoA, CA, DCA, dbRDA, RDA, CCA): the third axis is
 #'   justified when its percentage of inertia is at least 5%, **or**
 #'   when it is retained by the broken-stick criterion (observed
 #'   percentage above the broken-stick expectation). Both numbers come
@@ -1874,7 +1978,7 @@ eo_justify_3d <- function(object, axes = 1:3) {
 #'
 #' @details
 #' **Justification criterion (registered).** Eigenvalue methods (PCoA,
-#' CA, DCA, dbRDA, RDA): the third axis is justified when its percentage
+#' CA, DCA, dbRDA, RDA, CCA): the third axis is justified when its percentage
 #' of inertia is at least 5%, or when it is retained by the broken-stick
 #' criterion. CAP: the third canonical axis is justified when its share
 #' of the squared canonical correlations is at least 5%. NMDS: the 3D
@@ -1894,8 +1998,8 @@ eo_justify_3d <- function(object, axes = 1:3) {
 #' `.html` file.
 #'
 #' @param object An ordination object of class `"EO_pcoa"`,
-#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-#'   `"EO_rda"`.
+#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+#'   `"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.
 #' @param axes Integer vector of the three axes to plot (default `1:3`).
 #' @param group Grouping vector for point colour (one value per site),
 #'   or `NULL`.
@@ -1953,9 +2057,11 @@ EO_plot_3d <- function(object, axes = 1:3, group = NULL,
     object$k
   } else if (inherits(object, "EO_cap")) {
     length(object$canonical_correlations)
-  } else if (inherits(object, c("EO_dbrda", "EO_rda"))) {
+  } else if (inherits(object, c("EO_dbrda", "EO_rda", "EO_cca"))) {
     length(object$eigenvalues_constrained) +
       length(object$eigenvalues_unconstrained)
+  } else if (inherits(object, "EO_cca_nonlinear")) {
+    length(object$eigenvalues)
   } else if (inherits(object, "EO_ca")) {
     ncol(object$site_scores1)
   } else if (inherits(object, "EO_pcoa") || inherits(object, "EO_dca")) {

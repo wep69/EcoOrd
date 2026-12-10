@@ -1,6 +1,6 @@
 # EcoOrd Reference Companion
 
-All references cited by the EcoOrd package (0.5.0 working copy, 2026-12-09), with DOIs verified against Crossref on 2026-12-09. Each entry states where the package cites it. Two DOIs were wrong in the Fase 1 report and were corrected in Fase 2; the corrections were re-verified here (see §3). Three further DOIs were verified for the first time in this phase (§4). The verification record is `REFERENCES_VERIFIED.md`; the raw Crossref responses are `../doi-verification.json`, `../doi-verification-2.json` and `../doi-verification-3.json`.
+All references cited by the EcoOrd package (0.6.0 working copy, 2026-12-10), with DOIs verified against Crossref on 2026-12-09 (Fase 6D) and 2026-12-10 (Fase 7E). Each entry states where the package cites it. Two DOIs were wrong in the Fase 1 report and were corrected in Fase 2; the corrections were re-verified here (see §3). Three further DOIs were verified for the first time in Fase 6D (§4) and four more in Fase 7E (§6). The verification record is `REFERENCES_VERIFIED.md`; the raw Crossref responses are `../doi-verification.json`, `../doi-verification-2.json` and `../doi-verification-3.json` (Fase 6D) and `working/logs/7E-doi-verification.json` (Fase 7E).
 
 ## 1. References
 
@@ -104,6 +104,22 @@ BibTeX key: `ape2019`. Cited in: Engine of EO_pcoa (ape::pcoa). Crossref status:
 
 BibTeX key: `ade42007`. Cited in: Comparison engine (Suggests); data doubs. Crossref status: **verified**.
 
+### 25. ter Braak, Cajo J. F. and Verdonschot, Piet F. M. (1995). Canonical correspondence analysis and related multivariate methods in aquatic ecology. *Aquatic Sciences* 57(3): 255–289. doi:10.1007/BF00877430
+
+BibTeX key: `terBraakVerdonschot1995`. Cited in: EO_cca, EO_cca_species, EO_forward_sel, vignettes v11/v12 (macrofauna example: 40 sites, 197 taxa, 84% zeros; eigenvalues 0.35/0.17/0.13). Crossref status: **verified** (2026-12-10).
+
+### 26. Zhou, Leru and Liu, Zhili and Liu, Fei and Peng, Jian and Zhou, Tiejun (2023). Nonlinear canonical correspondence analysis and its application. *Scientific Reports* 13: 7518. doi:10.1038/s41598-023-34515-y
+
+BibTeX key: `zhou2023`. Cited in: EO_cca_nonlinear, EO_cca_compare, vignette v12 (validation design: Type I/II error, spiders; equations 14–15). Crossref status: **verified** (2026-12-10).
+
+### 27. Jiang, Min-Zhi et al. (2023). Canonical correlation analysis for multi-omics: Application to cross-cohort analysis. *PLOS Genetics* 19(5): e1010517. doi:10.1371/journal.pgen.1010517
+
+BibTeX key: `jiang2023`. Cited in: vignette v11 (disambiguation box: CCA as canonical *correspondence* vs. canonical *correlation*; 27 authors). Crossref status: **verified** (2026-12-10).
+
+### 28. Greenacre, Michael John (2009). Canonical Correspondence Analysis in Social Science Research. SSRN. doi:10.2139/ssrn.1435256
+
+BibTeX key: `greenacre2009`. Cited in: EO_cca, vignette v11 (CCA as the canonical analysis of a stacked table: the CCA eigenvalue equals the CA eigenvalue of the Management-aggregated table, verified on the dune data, diff 3.3e-16). Crossref status: **verified** (2026-12-10); Crossref lists the type as posted-content (SSRN), year 2009. A direct fetch of `doi.org/10.2139/ssrn.1435256` failed on 2026-12-10 (curl return code 000), but the Crossref record is authoritative.
+
 ## 2. How to cite EcoOrd itself
 
 EcoOrd is not yet published on CRAN and has no DOI of its own. Cite the package by version and repository once the GitHub repository exists (`github.com/wep69/EcoOrd`), and cite the methods above for the underlying methodology. The package DESCRIPTION carries the authorship (Walter Esfrain Pereira, ORCID 0000-0003-1085-0191; Magali Haidee Pereira Martinez, ORCID 0009-0009-5419-959X) and the GPL (>= 2) licence.
@@ -127,6 +143,15 @@ Both wrong DOIs resolve in Crossref to real but unrelated articles, which is why
 
 ## 5. Gaps and pending items
 
-- `pkg/vignettes/references.bib` (vignettes, agent 6A) has no DOI for Lingoes (1971), Cailliez (1983) or Gower & Legendre (1986). Recommendation: sync the corrected/verified DOIs from this companion into that file before the documentation ZIP (6G).
+- `pkg/vignettes/references.bib` (vignettes, agent 6A) has no DOI for Lingoes (1971), Cailliez (1983) or Gower & Legendre (1986). Recommendation: sync the corrected/verified DOIs from this companion into that file before the documentation ZIP (6G). (The four Fase 7E references *are* synced: `terBraakVerdonschot1995`, `zhou2023`, `jiang2023` and `greenacre2009` with DOIs were added to that file on 2026-12-10.)
 - The BiodiversityR and codep licences (Fase 1 §12, item 2) were not verified in this phase: neither package is a dependency of EcoOrd, and both are cited only as comparison engines. The pendency stands.
 - No DOI exists for EcoOrd itself yet; the GitHub repository `github.com/wep69/EcoOrd` does not exist yet (CRAN incoming NOTE).
+
+## 6. DOIs verified for the first time in Fase 7E (CCA)
+
+| Reference | DOI | Note |
+|---|---|---|
+| ter Braak & Verdonschot (1995) | `10.1007/BF00877430` | *Aquatic Sciences* 57(3): 255–289; macrofauna example used in vignette v11. |
+| Zhou et al. (2023) | `10.1038/s41598-023-34515-y` | *Scientific Reports* 13: 7518; validation design of vignette v12. |
+| Jiang et al. (2023) | `10.1371/journal.pgen.1010517` | *PLOS Genetics* 19(5): e1010517; 27 authors; CCA vs. canonical correlation disambiguation. |
+| Greenacre (2009) | `10.2139/ssrn.1435256` | SSRN posted-content; Crossref year 2009. Direct doi.org fetch failed on 2026-12-10 (curl 000); Crossref record is authoritative. |

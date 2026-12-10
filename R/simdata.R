@@ -153,6 +153,54 @@ eo_sim_factorial <- function(seed = 20261212) {
   )
 }
 
+#' Simulated community with known nonlinear responses
+#'
+#' Twenty-eight sites with two numeric environmental variables
+#' (`x1` in [0, 3], `x2` in [0, 2]) and eight species whose mean
+#' abundances are known nonlinear functions of them: Sp01 sinusoidal
+#' in `x1`, Sp02 quadratic in `x1`, Sp03 logarithmic in `x1`, Sp04
+#' Gaussian with an optimum at `x1 = 1.5`, Sp05 square-root in `x1`,
+#' Sp06 linear in `x2`, Sp07 an `x1 * x2` interaction, and Sp08 a
+#' generalist. Counts are Poisson draws. The truth (the response
+#' form of each species) is returned together with the matrix, so
+#' examples and tests can check whether the nonlinear CCA recovers
+#' the nonlinear structure and beats the linear CCA on it.
+#'
+#' @param seed Seed for the random number generator.
+#' @return A list with `x` (28 x 8 count matrix), `env` (data frame
+#'   with `x1` and `x2`) and `truth` (data frame with `species` and
+#'   `form`).
+#' @keywords internal
+#' @noRd
+eo_sim_nonlinear <- function(seed = 20261210) {
+  set.seed(seed)
+  n <- 28L
+  x1 <- sort(stats::runif(n, 0, 3))
+  x2 <- stats::runif(n, 0, 2)
+  sp <- paste0("Sp", sprintf("%02d", 1:8))
+  mu <- matrix(NA_real_, nrow = n, ncol = 8L,
+               dimnames = list(paste0("Site", seq_len(n)), sp))
+  mu[, 1L] <- 1 + 20 * sin(x1)
+  mu[, 2L] <- 1 + 14 * x1^2 / 9
+  mu[, 3L] <- 1 + 14 * log(x1 + 1) / log(4)
+  mu[, 4L] <- 25 * exp(-((x1 - 1.5)^2) / (2 * 0.6^2)) + 1
+  mu[, 5L] <- 1 + 16 * sqrt(x1 + 1) / 2
+  mu[, 6L] <- 1 + 12 * x2
+  mu[, 7L] <- 1 + 18 * x1 * x2 / 6
+  mu[, 8L] <- 6
+  x <- matrix(stats::rpois(length(mu), lambda = as.vector(mu)),
+              nrow = n, ncol = 8L, dimnames = dimnames(mu))
+  env <- data.frame(x1 = x1, x2 = x2)
+  rownames(env) <- rownames(x)
+  truth <- data.frame(
+    species = sp,
+    form = c("sin(x1)", "x1^2", "log(x1+1)", "Gaussian optimum at x1 = 1.5",
+             "sqrt(x1+1)", "linear in x2", "x1 * x2 interaction",
+             "generalist (constant)"),
+    stringsAsFactors = FALSE)
+  list(x = x, env = env, truth = truth)
+}
+
 #' Simulated community for variation partitioning (known truth)
 #'
 #' Thirty sites along a gradient (0 to 10) with 12 species with known

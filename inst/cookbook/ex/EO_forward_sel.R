@@ -42,6 +42,21 @@ eo_w <- EO_forward_sel(null, ~ Management + N1,
                         permutations = 99, seed = 1)
 eo_w$selected
 
+# CCA example: forward selection for the dune meadow vegetation;
+# the steps carry the marginal and conditional eigenvalues
+# (ter Braak & Verdonschot 1995, Table 3)
+if (requireNamespace("vegan", quietly = TRUE)) {
+  data(dune, package = "vegan")
+  data(dune.env, package = "vegan")
+  null_cca <- EO_cca(dune, ~ 1, data = dune.env,
+                     permutations = 99, seed = 1)
+  eo_cca <- EO_forward_sel(null_cca, ~ Management + A1 + Moisture,
+                            permutations = 99, seed = 1, trace = FALSE)
+  eo_cca$selected
+  eo_cca$steps[, c("variable", "p_value",
+                    "marginal_eigenvalue", "conditional_eigenvalue")]
+}
+
 
 
 

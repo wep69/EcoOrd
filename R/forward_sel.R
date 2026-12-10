@@ -2,8 +2,9 @@
 #'
 #' @description
 #' `EO_forward_sel()` performs forward selection of explanatory
-#' variables for a redundancy analysis (RDA) or a distance-based RDA,
-#' with the double stopping criterion of Blanchet et al. (2008):
+#' variables for a redundancy analysis (RDA), a distance-based RDA,
+#' or a canonical correspondence analysis (CCA), with the double
+#' stopping criterion of Blanchet et al. (2008):
 #' selection stops when the permutation p-value of the best candidate
 #' exceeds `alpha`, **or** when the adjusted R-squared of the model
 #' with that candidate would exceed the adjusted R-squared of the
@@ -12,11 +13,11 @@
 #' @details
 #' **Own loop, not `vegan::ordiR2step()`.** The selection is
 #' implemented as an explicit loop over `vegan::rda()` /
-#' `vegan::dbrda()`, rather than by calling
+#' `vegan::dbrda()` / `vegan::cca()`, rather than by calling
 #' `vegan::ordiR2step()`, for three reasons. First, the loop is the
-#' same for RDA and dbRDA, while `ordiR2step()` needs a fitted
+#' same for RDA, dbRDA and CCA, while `ordiR2step()` needs a fitted
 #' engine object of the matching class and its scope handling
-#' differs between the two. Second, the loop records, for every
+#' differs between the engines. Second, the loop records, for every
 #' step, the permutation p-value of the candidate *and* its Monte
 #' Carlo standard error, which `ordiR2step()` does not report.
 #' Third, the stopping reason is recorded explicitly (`"p_exceeds_alpha"`,
@@ -35,19 +36,54 @@
 #' adjusted R-squared of the enlarged model does not exceed the
 #' adjusted R-squared of the global model. A candidate variable can
 #' be a multi-degree-of-freedom term (e.g. a factor), which is
-#' tested as a whole.
+#' tested as a whole. For CCA the adjusted R-squared is the one
+#' returned by `vegan::RsquareAdj()` for a `cca` fit, and
+#' conditioning variables in `Condition()` stay in every trial
+#' model (they are never candidates).
+#'
+#' **Marginal and conditional effects (CCA).** For CCA each step
+#' also records, in the ter Braak & Verdonschot (1995, Table 3)
+#' sense, the *marginal* effect of the selected variable -- the
+#' sum of the constrained eigenvalues of the CCA with that
+#' variable alone (plus the conditioning variables, if any) -- and
+#' the *conditional* effect ("extra fit") -- the gain in the sum
+#' of the constrained eigenvalues when the variable is added to
+#' the model selected so far. The two columns are `NA` for RDA
+#' and dbRDA, where the same information is carried by the
+#' R-squared columns. For CCA the adjusted R-squared is vegan's
+#' permutation-based estimate (`vegan::RsquareAdj.cca()`, 1000
+#' permutations by default), not a closed-form adjustment, so it
+#' depends on the random-number state; with `seed` set the whole
+#' selection is reproducible, without it the adjusted R-squared
+#' values (and, in borderline cases, the stopping decision) vary
+#' between runs. The unadjusted R-squared of a CCA is
+#' deterministic (constrained inertia over total inertia).
+#'
+#' **The tests do not control the global type I error rate.**
+#' The permutation tests of forward selection do **not** control
+#' the global type I error rate (Miller 1990, cited in ter Braak
+#' & Verdonschot 1995): with many candidate variables,
+#' irrelevant variables are easily judged significant. The
+#' double stopping criterion mitigates, but does not remove,
+#' this risk. The warning is stored in `type1_warning` (CCA
+#' only, but the caveat applies to every engine) and printed by
+#' `print.EO_forward_sel()`; report all candidates tested, not
+#' only the selected ones.
 #'
 #' **Monte Carlo error.** Every permutation p-value `p` from
 #' `nperm` permutations is reported with its Monte Carlo standard
 #' error `sqrt(p * (1 - p) / nperm)`.
 #'
-#' @param object A null (intercept-only) model: an `"EO_rda"` or
-#'   `"EO_dbrda"` object, or a `vegan::rda()` / `vegan::dbrda()`
-#'   object. Terms already in this model are the starting set.
+#' @param object A null (intercept-only) model: an `"EO_rda"`,
+#'   `"EO_dbrda"` or `"EO_cca"` object, or a `vegan::rda()` /
+#'   `vegan::dbrda()` / `vegan::cca()` object. Terms already in
+#'   this model are the starting set; `Condition()` terms of a
+#'   CCA stay in every trial model and are never candidates.
 #' @param scope Either a right-hand-side-only formula with all
 #'   candidate variables (e.g. `~ Management + A1 + Moisture`), or
-#'   a fitted full model (an `"EO_rda"` / `"EO_dbrda"` object or a
-#'   `vegan::rda()` / `vegan::dbrda()` object) whose terms define
+#'   a fitted full model (an `"EO_rda"` / `"EO_dbrda"` /
+#'   `"EO_cca"` object or a `vegan::rda()` / `vegan::dbrda()` /
+#'   `vegan::cca()` object) whose terms define
 #'   the candidate set.
 #' @param alpha Significance level for the permutation test of a
 #'   candidate (default 0.05).
@@ -66,18 +102,27 @@
 #'     \item{`steps`}{Data frame with one row per step: `step`,
 #'       `variable`, `df`, `F`, `p_value`, `mc_se`, `r2`,
 #'       `r2adj` (adjusted R-squared of the model with the variable
-#'       added).}
+#'       added), `marginal_eigenvalue` (CCA only: sum of the
+#'       constrained eigenvalues of the CCA with the variable
+#'       alone, plus the conditioning variables) and
+#'       `conditional_eigenvalue` (CCA only: gain in the sum of
+#'       the constrained eigenvalues when the variable is added to
+#'       the model selected so far -- the "extra fit").}
 #'     \item{`global_r2adj`}{Adjusted R-squared of the global model
 #'       (all candidate variables).}
 #'     \item{`global_r2`}{R-squared of the global model.}
 #'     \item{`stop_reason`}{Why the selection stopped:
 #'       `"p_exceeds_alpha"`, `"R2adj_exceeds_global"` or
 #'       `"all_selected"`.}
-#'     \item{`engine`}{`"rda"` or `"dbrda"`.}
+#'     \item{`engine`}{`"rda"`, `"dbrda"` or `"cca"`.}
+#'     \item{`type1_warning`}{For CCA, the warning that the
+#'       selection tests do not control the global type I error
+#'       rate (Miller 1990); `NULL` for the other engines (the
+#'       caveat applies there too, see Details).}
 #'     \item{`alpha`, `permutations`, `seed`}{Settings used.}
-#'     \item{`final_model`}{The selected model as an `"EO_rda"` or
-#'       `"EO_dbrda"` object (refitted with the selected terms), or
-#'       `NULL` if nothing was selected.}
+#'     \item{`final_model`}{The selected model as an `"EO_rda"`,
+#'       `"EO_dbrda"` or `"EO_cca"` object (refitted with the
+#'       selected terms), or `NULL` if nothing was selected.}
 #'     \item{`call`}{The matched call.}
 #'   }
 #'
@@ -85,6 +130,13 @@
 #' Blanchet FG, Legendre P, Borcard D (2008). Forward selection of
 #' explanatory variables. *Ecology* 89: 2623-2632.
 #' \doi{10.1890/07-0986.1}
+#'
+#' ter Braak CJF, Verdonschot PFM (1995). Canonical correspondence
+#' analysis and related multivariate methods in aquatic ecology.
+#' *Aquatic Sciences* 57: 255-289.
+#'
+#' Miller AJ (1990). *Subset Selection in Regression*. Chapman &
+#' Hall. ISBN 978-0-412-35380-2.
 #'
 #' Legendre P, Legendre L (2012). *Numerical Ecology*. 3rd English ed.
 #' Elsevier. ISBN 978-0-444-53868-0.
@@ -127,6 +179,21 @@
 #'                         permutations = 99, seed = 1)
 #' eo_w$selected
 #'
+#' # CCA example: forward selection for the dune meadow vegetation;
+#' # the steps carry the marginal and conditional eigenvalues
+#' # (ter Braak & Verdonschot 1995, Table 3)
+#' if (requireNamespace("vegan", quietly = TRUE)) {
+#'   data(dune, package = "vegan")
+#'   data(dune.env, package = "vegan")
+#'   null_cca <- EO_cca(dune, ~ 1, data = dune.env,
+#'                      permutations = 99, seed = 1)
+#'   eo_cca <- EO_forward_sel(null_cca, ~ Management + A1 + Moisture,
+#'                             permutations = 99, seed = 1, trace = FALSE)
+#'   eo_cca$selected
+#'   eo_cca$steps[, c("variable", "p_value",
+#'                     "marginal_eigenvalue", "conditional_eigenvalue")]
+#' }
+#'
 #' @export
 EO_forward_sel <- function(object, scope, alpha = 0.05,
                            permutations = 999, seed = NULL,
@@ -156,22 +223,49 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
     stop("No candidate variables: `scope` adds nothing to `object`.",
          call. = FALSE)
   }
+  ## Seed first: for CCA the adjusted R-squared is vegan's
+  ## permutation-based estimate (vegan::RsquareAdj.cca, 1000
+  ## permutations by default), so it depends on the RNG state; seeding
+  ## here makes the whole selection reproducible given `seed`.
+  eo_set_seed(seed)
   ## Global model: all scope terms.
   global_fit <- eo_forward_fit(engine, Y, scope_terms, data, info)
   global_r2 <- vegan::RsquareAdj(global_fit)
-  global_r2adj <- as.numeric(global_r2$adj.r.squared)
-  global_r2_val <- as.numeric(global_r2$r.squared)
-  eo_set_seed(seed)
+  global_r2adj <- eo_num0(global_r2$adj.r.squared)
+  global_r2_val <- eo_num0(global_r2$r.squared)
+  ## CCA marginal effects (ter Braak & Verdonschot 1995, Table 3):
+  ## sum of the constrained eigenvalues with the candidate alone
+  ## (plus the conditioning variables). Computed once: the marginal
+  ## effect does not depend on the step.
+  marginal_eig <- NULL
+  if (engine == "cca") {
+    marginal_eig <- vapply(candidates, function(cand) {
+      f <- eo_forward_fit(engine, Y, cand, data, info)
+      sum(f$CCA$eig %||% numeric(0))
+    }, numeric(1))
+    names(marginal_eig) <- candidates
+  }
   selected <- start_terms
   steps <- data.frame(
     step = integer(0), variable = character(0), df = numeric(0),
     F = numeric(0), p_value = numeric(0), mc_se = numeric(0),
-    r2 = numeric(0), r2adj = numeric(0), stringsAsFactors = FALSE
+    r2 = numeric(0), r2adj = numeric(0),
+    marginal_eigenvalue = numeric(0),
+    conditional_eigenvalue = numeric(0),
+    stringsAsFactors = FALSE
   )
   stop_reason <- "all_selected"
   step <- 0L
   remaining <- candidates
   while (length(remaining) > 0L) {
+    ## Constrained inertia of the current model (CCA conditional
+    ## effect is the gain over this).
+    current_eig_sum <- if (engine == "cca") {
+      cf <- eo_forward_fit(engine, Y, selected, data, info)
+      sum(cf$CCA$eig %||% numeric(0))
+    } else {
+      NA_real_
+    }
     ## Test each remaining candidate as the last term.
     cand_results <- lapply(remaining, function(cand) {
       trial_terms <- c(selected, cand)
@@ -180,9 +274,20 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
                          permutations = permutations)
       r <- eo_anova_row(an, cand)
       r2t <- vegan::RsquareAdj(trial_fit)
+      cond_eig <- if (engine == "cca") {
+        sum(trial_fit$CCA$eig %||% numeric(0)) - current_eig_sum
+      } else {
+        NA_real_
+      }
       list(candidate = cand, df = r$df, F = r$F, p = r$p,
-           r2 = as.numeric(r2t$r.squared),
-           r2adj = as.numeric(r2t$adj.r.squared))
+           r2 = eo_num0(r2t$r.squared),
+           r2adj = eo_num0(r2t$adj.r.squared),
+           marginal_eigenvalue = if (engine == "cca") {
+             unname(marginal_eig[cand])
+           } else {
+             NA_real_
+           },
+           conditional_eigenvalue = cond_eig)
     })
     p_vals <- vapply(cand_results, function(z) z$p, numeric(1))
     best <- which.min(p_vals)
@@ -207,6 +312,8 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
       F = best_res$F, p_value = best_res$p,
       mc_se = eo_mc_se(best_res$p, permutations),
       r2 = best_res$r2, r2adj = best_res$r2adj,
+      marginal_eigenvalue = best_res$marginal_eigenvalue,
+      conditional_eigenvalue = best_res$conditional_eigenvalue,
       stringsAsFactors = FALSE
     ))
     remaining <- setdiff(remaining, best_res$candidate)
@@ -227,6 +334,16 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
     global_r2 = global_r2_val,
     stop_reason = stop_reason,
     engine = engine,
+    type1_warning = if (engine == "cca") {
+      paste0("Forward selection tests do not control the global type I ",
+             "error rate (Miller 1990, cited in ter Braak & Verdonschot ",
+             "1995): with many candidate variables, irrelevant variables ",
+             "are easily judged significant. The double stopping ",
+             "criterion mitigates, but does not remove, this risk; ",
+             "report all candidates tested, not only the selected ones.")
+    } else {
+      NULL
+    },
     alpha = alpha,
     permutations = permutations,
     seed = seed,
@@ -239,13 +356,17 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
 
 #' Extract the ingredients of a (null or full) constrained model
 #'
-#' @param object An `"EO_rda"` / `"EO_dbrda"` object or a vegan
-#'   `rda` / `dbrda` object.
-#' @return A list with `engine` (`"rda"` or `"dbrda"`), `Y`
-#'   (response: transformed matrix for RDA, `"dist"` for dbRDA),
-#'   `data` (environment data frame), `terms` (term labels of the
-#'   model), `transform`, `distance`, `correction` and `x`
-#'   (original community matrix, when available).
+#' @param object An `"EO_rda"` / `"EO_dbrda"` / `"EO_cca"` object or
+#'   a vegan `rda` / `dbrda` / `cca` object.
+#' @return A list with `engine` (`"rda"`, `"dbrda"` or `"cca"`), `Y`
+#'   (response: transformed matrix for RDA, `"dist"` for dbRDA, the
+#'   community matrix for CCA), `data` (environment data frame),
+#'   `terms` (term labels of the model, excluding `Condition()`
+#'   terms), `condition_terms` (the `Condition()` term labels of a
+#'   CCA, empty otherwise), `condition_vars` (the bare variable
+#'   names inside `Condition()`, for `eo_build_formula()`),
+#'   `transform`, `distance`, `correction`
+#'   and `x` (original community matrix, when available).
 #' @keywords internal
 #' @noRd
 eo_forward_info <- function(object) {
@@ -255,6 +376,7 @@ eo_forward_info <- function(object) {
       Y = object$transformed_data,
       data = object$data,
       terms = eo_rhs_terms_from_fit(object$fit),
+      condition_terms = character(0),
       transform = object$transform,
       distance = NULL, correction = NULL,
       x = object$x
@@ -266,31 +388,61 @@ eo_forward_info <- function(object) {
       Y = object$Y,
       data = object$data,
       terms = eo_rhs_terms_from_fit(object$fit),
+      condition_terms = character(0),
       transform = NULL,
       distance = object$distance, correction = object$correction,
       x = NULL
     ))
   }
-  if (inherits(object, c("rda", "dbrda"))) {
-    engine <- if (inherits(object, "dbrda")) "dbrda" else "rda"
+  if (inherits(object, "EO_cca")) {
+    terms_all <- eo_rhs_terms_from_fit(object$fit)
+    cond <- terms_all[startsWith(terms_all, "Condition(")]
+    return(list(
+      engine = "cca",
+      Y = object$x,
+      data = object$data,
+      terms = setdiff(terms_all, cond),
+      condition_terms = cond,
+      ## Bare variable names inside Condition(), for
+      ## eo_build_formula() (which adds the Condition() wrapper
+      ## itself -- passing the full labels would nest it).
+      condition_vars = if (length(cond) == 0L) character(0) else
+        sub("^Condition\\((.*)\\)$", "\\1", cond),
+      transform = NULL,
+      distance = NULL, correction = NULL,
+      x = object$x
+    ))
+  }
+  if (inherits(object, c("rda", "dbrda", "cca"))) {
+    engine <- if (inherits(object, "dbrda")) "dbrda" else
+      if (inherits(object, "cca")) "cca" else "rda"
     mf <- tryCatch(stats::model.frame(object),
                    error = function(e) NULL)
     if (is.null(mf)) {
       stop("Cannot recover the data of a vegan `", engine,
-           "` object; pass an `EO_rda()` / `EO_dbrda()` object instead.",
+           "` object; pass an `EO_rda()` / `EO_dbrda()` / `EO_cca()` object instead.",
            call. = FALSE)
     }
     Y <- stats::model.response(mf)
     data <- as.data.frame(mf[, -1L, drop = FALSE])
+    terms_all <- eo_rhs_terms_from_fit(object)
+    cond <- if (engine == "cca") {
+      terms_all[startsWith(terms_all, "Condition(")]
+    } else {
+      character(0)
+    }
     return(list(
       engine = engine, Y = Y, data = data,
-      terms = eo_rhs_terms_from_fit(object),
+      terms = setdiff(terms_all, cond),
+      condition_terms = cond,
+      condition_vars = if (length(cond) == 0L) character(0) else
+        sub("^Condition\\((.*)\\)$", "\\1", cond),
       transform = NULL, distance = NULL, correction = NULL,
-      x = NULL
+      x = if (engine == "cca") Y else NULL
     ))
   }
-  stop("`object` must be an `EO_rda()` / `EO_dbrda()` object or a ",
-       "vegan `rda()` / `dbrda()` object.", call. = FALSE)
+  stop("`object` must be an `EO_rda()` / `EO_dbrda()` / `EO_cca()` object or a ",
+       "vegan `rda()` / `dbrda()` / `cca()` object.", call. = FALSE)
 }
 
 #' Term labels of a fitted constrained model
@@ -307,17 +459,25 @@ eo_rhs_terms_from_fit <- function(fit) {
 
 #' Fit one constrained model on a response and a set of terms
 #'
-#' @param engine `"rda"` or `"dbrda"`.
-#' @param Y Response (transformed matrix for RDA, `"dist"` for dbRDA).
+#' @param engine `"rda"`, `"dbrda"` or `"cca"`.
+#' @param Y Response (transformed matrix for RDA, `"dist"` for dbRDA,
+#'   community matrix for CCA).
 #' @param terms Character vector of term labels.
 #' @param data Environment data frame.
 #' @param info The list returned by `eo_forward_info()`.
-#' @return A fitted `vegan::rda()` / `vegan::dbrda()` object.
+#' @return A fitted `vegan::rda()` / `vegan::dbrda()` / `vegan::cca()`
+#'   object.
 #' @keywords internal
 #' @noRd
 eo_forward_fit <- function(engine, Y, terms, data, info) {
   fml_env <- new.env(parent = parent.frame())
   fml_env[[".EO_Y"]] <- Y
+  if (engine == "cca") {
+    fml <- eo_build_formula(terms, response = ".EO_Y",
+                            condition = info$condition_vars)
+    environment(fml) <- fml_env
+    return(vegan::cca(fml, data = data))
+  }
   if (length(terms) == 0L) {
     fml <- stats::as.formula(".EO_Y ~ 1")
   } else {
@@ -336,12 +496,13 @@ eo_forward_fit <- function(engine, Y, terms, data, info) {
 
 #' Refit the selected model as an EcoOrd object
 #'
-#' @param engine `"rda"` or `"dbrda"`.
+#' @param engine `"rda"`, `"dbrda"` or `"cca"`.
 #' @param info The list returned by `eo_forward_info()`.
 #' @param fml Right-hand-side-only formula of the selected terms.
 #' @param permutations,seed Settings for the refit.
-#' @return An `"EO_rda"` or `"EO_dbrda"` object, or `NULL` when the
-#'   original community data are not available (vegan input objects).
+#' @return An `"EO_rda"`, `"EO_dbrda"` or `"EO_cca"` object, or `NULL`
+#'   when the original community data are not available (vegan input
+#'   objects).
 #' @keywords internal
 #' @noRd
 eo_forward_refit <- function(engine, info, fml, permutations, seed) {
@@ -355,6 +516,14 @@ eo_forward_refit <- function(engine, info, fml, permutations, seed) {
                     distance = NULL,
                     correction = info$correction %||% "lingoes",
                     permutations = permutations, seed = seed))
+  }
+  if (engine == "cca" && !is.null(info$x)) {
+    sel_terms <- eo_rhs_terms(fml)
+    rhs <- c(sel_terms, info$condition_terms)
+    fml_cca <- stats::as.formula(
+      paste("~", paste(rhs, collapse = " + ")))
+    return(EO_cca(info$x, fml_cca, data = info$data,
+                  permutations = permutations, seed = seed))
   }
   NULL
 }
@@ -382,5 +551,8 @@ print.EO_forward_sel <- function(x, ...) {
     cat("  Selected: (none)\n")
   }
   cat("  Stopped because:", x$stop_reason, "\n")
+  if (!is.null(x$type1_warning)) {
+    cat("  Warning:", x$type1_warning, "\n")
+  }
   invisible(x)
 }

@@ -8,7 +8,8 @@ EO_scree(object, max_axes = 10, ...)
 }
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`, `"EO_ca"`,
-`"EO_dca"`, `"EO_dbrda"` or `"EO_rda"`.}
+`"EO_dca"`, `"EO_dbrda"`, `"EO_rda"`, `"EO_cca"` or
+`"EO_cca_nonlinear"`.}
 
 \item{max_axes}{Maximum number of axes drawn (default 10).}
 

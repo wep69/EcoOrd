@@ -261,7 +261,7 @@ eo_anova_row <- function(tab, row) {
   }
   r <- tab[row, , drop = FALSE]
   if (nrow(r) == 0L) stop("Term not found in the ANOVA table.", call. = FALSE)
-  ss_col <- intersect(c("SumOfSqs", "Variance"), names(tab))
+  ss_col <- intersect(c("SumOfSqs", "Variance", "ChiSquare"), names(tab))
   list(
     df = r[["Df"]],
     sumsq = if (length(ss_col)) r[[ss_col[1L]]] else NA_real_,
@@ -274,7 +274,7 @@ eo_anova_row <- function(tab, row) {
 #'
 #' Extracts a site-score matrix from an EcoOrd object (classes
 #' `"EO_pcoa"`, `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`,
-#' `"EO_rda"`, `"EO_cap"`), from a vegan ordination object, or returns
+#' `"EO_rda"`, `"EO_cap"`, `"EO_cca"`), from a vegan ordination object, or returns
 #' a numeric matrix unchanged. Used by `EO_envfit()` so environmental
 #' variables can be fitted on any ordination of the package.
 #'
@@ -290,6 +290,8 @@ eo_site_scores <- function(object, choices = NULL) {
   } else if (inherits(object, "EO_pcoa") || inherits(object, "EO_nmds")) {
     scores <- object$site_scores
   } else if (inherits(object, "EO_ca")) {
+    scores <- object$site_scores1
+  } else if (inherits(object, "EO_cca")) {
     scores <- object$site_scores1
   } else if (inherits(object, "EO_dca")) {
     scores <- object$site_scores
@@ -324,10 +326,10 @@ eo_site_scores <- function(object, choices = NULL) {
 #' @keywords internal
 #' @noRd
 eo_build_formula <- function(terms, response = "Y", condition = NULL) {
-  rhs <- paste(terms, collapse = " + ")
+  rhs <- if (length(terms) == 0L) "1" else paste(terms, collapse = " + ")
   if (!is.null(condition) && length(condition) > 0L) {
-    rhs <- paste0(rhs, " + Condition(",
-                  paste(condition, collapse = " + "), ")")
+    cond <- paste0("Condition(", paste(condition, collapse = " + "), ")")
+    rhs <- if (identical(rhs, "1")) cond else paste0(rhs, " + ", cond)
   }
   stats::as.formula(paste(response, "~", rhs))
 }

@@ -1,0 +1,443 @@
+---
+title: "Nonlinear Canonical Correspondence Analysis (NCCA)"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Nonlinear Canonical Correspondence Analysis (NCCA)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+This vignette is the worked guide to the nonlinear canonical
+correspondence analysis (NCCA) of Zhou et al.
+[-@zhou2023], implemented in `EcoOrd` as `EO_cca_nonlinear()` with
+its own five-step engine, and to the difference test
+`EO_cca_compare()` that decides between the NCCA and the linear CCA.
+The linear CCA, partial CCA and forward selection are in v11. Every
+number below is the executed value of the code in this vignette
+(19 permutations, seed 1, unless stated otherwise), except where a
+value is explicitly attributed to the cited paper or to the
+validation simulation of Phase 7C.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. state the limitation of the linear CCA that the NCCA removes,
+   and the five steps of the NCCA engine;
+2. run `EO_cca_nonlinear()`, read its screening and terms tables,
+   and audit which nonlinear terms were selected per species;
+3. run `EO_cca_compare()` and state, correctly, what the two
+   permutation tests (eq. 14 and eq. 15 of Zhou et al.) each test;
+4. read the two biplot strategies and choose between them;
+5. recognise the cases in which the NCCA must **not** be used ---
+   and what `EcoOrd` does instead of silently falling back to the
+   linear CCA.
+
+## The limitation the NCCA removes
+
+The linear CCA (v11) applies the chi-square transformation to the
+abundances but still assumes a **linear** relation between the
+transformed data and the environmental variables --- while the
+species response along the gradient is unimodal. Makarenkov and
+Legendre (2002) proposed the polynomial CCA (poly-CCA), limited to
+polynomials of degree at most 2 and to no other nonlinear shapes
+(for example the "log-linear" relation between eucalypts and
+environment of Austin et al.). The NCCA of Zhou et al.
+[-@zhou2023] generalises that idea to five nonlinear shapes, with
+a selection procedure per species and a formal test of whether the
+nonlinear fit beats the linear one. `EcoOrd` implements the NCCA
+with its own engine --- no CRAN engine for it is known --- while
+the linear CCA orchestrates `vegan::cca()` (v10).
+
+## The five steps
+
+`EO_cca_nonlinear()` follows the five steps of Zhou et al. (2023),
+with the two documented deviations recorded in the object
+(`$decisions`) and in the manual page:
+
+0. **Chi-square transformation** (their eq. 1): $Y^*$ with total
+   variance equal to the total inertia of the CA. Note that this
+   $Y^*$ is not the `y_chi` stored by `EO_cca()` (which is
+   `vegan::decostand(x, "chi.square")`); `EO_cca_compare()`
+   recomputes $Y^*$ and the linear-CCA fitted values on that scale,
+   and the recomputed linear variance equals the constrained
+   inertia of `EO_cca()` exactly.
+1. **Expansion and screening.** `Xexpand` adds the five standard
+   functions --- $x^2$, $(x+1)^{-3}$, $\log(x+1)$, $\sin(x)$,
+   $\sqrt{x+1}$ --- plus the degree-2 polynomial (the $x^2$ and
+   cross terms: the poly-CCA of Makarenkov & Legendre). Screening
+   keeps, by Pearson correlation with a two-sided $t$ $p$-value,
+   the terms that correlate with some species significantly and
+   more strongly than the original variable, up to a cap of
+   $n - 1 - m$ terms (a guard against overfitting: more than
+   $n - 1$ predictors overfit).
+2. **LASSO per species** (`glmnet::cv.glmnet()`, 10-fold,
+   `lambda.1se` by default, `standardize = FALSE`,
+   `intercept = FALSE`). The LASSO only selects; the fit is
+   refitted by OLS with QR pivoting, and collinear columns are
+   dropped and recorded.
+3. **Interactions** by the improved optimal-quadratic-approximation
+   heuristic: only cross terms. Pairs are ranked by the adjusted
+   $R^2$ of the residual regression (their eq. 8), but a merge is
+   accepted only when the refitted augmented model improves the
+   adjusted $R^2$ of the current model --- the literal reading of
+   the paper compares a share of the remaining variance with a
+   share of the total variance and would never merge for species
+   with a high adjusted $R^2$.
+4. **Axes** are the eigenvalues and eigenvectors of
+   $\hat{Y}^T\hat{Y}$, with the standard CCA scores (Legendre &
+   Legendre 2012, Table 11.5).
+5. **Biplot.** Strategy 1 draws one arrow per column of $X^*$
+   (weighted correlations with the axis) --- it can crowd the
+   plot. Strategy 2 (the default) draws one arrow per original
+   variable, given by the **multiple correlation coefficient**
+   between the variable (original plus its nonlinear terms) and
+   the axis; in scaling 1 it is multiplied by $\sqrt{\lambda_k}$.
+   The strategy used is recorded in the object
+   (`biplot_strategy`).
+
+Two permutation tests close the procedure. The eq. 14 test is a
+permutation test of the NCCA fit itself, with pseudo-$F =
+\mathrm{var}(\hat{Y}) / (\mathrm{var}(Y^*) -
+\mathrm{var}(\hat{Y}))$; the $p$-value is the literal frequency
+of permutations with $F_\mathrm{perm} > F$, with early stopping
+on the binomial standard error. The eq. 15 test
+(`EO_cca_compare()`) is the test of the **difference** between the
+NCCA and the linear CCA. The distinction matters more than
+anything else in this vignette, and Section 4 shows why with
+numbers.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(varespec)
+data(varechem)
+```
+
+## Step 1: a case where the NCCA wins --- simulated nonlinear responses
+
+The simulator `EcoOrd:::eo_sim_nonlinear(seed = 20261210)` builds
+28 sites, $x_1 \in [0, 3]$, $x_2 \in [0, 2]$, and 8 species with
+known shapes: Sp01 $\sin(x_1)$, Sp02 $x_1^2$, Sp03 $\log(x_1+1)$,
+Sp04 a Gaussian with optimum at $x_1 = 1.5$, Sp05 $\sqrt{x_1+1}$,
+Sp06 linear in $x_2$, Sp07 the interaction $x_1 \cdot x_2$, and
+Sp08 a generalist. The truth is known, so the comparison is a
+diagnostic, not a fishing expedition.
+
+```{r ncca-sim}
+sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
+nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env,
+                       lambda = "1se", nperm = 19, seed = 1)
+nl
+nl$tot_variance
+nl$var_explained
+nl$var_explained / nl$tot_variance
+nl$eigenvalues
+```
+
+The total variance $\mathrm{var}(Y^*)$ is 0.2530; the NCCA explains
+0.1830 of it (72.3%), against 0.1185 (46.8%) for the linear CCA on
+the same data. The NCCA eigenvalues are 0.0903 / 0.0638 / 0.0196 /
+0.0080 (and four further axes down to 0.0000). The first two axes
+carry 60.9% of the explained variance. Eight terms passed the
+screening and $X^*$ has 7 columns.
+
+The audit table is the point of the method: which terms, for which
+species, and what they bought.
+
+```{r ncca-terms}
+EO_table(nl, what = "terms")
+EO_table(nl, what = "eigenvalues")
+```
+
+Read it species by species. Sp05, the square-root species, went
+from adjusted $R^2$ 0.360 to 0.611 with 4 joins and 5 selected
+terms ($x_1^2$, $(x_1+1)^{-3}$, $\sin(x_1)$, $\log(x_2+1)$,
+$(x_2+1)^{-3}$) --- the largest gain in the table, and the terms
+include functions of both variables, which is what a
+square-root response spread over two gradients looks like after
+selection. Sp02, the quadratic species, kept a single term
+($x_1^2$) with adjusted $R^2$ 0.814 and 0 joins: the right shape
+was found at once and nothing needed merging. Sp01 (sine) went
+from 0.483 to 0.530 with 2 joins. Every species kept at least one
+term; a species for which the LASSO zeroes everything makes the
+fit refuse (Section 6), it does not silently drop the species.
+
+The two tests:
+
+```{r ncca-compare}
+lc <- EO_cca(sim$x, ~ x1 + x2, data = sim$env,
+             permutations = 19, seed = 1)
+lc$constrained_inertia / lc$total_inertia
+nl$perm_test
+cmp <- EO_cca_compare(lc, nl, nperm = 19, seed = 1)
+cmp
+```
+
+The eq. 14 test of the NCCA fit gives $F = 2.6159$,
+$p = 0.0000$ (0 of 19 permutations). The difference test gives
+$F = 0.9218$, $p = 0.0000$, with the recommendation "Use the
+NCCA: it describes the data significantly better than the linear
+CCA". On data generated with nonlinear responses, both tests agree
+--- which is the easy case. The hard case is next.
+
+## Step 2: a case where the NCCA does not win --- spruce forest floor
+
+```{r ncca-varespec}
+nlv <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
+                        data = varechem, lambda = "min",
+                        nperm = 19, seed = 1)
+nlv
+nlv$var_explained / nlv$tot_variance
+lcv <- EO_cca(varespec, ~ pH + Humdepth + Baresoil, data = varechem,
+              permutations = 19, seed = 1)
+lcv$constrained_inertia / lcv$total_inertia
+nlv$perm_test
+cmpv <- EO_cca_compare(lcv, nlv, nperm = 19, seed = 1)
+cmpv
+```
+
+Here the NCCA explains 0.3931 of 2.0832 (18.9%) against 0.4403
+(21.1%) for the linear CCA: the nonlinear fit is *worse* in
+explained variance, because the LASSO and the screening spend
+degrees of freedom that the data do not repay. The eq. 14 test
+still gives $p = 0.0000$ (0 of 19 permutations) --- the NCCA fit
+is significant --- but the difference test gives $F = -0.0279$,
+$p = 0.3158$, with the recommendation "Keep the linear CCA: the
+NCCA does not describe the data significantly better". A
+significant eq. 14 test is not a recommendation to use the NCCA;
+only the difference test recommends, and here it does not. This is
+an honest non-win, and it belongs in the vignette because a method
+that only ever wins in its documentation is not being tested.
+
+Two details of this example are worth recording. First, the dune
+data cannot be used here: its environmental variables are factors,
+and the NCCA requires flat numeric variables. Second,
+`lambda = "min"` is used here because `lambda = "1se"` retains
+almost nothing on these sparse 44-species data:
+
+```{r ncca-varespec-1se}
+nl1 <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
+                        data = varechem, lambda = "1se",
+                        nperm = 19, seed = 1)
+nl1$var_explained / nl1$tot_variance
+sum(nl1$screening$selected)
+ncol(nl1$X_star)
+```
+
+With `lambda = "1se"` the NCCA explains only 10.0% (11 terms
+screened, 5 columns in $X^*$), against 18.9% with
+`lambda = "min"`. The default is `"1se"` because it is the more
+conservative choice; on sparse data it can be too conservative,
+and the choice must be reported with the result. Neither choice
+changes the conclusion of the difference test on this data.
+
+## Step 3: the two biplot strategies
+
+```{r ncca-biplot, fig.cap="NCCA biplots of the simulated nonlinear community: strategy 2 (default, one arrow per original variable) and strategy 1 (one arrow per column of X*)."}
+EO_biplot(nl, scaling = 2)
+EO_biplot(EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env,
+                           lambda = "1se", nperm = 19, seed = 1,
+                           biplot = "strategy1"), scaling = 2)
+```
+
+Strategy 2 is the readable default: one arrow per original
+variable, reflecting the influence of its nonlinear terms through
+the multiple correlation. Strategy 1 shows every term of $X^*$:
+it is the auditable version, and the one to use when the question
+is *which* nonlinear shape drives an axis rather than *which
+variable*. The arrow of strategy 2 does not correspond to an
+observed variable --- it fuses the original variable with its
+nonlinear terms --- and must not be read as the effect of the
+variable measured in the field. Report the strategy with the
+figure; it is stored in `biplot_strategy`.
+
+## Step 4: the validation design of Zhou et al. --- and its EcoOrd analogue
+
+The paper's validation (Zhou et al. 2023, Tables 1--2; $N = 1000$
+experiments, $n = 30$, $p = 4$, $m = 2$) is the design to
+understand before using the method. The numbers in this paragraph
+are the published values of the paper. **Type I error:** the
+rejection frequencies are **below** the nominal level when the
+first canonical correlation $r \leq 0.55$ (for example at
+$\alpha = 0.05$ the frequencies are 0.002 to 0.032): the NCCA
+generally does not build a nonlinear model for data with no
+relation. **Power:** for a nonlinear relation generated by the
+equations of their Table 6, rejection reaches 95% at
+$\alpha = 0.01$; the linear CCA and the poly-CCA also reject at
+high frequency --- but they interpret the relation wrongly, as
+linear or polynomial. The difference test NCCA vs LCCA and NCCA
+vs poly-CCA rejects in 100% of the cases. **Application**
+(hunting spiders, Meijendel, 28 sites, 12 species, 4 environmental
+variables): the first four NCCA axes explain 75.39% of the total
+variance (1.92296) against 43.81% for the LCCA; the first two,
+54.81%. Permutation test: $p = 0.0044$ after 227 permutations.
+Species s3 does not correlate with the original variable $x_4$ but
+correlates with three of its nonlinear terms (-0.6596, 0.5296,
+0.4463, above the critical value 0.3739) --- the kind of pattern
+the screening is built to find.
+
+The EcoOrd analogue of that design (Phase 7C; the equations of
+Table 6 of the paper are not reproduced in the specification, and
+the spider data are not available, so the simulation is analogous,
+not an exact reproduction; parameters, noise, thresholds and
+$\alpha$ levels follow the paper) gives the following, verified
+from the saved results (`working/sim-zhou-7C-results-final.rds`):
+
+| Design | $N$ | Fits | Refusals | NCCA rejection | Difference-test rejection |
+|:-------|:----|:-----|:---------|:---------------|:--------------------------|
+| Type I, $r = 0.15$ | 100 | 0 | 100 | 0.00 at all $\alpha$ | --- |
+| Type I, $r = 0.361$ | 100 | 3 | 97 | 0.00 at all $\alpha$ | --- |
+| Type I, $r = 0.55$ | 100 | 6 | 94 | 0.00 at all $\alpha$ | --- |
+| Type II, nonlinear | 50 | 50 | 0 | 1.00 at $\alpha = 0.01$ and $0.05$ | 1.00 at $\alpha = 0.05$ |
+| Type II, linear (control) | 50 | 50 | 0 | 1.00 at $\alpha = 0.01$ and $0.05$ | 0.00 at $\alpha = 0.05$ |
+
+Read the table honestly. Under the null the combined procedure
+(screening + permutation test) is conservative --- rejection 0.00
+everywhere, below the nominal level as in the paper --- but the
+dominant mechanism is **refusal at the screening** (94--100% of
+the experiments), not the permutation test: the eq. 14 test was
+exercised in only 9 fits, none of which rejected. The validation
+of the size of the eq. 14 test in isolation is therefore weak in
+this design, and it is recorded as a limitation. The second row of
+the Type II block is the interpretive finding that matters most
+in this vignette: on **linear** data the eq. 14 test also rejects
+in 50 of 50 experiments --- it tests the **fit** of the NCCA
+(which includes the original linear terms and therefore fits
+linear data well), not the nonlinearity. Only the difference test
+discriminates: 0 of 50 rejections on linear data, 50 of 50 on
+nonlinear data. That is why `EO_cca_nonlinear()` never recommends
+the NCCA on its own, and why its `print()` says "not run --- run
+`EO_cca_compare()` before recommending".
+
+## Step 5: uncertainty of the NCCA
+
+```{r ncca-bootstrap}
+bt <- EO_bootstrap(nl, context = "sites", B = 19, seed = 1)
+bt$B.used
+bt$B.failed
+bt$ci_eigenvalues[, c("axis", "estimate", "lower_percentile", "upper_percentile")]
+EO_scree(nl)
+```
+
+The sites bootstrap ($B = 19$, seed 1) uses all 19 replicates.
+The percentile interval for NCCA1 is 0.0639--0.1385 around the
+estimate 0.0903; for NCCA2 it is 0.0199--0.0937 around 0.0638.
+The `"residuals"` context is refused for the NCCA for the same
+reason as for the linear CCA (v11, Step 7). The scree plot shows
+the same eigenvalues as `EO_table(nl, what = "eigenvalues")`:
+NCCA1 35.70% and NCCA2 25.23% of the explained variance, both
+retained by broken-stick. Cost is part of the uncertainty budget:
+a NCCA fit with `nperm = 99` on the 28 x 8 simulated design takes
+4.3 s and the comparison 2.3 s (Phase 7C, probe log); the default
+`nperm = 999` is of the order of tens of seconds on this design
+and grows with the number of species times the number of
+permutations. Budget it before running a final analysis with 999
+permutations.
+
+## Step 6: when NOT to use the NCCA
+
+- **The data are linear.** Run the linear CCA first and the
+  difference test second. If `EO_cca_compare()` says "Keep the
+  linear CCA", keep it: the NCCA's extra terms are overfitting,
+  as in the varespec example above (18.9% against 21.1%).
+- **No term passes the screening.** `EO_cca_nonlinear()` **refuses**
+  and explains why; it never falls back silently to the linear
+  CCA. Use `EO_cca()` explicitly if that is what you want.
+- **The predictors are factors, or the formula has `Condition()`,
+  interactions or transformations.** The NCCA requires flat
+  numeric variables; a factor must be coded numerically first,
+  and a partial NCCA does not exist --- partial out covariables
+  with the linear CCA (v11) instead.
+- **A predictor takes values $\leq -1$.** `log(x+1)`, `sqrt(x+1)`
+  and $(x+1)^{-3}$ are undefined there, and the function refuses
+  with an instructive error. Shift or rescale the variable first,
+  and report the shift.
+- **There are nearly as many predictors as sites.** The screening
+  cap is $n - 1 - m$ terms and the fit refuses when
+  $m \geq n - 1$. With few sites, no nonlinear expansion is
+  defensible.
+- **You need the eq. 14 $p$-value alone to claim nonlinearity.**
+  It tests the fit, not the nonlinearity (Section 4, linear
+  control: 50/50 rejections). The claim of nonlinearity rests on
+  the difference test.
+- **You have not budgeted the permutations.** The default
+  `nperm = 999` with a LASSO per species per permutation refit is
+  expensive; exploratory runs use 19 or 99 permutations, and the
+  number used is part of the report.
+
+```{r ncca-refusal}
+tryCatch(
+  EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env,
+                   alpha = 1e-13, nperm = 9, seed = 1),
+  error = function(e) conditionMessage(e)
+)
+```
+
+With `alpha = 1e-13` no term passes the screening (the smallest
+screening $p$-value on this data is 3.3e-11), and the error above
+is the whole behaviour: a refusal with an explanation and a
+suggestion, not a silent linear fit.
+
+## Common mistakes
+
+1. **Recommending the NCCA from the eq. 14 test alone.** It
+   rejects on linear data too. The recommendation comes from
+   `EO_cca_compare()`.
+2. **Reporting the NCCA's explained variance without the linear
+   CCA's.** The comparison is the result; the NCCA alone is half
+   of it. Report both shares (72.3% vs 46.8% in the winning
+   example; 18.9% vs 21.1% in the losing one).
+3. **Not reporting `lambda`.** `"1se"` and `"min"` give different
+   fits on sparse data (10.0% vs 18.9% on varespec). The choice is
+   part of the method.
+4. **Reading a strategy-2 arrow as an observed variable.** It
+   fuses the variable with its nonlinear terms; report the
+   strategy.
+5. **Treating a screening refusal as a failure of the data.**
+   It is information: with these functions and this $\alpha$,
+   there is no nonlinear signal to model.
+6. **Fitting the NCCA on factors.** Code them numerically first,
+   or stay with the linear CCA.
+7. **Forgetting the cost.** 999 permutations with a per-species
+   LASSO is not a one-second fit; budget it and record the
+   `nperm` used.
+8. **Calling the poly-CCA "PCCA" without qualification.** In the
+   partial-CCA literature the same initials mean the partial CCA
+   (v11). Write "poly-CCA" and "partial CCA" in full.
+
+## Reporting checklist (copy into the manuscript)
+
+- [ ] Data: sites, species, % zeros; the environmental variables
+  with ranges (the domain matters: $x > -1$ for log/sqrt/inv3).
+- [ ] Functions used (the five standard ones, the polynomial, or
+  a custom set), `alpha` of the screening, `lambda` (`"1se"` or
+  `"min"`), number of folds.
+- [ ] Screening: terms selected, cap applied, $X^*$ columns;
+  the terms table per species with adjusted $R^2$ before/after
+  and number of joins.
+- [ ] Axes: eigenvalues, % of explained variance, broken-stick;
+  biplot strategy (1 or 2) and scaling.
+- [ ] Tests: eq. 14 pseudo-$F$, $p$, Monte Carlo SE, permutations
+  done and requested, seed; eq. 15 difference test with the same,
+  and the recommendation verbatim.
+- [ ] Comparison: linear CCA fitted on the same data, its
+  explained share, and the difference-test verdict --- never the
+  NCCA alone.
+- [ ] Uncertainty: bootstrap context, $B$, `B.used`/`B.failed`,
+  interval type, seed; cost (time, `nperm`).
+- [ ] Refusals: if the fit refused, report the refusal and what
+  was done instead.
+- [ ] Figures with the biplot strategy in the caption,
+  alternative text via `EO_plot_alt_text()`; `EO_table()` as the
+  textual version.
+
+## References

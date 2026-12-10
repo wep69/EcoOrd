@@ -1,0 +1,9 @@
+
+EcoOrd nonlinear canonical correspondence analysis (NCCA)
+  Total variance var(Y*): 2.0832; explained var(Y-hat): 0.3931 (18.9%)
+  Axes: 7; eigenvalues (first 4): 0.2991, 0.0575, 0.0330, 0.0025
+  Nonlinear terms selected: 11 of 15 candidates (X_expand: 14 columns; X*: 8 columns)
+  Permutation test (eq. 14): F = 0.2326, p = 0.0000 (Monte Carlo SE 0.0000, 19 permutations)
+  Biplot strategy: strategy2 (scaling 2)
+  Difference test vs linear CCA (eq. 15): F = -0.0279, p = 0.3158 (19 permutations); No significant difference between the NCCA and the linear CCA
+  Recommendation: Keep the linear CCA: the NCCA does not describe the data significantly better.

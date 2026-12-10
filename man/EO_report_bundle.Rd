@@ -28,8 +28,8 @@ EO_report_bundle(
 }
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`,
-`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-`"EO_rda"`.}
+`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+`"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.}
 
 \item{test}{An `"EO_test"` object from `EO_test()`, or `NULL`
 (default: no separate test section).}
@@ -109,7 +109,7 @@ supplies the data frame in `raw.data`; `include.raw = TRUE` without
 included, and with how many rows and columns.
 
 **Bootstrap.** When `bootstrap` is `NULL` and the ordination class
-supports `EO_bootstrap()` (PCoA, NMDS, CA, DCA, dbRDA, RDA), the
+supports `EO_bootstrap()` (PCoA, NMDS, CA, DCA, dbRDA, RDA, CCA), the
 intervals are computed with `context = "sites"`, `B` replicates of
 type `type` at `level`, with `seed`. Pass an `EO_bootstrap` object
 to reuse intervals already computed, or `FALSE` to skip the
@@ -119,7 +119,7 @@ intervals.
 
 **Tests, environmental fit and pre-flight.** Pass `EO_test()`,
 `EO_envfit()` and `EO_preflight()` objects in `test`, `envfit` and
-`preflight` to include them. For dbRDA and RDA objects the global
+`preflight` to include them. For dbRDA, RDA and CCA objects the global
 and by-term permutation tests stored in the object are also
 reported, even without `test`.
 

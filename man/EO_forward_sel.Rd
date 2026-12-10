@@ -18,14 +18,17 @@ EO_forward_sel(
 \method{print}{EO_forward_sel}(x, ...)
 }
 \arguments{
-\item{object}{A null (intercept-only) model: an `"EO_rda"` or
-`"EO_dbrda"` object, or a `vegan::rda()` / `vegan::dbrda()`
-object. Terms already in this model are the starting set.}
+\item{object}{A null (intercept-only) model: an `"EO_rda"`,
+`"EO_dbrda"` or `"EO_cca"` object, or a `vegan::rda()` /
+`vegan::dbrda()` / `vegan::cca()` object. Terms already in
+this model are the starting set; `Condition()` terms of a
+CCA stay in every trial model and are never candidates.}
 
 \item{scope}{Either a right-hand-side-only formula with all
 candidate variables (e.g. `~ Management + A1 + Moisture`), or
-a fitted full model (an `"EO_rda"` / `"EO_dbrda"` object or a
-`vegan::rda()` / `vegan::dbrda()` object) whose terms define
+a fitted full model (an `"EO_rda"` / `"EO_dbrda"` /
+`"EO_cca"` object or a `vegan::rda()` / `vegan::dbrda()` /
+`vegan::cca()` object) whose terms define
 the candidate set.}
 
 \item{alpha}{Significance level for the permutation test of a
@@ -52,25 +55,35 @@ An object of class `"EO_forward_sel"`, a list with:
     \item{`steps`}{Data frame with one row per step: `step`,
       `variable`, `df`, `F`, `p_value`, `mc_se`, `r2`,
       `r2adj` (adjusted R-squared of the model with the variable
-      added).}
+      added), `marginal_eigenvalue` (CCA only: sum of the
+      constrained eigenvalues of the CCA with the variable
+      alone, plus the conditioning variables) and
+      `conditional_eigenvalue` (CCA only: gain in the sum of
+      the constrained eigenvalues when the variable is added to
+      the model selected so far -- the "extra fit").}
     \item{`global_r2adj`}{Adjusted R-squared of the global model
       (all candidate variables).}
     \item{`global_r2`}{R-squared of the global model.}
     \item{`stop_reason`}{Why the selection stopped:
       `"p_exceeds_alpha"`, `"R2adj_exceeds_global"` or
       `"all_selected"`.}
-    \item{`engine`}{`"rda"` or `"dbrda"`.}
+    \item{`engine`}{`"rda"`, `"dbrda"` or `"cca"`.}
+    \item{`type1_warning`}{For CCA, the warning that the
+      selection tests do not control the global type I error
+      rate (Miller 1990); `NULL` for the other engines (the
+      caveat applies there too, see Details).}
     \item{`alpha`, `permutations`, `seed`}{Settings used.}
-    \item{`final_model`}{The selected model as an `"EO_rda"` or
-      `"EO_dbrda"` object (refitted with the selected terms), or
-      `NULL` if nothing was selected.}
+    \item{`final_model`}{The selected model as an `"EO_rda"`,
+      `"EO_dbrda"` or `"EO_cca"` object (refitted with the
+      selected terms), or `NULL` if nothing was selected.}
     \item{`call`}{The matched call.}
   }
 }
 \description{
 `EO_forward_sel()` performs forward selection of explanatory
-variables for a redundancy analysis (RDA) or a distance-based RDA,
-with the double stopping criterion of Blanchet et al. (2008):
+variables for a redundancy analysis (RDA), a distance-based RDA,
+or a canonical correspondence analysis (CCA), with the double
+stopping criterion of Blanchet et al. (2008):
 selection stops when the permutation p-value of the best candidate
 exceeds `alpha`, **or** when the adjusted R-squared of the model
 with that candidate would exceed the adjusted R-squared of the
@@ -79,11 +92,11 @@ global model (all candidate variables).
 \details{
 **Own loop, not `vegan::ordiR2step()`.** The selection is
 implemented as an explicit loop over `vegan::rda()` /
-`vegan::dbrda()`, rather than by calling
+`vegan::dbrda()` / `vegan::cca()`, rather than by calling
 `vegan::ordiR2step()`, for three reasons. First, the loop is the
-same for RDA and dbRDA, while `ordiR2step()` needs a fitted
+same for RDA, dbRDA and CCA, while `ordiR2step()` needs a fitted
 engine object of the matching class and its scope handling
-differs between the two. Second, the loop records, for every
+differs between the engines. Second, the loop records, for every
 step, the permutation p-value of the candidate *and* its Monte
 Carlo standard error, which `ordiR2step()` does not report.
 Third, the stopping reason is recorded explicitly (`"p_exceeds_alpha"`,
@@ -102,7 +115,39 @@ It is added only if its p-value is at most `alpha` *and* the
 adjusted R-squared of the enlarged model does not exceed the
 adjusted R-squared of the global model. A candidate variable can
 be a multi-degree-of-freedom term (e.g. a factor), which is
-tested as a whole.
+tested as a whole. For CCA the adjusted R-squared is the one
+returned by `vegan::RsquareAdj()` for a `cca` fit, and
+conditioning variables in `Condition()` stay in every trial
+model (they are never candidates).
+
+**Marginal and conditional effects (CCA).** For CCA each step
+also records, in the ter Braak & Verdonschot (1995, Table 3)
+sense, the *marginal* effect of the selected variable -- the
+sum of the constrained eigenvalues of the CCA with that
+variable alone (plus the conditioning variables, if any) -- and
+the *conditional* effect ("extra fit") -- the gain in the sum
+of the constrained eigenvalues when the variable is added to
+the model selected so far. The two columns are `NA` for RDA
+and dbRDA, where the same information is carried by the
+R-squared columns. For CCA the adjusted R-squared is vegan's
+permutation-based estimate (`vegan::RsquareAdj.cca()`, 1000
+permutations by default), not a closed-form adjustment, so it
+depends on the random-number state; with `seed` set the whole
+selection is reproducible, without it the adjusted R-squared
+values (and, in borderline cases, the stopping decision) vary
+between runs. The unadjusted R-squared of a CCA is
+deterministic (constrained inertia over total inertia).
+
+**The tests do not control the global type I error rate.**
+The permutation tests of forward selection do **not** control
+the global type I error rate (Miller 1990, cited in ter Braak
+& Verdonschot 1995): with many candidate variables,
+irrelevant variables are easily judged significant. The
+double stopping criterion mitigates, but does not remove,
+this risk. The warning is stored in `type1_warning` (CCA
+only, but the caveat applies to every engine) and printed by
+`print.EO_forward_sel()`; report all candidates tested, not
+only the selected ones.
 
 **Monte Carlo error.** Every permutation p-value `p` from
 `nperm` permutations is reported with its Monte Carlo standard
@@ -146,11 +191,33 @@ eo_w <- EO_forward_sel(null, ~ Management + N1,
                         permutations = 99, seed = 1)
 eo_w$selected
 
+# CCA example: forward selection for the dune meadow vegetation;
+# the steps carry the marginal and conditional eigenvalues
+# (ter Braak & Verdonschot 1995, Table 3)
+if (requireNamespace("vegan", quietly = TRUE)) {
+  data(dune, package = "vegan")
+  data(dune.env, package = "vegan")
+  null_cca <- EO_cca(dune, ~ 1, data = dune.env,
+                     permutations = 99, seed = 1)
+  eo_cca <- EO_forward_sel(null_cca, ~ Management + A1 + Moisture,
+                            permutations = 99, seed = 1, trace = FALSE)
+  eo_cca$selected
+  eo_cca$steps[, c("variable", "p_value",
+                    "marginal_eigenvalue", "conditional_eigenvalue")]
+}
+
 }
 \references{
 Blanchet FG, Legendre P, Borcard D (2008). Forward selection of
 explanatory variables. *Ecology* 89: 2623-2632.
 \doi{10.1890/07-0986.1}
+
+ter Braak CJF, Verdonschot PFM (1995). Canonical correspondence
+analysis and related multivariate methods in aquatic ecology.
+*Aquatic Sciences* 57: 255-289.
+
+Miller AJ (1990). *Subset Selection in Regression*. Chapman &
+Hall. ISBN 978-0-412-35380-2.
 
 Legendre P, Legendre L (2012). *Numerical Ecology*. 3rd English ed.
 Elsevier. ISBN 978-0-444-53868-0.

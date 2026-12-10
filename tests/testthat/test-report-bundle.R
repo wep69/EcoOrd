@@ -32,7 +32,8 @@ test_that("EO_report_bundle writes a self-contained HTML with tables and figures
   ## Bootstrap metadata recorded.
   expect_identical(attr(out, "B.used"), bt$B.used)
   expect_true(grepl("B used: 19", html, fixed = TRUE))
-  expect_true(grepl("0.4.0", html, fixed = TRUE) || grepl("0.5.0", html, fixed = TRUE))
+  expect_true(grepl(as.character(utils::packageVersion("EcoOrd")),
+                    html, fixed = TRUE))
   expect_identical(attr(out, "package.version"),
                    as.character(utils::packageVersion("EcoOrd")))
 })

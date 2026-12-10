@@ -1,7 +1,7 @@
 Package: EcoOrd
 Type: Package
-Version: 0.5.0
-Date: 2026-12-09
+Version: 0.6.0
+Date: 2026-12-10
 Title: Ordination for Ecological Data
 Description: Unconstrained and constrained ordination of community
     (sites x species) data with an emphasis on interpretation,
@@ -14,10 +14,20 @@ Description: Unconstrained and constrained ordination of community
     adds a pre-flight diagnostic, a consolidated interpretation table
     (eigenvalues, broken-stick and Kaiser-Guttman criteria, species
     contributions and quality of representation), a report of the
-    effect of corrections for negative eigenvalues, the original
+    effect of corrections for negative eigenvalues, canonical
+    correspondence analysis (linear and partial, with species optima
+    and tolerances, permutation tests and forward selection of
+    explanatory variables with marginal and conditional effects)
+    and nonlinear canonical correspondence analysis (Zhou et al.
+    2023, with its own five-step engine: nonlinear expansion,
+    correlation screening, LASSO selection per species with an
+    ordinary-least-squares refit, cross-term interactions, and the
+    permutation test of the difference against the linear CCA),
+    the original
     canonical analysis of principal coordinates of Anderson & Willis
     (2003) -- PCoA followed by linear discriminant analysis, not
-    'vegan::capscale()' -- forward selection of explanatory
+    'vegan::capscale()' and not canonical correspondence analysis --
+    and forward selection of explanatory
     variables with the double stopping criterion of Blanchet et al.
     (2008), and bootstrap uncertainty in five contexts (sites,
     species, strata, model residuals and the permutation null) with
@@ -44,6 +54,7 @@ Depends: R (>= 4.1.0)
 Imports:
     ape (>= 5.8-1),
     ggplot2 (>= 3.4.0),
+    glmnet (>= 5.2),
     MASS,
     methods,
     permute,

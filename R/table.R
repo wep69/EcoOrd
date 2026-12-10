@@ -41,13 +41,20 @@
 #'
 #' @param object An ordination object of class `"EO_pcoa"`,
 #'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_rda"`,
-#'   `"EO_cap"`, `"EO_varpart"` or `"EO_forward_sel"`. For
-#'   `"EO_cap"` the table is the classification accuracy by `m`;
-#'   for `"EO_varpart"` the fractions table; for
-#'   `"EO_forward_sel"` the selection steps.
-#' @param what What to tabulate: `"eigenvalues"` (default) or
-#'   `"species"` (species contributions; only for `"EO_ca"` and
-#'   `"EO_dca"`).
+#'   `"EO_cca"`, `"EO_cca_nonlinear"`, `"EO_cap"`, `"EO_varpart"`
+#'   or `"EO_forward_sel"`. For `"EO_cap"` the table is the
+#'   classification accuracy by `m`; for `"EO_varpart"` the
+#'   fractions table; for `"EO_forward_sel"` the selection steps
+#'   (for CCA, with the marginal and conditional eigenvalues of
+#'   each step).
+#' @param what What to tabulate: `"eigenvalues"` (default),
+#'   `"species"` (species contributions; only for `"EO_ca"`,
+#'   `"EO_dca"`, `"EO_rda"`, `"EO_cca"` and
+#'   `"EO_cca_nonlinear"`) or `"optima"` (species optima and
+#'   tolerances; only for `"EO_cca"`) or `"terms"` (selected
+#'   nonlinear terms per species with adjusted R^2 before and
+#'   after the interactions; only for `"EO_cca_nonlinear"`,
+#'   the auditable equivalent of Table 6 of Zhou et al. 2023).
 #' @param axes Axes included in the species table (default `1:2`).
 #' @param ... Ignored.
 #'
@@ -57,6 +64,10 @@
 #'   `retained_kaiser_guttman`. For `what = "species"`, one row per
 #'   species and axis with `species`, `axis`, `ctr` (absolute
 #'   contribution, proportion) and `cos2` (quality of representation).
+#'   For `what = "optima"` (CCA only), the `EO_cca_species()` table.
+#'   For `what = "terms"` (NCCA only), one row per species with the
+#'   selected terms, the number of terms, the adjusted R^2 before
+#'   and after the interactions and the number of joins.
 #'   For `"EO_nmds"`, the stress-by-k table (`k`, `nstarts`,
 #'   `stress_min`, `stress_median`, `stress_max`, `n_converged`).
 #'
@@ -239,6 +250,70 @@ EO_table.EO_rda <- function(object, what = c("eigenvalues", "species"),
   tab <- eo_eigen_table(eig, total = object$total_inertia,
                         axis_names = names(eig))
   attr(tab, "note") <- paste0("Transformation: ", object$transform, ".")
+  tab
+}
+
+#' @rdname EO_table
+#' @export
+EO_table.EO_cca <- function(object, what = c("eigenvalues", "species", "optima"),
+                            axes = 1:2, ...) {
+  what <- match.arg(what)
+  if (what == "species") {
+    return(eo_species_table(object$species_ctr, object$species_cos2, axes))
+  }
+  if (what == "optima") {
+    sp <- EO_cca_species(object)
+    if (nrow(sp) == 0L) return(sp)
+    keep <- paste0("CCA", intersect(as.integer(axes),
+                                    seq_len(length(object$eigenvalues_constrained))))
+    return(sp[sp$axis %in% keep, , drop = FALSE])
+  }
+  eig <- c(object$eigenvalues_constrained,
+           object$eigenvalues_unconstrained)
+  tab <- eo_eigen_table(eig, total = object$total_inertia,
+                        axis_names = names(eig))
+  attr(tab, "note") <- paste0(
+    "Constrained (CCA) axes first, then unconstrained (CA) axes. ",
+    "Total inertia ", sprintf("%.4f", object$total_inertia),
+    "; conditional (partialled out) ", sprintf("%.4f", object$conditional_inertia),
+    " (", sprintf("%.1f%%", 100 * object$conditional_share),
+    "); constrained ", sprintf("%.4f", object$constrained_inertia),
+    " (", sprintf("%.1f%%", 100 * object$constrained_share),
+    "); residual ", sprintf("%.4f", object$residual_inertia), ".")
+  tab
+}
+
+#' @rdname EO_table
+#' @export
+EO_table.EO_cca_nonlinear <- function(object,
+                                      what = c("eigenvalues", "species",
+                                               "terms"),
+                                      axes = 1:2, ...) {
+  what <- match.arg(what)
+  if (what == "species") {
+    return(eo_species_table(object$species_ctr, object$species_cos2, axes))
+  }
+  if (what == "terms") {
+    return(object$terms_table)
+  }
+  tab <- eo_eigen_table(object$eigenvalues,
+                        total = object$tot_variance,
+                        axis_names = names(object$eigenvalues))
+  perm_note <- if (!is.null(object$perm_test)) {
+    paste0("Permutation test (eq. 14): F = ",
+           sprintf("%.4f", object$perm_test$F), ", p = ",
+           sprintf("%.4f", object$perm_test$p_value), " (",
+           object$perm_test$nperm_done, " permutations). ")
+  } else {
+    "Permutation test (eq. 14) not run. "
+  }
+  attr(tab, "note") <- paste0(
+    "Nonlinear CCA (Zhou et al. 2023). Total variance ",
+    sprintf("%.4f", object$tot_variance), "; explained ",
+    sprintf("%.4f", object$var_explained), " (",
+    sprintf("%.1f%%", 100 * object$var_explained / object$tot_variance),
+    "). ", perm_note,
+    "Biplot strategy: ", object$biplot_strategy, ".")
   tab
 }
 

@@ -2,7 +2,7 @@
 <rect width="1200" height="1700" fill="#FFFFFF"/>
 <rect x="0" y="0" width="1200" height="10" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
 <rect x="48" y="26" width="250" height="40" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
-<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 08 / 24</text>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="bold" text-anchor="middle">INFOGRAFICO 08 / 28</text>
 <text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="end">NMDS e CA/DCA</text>
 <text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">NMDS: stress 0,1183 e Shepard com R2 0,986</text>
 <text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Preservar a ordem das dissimilaridades, nao as magnitudes</text>
@@ -56,5 +56,5 @@
 <text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
 <text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
 <text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE5-relatorio.md §2.2: NMDS dune (k = 2), stress = 0,1183; diagrama de Shepard R² = 0,986 = 1 - stress².</text>
-<text x="48" y="1664" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.5.0  ·  inst/infographics  ·  Vinheta(s): v02</text>
+<text x="48" y="1664" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.6.0  ·  inst/infographics  ·  Vinheta(s): v02</text>
 </svg>

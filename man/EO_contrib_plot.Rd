@@ -7,8 +7,8 @@
 EO_contrib_plot(object, axes = 1:2, top_n = 10, ...)
 }
 \arguments{
-\item{object}{An ordination object of class `"EO_ca"`, `"EO_dca"` or
-`"EO_rda"`.}
+\item{object}{An ordination object of class `"EO_ca"`, `"EO_dca"`,
+`"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.}
 
 \item{axes}{Axes to plot (default `1:2`).}
 
@@ -27,7 +27,7 @@ from `EO_table(what = "species")`. The numbers are exactly those of
 that table, which stays the accessible textual version of the figure.
 }
 \details{
-Species contributions are available for CA, DCA and RDA. For DCA
+Species contributions are available for CA, DCA, RDA, CCA and NCCA. For DCA
 they are descriptive (the scores are rescaled, so the contributions
 are not CA contributions; see `EO_dca()`). PCoA, NMDS, dbRDA and CAP
 have no species contributions and are refused with a message.

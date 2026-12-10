@@ -33,7 +33,8 @@ After this vignette, the reader should be able to:
 3. choose between `EcoOrd`, `vegan`, `ape` and `ade4` for a given task;
 4. state the two documented cases where `EcoOrd` cannot validate
    against a comparator (missing Suggests);
-5. state what the package excludes (PCA, CCA) and why.
+5. state what the package excludes (PCA) and why, and that the
+   original CCA exclusion was reversed in 0.6.0.
 
 ## The ecosystem, verified on CRAN 2026-12-09
 
@@ -71,16 +72,21 @@ data(dune.env)
 | Variation partitioning | `vegan::varpart()` | normalised fraction names, explicit testability flags |
 | PERMANOVA / ANOSIM / Mantel | `vegan::adonis2()`, `vegan::anosim()`, `vegan::mantel()` | Monte Carlo SE on every $p$, unified interface |
 | envfit | `vegan::envfit()` | multiplicity correction across the family, vectors only if significant |
+| CCA (linear and partial) | `vegan::cca()` | weights, contributions, $\cos^2$, rare-dominant flag, optima and tolerances, permutation tests with Monte Carlo SE, forward selection with marginal and conditional effects |
+| NCCA | own five-step engine (Zhou et al. 2023) | nonlinear expansion, correlation screening, per-species LASSO with OLS refit, cross-term interactions, biplot strategies 1 and 2, difference test against the linear CCA |
 | Forward selection | own implementation | double stopping criterion of Blanchet, Legendre and Borcard [-@blanchet2008] with the stopping reason recorded; `vegan::ordiR2step()` does not report the reason |
 | Bootstrap | own implementation | five contexts, Procrustes alignment, BCa, `B.used`/`B.failed`, stability summary |
 | Graphics | `ggplot2`, `plotly` | Okabe-Ito palette, 300/600 dpi and PDF/SVG themes, bootstrap ellipses, documented arrow scale, alternative text and `.alt.txt`, justified-only 3D |
 
 The design principle is orchestration, not reimplementation:
 estimation is delegated to the established engines, and `EcoOrd`
-adds interpretation, diagnostics and reporting around them. The
-one deliberate reimplementation is CAP, because the only CRAN
+adds interpretation, diagnostics and reporting around them. There
+are two deliberate own engines. CAP is one, because the only CRAN
 engine for the original method depends on a graphical interface,
-and `ecodive::capda()` is not on CRAN.
+and `ecodive::capda()` is not on CRAN. The nonlinear CCA is the
+other: no CRAN engine for the NCCA of Zhou et al. (2023) is known,
+so `EO_cca_nonlinear()` implements its five steps directly (v12);
+the linear CCA, by contrast, orchestrates `vegan::cca()`.
 
 ## Numerical agreement with the engines
 
@@ -124,11 +130,15 @@ answer must be the method actually fitted.
 
 ## What EcoOrd does not do
 
-- **PCA and CCA are excluded by design.** PCA preserves Euclidean
+- **PCA is excluded by design.** PCA preserves Euclidean
   distances, which the double-zero problem makes inadequate for
-  community data; CCA imposes the chi-square geometry and the
-  unimodal model. The methods in this package cover the same
-  objectives without those imposed geometries.
+  community data. CCA was excluded on the same grounds in the
+  original proposal, but the exclusion was reversed in version
+  0.6.0 (2026-12-10): CCA is the direct ordination for long
+  gradients with unimodal responses, and the nonlinear CCA (v12)
+  removes its central limitation. The methods in this package
+  cover the same objectives without the imposed geometries, except
+  where CCA itself is the method (v11, v12).
 - **No supervised classification, neural networks or phylogenetic
   ordination.** Those belong to a future package, if there is
   demand.
@@ -198,6 +208,7 @@ answer must be the method actually fitted.
 - [ ] CAP attributed to Anderson and Willis (2003), dbRDA to
   Legendre and Anderson (1999), `capscale()` not called CAP.
 - [ ] Skipped comparisons listed with the reason, not omitted.
-- [ ] Exclusions (PCA, CCA) stated with the reason.
+- [ ] Exclusions (PCA) stated with the reason; the CCA reversal
+  (0.6.0) stated with its date and reference.
 
 ## References

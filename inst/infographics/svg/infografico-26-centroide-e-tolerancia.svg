@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="10" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<rect x="48" y="26" width="250" height="40" rx="8" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="173" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#000000" font-weight="bold" text-anchor="middle">INFOGRAFICO 26 / 28</text>
+<text x="1152" y="54" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#9C4A78" font-weight="bold" text-anchor="end">CCA</text>
+<text x="48" y="122" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#1A1A1A" font-weight="bold" text-anchor="start">Centroide e tolerancia: o otimo e a amplitude de nicho</text>
+<text x="48" y="158" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Cada especie tem um otimo e uma tolerancia em cada eixo</text>
+<line x1="48" y1="176" x2="1152" y2="176" stroke="#CC79A7" stroke-width="3"/>
+<rect x="48" y="186" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="206" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="240" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">O centroide (media ponderada) de uma especie estima seu otimo ambiental quando a resposta e</text>
+<text x="48" y="269" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">simetrica; o desvio padrao ponderado estima sua tolerancia, a amplitude de nicho.</text>
+<text x="48" y="308" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Otimos e tolerancias estao em unidades de escore do eixo, nao nas unidades da variavel ambiental</text>
+<text x="48" y="337" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">--- e uma tolerancia zero de uma unica ocorrencia nao e informacao sobre o nicho.</text>
+<rect x="48" y="390" width="1104" height="540" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<text x="64" y="420" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="start">Centroide = otimo; desvio padrao = tolerancia (dune, CCA1)</text>
+<text x="88" y="458" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Curvas gaussianas ilustrativas nas posicoes dos otimos executados</text>
+<rect x="108" y="494" width="980" height="190" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.5"/>
+<line x1="108" y1="664" x2="1088" y2="664" stroke="#1A1A1A" stroke-width="2"/>
+<text x="598" y="708" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">eixo CCA1 (unidades de escore)</text>
+<polyline points="148,643 170,631 193,615 216,597 238,578 260,561 283,549 306,544 328,547 350,558 373,574 396,593 418,611 440,628 463,641 486,650 508,656 530,660 553,662 576,663 598,664 620,664 643,664 666,664 688,664 710,664 733,664 756,664 778,664 800,664 823,664 846,664 868,664 890,664 913,664 936,664 958,664 980,664 1003,664 1026,664 1048,664" fill="none" stroke="#D55E00" stroke-width="3"/>
+<line x1="308" y1="664" x2="308" y2="544" stroke="#D55E00" stroke-width="2" stroke-dasharray="6 5"/>
+<polyline points="148,664 170,664 193,664 216,664 238,664 260,664 283,664 306,664 328,664 350,664 373,663 396,663 418,662 440,660 463,657 486,652 508,645 530,636 553,624 576,609 598,592 620,573 643,554 666,537 688,524 710,516 733,514 756,519 778,529 800,544 823,562 846,581 868,599 890,616 913,630 936,640 958,649 980,654 1003,658 1026,661 1048,662" fill="none" stroke="#0072B2" stroke-width="3"/>
+<line x1="728" y1="664" x2="728" y2="514" stroke="#0072B2" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="124" y="520" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">Airaprae</text>
+<text x="1072" y="520" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="end">Achimill</text>
+<text x="88" y="734" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">Airaprae: otimo -1,2238, tolerancia 0,3878, N2 = 1,92,</text>
+<text x="88" y="762" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">abundancia 5 em 2 sitios (especie rara; domina CCA1).</text>
+<text x="88" y="800" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">Achimill: otimo 0,2363, tolerancia 0,4897, N2 = 6,10,</text>
+<text x="88" y="828" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">abundancia 16 em 7 sitios (otimo central, apoiado).</text>
+<text x="88" y="866" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Otimos e tolerancias estao em unidades de escore, nao nas</text>
+<text x="88" y="892" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">unidades da variavel ambiental.</text>
+<rect x="48" y="932" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="952" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="980" r="5" fill="#CC79A7"/>
+<text x="76" y="986" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare otimos com tolerancias: um otimo extremo com N2 baixo e fragil.</text>
+<circle cx="54" cy="1015" r="5" fill="#CC79A7"/>
+<text x="76" y="1021" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">Especies raras podem dominar eixos: confira o sinalizador antes de interpretar.</text>
+<circle cx="54" cy="1050" r="5" fill="#CC79A7"/>
+<text x="76" y="1056" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="normal" text-anchor="start">EO_cca_species() devolve otimo, tolerancia, N2, abundancia e ocorrencia.</text>
+<rect x="48" y="1087" width="10" height="24" rx="0" fill="#9C4A78" stroke="none" stroke-width="1"/>
+<text x="68" y="1107" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#9C4A78" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1115" width="208" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="152" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_cca_species()</text>
+<rect x="270" y="1115" width="312" height="40" rx="8" fill="#EAF3FA" stroke="#CC79A7" stroke-width="1.5"/>
+<text x="426" y="1143" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="bold" text-anchor="middle">EO_table(what = &quot;optima&quot;)</text>
+<text x="48" y="1183" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Ver tambem: infografico(s) 25, 22.</text>
+<rect x="48" y="1209" width="1104" height="98" rx="8" fill="#FFF2CC" stroke="#E69F00" stroke-width="1.5"/>
+<text x="72" y="1243" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">CUIDADO</text>
+<text x="218" y="1243" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nunca relate um otimo como valor da variavel ambiental: ele esta em unidades de</text>
+<text x="218" y="1269" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#1A1A1A" font-weight="normal" text-anchor="start">escore.</text>
+<line x1="48" y1="1568" x2="1152" y2="1568" stroke="#CCCCCC" stroke-width="1.5"/>
+<rect x="48" y="1578" width="210" height="38" rx="8" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="153" y="1605" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#000000" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="274" y="1605" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Numeros de resultados registrados; ver fonte abaixo.</text>
+<text x="48" y="1636" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE7E (logs 7E-probe-values.log e 7E-probe2.log): EO_cca_species() na CCA dune (99 permutacoes, seed 1): Airaprae</text>
+<text x="48" y="1658" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">otimo CCA1 -1,2238, tolerancia 0,3878, N2 = 1,92, abundancia 5 em 2 sitios; Achimill otimo 0,2363, tolerancia 0,4897, N2 =</text>
+<text x="48" y="1680" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">6,10, abundancia 16 em 7 sitios.</text>
+<text x="48" y="1708" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">EcoOrd 0.6.0  ·  inst/infographics  ·  Vinheta(s): v11</text>
+</svg>

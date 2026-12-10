@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta o atlas PDF dos 24 infograficos (1 pagina A4 por infografico).
+"""Monta o atlas PDF dos 28 infograficos (1 pagina A4 por infografico).
 
 Uso:
     python3 build_atlas.py
@@ -26,15 +26,16 @@ SVG_W, SVG_H = 1200.0, 1700.0
 
 
 def title_from_filename(fn):
-    m = re.match(r"INFOGRAFICO-(\d+)-(.+)\.svg$", fn)
+    m = re.match(r"(?i)infografico-(\d+)-(.+)\.svg$", fn)  # 7F: aceita o infografico 26 em minusculas
     num, slug = m.group(1), m.group(2)
     title = slug.replace("-", " ").strip()
     return num, title
 
 
 def main():
-    files = sorted(f for f in os.listdir(SVG_DIR) if f.endswith(".svg"))
-    assert len(files) == 24, f"esperava 24 SVGs, achei {len(files)}"
+    files = sorted((f for f in os.listdir(SVG_DIR) if f.endswith(".svg")),
+                   key=lambda fn: int(re.match(r"(?i)infografico-(\d+)-", fn).group(1)))  # 7F: ordem numerica, nao lexicografica (o infografico 26 em minusculas ordenaria por ultimo)
+    assert len(files) == 28, f"esperava 28 SVGs, achei {len(files)}"
     scale = min(A4_W / SVG_W, A4_H / SVG_H)
     tx = (A4_W - SVG_W * scale) / 2
     ty = (A4_H - SVG_H * scale) / 2

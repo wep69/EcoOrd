@@ -1,6 +1,6 @@
 # EcoOrd
 
-**EcoOrd 0.5.0** — ordination for ecological data, with interpretation,
+**EcoOrd 0.6.0** — ordination for ecological data, with interpretation,
 diagnostics, auditable reporting, bootstrap uncertainty and publication
 graphics.
 
@@ -12,8 +12,17 @@ diagnostic, a consolidated interpretation table, and a report of what a
 correction for negative eigenvalues actually changed in the scores.
 
 Methods follow Legendre & Legendre (2012), *Numerical Ecology*, 3rd ed.,
-chapters 7 and 9. Principal components analysis (PCA) and canonical
-correspondence analysis (CCA) are deliberately out of scope.
+chapters 7 and 9. Principal components analysis (PCA) is deliberately
+out of scope. Canonical correspondence analysis (CCA) was deliberately
+out of scope in the original proposal, but the exclusion was reversed
+on 2026-12-10 for the linear and partial CCA: CCA is the direct
+ordination for long gradients with unimodal species responses, the case
+in which RDA/dbRDA are inadequate (see `Proposta-CCA-EcoOrd.md`, based
+on ter Braak & Verdonschot 1995 and Greenacre's stacked tables). The
+nonlinear CCA is a separate, later phase. Note that `EO_cap()` is the
+canonical analysis of principal coordinates of Anderson & Willis
+(2003) — PCoA followed by linear discriminant analysis — a different
+method from CCA, not a variant of it.
 
 ## Installation
 
@@ -81,6 +90,8 @@ EO_varpart(dune, ~ Management, ~ A1, data = dune.env)
 EO_test("permanova", formula = dune ~ Management, data = dune.env)
 EO_bootstrap(eo, context = "sites", B = 999)   # CIs for eigenvalues and scores
 EO_stability(eo)                               # per-axis stability
+EO_cca(dune, ~ Management + A1, data = dune.env) # CCA, linear; + Condition() for partial CCA
+EO_cca_species(eo_cca)                         # species optima and tolerances
 EO_nmds_stress(dune, distance = "bray", k = 2) # stress over random starts
 EO_plot(eo, group = dune.env$Management)       # ordination plot (Okabe-Ito, alt text)
 EO_scree(eo)                                   # scree plot with broken-stick
@@ -91,10 +102,10 @@ EO_plot_3d(eo, group = dune.env$Management)    # interactive 3D, justified only
 ## Self-contained examples
 
 Each example below is copy-paste runnable: it first simulates its own
-data with a fixed seed, so nothing needs to exist beforehand. All five
+data with a fixed seed, so nothing needs to exist beforehand. All six
 use the same simulated community — 30 sites along a continuous
 moisture gradient, 15 species with Gaussian (unimodal) responses —
-and were executed with EcoOrd 0.5.0; the values quoted are the
+and were executed with EcoOrd 0.6.0; the values quoted are the
 executed values, not illustrations.
 
 ### 1. PCoA — `EO_pcoa()`
@@ -236,6 +247,42 @@ eo_cap$manova_pillai_p          # 5.03e-12
 eo_cap$confusion                # perfect: 15/15 "low" and 15/15 "high"
 ```
 
+### 6. CCA — `EO_cca()`
+
+Canonical correspondence analysis (ter Braak 1986; ter Braak &
+Verdonschot 1995), linear and partial (`Condition()`). This is NOT
+CAP (`EO_cap()`, Anderson & Willis 2003, PCoA + LDA): different
+geometry, different question. The values below are the executed
+values with EcoOrd 0.6.0.
+
+```r
+library(EcoOrd)
+
+set.seed(20261209)
+n <- 30; p <- 15
+grad <- seq(0, 3, length.out = n)       # continuous moisture gradient
+opt <- runif(p, 0, 3)                   # species optima along the gradient
+tol <- runif(p, 0.4, 0.9)
+comm <- matrix(0, n, p)
+for (j in seq_len(p)) {
+  mu <- 15 * exp(-((grad - opt[j])^2) / (2 * tol[j]^2)) + 0.5
+  comm[, j] <- rpois(n, mu)
+}
+colnames(comm) <- paste0("sp", seq_len(p))
+env <- data.frame(moisture = grad,
+                  management = factor(sample(rep(c("A", "B"), each = 15))))
+
+eo_cca <- EO_cca(comm, ~ moisture + management, data = env,
+                 permutations = 99, seed = 1)
+eo_cca$eigenvalues_constrained     # 0.5142, 0.0066
+eo_cca$total_inertia               # 0.8124
+eo_cca$constrained_share           # 0.6411 (64.1% of the total inertia)
+eo_cca$global_test                 # F = 24.12, p = 0.01 (99 permutations)
+EO_cca_species(eo_cca)[1:3, ]      # CCA1 optima: sp1 -0.373, sp2 0.692,
+                                   # sp3 -0.025; tolerances 0.527, 0.483, 0.585
+cor(eo_cca$site_scores1[, 1], grad) # 0.9834: axis 1 recovers the gradient
+```
+
 ## Functions (Phases 2-6)
 
 | Function | Method | Engine |
@@ -249,10 +296,12 @@ eo_cap$confusion                # perfect: 15/15 "low" and 15/15 "high"
 | `EO_dbrda()` | Distance-based redundancy analysis | `vegan::dbrda()` |
 | `EO_cap()` | Canonical analysis of principal coordinates (Anderson & Willis 2003) | `ape::pcoa()` + `MASS::lda()` |
 | `EO_rda()` | RDA on Hellinger/chord-transformed data | `vegan::rda()` + `vegan::decostand()` |
+| `EO_cca()` | Canonical correspondence analysis, linear and partial | `vegan::cca()` |
+| `EO_cca_species()` | Species optima and tolerances of a CCA | — |
 | `EO_varpart()` | Variation partitioning (2-4 tables) | `vegan::varpart()` |
 | `EO_test()` | PERMANOVA / ANOSIM / Mantel / partial Mantel | `vegan::adonis2()` / `anosim()` / `mantel()` |
 | `EO_envfit()` | Environmental vectors and factors | `vegan::envfit()` |
-| `EO_forward_sel()` | Forward selection, Blanchet double criterion | `vegan::rda()` / `vegan::dbrda()` |
+| `EO_forward_sel()` | Forward selection, Blanchet double criterion | `vegan::rda()` / `vegan::dbrda()` / `vegan::cca()` |
 | `EO_bootstrap()` | Bootstrap CIs, five contexts, Procrustes alignment | refits of the above engines |
 | `EO_stability()` | Per-axis bootstrap stability | `vegan::procrustes()` |
 | `EO_nmds_stress()` | NMDS stress over random starts | `vegan::monoMDS()` |

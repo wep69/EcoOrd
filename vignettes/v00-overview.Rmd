@@ -29,12 +29,16 @@ and publication graphics with alternative text. The methods follow
 Legendre and Legendre [-@legendre2012], chapters 7, 9 and 11, and
 Borcard, Gillet and Legendre [-@borcard2018].
 
-Two methods are **excluded by design**: principal components analysis
-(PCA) and canonical correspondence analysis (CCA). PCA preserves
-Euclidean distances, which are inadequate for community data because
-of the double-zero problem; CCA imposes the chi-square geometry and
-the unimodal model. The methods in this package cover the same
-objectives without those imposed geometries.
+One method is **excluded by design**: principal components analysis
+(PCA). PCA preserves Euclidean distances, which are inadequate for
+community data because of the double-zero problem. Canonical
+correspondence analysis (CCA) was excluded on the same grounds in
+the original proposal --- it imposes the chi-square geometry and the
+unimodal model --- but that exclusion was reversed in version 0.6.0
+(2026-12-10): CCA is the direct ordination for long gradients with
+unimodal responses, and the nonlinear CCA removes its central
+limitation. CCA is covered in v11 (linear, partial, forward
+selection) and v12 (nonlinear).
 
 This vignette is the map of the package. The method vignettes are:
 
@@ -50,6 +54,8 @@ This vignette is the map of the package. The method vignettes are:
 | v08 | Ecological case study (dune meadow) |
 | v09 | Agronomic case study (simulated DIC and DBC designs) |
 | v10 | State of the art and comparison with `vegan`, `ape` and `ade4` |
+| v11 | Canonical correspondence analysis: linear, partial, forward selection |
+| v12 | Nonlinear canonical correspondence analysis (NCCA) |
 
 ## Learning objectives
 
@@ -57,7 +63,7 @@ After working through this vignette, the reader should be able to:
 
 1. run `EO_preflight()` before any ordination and act on what it reports;
 2. choose between unconstrained (PCoA, NMDS, CA, DCA) and constrained
-   (dbRDA, CAP, RDA) methods for a stated question;
+   (dbRDA, CAP, RDA, CCA) methods for a stated question;
 3. read an `EO_table()` the way a reviewer would: eigenvalues,
    percentage of inertia, broken-stick and Kaiser-Guttman criteria,
    contributions and quality of representation;

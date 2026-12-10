@@ -23,8 +23,8 @@ EO_plot(
 }
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`,
-`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-`"EO_rda"`.}
+`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+`"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.}
 
 \item{axes}{Integer vector of the two axes to plot (default `c(1, 2)`).}
 
@@ -106,7 +106,14 @@ convention), multiplied by `0.6 * min(range of the site scores) /
 smaller plot range. With `envfit_significant = TRUE` (default) only
 arrows with adjusted p < 0.05 are drawn. For dbRDA, when `envfit` is
 `NULL`, the predictor biplot scores stored in the object are drawn
-as stored (vegan returns them in ordination units).
+as stored (vegan returns them in ordination units). For CCA, when
+`envfit` is `NULL`, the biplot scores stored in the object
+(scaling 2) are drawn as stored, giving the CCA triplot (sites,
+species, environmental arrows); only the constrained axes carry
+arrows. For the nonlinear CCA the same holds with the biplot
+scores of `EO_cca_nonlinear()`: with biplot strategy 2 each arrow
+is an original variable (multiple correlation, eq. 11 of Zhou et
+al. 2023), with strategy 1 each arrow is a column of `X*`.
 
 **Bootstrap ellipses.** Pass an `"EO_bootstrap"` object in
 `bootstrap`: for each site, the covariance of its aligned bootstrap
@@ -116,8 +123,8 @@ eigenvalues of the covariance times `qchisq(level, 2)`). Sites with
 fewer than 10 finite draws are skipped. Ellipses follow the group
 colour when `group` is given.
 
-**Scaling.** `scaling = 1` (default) uses scaling-1 scores for CA
-and RDA (distances between sites are approximations of their
+**Scaling.** `scaling = 1` (default) uses scaling-1 scores for CA,
+CCA and RDA (distances between sites are approximations of their
 dissimilarities; species scores are weighted averages); `scaling = 2`
 uses scaling-2 scores (species correlations). It is ignored for the
 other methods.

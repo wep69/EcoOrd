@@ -22,7 +22,8 @@ EO_bootstrap(
 }
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`,
-`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"` or `"EO_rda"`.
+`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_rda"`,
+`"EO_cca"` or `"EO_cca_nonlinear"`.
 Other EcoOrd objects (`"EO_cap"`, `"EO_varpart"`,
 `"EO_forward_sel"`, `"EO_test"`, `"EO_envfit"`,
 `"EO_preflight"`) are refused with an informative error: their
@@ -153,7 +154,13 @@ therefore measures a different source of uncertainty:
     `NULL` for a `dbrda` fit), so the residuals are taken in the
     (corrected) principal-coordinate space: the PCoA coordinates
     are regressed on the predictors, and the resampled response is
-    converted back to a Euclidean distance before refitting.}
+    converted back to a Euclidean distance before refitting.
+    The context is explicitly refused for `EO_cca()` and for
+    `EO_cca_nonlinear()`: a CCA has no residuals in the
+    chi-square / distance space to resample (the same reason as
+    for dbRDA, applied to the CCA geometry); use the `"sites"`,
+    `"species"` or `"strata"` contexts for a CCA or an NCCA
+    instead.}
   \item{`"null"`}{Parametric bootstrap under the permutation null:
     the association that the ordination is meant to detect is
     broken and the ordination is refitted, generating the null

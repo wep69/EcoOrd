@@ -19,6 +19,18 @@
 #' and must not be confused; `EO_cap()` is the CAP of Anderson &
 #' Willis (2003) and `EO_dbrda()` is dbRDA. The documentation of
 #' `BiodiversityR::CAPdiscrim()` states the same distinction.
+#'
+#' **CAP is not CCA.** Canonical correspondence analysis
+#' (`EO_cca()`, ter Braak 1986) is a direct gradient analysis for
+#' long gradients with unimodal species responses: it extracts
+#' synthetic gradients, linear combinations of the environmental
+#' variables, that maximise the niche separation between species
+#' under the chi-square geometry. CAP instead discriminates *a
+#' priori* groups in PCoA space. The two share the word
+#' "canonical" and nothing else: different geometry, different
+#' question, different test. Canonical *correlation* analysis
+#' (same initials again) is a third, different method and is not
+#' implemented in EcoOrd (see `EO_cca()`).
 #' `EO_cap()` follows the reference implementation
 #' `BiodiversityR::CAPdiscrim()` (Kindt, BiodiversityR 2.18-1) in its
 #' essentials: PCoA, then `MASS::lda()` with `CV = TRUE` for each

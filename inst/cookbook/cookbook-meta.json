@@ -2,12 +2,12 @@
   "EO_biplot": {
     "rd": "man/EO_biplot.Rd",
     "title": "Biplot and triplot",
-    "description": "`EO_biplot()` draws sites and species together (a biplot), and sites, species and environmental arrows together when `envfit` is supplied (a triplot). It is `EO_plot()` with `display = c(\"sites\", \"species\")` and the species labels selective by default; see `EO_plot()` for the palette, theme, arrow scale and labelling rules. For dbRDA, when `envfit` is `NULL`, the predictor biplot scores stored in the object are drawn as stored (vegan returns them in ordination units).",
+    "description": "`EO_biplot()` draws sites and species together (a biplot), and sites, species and environmental arrows together when `envfit` is supplied (a triplot). It is `EO_plot()` with `display = c(\"sites\", \"species\")` and the species labels selective by default; see `EO_plot()` for the palette, theme, arrow scale and labelling rules. For dbRDA, when `envfit` is `NULL`, the predictor biplot scores stored in the object are drawn as stored (vegan returns them in ordination units). For CCA, when `envfit` is `NULL`, the biplot scores stored in the object (scaling 2) are drawn as stored, giving the CCA triplot. For the nonlinear CCA the biplot scores of `EO_cca_nonlinear()` are drawn the same way (strategy 2: one arrow per original variable; strategy 1: one arrow per column of `X*`).",
     "sections": ["ecological", "agronomic", "diagnostic"],
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 4.43,
+      "elapsed_s": 6.31,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -20,7 +20,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.47,
+      "elapsed_s": 3.8,
       "output_sha256": "93aa1da84359b703129109aedc0d97933f9b55259c6ccce830a464fd668c43c7",
       "output_lines": 13
     }
@@ -33,7 +33,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.19,
+      "elapsed_s": 3.02,
       "output_sha256": "7c11a562e48f5d007d7f2a00c122c9595f3f9226ebf74f8e7b1aeb512d8caa2c",
       "output_lines": 70
     }
@@ -46,9 +46,61 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 5.18,
+      "elapsed_s": 4.63,
       "output_sha256": "65026a6d0b3b4ba37dac51365cb4550fab7d43ca11a7d457a2e660e447c59435",
       "output_lines": 12
+    }
+  },
+  "EO_cca_compare": {
+    "rd": "man/EO_cca_compare.Rd",
+    "title": "Difference test between the nonlinear and the linear CCA",
+    "description": "`EO_cca_compare()` tests whether the nonlinear CCA describes the data better than the linear CCA (Zhou et al. 2023, eq. 15). Both models can reject their own null hypothesis on nonlinear data (Table 2 of Zhou et al.: at alpha = 0.01 the linear CCA rejects in 96.8 alone does not justify reporting it instead of the linear CCA: only this difference test separates the two. The recommendation is therefore: use the NCCA only when this test rejects its null hypothesis of no difference at `alpha`.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 13.19,
+      "output_sha256": "e39c67bd42f8b140611ba4c22642554444b5363ae3eb1aded3112b46ee8751d4",
+      "output_lines": 9
+    }
+  },
+  "EO_cca_nonlinear": {
+    "rd": "man/EO_cca_nonlinear.Rd",
+    "title": "Nonlinear canonical correspondence analysis (NCCA)",
+    "description": "`EO_cca_nonlinear()` runs a nonlinear canonical correspondence analysis (Zhou et al. 2023) with the five-step algorithm of the reference: chi-square transformation of the community matrix (eq. 1), an expanded explanatory matrix with nonlinear functions of the environmental variables, correlation screening, a LASSO per species (selection only - the fit is ordinary least squares, eq. 5), interactions by the improved heuristic optimal-quadratic approximation (cross terms only, eqs. 7-9), and axes from the fitted values (eq. 10), with biplot strategies 1 and 2 (eqs. 11-13) and the permutation test of eq. 14. The polynomial CCA (poly-CCA) of Makarenkov & Legendre (2002) is covered by the square term and the cross terms of step 3; there is no separate poly-CCA function, and \"PCCA\" is never used on its own in EcoOrd (\"partial CCA\" in full, \"poly-CCA\" for the polynomial CCA).",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 10.1,
+      "output_sha256": "a3702ab31343b20b23618acef502e4f347368be67625e610205f4217465adf82",
+      "output_lines": 136
+    }
+  },
+  "EO_cca_species": {
+    "rd": "man/EO_cca_species.Rd",
+    "title": "Species optima and tolerances of a CCA",
+    "description": "`EO_cca_species()` returns, for each species and each constrained CCA axis, the optimum (weighted average of the scaling-1 weighted-average site scores, weighted by the species' relative abundance across sites) and the tolerance (weighted standard deviation of those scores, with the Hill correction of ter Braak & Verdonschot 1995, Box 1: with `N2 = 1 / sum(w^2)` the effective number of occurrences, the tolerance is `sqrt(var * N2 / (N2 - 1))` when `N2 > 1` and `sqrt(var)` otherwise). The optimum estimates the species' environmental optimum when its response is symmetric; the tolerance estimates its niche breadth.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.3,
+      "output_sha256": "9f7a1d4f2f6f1c5ff864c50dd9db09cec16d9cf73bc768f594ef3e08912324c8",
+      "output_lines": 5
+    }
+  },
+  "EO_cca": {
+    "rd": "man/EO_cca.Rd",
+    "title": "Canonical correspondence analysis (CCA), linear and partial",
+    "description": "`EO_cca()` runs a (linear) canonical correspondence analysis (ter Braak 1986; ter Braak & Verdonschot 1995; Legendre & Legendre 2012, section 11.4) via `vegan::cca()`, and adds the interpretation quantities that the engine leaves dispersed: the inertia partition (total / conditional / constrained / residual), site and species scores in scalings 1 and 2, canonical coefficients, intra-set correlations of the environmental variables with the axes, species-environment correlations, absolute and relative contributions and quality of representation (cos2) of sites, species and environmental variables, species optima and tolerances, the identification of rare species that dominate axes, and permutation tests of the global model, of each axis and of each term, every p-value with its Monte Carlo standard error.",
+    "sections": ["ecological", "agronomic", "diagnostic"],
+    "minimal": {
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.05,
+      "output_sha256": "2490c670cc6ab50bf2387d72231dfd5349c51825b7ce3718d218cc278f97891f",
+      "output_lines": 122
     }
   },
   "EO_contrib_plot": {
@@ -59,7 +111,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 4.57,
+      "elapsed_s": 5.64,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -72,7 +124,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.05,
+      "elapsed_s": 2.8,
       "output_sha256": "72d91f447fc3e5703b35c2b154ab13cc5d8e1737cb2ba51bb7404cac6846d5ec",
       "output_lines": 41
     }
@@ -85,7 +137,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.02,
+      "elapsed_s": 2.77,
       "output_sha256": "ef626daa326d1a6a4902886a031572d286cc1e3b411741137b18a6e70d85eb73",
       "output_lines": 11
     }
@@ -98,7 +150,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 4.26,
+      "elapsed_s": 6.04,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -111,7 +163,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.2,
+      "elapsed_s": 2.7,
       "output_sha256": "ccacdc9096b18e8c70e96a3713bb4085a4a99bbbe2af4d4fea1e9ff143d071ca",
       "output_lines": 4
     }
@@ -119,14 +171,14 @@
   "EO_forward_sel": {
     "rd": "man/EO_forward_sel.Rd",
     "title": "Forward selection of explanatory variables (Blanchet double criterion)",
-    "description": "`EO_forward_sel()` performs forward selection of explanatory variables for a redundancy analysis (RDA) or a distance-based RDA, with the double stopping criterion of Blanchet et al. (2008): selection stops when the permutation p-value of the best candidate exceeds `alpha`, **or** when the adjusted R-squared of the model with that candidate would exceed the adjusted R-squared of the global model (all candidate variables).",
-    "sections": ["ecological", "agronomic", "diagnostic"],
+    "description": "`EO_forward_sel()` performs forward selection of explanatory variables for a redundancy analysis (RDA), a distance-based RDA, or a canonical correspondence analysis (CCA), with the double stopping criterion of Blanchet et al. (2008): selection stops when the permutation p-value of the best candidate exceeds `alpha`, **or** when the adjusted R-squared of the model with that candidate would exceed the adjusted R-squared of the global model (all candidate variables).",
+    "sections": ["ecological", "agronomic", "diagnostic", "cca"],
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.7,
-      "output_sha256": "88382347b2b45157450e57df13c85a39f80a62c4ca5994c8268381a91c04b643",
-      "output_lines": 7
+      "elapsed_s": 3.28,
+      "output_sha256": "355408136bf9926b2e4aeaa75701db925a3eb4e01c882bb6600a8420e7641fb1",
+      "output_lines": 10
     }
   },
   "EO_nmds_stress": {
@@ -137,7 +189,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.26,
+      "elapsed_s": 2.66,
       "output_sha256": "b8774c8f8a1db6878db3bf0a3b73359881b608c4c10c38693242dfb68ff57850",
       "output_lines": 5
     }
@@ -150,7 +202,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 1.3,
+      "elapsed_s": 2.58,
       "output_sha256": "af91ba4d7e6d1c72f21e81786a42d04dfd68032c894076ac690aec4fbd26b415",
       "output_lines": 5
     }
@@ -163,7 +215,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 1.4,
+      "elapsed_s": 2.92,
       "output_sha256": "5d9d96d8c7ca83dbbfc08e995bf03f577224fbcf2bc0005984578be227668a15",
       "output_lines": 43
     }
@@ -176,7 +228,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 3.04,
+      "elapsed_s": 5.54,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -189,7 +241,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 3,
+      "elapsed_s": 5.42,
       "output_sha256": "6e915cf168c6788555532f28b8cf5c4583cb0b4c374d22ced532ae0fc7b03136",
       "output_lines": 2
     }
@@ -202,7 +254,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 6.15,
+      "elapsed_s": 6.16,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -215,7 +267,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.15,
+      "elapsed_s": 3.09,
       "output_sha256": "33a215542b30f10b824ff7fa098a777257d24276f7dc357739d11d40e09f5899",
       "output_lines": 16
     }
@@ -228,7 +280,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.24,
+      "elapsed_s": 2.91,
       "output_sha256": "3f2d07e8eee5702fe5b5756d352bca821874e3ab49856da2b0ed8b741163e57e",
       "output_lines": 41
     }
@@ -241,7 +293,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 8.39,
+      "elapsed_s": 9.66,
       "output_sha256": "e0407ad7ace8bc1c80ee3ddcc4f66206c44c1c719ec90201d01cac45fd228deb",
       "output_lines": 6
     }
@@ -254,7 +306,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 6.69,
+      "elapsed_s": 7.3,
       "output_sha256": "0ad62ae671bb8357d9ce4b52dcbf527dd919fd98fd3fb7a4f9fef9992fbea924",
       "output_lines": 2
     }
@@ -267,7 +319,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 7.48,
+      "elapsed_s": 7.8,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -280,7 +332,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 5.69,
+      "elapsed_s": 5.89,
       "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
       "output_lines": 1
     }
@@ -293,7 +345,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 3.81,
+      "elapsed_s": 3.7,
       "output_sha256": "50e0f76242c8c432c1805c765adc4a527621033f437809e786049f637af11070",
       "output_lines": 11
     }
@@ -306,7 +358,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 3.23,
+      "elapsed_s": 4.29,
       "output_sha256": "539b75f10535daf6b87b20a36c1e2bb834ed2ba7a73fabf066453a212dfb9369",
       "output_lines": 62
     }
@@ -319,7 +371,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.83,
+      "elapsed_s": 3.76,
       "output_sha256": "aed658f50a700e0ffcd238bc185a9df7863f898302c19f5370f3acd374f71890",
       "output_lines": 5
     }
@@ -332,7 +384,7 @@
     "minimal": {
       "status": "pass",
       "exit_code": 0,
-      "elapsed_s": 2.94,
+      "elapsed_s": 4.47,
       "output_sha256": "0512ecaad2ccca3458fdbe0a24f2ba05e1ecdf0d817ac1229f386edf46cadca0",
       "output_lines": 6
     }

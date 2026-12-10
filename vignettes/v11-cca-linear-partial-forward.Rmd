@@ -1,0 +1,454 @@
+---
+title: "Canonical Correspondence Analysis: Linear CCA, Partial CCA and Forward Selection"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Canonical Correspondence Analysis: Linear CCA, Partial CCA and Forward Selection}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+```
+
+## Scope
+
+This vignette is the worked guide to linear canonical correspondence
+analysis (CCA) in `EcoOrd`: when CCA is the right method, how to read
+its inertia partition, eigenvalues, optima and tolerances, how to
+partial out nuisance variables, and how to select explanatory
+variables by forward selection. The nonlinear CCA is the subject of
+v12. Every number below is the executed value of the code in this
+vignette (99 permutations, seed 1, unless stated otherwise), except
+where a value is explicitly attributed to the cited paper.
+
+## Learning objectives
+
+After this vignette, the reader should be able to:
+
+1. decide whether CCA fits the data (unimodal responses, long
+   gradient, many zeros) and state why;
+2. read the inertia partition (total / conditional / constrained /
+   residual) and the eigenvalue table of an `EO_cca()` fit;
+3. interpret species optima and tolerances, and the four biplot
+   rules of ter Braak and Verdonschot [-@terBraakVerdonschot1995];
+4. run and interpret a partial CCA with `Condition()`;
+5. run forward selection, report marginal and conditional effects,
+   and state the Miller (1990) warning honestly;
+6. tell CCA apart from CAP, from canonical *correlation* analysis,
+   and from poly-CCA --- and never write "PCCA" on its own.
+
+## When to use CCA
+
+CCA is the direct ordination for long gradients with unimodal
+species responses. Ter Braak and Verdonschot
+[-@terBraakVerdonschot1995] recommend it when two or more of these
+apply: (1) the responses are unimodal, (2) the data are positive
+with many zeros, (3) the data are compositional (relative values).
+In `EcoOrd` terms: run `EO_preflight()` first. A DCA axis 1 longer
+than about 4 SD says the responses are unimodal and the gradient is
+long; if environmental variables are available to test, that is the
+case for CCA rather than for an unconstrained CA/DCA. CCA imposes
+the chi-square geometry and the unimodal model --- that is the
+price of the direct test, and it is why CCA was out of scope in the
+original EcoOrd proposal and was added back, deliberately, in
+version 0.6.0 (see v10).
+
+CCA extracts synthetic gradients --- linear combinations of the
+environmental variables --- that maximise the separation of species
+niches, measured as the weighted variance of the species centroids.
+The centroid (weighted mean) of a species estimates its
+environmental optimum when the response is symmetric; the weighted
+standard deviation estimates its tolerance (niche width). The
+eigenvalue of an axis is the niche separation achieved on that axis.
+As a rule of thumb, eigenvalues above 0.30 indicate strong
+gradients (ter Braak & Verdonschot 1995); `EO_cca()` lists those
+axes in `strong_axes`.
+
+```{r load}
+library(EcoOrd)
+library(vegan)
+data(dune)
+data(dune.env)
+```
+
+## The founding example: macrofauna of Dutch watercourses
+
+The reference example of ter Braak and Verdonschot
+[-@terBraakVerdonschot1995] is a macrofauna data set: 40 sites, 197
+taxa, 84% zeros. The numbers in this paragraph are the published
+values of that paper, not values computed by `EcoOrd`: eigenvalues
+0.35 / 0.17 / 0.13; total inertia 4.0; sum of the CCA eigenvalues
+0.75; the first two axes display 13% of the total inertia and 69%
+of the constrained inertia. Forward selection (their Table 3)
+selected Shrubs (marginal eigenvalue 0.25), Source distance,
+Discharge and EC, with a cumulative sum of 0.75; the fifth variable
+was no longer significant. The paper warns that these stepwise
+tests do not control the global type I error rate (Miller 1990) ---
+irrelevant variables are easily judged significant --- and that
+warning is carried into `EO_forward_sel()` below.
+
+The worked example of this vignette is the dune meadow, which plays
+the same role at a smaller scale: 20 sites, 30 species, management
+and soil as the environment. Keep the macrofauna numbers in mind as
+the reference scale: a constrained share near one fifth of the
+total inertia is a large effect in community data, and a
+first-axis eigenvalue of 0.35 is a strong gradient.
+
+## Step 1: the linear CCA of the dune meadow
+
+```{r cca-dune}
+eo <- EO_cca(dune, ~ Management + A1, data = dune.env,
+             permutations = 99, seed = 1)
+eo
+EO_table(eo, what = "eigenvalues")
+```
+
+Read the partition first. Total inertia is 2.1153; the constrained
+inertia is 0.7798 (36.9% of the total) and the residual inertia is
+1.3355. Management and A1 thickness together explain a little over
+a third of the community variation --- a large share by the
+macrofauna standard above. The constrained eigenvalues are 0.3187 /
+0.2372 / 0.1322 / 0.0917. Axis CCA1 carries 40.9% of the constrained
+inertia (15.07% of the total) and axes 1--2 together carry 71.3%.
+Only CCA1 exceeds the 0.30 rule of thumb, so `strong_axes` is
+`"CCA1"` alone: one strong gradient, three weaker ones. Note that
+the unconstrained axes follow in the same table (CA1 0.3620,
+17.11% of the total): the residual inertia is itself structured,
+and the CCA does not claim it.
+
+The permutation tests, global, by axis and by term:
+
+```{r cca-tests}
+eo$global_test
+eo$axis_tests
+eo$terms_table
+```
+
+The global test rejects the null of no environment--community
+relation: $F = 2.1896$, $p = 0.01$ (Monte Carlo SE 0.01, 99
+permutations). By axis, CCA1 ($p = 0.01$) and CCA2 ($p = 0.04$)
+are significant; CCA3 ($p = 0.15$) and CCA4 ($p = 0.24$) are not.
+By term (sequential), Management contributes 0.6038 (77.4% of the
+constrained inertia), $F = 2.2607$, $p = 0.01$; A1 adds 0.1759
+(22.6%), $F = 1.9761$, $p = 0.03$. Report the Monte Carlo standard
+errors with the $p$-values: with 99 permutations the $p$-values
+move in steps of 0.01, and a $p$ of 0.01 has a standard error of
+0.01. Use 999 permutations for a final analysis.
+
+## Step 2: what the axes mean --- correlations, coefficients, biplot
+
+```{r cca-interpretation}
+eo$species_env_cor
+eo$intraset_cor
+eo$canonical_coefficients
+eo$biplot_scores
+```
+
+The species--environment correlations (weighted-average site scores
+against linear-combination site scores) are 0.8874 / 0.7649 /
+0.8056 / 0.7876 on axes 1--4: the linear combinations track the
+community well on every axis, including the non-significant ones ---
+a high species--environment correlation is not a significance test.
+The intra-set correlations of A1 with the axes are -0.4097 /
+-0.8144 / -0.5278 / 0.3075: A1 aligns most strongly with CCA2, not
+with CCA1. The canonical coefficients say the same thing in
+regression units (A1: -0.036 on CCA1, -0.773 on CCA2), and the
+biplot scores place the A1 arrow at (-0.376, -0.804) on axes 1--2.
+ManagementNM has the most negative biplot score on CCA1 (-0.999):
+the NM (no management) sites sit at the negative end of the first
+axis. Read coefficients and biplot scores together: a large
+coefficient with a short biplot arrow is a variable whose effect is
+shared with the other predictors, not a variable with no effect.
+
+The four biplot rules of ter Braak and Verdonschot (1995, their
+Table 2) are the reading instructions for the triplot below:
+
+1. **Centroid principle.** A species point is the centroid of the
+   sites where the species occurs; a site point is the centroid of
+   the species occurring in it (approximately, in the biplot).
+2. **Distance rule.** Species close together in the plot have
+   similar optima; sites close together have similar composition.
+3. **Biplot rule.** The optimum of a species on an environmental
+   variable is read by projecting the species point perpendicularly
+   onto the variable's arrow, extended if needed.
+4. **Biplot rule for environmental variables.** The angle between
+   two arrows reflects the correlation between the variables; the
+   length of an arrow reflects its importance for the displayed
+   axes.
+
+Two scalings are stored, and the choice is a choice of focus, not
+of result. Scaling 1 (Hill) focuses on the sites: site distances
+approximate chi-square distances. Scaling 2 (biplot) focuses on
+the species: species--environment relations are read from the
+arrows. `EO_plot()` and `EO_biplot()` default to scaling 1 for
+sites and use the stored scaling-2 biplot scores for the arrows;
+the scaling in use is stated in the object and in `print()`.
+
+```{r cca-triplot, fig.cap="Triplot of the dune CCA (scaling 1 for sites, scaling 2 for the environmental arrows). ManagementNM sits at the negative end of CCA1; the A1 arrow points along CCA2."}
+EO_plot(eo, display = c("sites", "species", "env"),
+        group = dune.env$Management)
+EO_biplot(eo, scaling = 2)
+```
+
+## Step 3: species optima and tolerances
+
+```{r cca-species}
+head(EO_cca_species(eo), 8)
+EO_table(eo, what = "optima")
+```
+
+`EO_cca_species()` returns, per species and axis, the optimum
+(weighted mean of the scaling-1 site scores), the tolerance
+(weighted standard deviation with the Hill/N2 correction), the
+effective number of occurrences N2, the total abundance and the
+occurrence count. The optima are in score units on the axis, not
+in the units of the environmental variable --- do not report an
+optimum of -1.22 as a soil value. Two species illustrate the range.
+*Airaprae* has optimum -1.2238 and tolerance 0.3878 on CCA1, with
+N2 = 1.92, total abundance 5 and occurrence in 2 sites: an extreme
+optimum estimated from very few occurrences, and it is flagged as
+a rare species dominating CCA1 (with *Comapalu*, *Hyporadi*,
+*Poatriv* and *Salirepe*). *Achimill* has optimum 0.2363 and
+tolerance 0.4897 on CCA1, N2 = 6.10, abundance 16, occurrence 7:
+a central, better-supported optimum. The rare-species flag is a
+warning, not a deletion rule: CCA inherits the chi-square geometry
+of CA, so rare species can dominate axes. Check the flagged
+species before interpreting an axis, and report them when they
+drive it. *Chenalbu* has tolerance 0.0000 on CCA1 (N2 = 1,
+abundance 1, occurrence 1): a tolerance of zero from a single
+occurrence is no information about niche width.
+
+## Step 4: partial CCA --- partialling out moisture
+
+```{r cca-partial}
+eop <- EO_cca(dune, ~ Management + Condition(Moisture), data = dune.env,
+              permutations = 99, seed = 1)
+eop
+eop$global_test
+eop$axis_tests
+```
+
+Conditioning on Moisture partials out 0.6283 of inertia (29.7% of
+the total) before the constrained part is fitted: the constrained
+inertia falls from 0.7798 to 0.3741 (17.7% of the total) and the
+residual inertia to 1.1129. The constrained eigenvalues are now
+0.2278 / 0.0849 / 0.0614. The global test still rejects
+($F = 1.4565$, $p = 0.02$, Monte Carlo SE 0.0141), but only CCA1
+remains significant ($p = 0.03$; CCA2 and CCA3 both $p = 0.72$).
+Management still explains the community once the moisture gradient
+is removed --- but with roughly half the constrained inertia it had
+before, because Management and Moisture are correlated: part of
+what looked like a management effect was moisture. That is the
+point of the partial CCA, and the reason the decomposition
+(total / conditional / constrained / residual) must be reported in
+full: a partial CCA without the conditional share is
+uninterpretable.
+
+Partial CCA is effective when the covariables and the variables of
+interest have null to moderate correlation (ter Braak &
+Verdonschot 1995). Two uses are worth distinguishing. The first
+is the nuisance use above: season, block, basin --- something that
+must be removed, not interpreted. The second is the Greenacre
+[-@greenacre2009] use: partial out a block of categories that
+dominates the ordination (for example a group of dominant species
+or the count of missing answers in a questionnaire), concentrating
+the nuisance in the conditional part and freeing the remaining axes
+for the structure of interest. `EO_cca()` takes the covariables
+through `Condition()` in the formula, exactly as `vegan::cca()`
+does; there is no separate function, and "PCCA" is never used on
+its own for it (see the disambiguation box below).
+
+A numerical check on the partial-CCA machinery, due to Greenacre
+[-@greenacre2009]: when the restriction is a single categorical
+variable, the CCA reduces to a CA of the tables stacked by group.
+For `~ Management` the CCA eigenvalue 1 is 0.3186288 and the CA of
+the Management-aggregated table gives 0.3186288 as well, a
+difference of 3.3e-16 --- two independent computations of the same
+quantity, agreeing to machine precision.
+
+```{r greenacre-check}
+cc <- EO_cca(dune, ~ Management, data = dune.env)
+agg <- aggregate(dune, by = list(Management = dune.env$Management), FUN = sum)
+rownames(agg) <- agg$Management
+agg$Management <- NULL
+ca_agg <- EO_ca(as.matrix(agg))
+cc$eigenvalues_constrained[1]
+ca_agg$eigenvalues[1]
+```
+
+## Step 5: forward selection --- marginal and conditional effects
+
+```{r cca-forward}
+fs <- EO_forward_sel(EO_cca(dune, ~ 1, data = dune.env),
+                     scope = ~ Management + A1 + Moisture,
+                     permutations = 99, seed = 1)
+fs
+fs$steps
+```
+
+The marginal effects (the CCA eigenvalue sum with the variable
+alone) are Management 0.6038, A1 0.2248 and Moisture 0.6283 ---
+Moisture has the largest marginal effect, as in the partial CCA
+above. Forward selection still picks Management first
+($p = 0.01$, adjusted $R^2$ 0.1572 against a global adjusted $R^2$
+of 0.2817), because the selection ranks by the permutation test at
+each step, not by the marginal eigenvalue alone. At step 2, A1 has
+$p = 0.07$ and the procedure stops with reason
+`"p_exceeds_alpha"`; the global $R^2$ is 0.5385. Only Management is
+selected. The double stopping criterion of Blanchet, Legendre and
+Borcard (2008) is what stops it: the adjusted $R^2$ must also keep
+growing, so a variable that is significant by permutation alone
+does not enter on a negligible gain.
+
+From the partial null the picture changes, as it should:
+
+```{r cca-forward-partial}
+fsp <- EO_forward_sel(EO_cca(dune, ~ Condition(Moisture), data = dune.env),
+                      scope = ~ Management + A1,
+                      permutations = 99, seed = 1)
+fsp
+fsp$steps
+```
+
+With Moisture already conditioned out, both Management and A1 are
+selected (stop reason `"all_selected"`). The conditional effects
+("extra fit", the gain in the constrained eigenvalue sum) are
+Management 0.3741 at step 1 and A1 0.1368 at step 2; the global
+adjusted $R^2$ of this partial model is 0.1061. The lesson of the
+two runs together: selection answers depend on the null model.
+Report the null, the scope, the candidates tested, the stopping
+reason and the seed --- and the Miller warning printed by
+`EO_forward_sel()`: the stepwise tests do not control the global
+type I error rate, and the double criterion mitigates but does not
+remove that risk. With 99 permutations the $p$-values move in
+steps of 0.01 and a borderline candidate (A1 at $p = 0.07$ here)
+can change side with the seed or the number of permutations; use
+999 permutations for a final selection.
+
+## Step 6: does the CCA recover known truth? A diagnostic simulation
+
+```{r cca-diagnostic}
+sim <- EcoOrd:::eo_sim_gradient(seed = 20261211)
+env_g <- data.frame(gradient = sim$gradient)
+eo_g <- EO_cca(sim$x, ~ gradient, data = env_g,
+               permutations = 99, seed = 1)
+cor(eo_g$site_scores1[, 1], sim$gradient)
+sp_g <- EO_cca_species(eo_g)
+cor(sp_g$optimum[sp_g$axis == "CCA1"], sim$optima)
+range(sp_g$tolerance[sp_g$axis == "CCA1"])
+EO_preflight(sim$x)
+```
+
+The simulator builds 25 sites along a gradient from 0 to 10 with
+12 species whose Gaussian optima are known. The first CCA axis
+recovers the gradient with correlation 0.9904, and the estimated
+optima recover the true optima with correlation 0.9911; the CCA1
+tolerances range from 0.206 to 0.574 in score units. `EO_preflight()`
+on the same community reports a DCA axis 1 of 5.13 SD and 37.3%
+zeros, and recommends CCA when environmental variables are
+available to test --- the pre-flight and the CCA agree, which is
+the check that matters. A method that cannot recover known optima
+from simulated data should not be trusted on real data; this is the
+same diagnostic logic as the agronomic case study in v09.
+
+## Step 7: uncertainty --- bootstrap and stability
+
+```{r cca-bootstrap}
+bt <- EO_bootstrap(eo, context = "sites", B = 19, seed = 1)
+bt$B.used
+bt$B.failed
+bt$ci_eigenvalues
+```
+
+The sites bootstrap ($B = 19$, seed 1) uses all 19 replicates
+(`B.used` 19, `B.failed` 0). The percentile interval for CCA1 is
+0.3097--0.6062 around the estimate 0.3187: wide, and asymmetric
+upwards, as eigenvalue intervals usually are. The BCa intervals
+are `NA` with $B = 19$ --- BCa needs more replicates to estimate
+its acceleration and bias-correction constants; use $B \geq 99$
+for BCa, and report the interval type with the interval. The
+`"residuals"` bootstrap context is refused for CCA (there are no
+residuals in the chi-square space to resample); use `"sites"`,
+`"species"` or `"strata"`.
+
+```{r cca-stability}
+EO_stability(eo, context = "sites", B = 19, seed = 1)
+```
+
+The stability summary flags all four axes unstable at $B = 19$,
+not because the axes are uncorrelated across replicates (the mean
+correlations are 0.92--0.98) but because the mean Procrustes sums
+of squares (0.214--0.270) exceed the 0.10 threshold of the
+documented one-dimensional criterion. That is the honest output of
+the criterion at small $B$, not a defect of the CCA: report both
+numbers, and do not quote the correlations while hiding the sums
+of squares.
+
+## Disambiguation box: three collisions of names
+
+| Name | What it is | What it is not |
+|:-----|:-----------|:---------------|
+| CCA --- canonical *correspondence* analysis | This vignette: chi-square geometry, unimodal responses, sites x species table (`EO_cca()`) | Not canonical *correlation* analysis |
+| CCA --- canonical *correlation* analysis | Two or more blocks of variables, maximum correlation between linear combinations; in genomics, Jiang et al. [-@jiang2023] | Not a method of `EcoOrd`; there is no `EO_ccor()`. Its transferable lessons are diagnostics (check the orthogonality of the axes, do not assume it) and cross-cohort validation (fit in one data set, evaluate in an independent one) |
+| CAP --- canonical analysis of principal coordinates | Anderson and Willis (2003): PCoA followed by linear discriminant analysis (`EO_cap()`, v04) | Not CCA, and not `vegan::capscale()`, which is dbRDA under another name |
+| Partial CCA | CCA with covariables in `Condition()` (`EO_cca()`); "partial CCA" written in full | Never "PCCA" on its own --- in the nonlinear-CCA literature "PCCA" means the *polynomial* CCA of Makarenkov and Legendre (2002), covered in v12 as poly-CCA |
+
+## Common mistakes
+
+1. **Reading the constrained share as the whole story.** The
+   residual inertia (1.3355 of 2.1153 here) is most of the data.
+   State it.
+2. **Reporting an optimum in the wrong units.** Optima and
+   tolerances are in axis score units (scaling 1), not in the
+   units of the environmental variable.
+3. **Interpreting a high species--environment correlation as a
+   test.** It is a correlation, not a $p$-value; the permutation
+   test is the test.
+4. **Selecting variables without the null, the scope and the
+   stopping reason.** A selected set without those is not
+   reproducible, and a borderline $p$ at 99 permutations is not a
+   decision.
+5. **Ignoring the rare-species flag.** If a rare species dominates
+   the axis you interpret, say so; the axis may be that species.
+6. **Writing "PCCA" without saying which one.** Partial CCA and
+   poly-CCA are different methods with the same initials.
+7. **Calling a `capscale()` result a CAP.** It is dbRDA
+   (Legendre & Anderson 1999); CAP is Anderson and Willis (2003).
+8. **Fitting a CCA on a short gradient and reading unimodal
+   optima into it.** Below about 4 SD the linear methods (RDA,
+   dbRDA) are the safer choice; check `EO_preflight()` first.
+
+## Reporting checklist (copy into the manuscript)
+
+- [ ] Data: sites, species, % zeros; no sites or species removed
+  (or the removals listed).
+- [ ] Pre-flight: gradient length in SD, recommendation, and why
+  CCA rather than RDA/dbRDA.
+- [ ] Inertia partition: total / conditional / constrained /
+  residual, with shares; eigenvalues with % of total and % of
+  constrained inertia per axis; strong axes ($> 0.30$).
+- [ ] Tests: global, by-axis and by-term permutation tests, each
+  with $F$, $p$, Monte Carlo SE, number of permutations and seed.
+- [ ] Interpretation: species--environment and intra-set
+  correlations, canonical coefficients and biplot scores; scaling
+  (1 or 2) stated; biplot rules used.
+- [ ] Species: optima and tolerances with N2, abundance and
+  occurrence; rare-species flags reported, not hidden.
+- [ ] Partial CCA: the conditional share and the covariables, with
+  the reason for conditioning.
+- [ ] Forward selection: null model, scope (all candidates),
+  selected set, stopping reason, global adjusted $R^2$, Miller
+  warning, seed and permutations.
+- [ ] Uncertainty: bootstrap context, $B$, `B.used`/`B.failed`,
+  interval type, seed; stability per axis (both the correlation
+  and the Procrustes sum of squares).
+- [ ] Disambiguation: CCA (correspondence) vs CAP vs canonical
+  correlation; partial CCA written in full.
+- [ ] Figures with % inertia in the caption, grouping variable
+  stated, alternative text via `EO_plot_alt_text()`; `EO_table()`
+  as the textual version.
+
+## References

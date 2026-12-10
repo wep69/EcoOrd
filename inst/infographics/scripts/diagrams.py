@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Os 24 diagramas dos infograficos do EcoOrd 0.5.0 (subfase 6B, Fase 6).
+"""Os 28 diagramas dos infograficos do EcoOrd 0.6.0 (subfase 6B, Fase 6).
 
 Cada funcao d_NN(d, x, y, w) desenha dentro de um quadro com borda e
-devolve a altura ocupada. Numeros SOMENTE nos 4 infograficos
+devolve a altura ocupada. Numeros SOMENTE nos 8 infograficos
 quantitativos (07, 08, 12, 20), todos congelados da FASE5-relatorio.md.
 Os demais diagramas sao esquematicos: valores ilustrativos sao rotulados
 como "ilustrativo" ou omitidos.
@@ -841,4 +841,137 @@ def d_checklist(d, x, y, w):
         d.text(x + 55, by + 23, "X", size=20, weight="bold", fill=GREEN,
                anchor="middle")
         d.text(x + 90, by + 23, it, size=19)
+    return h
+
+
+# ---------------------------------------------------------------- 25 (QUANT)
+def d_cca_geometry(d, x, y, w):
+    h = 480
+    yy = _frame(d, x, y, w, h, "CCA dune: a particao da inercia e os autovalores")
+    d.text(x + 40, yy + 24, "Inercia total 2,1153: restrita 0,7798 (36,9%) + residual 1,3355",
+           size=19, weight="bold", fill=BLUE)
+    bx, by = x + 40, yy + 60
+    tot_w = 900
+    d.rect(bx, by, tot_w, 54, fill="#DDDDDD", r=6)
+    d.rect(bx, by, tot_w * 0.7798 / 2.1153, 54, fill=BLUE, r=6)
+    d.text(bx + 160, by + 34, "restrita 36,9%", size=18, weight="bold",
+           fill="#FFFFFF", anchor="middle")
+    d.text(bx + tot_w * 0.7798 / 2.1153 + 130, by + 34, "residual 63,1%",
+           size=18, weight="bold", anchor="middle")
+    d.text(x + 40, yy + 150, "Autovalores restritos (eixo 1 forte: > 0,30)",
+           size=19, weight="bold", fill=BLUE)
+    base = yy + 330
+    for i, (label, v) in enumerate([("CCA1", 0.3187), ("CCA2", 0.2372),
+                                    ("CCA3", 0.1322), ("CCA4", 0.0917)]):
+        bx2 = x + 200 + i * 220
+        _bar(d, bx2, base, 110, v, 0.35, BLUE if i == 0 else SKY,
+             label, f"{v:.4f}".replace(".", ","), hmax=130)
+    d.text(x + 40, base + 56, "CCA1 carrega 40,9% da inercia restrita; eixos 1-2, 71,3%.",
+           size=18)
+    d.text(x + 40, base + 84, "Teste global: F = 2,1896, p = 0,01 (99 permutacoes).",
+           size=18)
+    return h
+
+
+# ---------------------------------------------------------------- 26 (QUANT)
+def d_centroid_tolerance(d, x, y, w):
+    h = 540
+    yy = _frame(d, x, y, w, h, "Centroide = otimo; desvio padrao = tolerancia (dune, CCA1)")
+    import math
+    d.text(x + 40, yy + 24, "Curvas gaussianas ilustrativas nas posicoes dos otimos executados",
+           size=19, weight="bold", fill=BLUE)
+    ox, oy, ow, oh = x + 60, yy + 60, 980, 190
+    d.rect(ox, oy, ow, oh, fill="#FFFFFF", stroke=RULE, sw=1.5, r=8)
+    d.line(ox, oy + oh - 20, ox + ow, oy + oh - 20, stroke=INK, sw=2)
+    d.text(ox + ow / 2, oy + oh + 24, "eixo CCA1 (unidades de escore)",
+           size=17, fill=MUTED, anchor="middle")
+    def bell(cx, sd, peak, col):
+        pts = []
+        for i in range(41):
+            gx = ox + 40 + i * (ow - 80) / 40.0
+            z = (gx - cx) / (sd * 220.0)
+            gy = oy + oh - 20 - peak * math.exp(-0.5 * z * z)
+            pts.append((gx, gy))
+        d.polyline(pts, stroke=col, sw=3)
+        d.line(cx, oy + oh - 20, cx, oy + oh - 20 - peak, stroke=col,
+               sw=2, dash="6 5")
+    bell(ox + 200, 0.39, 120, VERM)
+    bell(ox + 620, 0.49, 150, BLUE)
+    d.text(ox + 16, oy + 26, "Airaprae", size=19, weight="bold", fill=VERM,
+           anchor="start")
+    d.text(ox + ow - 16, oy + 26, "Achimill", size=19, weight="bold", fill=BLUE,
+           anchor="end")
+    d.text(x + 40, yy + 300, "Airaprae: otimo -1,2238, tolerancia 0,3878, N2 = 1,92,",
+           size=19, weight="bold", fill=VERM)
+    d.text(x + 40, yy + 328, "abundancia 5 em 2 sitios (especie rara; domina CCA1).",
+           size=18)
+    d.text(x + 40, yy + 366, "Achimill: otimo 0,2363, tolerancia 0,4897, N2 = 6,10,",
+           size=19, weight="bold", fill=BLUE)
+    d.text(x + 40, yy + 394, "abundancia 16 em 7 sitios (otimo central, apoiado).",
+           size=18)
+    d.text(x + 40, yy + 432, "Otimos e tolerancias estao em unidades de escore, nao nas",
+           size=18, fill=MUTED)
+    d.text(x + 40, yy + 458, "unidades da variavel ambiental.", size=18, fill=MUTED)
+    return h
+
+
+# ---------------------------------------------------------------- 27 (QUANT)
+def d_partial_cca(d, x, y, w):
+    h = 540
+    yy = _frame(d, x, y, w, h, "CCA parcial dune: primeiro parcializar, depois explicar")
+    d.text(x + 40, yy + 24, "Inercia total 2,1153, em tres partes",
+           size=19, weight="bold", fill=BLUE)
+    bx, by = x + 40, yy + 60
+    tot_w = 900
+    w_cond = tot_w * 0.6283 / 2.1153
+    w_con = tot_w * 0.3741 / 2.1153
+    d.rect(bx, by, w_cond, 54, fill=ORANGE, r=6)
+    d.rect(bx + w_cond, by, w_con, 54, fill=BLUE, r=6)
+    d.rect(bx + w_cond + w_con, by, tot_w - w_cond - w_con, 54,
+           fill="#DDDDDD", r=6)
+    d.text(bx + w_cond / 2, by + 34, "cond. 29,7%", size=17, weight="bold",
+           fill="#000000", anchor="middle")
+    d.text(bx + w_cond + w_con / 2, by + 34, "restr. 17,7%", size=17,
+           weight="bold", fill="#FFFFFF", anchor="middle")
+    d.text(bx + w_cond + w_con + 90, by + 34, "resid. 52,6%", size=17,
+           weight="bold", anchor="middle")
+    d.text(x + 40, yy + 150, "Condicional (Moisture): 0,6283. Restrita (Management):",
+           size=18)
+    d.text(x + 40, yy + 178, "0,3741. Residual: 1,1129.", size=18)
+    d.text(x + 40, yy + 220, "Autovalores restritos apos parcializar:",
+           size=19, weight="bold", fill=BLUE)
+    base = yy + 380
+    for i, (label, v) in enumerate([("CCA1", 0.2278), ("CCA2", 0.0849),
+                                    ("CCA3", 0.0614)]):
+        bx2 = x + 260 + i * 260
+        _bar(d, bx2, base, 120, v, 0.25, BLUE if i == 0 else SKY,
+             label, f"{v:.4f}".replace(".", ","), hmax=110)
+    d.text(x + 40, base + 56, "Teste global parcial: F = 1,4565, p = 0,02; so CCA1",
+           size=18)
+    d.text(x + 40, base + 84, "significativo (p = 0,03; CCA2 e CCA3: p = 0,72).",
+           size=18)
+    return h
+
+
+# ---------------------------------------------------------------- 28 (QUANT)
+def d_ncca(d, x, y, w):
+    h = 480
+    yy = _frame(d, x, y, w, h, "NCCA: quando o nao linear vence --- e quando nao vence")
+    d.text(x + 40, yy + 24, "Simulacao nao linear (28 sitios, 8 especies): variancia explicada",
+           size=19, weight="bold", fill=BLUE)
+    base = yy + 230
+    for i, (label, v) in enumerate([("NCCA", 72.3), ("LCCA", 46.8)]):
+        bx = x + 260 + i * 320
+        _bar(d, bx, base, 150, v, 100.0, BLUE if i == 0 else SKY,
+             label, f"{v:.1f}%".replace(".", ","), hmax=150)
+    d.text(x + 60, base + 56, "Diferenca: F = 0,9218, p = 0,0000 (0/19) --- use a NCCA.",
+           size=18, weight="bold", fill=BLUE)
+    yy2 = yy + 330
+    d.rect(x + 40, yy2, w - 80, 118, fill="#EAF6F1", stroke=GREEN, sw=1.5, r=8)
+    d.text(x + 60, yy2 + 34, "Varespec (contra-exemplo honesto): NCCA 18,9% vs LCCA 21,1%;",
+           size=19, weight="bold", fill=GREEN)
+    d.text(x + 60, yy2 + 66, "diferenca F = -0,0279, p = 0,3158 --- fique com a CCA linear.",
+           size=19, weight="bold", fill=GREEN)
+    d.text(x + 60, yy2 + 98, "So o teste de diferenca (eq. 15) recomenda; o teste eq. 14, nao.",
+           size=18)
     return h

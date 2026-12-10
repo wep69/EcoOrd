@@ -17,7 +17,9 @@ eo_boot_ref_scores <- function(object) {
   if (inherits(object, "EO_pcoa") || inherits(object, "EO_nmds") ||
       inherits(object, "EO_dca") || inherits(object, "EO_dbrda")) {
     as.matrix(object$site_scores)
-  } else if (inherits(object, "EO_ca") || inherits(object, "EO_rda")) {
+  } else if (inherits(object, "EO_ca") || inherits(object, "EO_rda") ||
+             inherits(object, "EO_cca") ||
+             inherits(object, "EO_cca_nonlinear")) {
     as.matrix(object$site_scores1)
   } else {
     stop("Cannot extract site scores from an object of class ",
@@ -39,8 +41,10 @@ eo_boot_ref_eigenvalues <- function(object) {
     as.numeric(object$eigenvalues)
   } else if (inherits(object, "EO_dbrda")) {
     as.numeric(object$eigenvalues_constrained)
-  } else if (inherits(object, "EO_rda")) {
+  } else if (inherits(object, "EO_rda") || inherits(object, "EO_cca")) {
     as.numeric(object$eigenvalues_constrained)
+  } else if (inherits(object, "EO_cca_nonlinear")) {
+    as.numeric(object$eigenvalues)
   } else if (inherits(object, "EO_nmds")) {
     numeric(0)
   } else {
@@ -162,6 +166,42 @@ eo_refit <- function(object, x_new = NULL, data_new = NULL,
                           choices = seq_along(eig))
     }
     list(site_scores = as.matrix(sc), eigenvalues = as.numeric(eig),
+         stress = NA_real_)
+  } else if (cls == "EO_cca") {
+    ## Terms include Condition() labels, which eo_build_formula()
+    ## passes through into the vegan::cca() formula unchanged.
+    terms <- eo_rhs_terms(object$formula)
+    fml_env <- new.env(parent = parent.frame())
+    fml_env[[".EO_Y"]] <- x_new
+    fml <- eo_build_formula(terms, response = ".EO_Y")
+    environment(fml) <- fml_env
+    fit <- vegan::cca(fml, data = data_new)
+    eig <- fit$CCA$eig
+    if (is.null(eig)) eig <- numeric(0)
+    if (length(eig) == 0L) {
+      sc <- vegan::scores(fit, display = "sites", scaling = 1)
+    } else {
+      sc <- vegan::scores(fit, display = "sites", scaling = 1,
+                          choices = seq_along(eig))
+    }
+    list(site_scores = as.matrix(sc), eigenvalues = as.numeric(eig),
+         stress = NA_real_)
+  } else if (cls == "EO_cca_nonlinear") {
+    ## Refit the NCCA without its permutation test (nperm = 0) and
+    ## without resetting the RNG (seed = NULL: the bootstrap drives
+    ## the random numbers). A refit can fail -- e.g. when the
+    ## resample selects no nonlinear term -- and is then counted
+    ## as a failed replicate by the caller, never silently replaced.
+    fit <- EO_cca_nonlinear(x_new, object$formula, data = data_new,
+                            functions = object$functions,
+                            alpha = object$alpha,
+                            lambda = object$lambda_choice,
+                            nfolds = object$nfolds,
+                            biplot = object$biplot_strategy,
+                            scaling = object$scaling,
+                            nperm = 0, seed = NULL)
+    list(site_scores = as.matrix(fit$site_scores1),
+         eigenvalues = as.numeric(fit$eigenvalues),
          stress = NA_real_)
   } else {
     stop("No refit method for objects of class ", cls, ".", call. = FALSE)
@@ -361,7 +401,13 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #'     `NULL` for a `dbrda` fit), so the residuals are taken in the
 #'     (corrected) principal-coordinate space: the PCoA coordinates
 #'     are regressed on the predictors, and the resampled response is
-#'     converted back to a Euclidean distance before refitting.}
+#'     converted back to a Euclidean distance before refitting.
+#'     The context is explicitly refused for `EO_cca()` and for
+#'     `EO_cca_nonlinear()`: a CCA has no residuals in the
+#'     chi-square / distance space to resample (the same reason as
+#'     for dbRDA, applied to the CCA geometry); use the `"sites"`,
+#'     `"species"` or `"strata"` contexts for a CCA or an NCCA
+#'     instead.}
 #'   \item{`"null"`}{Parametric bootstrap under the permutation null:
 #'     the association that the ordination is meant to detect is
 #'     broken and the ordination is refitted, generating the null
@@ -422,7 +468,8 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #' fewer than 10 replicates gets `NA` intervals.
 #'
 #' @param object An ordination object of class `"EO_pcoa"`,
-#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"` or `"EO_rda"`.
+#'   `"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_rda"`,
+#'   `"EO_cca"` or `"EO_cca_nonlinear"`.
 #'   Other EcoOrd objects (`"EO_cap"`, `"EO_varpart"`,
 #'   `"EO_forward_sel"`, `"EO_test"`, `"EO_envfit"`,
 #'   `"EO_preflight"`) are refused with an informative error: their
@@ -547,7 +594,7 @@ EO_bootstrap <- function(object,
                          axes = NULL, nstarts = NULL, ...) {
   call <- match.call()
   allowed <- c("EO_pcoa", "EO_nmds", "EO_ca", "EO_dca", "EO_dbrda",
-               "EO_rda")
+               "EO_rda", "EO_cca", "EO_cca_nonlinear")
   if (!inherits(object, allowed)) {
     stop("`EO_bootstrap()` accepts objects of class ",
          paste0('"', allowed, '"', collapse = ", "), "; got ",
@@ -593,7 +640,8 @@ EO_bootstrap <- function(object,
 
   ## Stored inputs for refitting.
   x0 <- object$x
-  data0 <- if (cls %in% c("EO_dbrda", "EO_rda")) object$data else NULL
+  data0 <- if (cls %in% c("EO_dbrda", "EO_rda", "EO_cca",
+                         "EO_cca_nonlinear")) object$data else NULL
   dist0 <- if (cls == "EO_pcoa") object$distance else
     if (cls == "EO_dbrda") object$Y else
     if (cls == "EO_nmds") object$dist else NULL
@@ -621,8 +669,17 @@ EO_bootstrap <- function(object,
     }
   }
   terms <- NULL
-  if (cls %in% c("EO_dbrda", "EO_rda")) terms <- eo_rhs_terms(object$formula)
+  if (cls %in% c("EO_dbrda", "EO_rda", "EO_cca",
+                 "EO_cca_nonlinear")) terms <- eo_rhs_terms(object$formula)
   if (context == "residuals") {
+    if (cls %in% c("EO_cca", "EO_cca_nonlinear")) {
+      stop("context = \"residuals\" is not defined for `EO_cca()` ",
+           "or `EO_cca_nonlinear()`: ",
+           "a CCA has no residuals in the chi-square / distance space ",
+           "to resample (there is no residual vector of a site to redraw). ",
+           "Use context = \"sites\", \"species\" or \"strata\" for a CCA or an NCCA instead.",
+           call. = FALSE)
+    }
     if (!cls %in% c("EO_dbrda", "EO_rda")) {
       stop("context = \"residuals\" is only defined for `EO_dbrda()` ",
            "and `EO_rda()` objects (it needs a constrained model ",
@@ -747,7 +804,8 @@ EO_bootstrap <- function(object,
         dist_new <- stats::dist(y_star)
       }
     } else if (context == "null") {
-      if (cls %in% c("EO_dbrda", "EO_rda")) {
+      if (cls %in% c("EO_dbrda", "EO_rda", "EO_cca",
+                     "EO_cca_nonlinear")) {
         perm <- sample.int(n)
         data_new <- data0[perm, , drop = FALSE]
         if (!is.null(x0)) x_new <- x0
@@ -1039,7 +1097,8 @@ eo_boot_jackknife <- function(object, context, axes, ref_scores,
                               strata = NULL) {
   cls <- class(object)[1L]
   x0 <- object$x
-  data0 <- if (cls %in% c("EO_dbrda", "EO_rda")) object$data else NULL
+  data0 <- if (cls %in% c("EO_dbrda", "EO_rda", "EO_cca",
+                         "EO_cca_nonlinear")) object$data else NULL
   dist0 <- if (cls == "EO_pcoa") object$distance else
     if (cls == "EO_dbrda") object$Y else
     if (cls == "EO_nmds") object$dist else NULL
@@ -1205,15 +1264,16 @@ print.EO_bootstrap <- function(x, ...) {
 #' maximum are reported), not only with the flag. A flagged axis is
 #' reported, never hidden.
 #'
-#' **Limitations.** Stability is defined for the six ordination
+#' **Limitations.** Stability is defined for the seven ordination
 #' classes accepted by `EO_bootstrap()`; it works at least for PCoA
-#' and NMDS, and for CA, DCA, dbRDA and RDA on the same footing (the
+#' and NMDS, and for CA, DCA, dbRDA, RDA and CCA on the same footing (the
 #' same aligned-score machinery). For NMDS, a high stress (above
 #' about 0.2) makes the configuration itself unstable, so an
 #' unstable flag there usually means the NMDS solution -- not only
 #' the axis -- should be reconsidered (more dimensions, another
-#' dissimilarity). For dbRDA and RDA only the constrained axes are
-#' assessed (unconstrained axes are not part of the fitted model).
+#' dissimilarity). For dbRDA, RDA, CCA and NCCA only the constrained
+#' axes are assessed (unconstrained axes are not part of the fitted
+#' model; the NCCA has no unconstrained axes at all).
 #' For `context = "null"` the stability summary describes the null
 #' distribution, not the stability of the observed ordination, and
 #' the flags should not be read as instability of the data.

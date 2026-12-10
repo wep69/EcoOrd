@@ -56,7 +56,10 @@ semimetricity of the Bray-Curtis dissimilarity.
   (Legendre & Legendre 2012, section 9.2): gradients shorter than
   about 3 SD are short (species respond approximately linearly);
   gradients longer than about 4 SD are long (unimodal responses,
-  DCA is appropriate); 3-4 SD is intermediate.
+  DCA is appropriate); 3-4 SD is intermediate. A long gradient is
+  also the case for CCA (`EO_cca()`): when environmental variables
+  are available to test, the long gradient should be analysed with
+  a constrained unimodal method, not only described with DCA/CA.
 * **Bray-Curtis semimetricity.** Bray-Curtis is semimetric, so a
   PCoA of it can produce negative eigenvalues (imaginary axes). The
   number of negative eigenvalues is reported; if it is greater than

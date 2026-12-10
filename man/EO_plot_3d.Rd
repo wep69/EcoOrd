@@ -15,8 +15,8 @@ EO_plot_3d(
 }
 \arguments{
 \item{object}{An ordination object of class `"EO_pcoa"`,
-`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"` or
-`"EO_rda"`.}
+`"EO_nmds"`, `"EO_ca"`, `"EO_dca"`, `"EO_dbrda"`, `"EO_cap"`,
+`"EO_rda"`, `"EO_cca"` or `"EO_cca_nonlinear"`.}
 
 \item{axes}{Integer vector of the three axes to plot (default `1:3`).}
 
@@ -49,7 +49,7 @@ the third dimension stays visible in print.
 }
 \details{
 **Justification criterion (registered).** Eigenvalue methods (PCoA,
-CA, DCA, dbRDA, RDA): the third axis is justified when its percentage
+CA, DCA, dbRDA, RDA, CCA): the third axis is justified when its percentage
 of inertia is at least 5%, or when it is retained by the broken-stick
 criterion. CAP: the third canonical axis is justified when its share
 of the squared canonical correlations is at least 5%. NMDS: the 3D

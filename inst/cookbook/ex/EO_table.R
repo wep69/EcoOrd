@@ -1,8 +1,9 @@
 ### Name: EO_table
 ### Title: Consolidated interpretation table
 ### Aliases: EO_table EO_table.default EO_table.EO_pcoa EO_table.EO_ca
-###   EO_table.EO_dca EO_table.EO_dbrda EO_table.EO_rda EO_table.EO_cap
-###   EO_table.EO_varpart EO_table.EO_forward_sel EO_table.EO_nmds
+###   EO_table.EO_dca EO_table.EO_dbrda EO_table.EO_rda EO_table.EO_cca
+###   EO_table.EO_cca_nonlinear EO_table.EO_cap EO_table.EO_varpart
+###   EO_table.EO_forward_sel EO_table.EO_nmds
 
 ### ** Examples
 

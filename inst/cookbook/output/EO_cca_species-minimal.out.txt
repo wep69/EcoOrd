@@ -1,0 +1,5 @@
+
+    species axis    optimum tolerance       N2 total_abundance occurrence
+5  Anthodor CCA1 -0.2349837 0.8301670 5.727273              21          6
+15 Juncarti CCA1 -0.4665031 0.7401403 4.909091              18          5
+2  Agrostol CCA1 -0.1801001 0.7342435 9.142857              48         10
