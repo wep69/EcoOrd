@@ -1,3 +1,40 @@
+# Consolidation 02I
+
+The candidate contains 44 unique BibTeX keys and 44 RIS records. The DOI fields agree between formats, and the vignette bibliography is byte-identical to the central BibTeX file. This is a structural comparison of previously audited records, not new external DOI verification. The unresolved historical book DOI and metadata limitations from 02A remain. No historical PDF has been regenerated.
+
+# Update 02F (2026-12-15)
+
+Two additional title, author and DOI records confirmed in PubMed. Total 42 bibliographic records; historical book DOI remains unresolved.
+
+- Dray, Stéphane and Legendre, Pierre (2008). Testing the species traits-environment relationships: the fourth-corner problem revisited. Ecology 89, 3400-3412. https://doi.org/10.1890/08-0349.1. Source: https://pubmed.ncbi.nlm.nih.gov/19137946/
+- ter Braak, Cajo J. F. and Cormont, Anouk and Dray, Stéphane (2012). Improved testing of species traits-environment relationships in the fourth-corner problem. Ecology 93, 1525-1526. https://doi.org/10.1890/12-0126.1. Source: https://pubmed.ncbi.nlm.nih.gov/22919899/
+
+# Update 02B (2026-12-15)
+
+Eight additional article DOI/title pairs were checked against publisher, PubMed or institutional records. The existing Dray et al. (2006) record was reconfirmed, not duplicated. See `doi-audit-02B.csv` for sources and `cran-versions-02B.csv` for five additional observed CRAN versions. Metadata checking is not a full-text systematic review. Bibliographic totals are now 40 records. The historic unresolved book DOI and other 02A limitations remain. PDF reference materials have not been regenerated.
+
+## Added articles
+
+- Van den Brink, Paul J.; ter Braak, Cajo J. F. (1999). Principal response curves: Analysis of time-dependent multivariate responses of biological community to stress. *Environmental Toxicology and Chemistry*. https://doi.org/10.1002/etc.5620180207. Source: https://academic.oup.com/etc/article-abstract/18/2/138/7829948
+- Dray, S.; Choler, P.; Dolédec, S.; Peres-Neto, P. R.; Thuiller, W.; Pavoine, S.; ter Braak, C. J. F. (2014). Combining the fourth-corner and the RLQ methods for assessing trait responses to environmental variation. *Ecology*. https://doi.org/10.1890/13-0196.1. Source: https://esajournals.onlinelibrary.wiley.com/doi/10.1890/13-0196.1
+- De Cáceres, Miquel; Legendre, Pierre (2009). Associations between species and groups of sites: indices and statistical inference. *Ecology*. https://doi.org/10.1890/08-1823.1. Source: https://esajournals.onlinelibrary.wiley.com/doi/10.1890/08-1823.1
+- Warton, D. I.; Wright, S. T.; Wang, Y. (2012). Distance-based multivariate analyses confound location and dispersion effects. *Methods in Ecology and Evolution*. https://doi.org/10.1111/j.2041-210X.2011.00127.x. Source: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00127.x
+- Korhonen, Pekka; Hui, Francis K. C.; Niku, Jenni; Taskinen, Sara; van der Veen, Bert (2025). gllvm 2.0: fast fitting of advanced ordination methods and joint species distribution models. *PeerJ*. https://doi.org/10.7717/peerj.20338. Source: https://pubmed.ncbi.nlm.nih.gov/41403760/
+- Wang, Y.; Naumann, U.; Wright, S. T.; Warton, D. I. (2012). mvabund: an R package for model-based analysis of multivariate abundance data. *Methods in Ecology and Evolution*. https://doi.org/10.1111/j.2041-210X.2012.00190.x. Source: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2012.00190.x
+- Tikhonov, Gleb; Opedal, Øystein H.; Abrego, Nerea; Lehikoinen, Aleksi; de Jonge, Melinda M. J.; Oksanen, Jari; Ovaskainen, Otso (2020). Joint species distribution modelling with the R-package Hmsc. *Methods in Ecology and Evolution*. https://doi.org/10.1111/2041-210X.13345. Source: https://researchportal.helsinki.fi/en/publications/joint-species-distribution-modelling-with-the-r-package-hmsc/
+- Hui, Francis K. C. (2016). boral: Bayesian Ordination and Regression Analysis of Multivariate Abundance Data in R. *Methods in Ecology and Evolution*. https://doi.org/10.1111/2041-210X.12514. Source: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12514
+
+# Update 02A (2026-12-15)
+
+The reference inventory below is historical. See `doi-audit-02A.csv` for current evidence and scope; 27 historic DOI/title matches and one ISBN-only check were obtained. The former 28-key bibliography is now a 32-key bibliography, synchronized with the vignette and RIS. Jiang et al. concerns canonical correlation, not canonical correspondence. Its collective authorship has been restored; Hill and Gauch's author suffix was corrected. The PDF is still the historical edition.
+
+## Added references
+
+- Anderson, Marti J. (2006). Distance-based tests for homogeneity of multivariate dispersions. *Biometrics* 62, 245--253. https://doi.org/10.1111/j.1541-0420.2005.00440.x. Source: https://pubmed.ncbi.nlm.nih.gov/16542252/
+- Phipson, Belinda and Smyth, Gordon K. (2010). Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn. *Statistical Applications in Genetics and Molecular Biology* 9, Article 39. https://doi.org/10.2202/1544-6115.1585. Source: https://pubmed.ncbi.nlm.nih.gov/21044043/
+- ter Braak, Cajo J. F. (1986). Canonical correspondence analysis: a new eigenvector technique for multivariate direct gradient analysis. *Ecology* 67, 1167--1179. https://doi.org/10.2307/1938672. Source: https://esajournals.onlinelibrary.wiley.com/doi/10.2307/1938672
+- Anderson, Marti J. and Walsh, Daniel C. I. (2013). PERMANOVA, ANOSIM, and the Mantel test in the face of heterogeneous dispersions: What null hypothesis are you testing?. *Ecological Monographs* 83, 557--574. https://doi.org/10.1890/12-2010.1. Source: https://esajournals.onlinelibrary.wiley.com/doi/10.1890/12-2010.1
+
 # EcoOrd Reference Companion
 
 All references cited by the EcoOrd package (0.6.0 working copy, 2026-12-10), with DOIs verified against Crossref on 2026-12-09 (Fase 6D) and 2026-12-10 (Fase 7E). Each entry states where the package cites it. Two DOIs were wrong in the Fase 1 report and were corrected in Fase 2; the corrections were re-verified here (see §3). Three further DOIs were verified for the first time in Fase 6D (§4) and four more in Fase 7E (§6). The verification record is `REFERENCES_VERIFIED.md`; the raw Crossref responses are `../doi-verification.json`, `../doi-verification-2.json` and `../doi-verification-3.json` (Fase 6D) and `working/logs/7E-doi-verification.json` (Fase 7E).
@@ -64,7 +101,7 @@ BibTeX key: `kruskal1964a`. Cited in: EO_nmds, EO_nmds_stress. Crossref status: 
 
 BibTeX key: `kruskal1964b`. Cited in: EO_nmds. Crossref status: **verified**.
 
-### 16. Hill, Mark O. and Gauch, Hugh G. (1980). Detrended correspondence analysis: an improved ordination technique. *Vegetatio* 42: 47–58. doi:10.1007/BF00048870
+### 16. Hill, Mark O. and Gauch, Hugh G., Jr. (1980). Detrended correspondence analysis: an improved ordination technique. *Vegetatio* 42: 47–58. doi:10.1007/BF00048870
 
 BibTeX key: `hillGauch1980`. Cited in: EO_dca, EO_preflight. Crossref status: **verified**.
 
@@ -114,7 +151,7 @@ BibTeX key: `zhou2023`. Cited in: EO_cca_nonlinear, EO_cca_compare, vignette v12
 
 ### 27. Jiang, Min-Zhi et al. (2023). Canonical correlation analysis for multi-omics: Application to cross-cohort analysis. *PLOS Genetics* 19(5): e1010517. doi:10.1371/journal.pgen.1010517
 
-BibTeX key: `jiang2023`. Cited in: vignette v11 (disambiguation box: CCA as canonical *correspondence* vs. canonical *correlation*; 27 authors). Crossref status: **verified** (2026-12-10).
+BibTeX key: `jiang2023`. Cited in: vignette v11 (disambiguation box: CCA as canonical *correspondence* vs. canonical *correlation*; 27 named authors plus collective authorship). Crossref status: **verified** (2026-12-10).
 
 ### 28. Greenacre, Michael John (2009). Canonical Correspondence Analysis in Social Science Research. SSRN. doi:10.2139/ssrn.1435256
 
@@ -153,5 +190,12 @@ Both wrong DOIs resolve in Crossref to real but unrelated articles, which is why
 |---|---|---|
 | ter Braak & Verdonschot (1995) | `10.1007/BF00877430` | *Aquatic Sciences* 57(3): 255–289; macrofauna example used in vignette v11. |
 | Zhou et al. (2023) | `10.1038/s41598-023-34515-y` | *Scientific Reports* 13: 7518; validation design of vignette v12. |
-| Jiang et al. (2023) | `10.1371/journal.pgen.1010517` | *PLOS Genetics* 19(5): e1010517; 27 authors; CCA vs. canonical correlation disambiguation. |
+| Jiang et al. (2023) | `10.1371/journal.pgen.1010517` | *PLOS Genetics* 19(5): e1010517; 27 named authors plus collective authorship; CCA vs. canonical correlation disambiguation. |
 | Greenacre (2009) | `10.2139/ssrn.1435256` | SSRN posted-content; Crossref year 2009. Direct doi.org fetch failed on 2026-12-10 (curl 000); Crossref record is authoritative. |
+
+## Incremental verification 02G
+
+- De Cáceres, Legendre and Moretti (2010). Improving indicator species analysis by combining groups of sites. Oikos 119, 1674-1684. https://doi.org/10.1111/j.1600-0706.2010.18334.x (publisher record).
+- Clarke, K. R. (1993). Non-parametric multivariate analyses of changes in community structure. Australian Journal of Ecology 18, 117-143. https://doi.org/10.1111/j.1442-9993.1993.tb00438.x (publisher record).
+- De Cáceres and Legendre (2009) and Warton et al. (2012), already in BibTeX and RIS, reconfirmed via PubMed and publisher respectively.
+- Engine documentation: https://emf-creaf.github.io/indicspecies/reference/multipatt.html and https://vegandevs.github.io/vegan/reference/simper.html. Source snapshots inspected at https://rdrr.io/cran/indicspecies/src/R/multipatt.R and https://rdrr.io/cran/vegan/src/R/simper.R; installed-version behavior awaits local validation.

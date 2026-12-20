@@ -21,10 +21,15 @@ eo_validate_community <- function(x, what = "x") {
     stop(sprintf("%s contains missing values (NA); remove or impute them before ordination.",
                  what), call. = FALSE)
   }
+  if (any(!is.finite(x))) {
+    stop(sprintf("%s contains non-finite values (Inf).", what), call. = FALSE)
+  }
   if (any(x < 0)) {
     stop(sprintf("%s contains negative values; abundances cannot be negative.",
                  what), call. = FALSE)
   }
+  eo_validate_ids(rownames(x), "site names")
+  eo_validate_ids(colnames(x), "species names")
   if (is.null(rownames(x))) rownames(x) <- paste0("Site", seq_len(nrow(x)))
   if (is.null(colnames(x))) colnames(x) <- paste0("Sp", seq_len(ncol(x)))
   x
@@ -72,9 +77,17 @@ eo_as_dist <- function(d, distance = NULL, what = "d") {
       warning("`distance` is ignored when `d` is already a \"dist\" object.",
               call. = FALSE)
     }
+    size <- attr(d, "Size")
+    if (length(size) != 1L || !is.numeric(size) || !is.finite(size) ||
+        size < 3 || size != floor(size) || length(d) != size * (size - 1) / 2) {
+      stop(sprintf("%s has invalid dissimilarity dimensions.", what), call. = FALSE)
+    }
+    eo_validate_ids(attr(d, "Labels"), "distance labels", size)
     dv <- as.vector(d)
     if (anyNA(dv)) stop(sprintf("%s contains missing values (NA).", what),
                         call. = FALSE)
+    if (any(!is.finite(dv))) stop(sprintf("%s contains non-finite dissimilarities.", what),
+                                    call. = FALSE)
     if (any(dv < 0)) stop(sprintf("%s contains negative dissimilarities.",
                                   what), call. = FALSE)
     if (length(dv) == 0L || attr(d, "Size") < 3L) {
@@ -90,16 +103,22 @@ eo_as_dist <- function(d, distance = NULL, what = "d") {
   if (anyNA(d)) {
     stop(sprintf("%s contains missing values (NA).", what), call. = FALSE)
   }
+  if (any(!is.finite(d))) {
+    stop(sprintf("%s contains non-finite values.", what), call. = FALSE)
+  }
   if (!is.null(distance)) {
     ## Community matrix: rows are sites, columns are species.
     d <- eo_validate_community(d, what)
-    return(vegan::vegdist(d, method = distance))
+    dd <- vegan::vegdist(d, method = distance)
+    return(eo_as_dist(dd, what = what))
   }
   ## Otherwise `d` must already be a dissimilarity matrix.
   if (nrow(d) != ncol(d)) {
     stop(sprintf("%s is not square; supply a dissimilarity matrix or a community matrix with `distance`.", what),
          call. = FALSE)
   }
+  eo_validate_ids(rownames(d), "distance row labels")
+  eo_validate_ids(colnames(d), "distance column labels")
   if (!isSymmetric(d)) {
     stop(sprintf("%s is not symmetric; a dissimilarity matrix must be symmetric.", what),
          call. = FALSE)
@@ -146,8 +165,8 @@ eo_broken_stick <- function(p) {
 #' Procrustes correlation between two configurations
 #'
 #' @param X,Y Numeric matrices with the same number of rows.
-#' @return The Procrustes correlation `sqrt(max(0, 1 - ss))`, where `ss`
-#'   is the Procrustes sum of squares from `vegan::procrustes()`.
+#' @return The symmetric, dimensionless Procrustes correlation. Undefined
+#'   configurations return `NA_real_`.
 #' @keywords internal
 #' @noRd
 eo_procrustes_cor <- function(X, Y) {
@@ -157,8 +176,16 @@ eo_procrustes_cor <- function(X, Y) {
     stop("Configurations must have the same dimensions for a Procrustes comparison.",
          call. = FALSE)
   }
-  pr <- vegan::procrustes(X, Y)
-  sqrt(max(0, 1 - pr$ss))
+  if (nrow(X) < 2L || ncol(X) < 1L || !all(is.finite(X)) ||
+      !all(is.finite(Y))) return(NA_real_)
+  Xc <- scale(X, scale = FALSE)
+  Yc <- scale(Y, scale = FALSE)
+  if (max(abs(Xc)) == 0 || max(abs(Yc)) == 0) return(NA_real_)
+  ## Rescale before the engine call to avoid overflow/underflow in squared norms.
+  pr <- vegan::procrustes(Xc / max(abs(Xc)), Yc / max(abs(Yc)),
+                           scale = TRUE, symmetric = TRUE)
+  if (!is.finite(pr$ss)) return(NA_real_)
+  sqrt(min(1, max(0, 1 - pr$ss)))
 }
 
 #' Absolute and relative species/site contributions
@@ -240,11 +267,12 @@ eo_set_seed <- function(seed) {
 #' @keywords internal
 #' @noRd
 eo_validate_permutations <- function(permutations) {
-  permutations <- as.integer(permutations)
-  if (length(permutations) != 1L || is.na(permutations) || permutations < 1L) {
+  if (!is.numeric(permutations) || length(permutations) != 1L ||
+      !is.finite(permutations) || permutations < 1 ||
+      permutations > .Machine$integer.max || permutations != floor(permutations)) {
     stop("`permutations` must be a positive integer.", call. = FALSE)
   }
-  permutations
+  as.integer(permutations)
 }
 
 #' Extract a permutation p-value from an `anova.cca` table
@@ -356,10 +384,11 @@ eo_rhs_terms <- function(formula) {
 #' @param data A data frame of explanatory variables.
 #' @param n Number of sites (rows) expected.
 #' @param what Name used in error messages.
+#' @param site_ids Optional reference site identifiers.
 #' @return `data` as a data frame.
 #' @keywords internal
 #' @noRd
-eo_validate_env <- function(data, n, what = "data") {
+eo_validate_env <- function(data, n, what = "data", site_ids = NULL) {
   if (is.null(data) || !is.data.frame(data)) {
     stop(sprintf("`%s` must be a data frame of explanatory variables.", what),
          call. = FALSE)
@@ -371,6 +400,11 @@ eo_validate_env <- function(data, n, what = "data") {
   if (anyNA(data)) {
     stop(sprintf("`%s` contains missing values (NA).", what), call. = FALSE)
   }
+  eo_validate_ids(names(data), "environmental variable names")
+  if (any(vapply(data, function(v) is.numeric(v) && any(!is.finite(v)), logical(1)))) {
+    stop(sprintf("`%s` contains non-finite environmental values.", what), call. = FALSE)
+  }
+  eo_check_site_order(site_ids, rownames(data), n, what)
   data
 }
 
@@ -386,4 +420,22 @@ eo_validate_env <- function(data, n, what = "data") {
 eo_num0 <- function(v) {
   v <- as.numeric(v)
   if (length(v) == 0L) 0 else v
+}
+
+
+## Spectral diagnostics. Negative mass is the absolute sum of negative
+## eigenvalues, not a percentage of ordinary explained variance.
+eo_spectrum_geometry <- function(eig, tol = NULL) {
+  eig <- as.numeric(eig)
+  if (is.null(tol)) tol <- if (length(eig))
+    sqrt(.Machine$double.eps) * max(abs(eig)) else 0
+  positive <- eig[eig > tol]
+  negative <- eig[eig < -tol]
+  pos <- sum(positive)
+  neg <- -sum(negative)
+  list(n_positive = length(positive), n_negative = length(negative),
+       positive_inertia = pos, negative_mass = neg,
+       signed_inertia = pos - neg,
+       negative_fraction_abs = if (pos + neg > 0) neg / (pos + neg) else NA_real_,
+       tolerance = tol)
 }

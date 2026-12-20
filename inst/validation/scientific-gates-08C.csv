@@ -1,0 +1,7 @@
+gate,criterion,status
+08C-reference,Independent pseudo-F and rank algebra,pass_independent_python
+08C-randomization,Exact finite null and row negative control,pass_independent_python
+08C-denominator,All-attempt bounds and cell counts,pass_independent_python
+08C-native,Native global tests and plan identity,pending_R
+08C-calibration,Empirical type I error and power scientific review,pending_R
+08C-vignette,Native vignette compilation,pending_R

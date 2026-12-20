@@ -59,6 +59,9 @@ opt <- function(name, default = NULL) {
 }
 
 profile <- opt("profile", "static")
+if (profile %in% c("smoke", "full")) {
+  stop("Use run_local_validation.py for smoke/full on this candidate. See VALIDACAO_LOCAL_01G.md.", call. = FALSE)
+}
 if (!profile %in% c("static", "smoke", "full")) {
   cat("Unknown --profile:", profile, " (use static|smoke|full)\n")
   quit(status = 2)
@@ -227,13 +230,12 @@ static_checks <- function(pkg) {
        paste0("LICENSE present: ", lic, "; excluded from tarball via .Rbuildignore: ", lic.excluded,
               " (GitHub detects the licence from the repo root; the tarball ships without it)."))
 
-  # Vignettes: 13 expected (Phases 6A + 7E scope, v00-v12). Record the actual count.
+  # Vignettes: require the 57 source chapters through 08E.
   vig.dir <- file.path(pkg, "vignettes")
   vig <- if (dir.exists(vig.dir)) list.files(vig.dir, pattern = "[.]Rmd$") else character()
   note("static-vignettes",
-       if (length(vig) >= 13L) "PASS" else "FAIL",
-       paste(length(vig), "vignettes found (expected 13, Phases 6A + 7E scope).",
-             if (length(vig) < 13L) "Pending Phases 6A/7E; the full profile cannot build them yet." else ""))
+       if (length(vig) >= 57L && all(sprintf("v%02d", 0:56) %in% substr(vig, 1L, 3L))) "PASS" else "FAIL",
+       paste(length(vig), "vignettes found (minimum 57, with v00-v56)."))
 
   # Infographics: 28 SVG expected (Phases 6B + 7E scope).
   svg <- list.files(file.path(pkg, "inst", "infographics"), pattern = "[.]svg$",
@@ -435,7 +437,7 @@ write_summary <- function() {
              paste0("Recommendation: ",
                     if (n.fail > 0L || n.err > 0L) "NO-GO - resolve the FAIL/ERROR items above."
                     else if (n.miss > 0L || n.man > 0L) "CONDITIONAL GO - MISSING/MANUAL items are recorded, not passed."
-                    else "GO."))
+                    else "STRUCTURAL CHECKS ONLY; runtime and scientific gates not assessed."))
   writeLines(lines, sm)
   cat("\nSummary:", sm, "\n")
   cat(sprintf("Result: %d PASS / %d FAIL / %d MISSING / %d MANUAL / %d ERROR\n",

@@ -204,7 +204,7 @@ ER  -
 
 TY  - JOUR
 AU  - Hill, Mark O.
-AU  - Gauch, Hugh G.
+AU  - Gauch, Hugh G., Jr.
 TI  - Detrended correspondence analysis: an improved ordination technique
 JO  - Vegetatio
 VL  - 42
@@ -393,6 +393,7 @@ AU  - Rotter, Jerome I.
 AU  - Love, Michael I.
 AU  - Raffield, Laura M.
 AU  - Li, Yun
+AU  - NHLBI Trans-Omics for Precision Medicine (TOPMed) Consortium, TOPMed Analysis Working Group
 TI  - Canonical correlation analysis for multi-omics: Application to cross-cohort analysis
 JO  - PLOS Genetics
 VL  - 19
@@ -409,4 +410,205 @@ TI  - Canonical Correspondence Analysis in Social Science Research
 DO  - 10.2139/ssrn.1435256
 PY  - 2009
 ID  - greenacre2009
+ER  - 
+
+TY  - JOUR
+AU  - Anderson, Marti J.
+TI  - Distance-based tests for homogeneity of multivariate dispersions
+JO  - Biometrics
+VL  - 62
+SP  - 245
+EP  - 253
+PY  - 2006
+DO  - 10.1111/j.1541-0420.2005.00440.x
+ID  - anderson2006
+ER  - 
+
+TY  - JOUR
+AU  - Phipson, Belinda
+AU  - Smyth, Gordon K.
+TI  - Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn
+JO  - Statistical Applications in Genetics and Molecular Biology
+VL  - 9
+SP  - Article 39
+PY  - 2010
+DO  - 10.2202/1544-6115.1585
+ID  - phipsonSmyth2010
+ER  - 
+
+TY  - JOUR
+AU  - ter Braak, Cajo J. F.
+TI  - Canonical correspondence analysis: a new eigenvector technique for multivariate direct gradient analysis
+JO  - Ecology
+VL  - 67
+SP  - 1167
+EP  - 1179
+PY  - 1986
+DO  - 10.2307/1938672
+ID  - terBraak1986
+ER  - 
+
+TY  - JOUR
+AU  - Anderson, Marti J.
+AU  - Walsh, Daniel C. I.
+TI  - PERMANOVA, ANOSIM, and the Mantel test in the face of heterogeneous dispersions: What null hypothesis are you testing?
+JO  - Ecological Monographs
+VL  - 83
+SP  - 557
+EP  - 574
+PY  - 2013
+DO  - 10.1890/12-2010.1
+ID  - andersonWalsh2013
+ER  - 
+
+TY  - JOUR
+AU  - Van den Brink, Paul J.
+AU  - ter Braak, Cajo J. F.
+TI  - Principal response curves: Analysis of time-dependent multivariate responses of biological community to stress
+JO  - Environmental Toxicology and Chemistry
+PY  - 1999
+VL  - 18
+IS  - 2
+SP  - 138
+EP  - 148
+DO  - 10.1002/etc.5620180207
+ID  - vanDenBrink1999
+ER  - 
+
+TY  - JOUR
+AU  - Dray, S.
+AU  - Choler, P.
+AU  - Dolédec, S.
+AU  - Peres-Neto, P. R.
+AU  - Thuiller, W.
+AU  - Pavoine, S.
+AU  - ter Braak, C. J. F.
+TI  - Combining the fourth-corner and the RLQ methods for assessing trait responses to environmental variation
+JO  - Ecology
+PY  - 2014
+DO  - 10.1890/13-0196.1
+ID  - dray2014
+ER  - 
+
+TY  - JOUR
+AU  - De Cáceres, Miquel
+AU  - Legendre, Pierre
+TI  - Associations between species and groups of sites: indices and statistical inference
+JO  - Ecology
+PY  - 2009
+DO  - 10.1890/08-1823.1
+ID  - deCaceres2009
+ER  - 
+
+TY  - JOUR
+AU  - Warton, D. I.
+AU  - Wright, S. T.
+AU  - Wang, Y.
+TI  - Distance-based multivariate analyses confound location and dispersion effects
+JO  - Methods in Ecology and Evolution
+PY  - 2012
+DO  - 10.1111/j.2041-210X.2011.00127.x
+ID  - warton2012
+ER  - 
+
+TY  - JOUR
+AU  - Korhonen, Pekka
+AU  - Hui, Francis K. C.
+AU  - Niku, Jenni
+AU  - Taskinen, Sara
+AU  - van der Veen, Bert
+TI  - gllvm 2.0: fast fitting of advanced ordination methods and joint species distribution models
+JO  - PeerJ
+PY  - 2025
+DO  - 10.7717/peerj.20338
+ID  - korhonen2025
+ER  - 
+
+TY  - JOUR
+AU  - Wang, Y.
+AU  - Naumann, U.
+AU  - Wright, S. T.
+AU  - Warton, D. I.
+TI  - mvabund: an R package for model-based analysis of multivariate abundance data
+JO  - Methods in Ecology and Evolution
+PY  - 2012
+DO  - 10.1111/j.2041-210X.2012.00190.x
+ID  - wang2012
+ER  - 
+
+TY  - JOUR
+AU  - Tikhonov, Gleb
+AU  - Opedal, Øystein H.
+AU  - Abrego, Nerea
+AU  - Lehikoinen, Aleksi
+AU  - de Jonge, Melinda M. J.
+AU  - Oksanen, Jari
+AU  - Ovaskainen, Otso
+TI  - Joint species distribution modelling with the R-package Hmsc
+JO  - Methods in Ecology and Evolution
+PY  - 2020
+DO  - 10.1111/2041-210X.13345
+ID  - tikhonov2020
+ER  - 
+
+TY  - JOUR
+AU  - Hui, Francis K. C.
+TI  - boral: Bayesian Ordination and Regression Analysis of Multivariate Abundance Data in R
+JO  - Methods in Ecology and Evolution
+PY  - 2016
+DO  - 10.1111/2041-210X.12514
+ID  - hui2016
+ER  - 
+
+TY  - JOUR
+AU  - Dray, Stéphane
+AU  - Legendre, Pierre
+TI  - Testing the species traits-environment relationships: the fourth-corner problem revisited
+JO  - Ecology
+PY  - 2008
+VL  - 89
+SP  - 3400
+EP  - 3412
+DO  - 10.1890/08-0349.1
+ID  - dray2008fc
+ER  - 
+
+TY  - JOUR
+AU  - ter Braak, Cajo J. F.
+AU  - Cormont, Anouk
+AU  - Dray, Stéphane
+TI  - Improved testing of species traits-environment relationships in the fourth-corner problem
+JO  - Ecology
+PY  - 2012
+VL  - 93
+SP  - 1525
+EP  - 1526
+DO  - 10.1890/12-0126.1
+ID  - terbraak2012fc
+ER  - 
+
+TY  - JOUR
+AU  - De Cáceres, Miquel
+AU  - Legendre, Pierre
+AU  - Moretti, Marco
+TI  - Improving indicator species analysis by combining groups of sites
+JO  - Oikos
+PY  - 2010
+VL  - 119
+SP  - 1674
+EP  - 1684
+DO  - 10.1111/j.1600-0706.2010.18334.x
+ID  - deCaceres2010
+ER  - 
+
+TY  - JOUR
+AU  - Clarke, K. R.
+TI  - Non-parametric multivariate analyses of changes in community structure
+JO  - Australian Journal of Ecology
+PY  - 1993
+VL  - 18
+SP  - 117
+EP  - 143
+DO  - 10.1111/j.1442-9993.1993.tb00438.x
+ID  - clarke1993
 ER  - 

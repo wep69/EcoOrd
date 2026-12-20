@@ -1,0 +1,14 @@
+{
+  "version": "0.6.0.9057",
+  "source_inventory": "PASS",
+  "python_fixture_tests": 14,
+  "python_fixture_failures": 0,
+  "method_fixture_combinations": 22,
+  "scalar_endpoints": 158,
+  "production_R_unchanged": true,
+  "previous_files_removed": 0,
+  "R_runtime": "MISSING",
+  "native_reference": "PENDING",
+  "dependency_matrix": "PENDING",
+  "release": "PENDING_REVIEW"
+}

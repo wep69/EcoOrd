@@ -1,0 +1,7 @@
+gate,criterion,status
+06A-source,Exact source data and attributes preserved for fitted and supplied objects,pending_R
+06A-format,Check fixed significant and scientific display with dot and comma without global option changes,pending_R
+06A-pvalue,Check small nonzero p values never rendered zero and adjustment provenance not inferred,pending_R
+06A-interval,Check stored bootstrap bounds confidence metadata and effective draw counts,pending_R
+06A-schema,Check headers units identifiers missing states and literal overrides,pending_R
+06A-export,Verify future exporters preserve numeric types and escape literal strings,pending_future_phase

@@ -1,0 +1,54 @@
+---
+title: "Species and environmental metric stability / Estabilidade de métricas"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Species and environmental metric stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+`EO_metric_stability()` reuses the full aligned draw matrix of
+`EO_metric_bootstrap()`. It never resamples or replaces failed fits.
+Intervals use `EO_bootstrap_interval()` with percentile, basic or
+bias-corrected normal limits. A Bonferroni family covers all finite reference
+metrics, before any rank filtering. Bounds are not clipped; automatic BCa
+is not provided by this wrapper.
+
+## Rankings and direction / Rankings e direção
+
+Competition ranks include exact ties. Each axis uses the same complete
+finite-reference competitor set in every accepted draw. Spearman and Kendall
+concordance compare that set with its reference ordering; constant rankings
+have undefined concordance. A Top N frequency is the conditional fraction
+of accepted ranking draws, not the probability of a true population rank.
+Its Monte Carlo standard error is $\sqrt{\hat p(1-\hat p)/n}$, conditional
+on the $n$ accepted draws. An estimate of zero or one gives a zero plug-in
+error, not a guarantee of exact probability.
+
+Para métricas com sinal, a tolerância `zero_tol` define três classes:
+negativo, próximo de zero e positivo. A concordância inclui zero com zero.
+Para dois ou mais eixos selecionados, o ângulo entre os perfis assinados
+$u$ (referência) e $v$ (réplica) é
+$\theta=\arccos[(u^\top v)/(\|u\|\|v\|)]$, convertido para graus.
+Perfis incompletos ou com norma menor ou igual à tolerância não recebem
+ângulo. Perfis de correlações não são necessariamente setas de biplot.
+Quantis de postos, concordância e ângulos descrevem distribuições
+condicionais; não são intervalos de confiança populacionais.
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_ca(dune)
+b <- EO_metric_bootstrap(f,"contributions","cos2",1,
+  EO_design_audit(rownames(dune)),B=999,seed=1)
+z <- EO_metric_stability(b,top_n=3)
+z$intervals
+z$ranking
+z$concordance
+```
+
+Inspecionar `n`, `fraction` e `top_threshold_met` antes de interpretar
+as frequências. As contagens podem variar entre intervalos, postos,
+correlações e direções. Permanecem as restrições de alinhamento e de
+independência declarada em `EO_metric_bootstrap()`. A validação em R e
+a calibração por método e delineamento devem ocorrer no PC local.

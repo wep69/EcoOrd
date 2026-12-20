@@ -1,0 +1,59 @@
+---
+title: "Bootstrap interval calibration / Calibração dos intervalos bootstrap"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bootstrap interval calibration}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+For original estimate $t$, bootstrap quantile $q_p$, mean $\bar t^*$,
+standard deviation $s^*$ and tail probability $p=\alpha/2$, the basic
+interval is $[2t-q_{1-p},2t-q_p]$. The corrected normal interval is
+$2t-\bar t^*\pm z_{1-p}s^*$. Legacy `EO_bootstrap(type="normal")`
+retains its original uncorrected center; `normal_bias_corrected` is explicit.
+
+BCa uses $z_0=\Phi^{-1}(\Pr^*(t^*<t))$ and acceleration from the complete
+compatible deletion estimates. For independent units, with
+$u_i=\bar t_{(-\cdot)}-t_{(-i)}$, acceleration is
+$a=\sum u_i^3/[6(\sum u_i^2)^{3/2}]$. The adjusted probability is
+$\Phi[z_0+(z_0+z_p)/(1-a(z_0+z_p))]$. Missing deletions, degeneracy and
+poles are not silently repaired. User-supplied deletion estimates must
+replay the same statistic and the same independent sampling units.
+
+## Português
+
+O intervalo básico reflete os quantis em torno da estimativa original.
+O normal corrigido desloca o centro pela estimativa do viés. Não há
+truncamento dos limites ao domínio do parâmetro nem substituição automática.
+O BCa requer jackknife completo e compatível, fornecido explicitamente
+para unidades independentes. O BCa automático de delineamentos explícitos
+continua indisponível, inclusive para escores de sítios ausentes na exclusão.
+
+A precisão Monte Carlo dos quantis é avaliada por limites de postos da
+binomial. Para $n$ sorteios válidos e probabilidade fixa $p$, o erro padrão
+na escala de probabilidade é $\sqrt{p(1-p)/n}$. Limites infinitos indicam
+caudas não resolvidas pelo número de sorteios. Não são intervalos de
+confiança do parâmetro; no BCa condicionam-se à probabilidade ajustada.
+A correção de Bonferroni é opcional para uma família previamente definida;
+ela não garante cobertura se os intervalos marginais forem mal calibrados.
+
+```{r}
+library(EcoOrd)
+# Example with a deterministic illustrative distribution, including failures.
+x <- c(seq(-1, 1, length.out=200), NA_real_)
+z <- EO_bootstrap_interval(0, x, type="basic")
+z$summary
+z$quantile_mc
+```
+
+Use all attempted rows, including failures, when passing stored metric draws.
+For ordination draws stored only for accepted refits, restore missing attempt
+rows from the audit before using the new interface. Site inclusion and axis
+identification induce additional conditioning. Coverage of these estimands
+requires method-specific simulation, not just the scalar illustration.
+
+Reference: R package boot, `boot.ci` documentation,
+https://search.r-project.org/CRAN/refmans/boot/html/boot.ci.html.

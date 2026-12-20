@@ -1,0 +1,10 @@
+gate,criterion,status
+05D-coordinates,Check site species and arrow coordinates against original fitted basis,pending_R
+05D-admissibility,Reject unavailable or rank deficient axes and record explicit exploratory override,pending_R
+05D-projections,Compare three planar projections with source coordinates and fixed aspect,pending_R
+05D-ellipsoid,Verify three dimensional quadratic boundary and projected covariance submatrix,pending_R
+05D-design,Reject confidence without independent unit audit and record singular groups,pending_R
+05D-widget,Inspect Plotly data aspect and orthographic or perspective camera,pending_R
+05D-hull,Verify projected hull vertices and reject interactive hull request,pending_R
+05D-export,Render static PDF SVG PNG and interactive HTML locally,pending_R
+05D-hover,Compare optional tooltip metrics to original contribution table and exclude WA or supplementary scores,pending_R

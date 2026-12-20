@@ -1,0 +1,48 @@
+{
+  "base": "EcoOrd_0.6.0.9021_03E.zip",
+  "base_sha256": "f3c5c7009293ae62e2162d61f45f90d4ac98e31914bbf404ccc847b218eba612",
+  "version": "0.6.0.9022",
+  "exports": 56,
+  "rd_pages": 56,
+  "test_files": 40,
+  "vignettes": 25,
+  "changed_before_audit": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/preflight.R",
+    "R/recommend.R",
+    "README.md",
+    "inst/validation/RELATORIO_03F.md",
+    "man/EO_recommend.Rd",
+    "tests/testthat/test-recommend.R",
+    "vignettes/v24-method-decision.Rmd"
+  ],
+  "deleted": [],
+  "lexical_balance": {
+    "R/preflight.R": true,
+    "R/recommend.R": true,
+    "tests/testthat/test-recommend.R": true
+  },
+  "namespace_previous_exports_preserved": true,
+  "cookbook_preserved": true,
+  "references_preserved": true,
+  "validator_exit": 2,
+  "validator_summary": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "56 exports; 22 table classes; 56 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "runtime_R": "not executed"
+}

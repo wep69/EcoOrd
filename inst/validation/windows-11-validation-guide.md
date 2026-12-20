@@ -1,4 +1,10 @@
+> **Roteiro atual:** [VALIDACAO_LOCAL_10B.md](VALIDACAO_LOCAL_10B.md) (candidata 0.6.0.9063).
+
+> **Guia histórico:** para a candidata 0.6.0.9060, use [VALIDACAO_LOCAL_10A.md](VALIDACAO_LOCAL_10A.md). Não utilize os números de versões ou resultados históricos como evidência atual.
+
 ---
+
+**Registro histórico.** Para o candidato 0.6.0.9007, use VALIDACAO_LOCAL_01G.md e o novo validador portátil.
 title: "EcoOrd — Guia de validação no Windows 11"
 subtitle: "Fase 6C: instalar o R, rodar R CMD check, testes e vinhetas no Windows"
 author: "EcoOrd 0.5.0"

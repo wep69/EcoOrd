@@ -1,0 +1,23 @@
+class,sites,species,environment,basis,cos2_scope
+EO_ca,inertia,inertia,pending,chi_square_full,full real CA
+EO_dca,descriptive,descriptive,not_applicable,dca_centered_available_scores,available rescaled coordinates
+EO_pcoa,inertia,supplementary_pending,pending,positive_distance_space,positive real coordinates
+EO_rda,inertia,inertia,pending,positive_constrained_space,positive fitted constrained axes
+EO_cca,inertia,inertia,pending,positive_constrained_space,positive fitted constrained axes
+EO_dbrda,inertia,supplementary_pending,pending,positive_constrained_space,positive fitted constrained axes
+EO_nmds,pending,pending,pending,nonmetric,no classical inertia
+EO_cca_nonlinear,pending,pending,pending,nonlinear,contract pending
+EO_cap,pending,pending,pending,canonical_discrimination,contract pending
+EO_prc,pending,pending,pending,temporal,contract pending
+EO_rlq,pending,pending,pending,coinertia,contract pending
+EO_gllvm,pending,pending,pending,latent,no classical inertia
+EO_dbmem,not_applicable,not_applicable,not_applicable,spatial_basis,not applicable
+EO_spatial_rda,pending,pending,pending,spatial_partition,contract pending
+EO_varpart,not_applicable,not_applicable,not_applicable,partition,not applicable
+EO_forward_sel,not_applicable,not_applicable,not_applicable,selection,not applicable
+EO_permdisp,not_applicable,not_applicable,not_applicable,dispersion,not applicable
+EO_permanova_diagnostic,not_applicable,not_applicable,not_applicable,tests,not applicable
+EO_fourthcorner,not_applicable,not_applicable,not_applicable,association,not applicable
+EO_indicator,not_applicable,not_applicable,not_applicable,association,not applicable
+EO_simper,not_applicable,not_applicable,not_applicable,dissimilarity,not applicable
+EO_mvabund,not_applicable,not_applicable,not_applicable,GLM,not applicable

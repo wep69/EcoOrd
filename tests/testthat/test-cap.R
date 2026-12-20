@@ -13,14 +13,18 @@ test_that("EO_cap on dune: m chosen by LOO accuracy, known values", {
   expect_equal(eo$loo_accuracy, 0.8)
   expect_equal(sum(eo$confusion), 20)
   expect_equal(sum(diag(eo$confusion)), 16)
-  expect_equal(eo$tests$p_value[1], 0.01)
+  expect_equal(eo$tests$p_value[1],
+               (1 + sum(eo$permutation_null$loo_accuracy >= eo$loo_accuracy)) / 100)
   expect_equal(eo$tests$mc_se[1],
-               sqrt(0.01 * 0.99 / 99))
+               sqrt(eo$tests$p_value[1] * (1 - eo$tests$p_value[1]) / 99))
+  expect_true(is.na(eo$manova_pillai_p))
   ## Canonical correlations from the LDA singular values
   ld <- MASS::lda(eo$pcoa$site_scores[, seq_len(eo$m)],
                   grouping = dune.env$Management)
+  root <- ld$svd^2 * (nlevels(dune.env$Management) - 1) /
+    (nrow(dune) - nlevels(dune.env$Management))
   expect_equal(eo$canonical_correlations,
-               sqrt(ld$svd^2 / (1 + ld$svd^2)), tolerance = 1e-8)
+               sqrt(root / (1 + root)), tolerance = 1e-8)
   expect_equal(eo$trace_statistic,
                sum(eo$canonical_correlations^2), tolerance = 1e-8)
   expect_true(grepl("NOT dbRDA", eo$method_note))
@@ -56,9 +60,9 @@ test_that("EO_cap matches BiodiversityR::CAPdiscrim when available", {
   eo <- EO_cap(dune, grouping = dune.env$Management,
                distance = "bray", correction = "none",
                permutations = 99, seed = 1)
-  cap <- suppressMessages(BiodiversityR::CAPdiscrim(
+  cap <- suppressWarnings(suppressMessages(BiodiversityR::CAPdiscrim(
     dune ~ Management, data = dune.env, dist = "bray",
-    mmax = 10, permutations = 0))
+    mmax = 10, permutations = 0)))
   ## Same m-selection rule (smallest m with maximum LOO success) and
   ## the same PCoA engine family (cmdscale, add = FALSE).
   expect_equal(eo$m, cap$m)

@@ -1,0 +1,64 @@
+---
+title: "Scientific graphic style and export"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Scientific graphic style and export}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Scope / Escopo
+
+The central theme preserves the existing 11 pt publication appearance. Minimal and presentation presets are optional. Font availability is device-dependent; select a local family accepted by the journal. Qualitative colours and symbols follow the existing Okabe-Ito sequence up to eight groups; for more levels, use facets or direct labels. Continuous ramps are not substitutes for group palettes.
+
+A formatação é independente dos valores armazenados. Os argumentos `decimal_mark` dos gráficos principais alteram rótulos numéricos, não traduzem todo o gráfico. As tabelas e os gráficos de métricas usam `lang`. Os percentuais da PCoA têm como denominador a soma dos autovalores positivos, enquanto os da dbRDA usam a inércia total com sinal. O CAP informa parcelas das correlações canônicas quadráticas, não inércia. O NMDS não possui percentuais de inércia.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_pcoa(dune, distance="bray", correction="lingoes")
+p <- EO_plot(f, group=dune.env$Management, decimal_mark=",") +
+  EO_plot_theme("publication", base_family="sans", legend_position="bottom")
+print(p)
+```
+
+## Agronomic example / Exemplo agronômico
+
+```{r, eval=FALSE}
+x <- EcoOrd:::eo_sim_soil_dbc(seed=20261210)
+f <- EO_ca(x)
+mt <- EO_table(f,"contributions",entity="species",axes=1:2,lang="pt")
+p <- EO_metric_plot(mt,"contribution_relative",top_n=5,lang="pt") +
+  EO_plot_theme("publication")
+print(p)
+```
+
+## Statistical labels / Rótulos estatísticos
+
+Use only stored, verified results. The following labels are illustrative constants, not results of the preceding fits. Plotmath constructs mathematical superscripts and subscripts without parsing the decimal comma.
+
+```{r, eval=FALSE}
+EO_plot_math("r2_adjusted", .415, ",")
+EO_plot_math("p_adjusted", .012, ",")
+EO_plot_math("mcse", .0023, ",")
+EO_plot_number(c(.125,1e-8), ",")
+p + ggplot2::labs(subtitle=EO_plot_math("r2", .75, ","))
+```
+
+## Export / Exportação
+
+```{r, eval=FALSE}
+do.call(EO_save_plot,c(list(plot=p,filename="figure.pdf"),EO_plot_profile("double")))
+do.call(EO_save_plot,c(list(plot=p,filename="figure.png"),EO_plot_profile("single",dpi=300)))
+if (capabilities("cairo")) EO_save_plot(p,"figure.svg")
+```
+
+PDF and SVG preserve vector elements; raster layers remain raster. Font embedding depends on the device. PNG resolution is selected in dpi. Use `device=grDevices::cairo_pdf` where supported if embedded fonts are required. Plotly interactive figures are exported to HTML, not converted automatically to static vector graphics. For 3D axis ticks, `EO_plot_3d(..., decimal_mark=",")` requests Plotly separators; hover formatting is engine-dependent. Render and inspect all formats locally before publication.
+
+## References / Referências
+
+- ggplot2 continuous position scales: <https://ggplot2.tidyverse.org/reference/scale_continuous.html>
+- Plotly R layout reference: <https://plotly.com/r/reference/layout/>

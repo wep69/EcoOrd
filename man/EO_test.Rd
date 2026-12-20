@@ -6,7 +6,7 @@
 \title{Permutation tests of community differences (PERMANOVA, ANOSIM, Mantel)}
 \usage{
 EO_test(
-  test = c("permanova", "anosim", "mantel", "mantel_partial"),
+  test = c("permanova", "anosim", "mantel", "mantel_partial", "permdisp"),
   x = NULL,
   y = NULL,
   z = NULL,
@@ -26,7 +26,7 @@ EO_test(
 }
 \arguments{
 \item{test}{Which test: `"permanova"`, `"anosim"`, `"mantel"` or
-`"mantel_partial"`.}
+`"mantel_partial"` or `"permdisp"` (see \code{EO_permdisp()}).}
 
 \item{x}{An object of class `"EO_test"`.}
 
@@ -50,7 +50,7 @@ when `x` (or `y`, `z`) is a community matrix (e.g. `"bray"`).}
 \item{method}{Correlation method for the Mantel tests
 (`"pearson"`, `"spearman"` or `"kendall"`).}
 
-\item{permutations}{Number of permutations.}
+\item{permutations}{Positive requested number or a plan from \code{EO_permutation_plan()}. Number of permutations.}
 
 \item{seed}{Seed for the random number generator (reproducibility
 of the permutation tests). If `NULL`, the global RNG state is

@@ -1,10 +1,10 @@
 ---
-title: "PCoA and Dissimilarities: Choosing the Distance, Correcting Negative Eigenvalues"
+title: "PCoA and Dissimilarities. Choosing the Distance, Correcting Negative Eigenvalues"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{PCoA and Dissimilarities: Choosing the Distance, Correcting Negative Eigenvalues}
+  %\VignetteIndexEntry{PCoA and Dissimilarities. Choosing the Distance, Correcting Negative Eigenvalues}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -84,7 +84,7 @@ of the real axes, because the denominator (the trace) is wrong.
 
 ## Lingoes correction
 
-The Lingoes correction [@lingoes1971] adds a constant $c$ to the
+The Lingoes correction [@lingoes1971] adds twice the reported constant $c$ to the
 squared dissimilarities (except the diagonal) so that all
 eigenvalues become non-negative. `EO_pcoa()` reports the constant
 and what the correction did to the scores:
@@ -96,10 +96,11 @@ pc$correction_constant
 pc$correction_effect$procrustes_correlation
 ```
 
-The constant is 0.0968. The Procrustes correlation between the
-corrected and uncorrected site scores is 0.9161, so the correction
-moves the ordination moderately -- it is not cosmetic, and it is not
-negligible either. Report both numbers.
+Report the constant and the symmetric Procrustes correlation from the
+current fit. The latter measures concordance after translation, rotation,
+reflection and global scaling, not preservation of all pairwise distances.
+The pre-01F cookbook value was calculated with an unnormalized residual
+and is historical. Inspect `pc$geometry` and the reconstruction error as well.
 
 ## Cailliez: available, discouraged in testing
 

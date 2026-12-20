@@ -1,0 +1,12 @@
+{
+  "dispersion": {
+    "multiplier": 5.991464547107979,
+    "max_boundary_error": 2.6645352591003757e-15,
+    "vertices": 121
+  },
+  "conditional_mean": {
+    "multiplier": 5.094450397824614,
+    "max_boundary_error": 1.7763568394002505e-15,
+    "vertices": 121
+  }
+}

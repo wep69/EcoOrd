@@ -12,7 +12,8 @@ EO_envfit(
   seed = NULL,
   choices = 1:2,
   p.adjust.method = "holm",
-  ...
+  ...,
+  strata = NULL
 )
 
 \method{print}{EO_envfit}(x, ...)
@@ -24,7 +25,7 @@ object, or a numeric matrix of site scores.}
 \item{env}{A data frame of environmental variables (numeric
 vectors and/or factors), with one row per site.}
 
-\item{permutations}{Number of permutations.}
+\item{permutations}{Positive requested number or a plan from \code{EO_permutation_plan()}. Number of permutations.}
 
 \item{seed}{Seed for the random number generator (reproducibility
 of the permutation tests). If `NULL`, the global RNG state is
@@ -36,6 +37,8 @@ used.}
 \item{p.adjust.method}{Multiplicity adjustment applied to the
 p-values within each type (see Details); passed to
 `stats::p.adjust()`.}
+
+\item{strata}{Optional within-block restriction, supplied by name. Do not combine with a permutation plan.}
 
 \item{...}{Ignored.}
 
@@ -66,6 +69,8 @@ and its Monte Carlo standard error, and p-values adjusted for
 multiplicity.
 }
 \details{
+The generated permutation count is not a verified valid count per variable. Monte Carlo errors for sampled plans assume all draws are usable; for exact plans the error is NA because the engine does not return valid counts.
+
 **What is fitted.** For a continuous variable, `envfit()` finds
 the direction in the ordination space that maximises the
 correlation with the variable; the goodness of fit is the squared

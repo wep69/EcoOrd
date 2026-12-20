@@ -1,0 +1,67 @@
+---
+title: "HTML and LaTeX table export / Exportação de tabelas em HTML e LaTeX"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{HTML and LaTeX table export}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+Prepare a publication table once, then export its editorial display. Numeric
+values and provenance remain available in the R object. The HTML output has
+accessible column headers, a caption, notes and a horizontally scrollable
+region. LaTeX defaults to `booktabs` and `longtable`, with repeated headers
+for page breaks. A short table may instead use `longtable = FALSE`.
+The LaTeX exporter escapes literal text and renders numeric scientific notation
+as a power of ten. It does not accept arbitrary user TeX commands or run a compiler.
+Use LuaLaTeX or XeLaTeX and suitable Unicode fonts. Fragments require the
+`booktabs`, `textcomp` and, where enabled, `longtable` packages. Wide tables
+may require a landscape document or deliberate column selection. No rows are
+truncated; empty tables are marked explicitly. The source values are not rescaled.
+
+## Português
+
+Prepare a tabela científica uma única vez e exporte sua apresentação editorial.
+Os valores numéricos e a procedência permanecem disponíveis no objeto R.
+O HTML possui cabeçalhos acessíveis, título, notas e rolagem horizontal.
+O LaTeX utiliza `booktabs` e `longtable` por padrão, com repetição dos cabeçalhos
+na quebra de páginas. Para tabelas curtas, use `longtable = FALSE`.
+A notação científica numérica é renderizada como potência de dez, sem alterar
+a mantissa exibida. Textos são tratados literalmente, e não como comandos TeX.
+Use LuaLaTeX ou XeLaTeX com fontes Unicode adequadas. Os fragmentos exigem
+`booktabs`, `textcomp` e, quando necessário, `longtable` no preâmbulo.
+Tabelas muito largas podem exigir orientação paisagem ou seleção explícita de
+colunas. Não há truncamento de linhas. Tabelas vazias são identificadas.
+
+```{r}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_ca(dune)
+t <- EO_publication_table(f, lang="pt", digits=3)
+h <- EO_export_table(t, tempfile(fileext=".html"))
+x <- EO_export_table(t, tempfile(fileext=".tex"))
+stopifnot(file.exists(h), file.exists(x), identical(t$data, EO_table(f)))
+unlink(c(h,x))
+```
+
+```{r}
+# Hypothetical editorial example / Exemplo editorial hipotético
+z <- EO_publication_table(data.frame(term=c("pH", "P & K"),
+  p_raw=c(1e-9, .045), r2=c(.31,.12)), lang="pt", digits=3,
+  notes="Exemplo hipotético; não constitui resultado experimental.")
+z$display
+fragment <- EO_export_table(z, tempfile(fileext=".tex"),
+  standalone=FALSE, longtable=FALSE)
+cat(readLines(fragment, encoding="UTF-8"), sep="\n")
+unlink(fragment)
+```
+
+HTML and LaTeX files are presentation artifacts, not round-trip numeric
+serialization. Export of numeric spreadsheets and delimited files is planned
+separately. Existing destinations are protected unless `overwrite = TRUE`.
+
+Os arquivos HTML e LaTeX são destinados à apresentação editorial, não à
+recuperação exata dos dados numéricos. A exportação numérica será tratada
+separadamente. Arquivos existentes são protegidos por padrão.

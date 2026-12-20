@@ -1,0 +1,55 @@
+---
+title: "Interpreting complementary ecological methods"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interpreting complementary ecological methods}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+`EO_interpret()` reads stored estimates and tests. The `complementary` list retains the native method-specific tables. It does not refit models, select predictors, calculate new p-values or certify the design. PRC axis shares distinguish constrained and total inertia. Signed species weights multiplied by the curve approximate contrasts relative to the reference treatment on the transformed response scale. The global hypothesis includes treatment and its interaction with time; the first-axis test is not a test of interaction alone. Whole-profile exchangeability is required for the current inferential implementation.
+
+For dbMEM, the threshold and weights determine spatial geometry. Near ties can make individual axes unstable. Spatial RDA retains negative adjusted fractions and compares the absolute residual Moran I only for species with finite values in both models. A decrease does not establish independence. RLQ axis percentages refer to co-inertia, not abundance variance. Fourth-corner model 6 combines model 2 and model 4 p-values by their maximum; the pair family and global test are separate. Nonnegative statistics do not establish association direction.
+
+IndVal is the product of specificity and fidelity, not the square root returned by the engine. SIMPER percentages refer to each group pair's Bray-Curtis dissimilarity, not treatment effects. A zero denominator yields undefined percentages. GLLVM latent coordinates do not have classical inertia shares. Engine convergence, gradients and residuals are diagnostics rather than proof of a well-identified fit. The manyglm pilot compares all predictors against an intercept-only model; PIT-trap is not ordinary label permutation. Unverified or unavailable inference remains unavailable.
+
+## Português
+
+A interpretação preserva as tabelas de cada método no componente `complementary`. Não refaz ajustes, não seleciona preditores nem produz testes novos. Na PRC, a fração de inércia restrita e a fração total são distintas. O produto do coeficiente da curva pelo peso da espécie aproxima o contraste na escala transformada. O teste global inclui tratamento e interação temporal. Blocos restringem permutações, mas não entram como covariáveis do ajuste atual.
+
+Na análise espacial, o I de Moran é descritivo. A comparação do I residual absoluto utiliza apenas espécies com valores finitos em ambos os modelos e não certifica independência. Frações ajustadas negativas são mantidas. Na RLQ, os percentuais são de coinércia. No quarto canto, as estatísticas não negativas não expressam direção; o ajuste de multiplicidade cobre a família de pares, separada do teste global. O EP Monte Carlo não é erro de uma estimativa de efeito.
+
+O IndVal combina especificidade e fidelidade. A melhor combinação é buscada por espécie; a multiplicidade entre espécies não transforma os resultados em testes individuais de cada padrão. SIMPER é primariamente descritivo; contribuição elevada pode decorrer de abundância e variabilidade. No GLLVM, convergência, gradiente e resíduos requerem inspeção, sem certificação da Hessiana. No mvabund, o teste global compara todos os preditores com o intercepto; não é um teste por termo. Nenhum desses motores recebe inércia clássica ou cos² automaticamente.
+
+## Exemplo agronômico simulado
+
+```{r, eval=FALSE}
+library(EcoOrd)
+set.seed(42)
+u <- rep(1:6, each=3)
+tt <- rep(1:3, 6)
+g <- rep(rep(c("Control", "Treatment"), each=3), each=3)
+x <- matrix(rpois(90, 10)+1L,18,5,
+  dimnames=list(paste0("P",1:18),paste0("sp",1:5)))
+f <- EO_prc(x,g,tt,u,reference="Control")
+z <- EO_interpret(f,lang="pt")
+z$complementary$unit_counts
+z$complementary$inertia
+cat(z$text,sep="\n")
+```
+
+## Ecological example
+
+```{r, eval=FALSE}
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_simper(dune, grouping=dune.env$Management)
+z <- EO_interpret(f,lang="en")
+z$complementary$pairs
+z$complementary$species
+cat(z$text,sep="\n")
+```
+
+These examples are source examples, not frozen numerical outputs. Runtime verification is pending. For additional method-specific examples see v14 through v18.

@@ -1,0 +1,11 @@
+id,criterion,status
+G01,Source integrity and API,PASS_STATIC
+G02,R parse and installation,PENDING_R
+G03,27 testthat files and regressions,PENDING_R
+G04,CRAN build/check including NOTES review,PENDING_R
+G05,Frozen cookbook replay and updated examples,PENDING_R
+G06,"Dependency minimum and current matrix, optional absence",PENDING_R
+G07,"Type I, coverage, gradient simulations",PENDING_SCIENCE
+G08,Cross-engine numerical validation,PENDING_R
+G09,"Visual, bilingual and compiled document review",PENDING_MANUAL
+G10,Release decision and publication,BLOCKED

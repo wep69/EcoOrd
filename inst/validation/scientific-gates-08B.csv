@@ -1,0 +1,7 @@
+gate,criterion,status
+08B-reference,Finite support and CA CCA analytic spectra,pass_independent_python
+08B-normalization,Hellinger RDA and Euclidean dbRDA algebra,pass_independent_python
+08B-denominator,Attempt group counts and unresolved bounds,pass_independent_python
+08B-runtime,Native wrapper sample identity and bootstrap smoke,pending_R
+08B-coverage,Empirical coverage and scientific review,pending_R
+08B-vignette,Native vignette compilation,pending_R

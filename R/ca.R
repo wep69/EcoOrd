@@ -6,8 +6,8 @@
 #' and adds the interpretation quantities that the engine leaves
 #' dispersed: row and column weights, absolute and relative
 #' contributions of sites and species per axis, quality of
-#' representation (squared cosines), and the identification of rare
-#' species that dominate axes.
+#' representation (squared cosines), and the identification of high-contribution
+#' species that dominate axes. The legacy rare_dominant field does not test rarity.
 #'
 #' @details
 #' **Contributions.** With scaling-1 scores, the absolute contribution
@@ -143,10 +143,10 @@ summary.EO_ca <- function(object, ...) {
   for (j in seq_len(k)) {
     dom <- object$rare_dominant[[j]]
     if (length(dom) > 0L) {
-      cat(sprintf("  Axis CA%d dominated by rare species: %s\n",
+      cat(sprintf("  Axis CA%d: high-contribution species (rarity not tested): %s\n",
                   j, paste(dom, collapse = ", ")))
     } else {
-      cat(sprintf("  Axis CA%d: no rare species above 2x the mean contribution\n", j))
+      cat(sprintf("  Axis CA%d: no species above 2x the mean contribution\n", j))
     }
   }
   invisible(object)

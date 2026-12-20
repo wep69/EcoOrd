@@ -120,7 +120,7 @@ eo_refit <- function(object, x_new = NULL, data_new = NULL,
          converged = isTRUE(fit$converged > 0))
   } else if (cls == "EO_ca") {
     fit <- vegan::cca(x_new)
-    sc <- vegan::scores(fit, display = "sites", scaling = 1)
+    sc <- vegan::scores(fit, display = "sites", scaling = 1, choices = seq_along(fit$CA$eig))
     list(site_scores = as.matrix(sc),
          eigenvalues = as.numeric(fit$CA$eig), stress = NA_real_)
   } else if (cls == "EO_dca") {
@@ -139,7 +139,8 @@ eo_refit <- function(object, x_new = NULL, data_new = NULL,
     fml <- if (length(terms) == 0L) stats::as.formula(".EO_Y ~ 1") else
       eo_build_formula(terms, response = ".EO_Y")
     environment(fml) <- fml_env
-    fit <- vegan::dbrda(fml, data = data_new, distance = "bray", add = add)
+    fit <- vegan::dbrda(fml, data = data_new, distance = "bray", add = add,
+                         sqrt.dist = isTRUE(object$fit$sqrt.dist))
     sc <- vegan::scores(fit, display = "sites")
     eig <- fit$CCA$eig
     if (is.null(eig)) eig <- numeric(0)
@@ -192,6 +193,10 @@ eo_refit <- function(object, x_new = NULL, data_new = NULL,
     ## the random numbers). A refit can fail -- e.g. when the
     ## resample selects no nonlinear term -- and is then counted
     ## as a failed replicate by the caller, never silently replaced.
+    # Internal draws may repeat rows/columns or deliberately permute data.
+    # Give replicate positions unique IDs without changing their mapping.
+    rownames(x_new) <- rownames(data_new) <- paste0("Draw", seq_len(nrow(x_new)))
+    colnames(x_new) <- make.unique(colnames(x_new))
     fit <- EO_cca_nonlinear(x_new, object$formula, data = data_new,
                             functions = object$functions,
                             alpha = object$alpha,
@@ -199,7 +204,8 @@ eo_refit <- function(object, x_new = NULL, data_new = NULL,
                             nfolds = object$nfolds,
                             biplot = object$biplot_strategy,
                             scaling = object$scaling,
-                            nperm = 0, seed = NULL)
+                            nperm = 0, seed = NULL,
+                            permutation_mode = if (identical(object$permutation_mode, "corrected")) "corrected" else "legacy")
     list(site_scores = as.matrix(fit$site_scores1),
          eigenvalues = as.numeric(fit$eigenvalues),
          stress = NA_real_)
@@ -224,7 +230,7 @@ eo_refit <- function(object, x_new = NULL, data_new = NULL,
 #' @param axes Axes to align (integer vector).
 #' @return A list with `aligned` (matrix in reference row order, one
 #'   row per resampled row), `ss` (Procrustes sum of squares),
-#'   `correlation` (`sqrt(1 - ss)`), and `per_axis` (data frame with
+#'   `correlation` (symmetric), and `per_axis` (data frame with
 #'   the per-axis correlation, a flag for a failed axis alignment
 #'   and a flag for a possible axis-order swap).
 #' @keywords internal
@@ -239,7 +245,7 @@ eo_align_procrustes <- function(ref_scores, rep_scores, ref_rows, axes) {
   ## Axes the replicate actually has (resampling with replacement can
   ## reduce the rank, e.g. duplicated sites in a CA refit): align the
   ## available ones, flag the missing ones.
-  axes_ok <- axes[axes <= ncol(rep_all)]
+  axes_ok <- axes[axes <= ncol(rep_all) & axes <= ncol(ref_all)]
   axes_missing <- setdiff(axes, axes_ok)
   if (length(axes_ok) == 0L) {
     return(list(aligned = NULL, ss = NA_real_, correlation = NA_real_,
@@ -247,14 +253,23 @@ eo_align_procrustes <- function(ref_scores, rep_scores, ref_rows, axes) {
   }
   ref <- ref_all[, axes_ok, drop = FALSE]
   rep <- rep_all[, axes_ok, drop = FALSE]
-  pr <- tryCatch(vegan::procrustes(ref, rep),
+  ## A rank-deficient cross-product does not identify a unique rotation.
+  if (!all(is.finite(ref)) || !all(is.finite(rep)) ||
+      qr(crossprod(scale(ref, scale = FALSE),
+                   scale(rep, scale = FALSE)))$rank < length(axes_ok)) {
+    return(list(aligned = NULL, ss = NA_real_, correlation = NA_real_,
+                per_axis = NULL, failed = TRUE))
+  }
+  pr <- tryCatch(vegan::procrustes(ref, rep, scale = TRUE, symmetric = FALSE),
                  error = function(e) NULL)
   if (is.null(pr) || !all(is.finite(pr$Yrot))) {
     return(list(aligned = NULL, ss = NA_real_, correlation = NA_real_,
                 per_axis = NULL, failed = TRUE))
   }
-  aligned_ok <- pr$Yrot
-  ss <- pr$ss
+  ## Yrot is centred at zero; restore the reference centroid of the sampled rows.
+  aligned_ok <- sweep(pr$Yrot, 2L, colMeans(ref), "+")
+  ss <- sum((ref - aligned_ok)^2)
+  correlation <- eo_procrustes_cor(ref, rep)
   aligned <- matrix(NA_real_, nrow = nrow(ref_all), ncol = length(axes))
   colnames(aligned) <- paste0("Axis", axes)
   aligned[, match(axes_ok, axes)] <- aligned_ok
@@ -286,7 +301,7 @@ eo_align_procrustes <- function(ref_scores, rep_scores, ref_rows, axes) {
   per_axis <- per_axis[order(per_axis$axis), , drop = FALSE]
   rownames(per_axis) <- NULL
   list(aligned = aligned, ss = ss,
-       correlation = sqrt(max(0, 1 - ss)),
+       correlation = correlation,
        per_axis = per_axis, failed = FALSE)
 }
 
@@ -326,7 +341,8 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
   hi_bca <- NA_real_
   bca_ok <- FALSE
   if (!is.null(jack)) {
-    jack <- jack[is.finite(jack)]
+    # A partial deletion series is not a complete jackknife.
+    if (any(!is.finite(jack))) jack <- numeric(0)
     p_less <- mean(draws < theta_hat)
     if (p_less > 0 && p_less < 1 && length(jack) >= 3L) {
       z0 <- stats::qnorm(p_less)
@@ -334,7 +350,8 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
       num <- sum((jm - jack)^3)
       den <- 6 * (sum((jm - jack)^2))^1.5
       acc <- if (is.finite(den) && den != 0) num / den else NA_real_
-      if (is.finite(z0) && is.finite(acc)) {
+      if (is.finite(z0) && is.finite(acc) &&
+          all(1 - acc * (z0 + stats::qnorm(c(alpha/2, 1-alpha/2))) > 0)) {
         a1 <- stats::pnorm(z0 + (z0 + stats::qnorm(alpha / 2)) /
                              (1 - acc * (z0 + stats::qnorm(alpha / 2))))
         a2 <- stats::pnorm(z0 + (z0 + stats::qnorm(1 - alpha / 2)) /
@@ -365,6 +382,19 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #' BCa intervals, with `B.used`, `B.failed`, seed and method recorded.
 #'
 #' @details
+#' For explicit designs the same unit sampler as `EO_metric_bootstrap()` is
+#' used. Whole-cluster draws preserve all rows and their within-unit order;
+#' unequal cluster sizes imply variable row counts. `indices` is a list for
+#' this scheme, and a matrix for historical fixed-size non-null contexts.
+#' Explicit designs currently support percentile and normal intervals only.
+#' The original seed is restored after seeded calls. Without a seed the RNG
+#' advances. Non-null sampling indices are generated before stochastic refits.
+#' The draw audit records failures, partial axes, warnings and convergence.
+#' Eigenvalue `n_used` and site `n_used` are effective denominators. The
+#' valid-fraction Monte Carlo SE is descriptive simulation precision, not an
+#' endpoint SE. Legacy null p-values are not certified permutation tests.
+#' Parametric simulation and spatial/crossed dependence are not implemented.
+#'
 #' **The five contexts.** Each context resamples a different unit, and
 #' therefore measures a different source of uncertainty:
 #' \describe{
@@ -425,26 +455,31 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #'     eigenvalues at least as large as the observed one.}
 #' }
 #'
-#' **Procrustes alignment (risk R3).** Ordination axes are only
-#' defined up to rotation, reflection and (for NMDS) an arbitrary
-#' orientation, so raw bootstrap scores are not comparable across
-#' replicates. Every successful replicate is aligned to the reference
+#' **Procrustes alignment (risk R3).** Configuration geometry is
+#' invariant to orthogonal changes of orientation; separated spectral axes
+#' are not freely rotatable. Under the legacy policy each successful replicate is aligned to the reference
 #' solution with `vegan::procrustes()`, which allows rotation AND
 #' reflection (a sign flip is a reflection with sum of squares
 #' essentially 0) and a single global scaling; the aligned scores are
 #' what the intervals are computed from. The per-replicate Procrustes
-#' sum of squares `ss` and correlation `sqrt(1 - ss)` are recorded.
+#' raw sum of squares `ss` and separately normalized symmetric correlation are recorded.
+#' The reference centroid is restored after alignment; rank-deficient cross-products are refused.
 #' Alignment can fail or mislead when: (1) two consecutive reference
 #' eigenvalues are nearly equal (degenerate axes -- the axes span a
 #' plane, not two directions, and any rotation within the plane is
 #' equivalent; such pairs are listed in `degenerate_axes`); (2) the
 #' axis order swaps between replicates (an axis whose best-matching
-#' reference axis is not itself is flagged `swapped`); (3) NMDS
+#' reference axis is not itself is flagged `swapped` in pre-rotation
+#' `axis_correspondence`); (3) NMDS
 #' stress is high (above about 0.2), so the configuration itself is
 #' unstable and the alignment chases noise. An axis whose aligned
 #' correlation with the reference is below 0.7 in absolute value (or
 #' not finite) is flagged in `alignment_flags`; flagged axes are
-#' reported, never hidden.
+#' reported. The ordered score policy additionally masks axes without
+#' unique ordered correspondence and spectral separation. It uses sign
+#' correction and centroid translation, not rotation or dilation. The
+#' accepted eigenvalue draws are unchanged. Principal angles and ranks
+#' are descriptive for the matched sampled rows, not population inference.
 #'
 #' **BCa intervals.** As in `SK_bootstrap_ci()`: the bias correction
 #' is `z0 = qnorm(mean(draws < theta_hat))` and the acceleration
@@ -478,8 +513,8 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #' @param context Bootstrap context: `"sites"` (default),
 #'   `"species"`, `"strata"`, `"residuals"` or `"null"`.
 #' @param B Number of bootstrap replicates requested (default 999).
-#' @param type Interval type: `"percentile"` (default), `"normal"` or
-#'   `"bca"`. All three interval columns are always returned when
+#' @param type Interval type: `"percentile"` (default), `"normal"` (legacy uncorrected), `"basic"`, `"normal_bias_corrected"` or
+#'   `"bca"`. The historical percentile, normal and BCa columns are returned when
 #'   they can be computed; `type` selects the `lower` / `upper`
 #'   columns. BCa columns are computed only when `type = "bca"`.
 #' @param level Confidence level (default 0.95).
@@ -491,6 +526,17 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #'   axes, or fewer when the ordination has fewer).
 #' @param nstarts Number of random starts for NMDS refits (default:
 #'   the `nstarts` of the reference object).
+#' @param design Optional aligned `EO_design_audit()` declaration for
+#'   `context = "sites"`. Supports independent sites, fixed blocks and whole
+#'   independent clusters (including repeated observations). Spatial and
+#'   crossed dependence are not implemented. Without it, legacy contexts
+#'   remain available but do not establish exchangeability.
+#' @param alignment_policy Legacy Procrustes scores or optional ordered_scores
+#'   (sign and translation only; unidentified scores set to NA, not eigenvalues).
+#' @param alignment_min_cor,alignment_gap Descriptive pre-rotation correlation
+#'   and relative spectral separation thresholds.
+#' @param require_convergence Reject NMDS draws without a repeated best
+#'   solution. Defaults to TRUE for explicit designs and FALSE otherwise.
 #' @param ... Ignored.
 #'
 #' @return An object of class `"EO_bootstrap"`, a list with:
@@ -524,20 +570,26 @@ eo_boot_ci_one <- function(theta_hat, draws, jack = NULL, level = 0.95) {
 #'       converged replicates; `NULL` otherwise.}
 #'     \item{`procrustes`}{Data frame with one row per successful
 #'       replicate: Procrustes sum of squares `ss`, correlation
-#'       `sqrt(1 - ss)`, and the number of flagged axes.}
+#'       (symmetric, dimensionless), and the number of flagged axes.}
 #'     \item{`alignment_flags`}{Data frame with one row per replicate
 #'       and axis: the correlation of the aligned axis with the
 #'       reference axis, whether the alignment was flagged
 #'       (`|cor| < 0.7` or non-finite) and whether the axis order
 #'       swapped.}
 #'     \item{`degenerate_axes`}{Pairs of consecutive reference axes
-#'       whose eigenvalues differ by less than 5% (relative), for
-#'       which Procrustes alignment is not unique; `NULL` when
+#'       whose eigenvalues differ by at most alignment_gap (relative),
+#'       indicating possible individual-axis instability; `NULL` when
 #'       there are none or the method has no eigenvalues.}
 #'     \item{`indices`}{Matrix of resampled indices (sites, or
 #'       residual rows) per successful replicate; for
 #'       `context = "species"` the resampled species indices are in
 #'       `species_indices` instead; `NULL` for `context = "null"`.}
+#'     \item{`audit`, `draw_indices`, `draw_warnings`}{One record per attempted
+#'       draw; non-null sampling indices include failures. Null indices are
+#'       not retained. All-failed calls signal an EO_bootstrap_failure
+#'       condition with the audit.}
+#'     \item{`design`, `sampling_scheme`, `resampling_summary`, `cautions`}{
+#'       Declared design, scheme, simulation precision and limitations.}
 #'     \item{`bca_note`}{Note on the BCa computation (`NULL` when BCa
 #'       was computed).}
 #'     \item{`call`}{The matched call.}
@@ -589,9 +641,12 @@ EO_bootstrap <- function(object,
                          context = c("sites", "species", "strata",
                                      "residuals", "null"),
                          B = 999,
-                         type = c("percentile", "normal", "bca"),
+                         type = c("percentile", "normal", "bca", "basic", "normal_bias_corrected"),
                          level = 0.95, seed = NULL, strata = NULL,
-                         axes = NULL, nstarts = NULL, ...) {
+                         axes = NULL, nstarts = NULL, ..., design = NULL,
+                         require_convergence = !is.null(design),
+                         alignment_policy = c("legacy", "ordered_scores"),
+                         alignment_min_cor = 0.7, alignment_gap = 0.05) {
   call <- match.call()
   allowed <- c("EO_pcoa", "EO_nmds", "EO_ca", "EO_dca", "EO_dbrda",
                "EO_rda", "EO_cca", "EO_cca_nonlinear")
@@ -606,18 +661,26 @@ EO_bootstrap <- function(object,
   }
   context <- match.arg(context)
   type <- match.arg(type)
-  B <- as.integer(B)
-  if (length(B) != 1L || is.na(B) || B < 1L) {
+  if (context == "null" && type %in% c("basic", "normal_bias_corrected"))
+    stop("Bias correction and basic intervals are not defined for the null scenario.", call.=FALSE)
+  alignment_policy <- match.arg(alignment_policy)
+  valid_threshold <- function(z) is.numeric(z) && length(z)==1L && is.finite(z) && z>=0 && z<=1
+  if (!valid_threshold(alignment_min_cor) || !valid_threshold(alignment_gap))
+    stop("Invalid alignment thresholds.",call.=FALSE)
+  if (!is.numeric(B) || length(B) != 1L || !is.finite(B) ||
+      B != floor(B) || B < 1 || B > .Machine$integer.max) {
     stop("`B` must be a positive integer.", call. = FALSE)
   }
-  if (length(level) != 1L || is.na(level) || level <= 0 || level >= 1) {
+  B <- as.integer(B)
+  if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1) {
     stop("`level` must be between 0 and 1.", call. = FALSE)
   }
-  if (!is.null(seed)) eo_set_seed(seed)
-  if (exists(".Random.seed", envir = .GlobalEnv)) {
-    old_seed <- get(".Random.seed", envir = .GlobalEnv)
-    on.exit(assign(".Random.seed", old_seed, envir = .GlobalEnv),
-            add = TRUE)
+  if (!is.logical(require_convergence) || length(require_convergence) != 1L ||
+      is.na(require_convergence)) stop("Invalid require_convergence.", call. = FALSE)
+  if (!is.null(seed)) {
+    restore_rng <- eo_boot_rng_restore()
+    on.exit(restore_rng(), add = TRUE)
+    eo_set_seed(seed)
   }
 
   cls <- class(object)[1L]
@@ -625,16 +688,23 @@ EO_bootstrap <- function(object,
   ref_eig <- eo_boot_ref_eigenvalues(object)
   n <- nrow(ref_scores)
   n_axes_avail <- ncol(ref_scores)
+  if (!n_axes_avail) stop("No reference axes available.", call. = FALSE)
   if (is.null(axes)) {
     axes <- seq_len(min(4L, n_axes_avail))
   } else {
-    axes <- as.integer(axes)
-    if (any(is.na(axes)) || any(axes < 1L) || any(axes > n_axes_avail)) {
+    if (!is.numeric(axes) || !length(axes) || any(!is.finite(axes)) ||
+        any(axes != floor(axes)) || anyDuplicated(axes) ||
+        any(axes < 1L) || any(axes > n_axes_avail)) {
       stop("`axes` must select axes between 1 and ", n_axes_avail, ".",
            call. = FALSE)
     }
   }
+  axes <- as.integer(axes)
   n_ax <- length(axes)
+  spectral_alignment <- cls %in% c("EO_pcoa", "EO_ca", "EO_rda", "EO_cca") &&
+    length(ref_eig) >= max(axes) && all(is.finite(ref_eig)) && all(ref_eig[axes]>0)
+  if (alignment_policy == "ordered_scores" && (!spectral_alignment || type == "bca" || context == "null"))
+    stop("ordered_scores requires supported positive spectral axes, non-BCa intervals, and a non-null context.",call.=FALSE)
   site_names <- rownames(ref_scores)
   if (is.null(site_names)) site_names <- paste0("Site", seq_len(n))
 
@@ -646,6 +716,19 @@ EO_bootstrap <- function(object,
     if (cls == "EO_dbrda") object$Y else
     if (cls == "EO_nmds") object$dist else NULL
   n_species <- if (!is.null(x0)) ncol(x0) else NA_integer_
+  scheme <- NULL
+  if (!is.null(design)) {
+    if (context != "sites" || !is.null(strata))
+      stop("Explicit design requires context = 'sites' and no separate strata.", call. = FALSE)
+    if (!cls %in% c("EO_pcoa", "EO_nmds", "EO_ca", "EO_rda", "EO_cca", "EO_dbrda") ||
+        is.null(x0)) stop("Explicit design requires a supported community-matrix fit.", call. = FALSE)
+    eo_check_site_order(site_names, rownames(x0), n, "community")
+    scheme <- eo_metric_boot_design(design, as.character(site_names))
+    eo_metric_boot_contract(object, cls)
+    if (type == "bca")
+      stop("BCa requires a design-specific replay jackknife; use a non-BCa interval.", call. = FALSE)
+  }
+
 
   if (context == "species" && is.null(x0)) {
     stop("context = \"species\" needs the original community matrix, ",
@@ -662,7 +745,7 @@ EO_bootstrap <- function(object,
       stop("`strata` has length ", length(strata), " but there are ",
            n, " sites.", call. = FALSE)
     }
-    strata <- as.factor(strata)
+    strata <- eo_validate_site_factor(strata, n, site_names, "strata")
     if (any(table(strata) < 2L)) {
       warning("Some strata have a single site; those sites are always ",
               "present in every replicate.", call. = FALSE)
@@ -691,16 +774,21 @@ EO_bootstrap <- function(object,
            call. = FALSE)
     }
   }
-  nstarts_refit <- if (!is.null(nstarts)) as.integer(nstarts) else
+  nstarts_refit <- if (!is.null(nstarts)) nstarts else
     if (cls == "EO_nmds") object$nstarts else 5L
 
-  ## Degenerate axes: consecutive reference eigenvalues within 5%.
+  if (!is.numeric(nstarts_refit) || length(nstarts_refit) != 1L ||
+      !is.finite(nstarts_refit) || nstarts_refit < 1L ||
+      nstarts_refit != floor(nstarts_refit) || nstarts_refit > .Machine$integer.max)
+    stop("Invalid nstarts.", call. = FALSE)
+  nstarts_refit <- as.integer(nstarts_refit)
+  ## Degenerate axes: retain actual spectrum positions.
   degenerate_axes <- NULL
   if (length(ref_eig) >= 2L) {
-    pos <- ref_eig[ref_eig > 0]
+    pos <- ref_eig
     if (length(pos) >= 2L) {
-      rel <- abs(diff(pos)) / pmax(pos[-length(pos)], .Machine$double.eps)
-      hit <- which(rel < 0.05)
+      rel <- abs(diff(pos)) / pmax(abs(pos[-length(pos)]), abs(pos[-1L]), .Machine$double.eps)
+      hit <- which(pos[-length(pos)] > 0 & pos[-1L] > 0 & rel <= alignment_gap)
       if (length(hit) > 0L) {
         degenerate_axes <- data.frame(
           axis1 = hit, axis2 = hit + 1L,
@@ -721,7 +809,14 @@ EO_bootstrap <- function(object,
       resid_fit <- stats::fitted(object$fit)
       resid_res <- yt - resid_fit
     } else { ## EO_dbrda: residuals in principal-coordinate space
+      if (isTRUE(object$fit$sqrt.dist)) {
+        stop("Residual dbRDA bootstrap with sqrt.dist = TRUE is not implemented.", call. = FALSE)
+      }
       pc <- ape::pcoa(dist0, correction = object$correction)
+      if (object$correction == "none" && any(pc$values$Eigenvalues < -sqrt(.Machine$double.eps))) {
+        stop("Residual dbRDA bootstrap requires Euclidean coordinates; imaginary axes cannot be resampled.",
+             call. = FALSE)
+      }
       ypc <- if (!is.null(pc$vectors.cor) &&
                  object$correction != "none") pc$vectors.cor else pc$vectors
       fml_env <- new.env(parent = parent.frame())
@@ -745,6 +840,8 @@ EO_bootstrap <- function(object,
   proc_ss <- rep(NA_real_, B)
   proc_cor <- rep(NA_real_, B)
   flag_list <- vector("list", B)
+  axis_audit <- vector("list", B)
+  geometry_audit <- vector("list", B)
   idx_mat <- matrix(NA_integer_, nrow = B, ncol = n)
   sp_idx_mat <- if (context == "species") {
     matrix(NA_integer_, nrow = B, ncol = n_species)
@@ -753,15 +850,35 @@ EO_bootstrap <- function(object,
   }
   B.failed <- 0L
   used <- 0L
+  draw_indices <- vector("list", B)
+  successful_indices <- vector("list", B)
+  draw_warnings <- vector("list", B)
+  audit <- data.frame(draw = seq_len(B), status = rep("failed", B),
+    reason = rep("", B), n_rows = NA_integer_, n_distinct_sites = NA_integer_,
+    converged = NA, successful_replica = NA_integer_, stringsAsFactors = FALSE)
+  # Generate the sampling indices before stochastic refits. Null scenarios
+  # retain their historical permutation mechanism and separate interpretation.
+  if (context != "null") for (b in seq_len(B)) {
+    draw_indices[[b]] <- if (!is.null(scheme)) eo_metric_boot_draw(scheme, n) else
+      if (context == "species") sample.int(n_species, n_species, replace = TRUE) else
+      if (context == "strata") unlist(lapply(levels(strata), function(lv) {
+        j <- which(strata == lv); j[sample.int(length(j), length(j), replace = TRUE)]
+      }), use.names = FALSE) else sample.int(n, n, replace = TRUE)
+  }
+
   for (b in seq_len(B)) {
-    ## Build the replicate data set.
+    ## Include data preparation in the failure audit, not only engine fitting.
+    warn <- character()
+    rep <- tryCatch(withCallingHandlers({
     x_new <- NULL
     data_new <- data0
     dist_new <- NULL
     ref_rows <- seq_len(n)
     idx <- seq_len(n)
+    audit$n_rows[b] <- if (context %in% c("sites", "strata")) length(draw_indices[[b]]) else n
+    audit$n_distinct_sites[b] <- if (context %in% c("sites", "strata")) length(unique(draw_indices[[b]])) else n
     if (context == "sites") {
-      idx <- sample.int(n, n, replace = TRUE)
+      idx <- draw_indices[[b]]
       ref_rows <- idx
       if (!is.null(x0)) x_new <- x0[idx, , drop = FALSE]
       if (!is.null(data0)) {
@@ -773,18 +890,13 @@ EO_bootstrap <- function(object,
         dist_new <- vegan::vegdist(x_new, method = if (cls == "EO_pcoa") object$distance_method else object$distance)
       }
     } else if (context == "species") {
-      jdx <- sample.int(n_species, n_species, replace = TRUE)
+      jdx <- draw_indices[[b]]
       x_new <- x0[, jdx, drop = FALSE]
-      sp_idx_mat[b, ] <- jdx
       if (cls %in% c("EO_pcoa", "EO_dbrda")) {
         dist_new <- vegan::vegdist(x_new, method = if (cls == "EO_pcoa") object$distance_method else object$distance)
       }
     } else if (context == "strata") {
-      idx <- unlist(lapply(levels(strata), function(lv) {
-        members <- which(strata == lv)
-        sample(members, length(members), replace = TRUE)
-      }))
-      idx <- as.integer(idx)
+      idx <- as.integer(draw_indices[[b]])
       ref_rows <- idx
       if (!is.null(x0)) x_new <- x0[idx, , drop = FALSE]
       if (!is.null(data0)) data_new <- data0[idx, , drop = FALSE]
@@ -793,7 +905,7 @@ EO_bootstrap <- function(object,
         dist_new <- vegan::vegdist(x_new, method = if (cls == "EO_pcoa") object$distance_method else object$distance)
       }
     } else if (context == "residuals") {
-      idx <- sample.int(n, n, replace = TRUE)
+      idx <- draw_indices[[b]]
       if (cls == "EO_rda") {
         x_new <- resid_fit + resid_res[idx, , drop = FALSE]
         ## x_new is a transformed matrix, not counts: refit RDA on it
@@ -829,9 +941,11 @@ EO_bootstrap <- function(object,
       }
     }
 
-    rep <- tryCatch(
-      {
-        if (context == "residuals" && cls == "EO_rda") {
+    audit$n_rows[b] <- length(ref_rows)
+    audit$n_distinct_sites[b] <- length(unique(ref_rows))
+    if (!is.null(scheme) && cls != "EO_nmds") {
+      eo_boot_design_refit(object, cls, idx)
+    } else if (context == "residuals" && cls == "EO_rda") {
           ## Refit RDA on the bootstrapped transformed response.
           fml_env <- new.env(parent = parent.frame())
           fml_env[[".EO_Y"]] <- x_new
@@ -852,19 +966,73 @@ EO_bootstrap <- function(object,
           eo_refit(object, x_new = x_new, data_new = data_new,
                    dist_new = dist_new, nstarts = nstarts_refit)
         }
-      },
-      error = function(e) NULL)
+    }, warning = function(w) {
+      warn <<- c(warn, conditionMessage(w)); invokeRestart("muffleWarning")
+    }), error = function(e) { audit$reason[b] <<- conditionMessage(e); NULL })
+    draw_warnings[b] <- list(warn)
     if (is.null(rep) || is.null(rep$site_scores) ||
         !all(is.finite(rep$site_scores))) {
+      if (!nzchar(audit$reason[b])) audit$reason[b] <- "Invalid site scores"
       B.failed <- B.failed + 1L
       next
     }
-    al <- eo_align_procrustes(ref_scores, rep$site_scores, ref_rows, axes)
-    if (isTRUE(al$failed)) {
+    if (cls == "EO_nmds") {
+      audit$converged[b] <- isTRUE(rep$converged)
+      if (require_convergence && !isTRUE(rep$converged)) {
+        audit$reason[b] <- "NMDS best solution not repeated"
+        B.failed <- B.failed + 1L; next
+      }
+    }
+    # Diagnose the unrotated scores, before legacy alignment can hide swaps.
+    ad <- tryCatch(EO_axis_alignment(ref_scores, rep$site_scores, ref_rows, axes,
+      reference_eigenvalues = if (spectral_alignment) ref_eig else NULL,
+      replicate_eigenvalues = if (spectral_alignment) rep$eigenvalues else NULL,
+      min_cor = alignment_min_cor, gap = alignment_gap), error=function(e) e)
+    if (!inherits(ad,"error")) {
+      axis_audit[[b]] <- cbind(draw=b, ad$correspondence)
+      g <- ad$geometry
+      geometry_audit[[b]] <- data.frame(draw=b, rank_reference=g$rank_reference,
+        rank_replicate=g$rank_replicate, rank_changed=g$rank_changed,
+        reference_columns=ad$reference_columns, replicate_columns=ad$replicate_columns,
+        full_selected_rank=g$full_selected_rank, cross_rank=g$cross_rank,
+        max_angle_deg=g$max_angle_deg, projection_distance=g$projection_distance,
+        similarity=g$similarity, diagnostic_error="", stringsAsFactors=FALSE)
+      geometry_audit[[b]]$angles_deg <- list(g$angles_deg)
+    } else {
+      geometry_audit[[b]] <- data.frame(draw=b, rank_reference=NA_integer_,
+        rank_replicate=NA_integer_,rank_changed=NA,reference_columns=ncol(ref_scores),
+        replicate_columns=ncol(rep$site_scores),full_selected_rank=NA,cross_rank=NA_integer_,
+        max_angle_deg=NA_real_,projection_distance=NA_real_,similarity=NA_real_,
+        diagnostic_error=conditionMessage(ad),stringsAsFactors=FALSE)
+      geometry_audit[[b]]$angles_deg <- list(numeric(0))
+    }
+    al <- tryCatch(eo_align_procrustes(ref_scores, rep$site_scores, ref_rows, axes),
+                   error = function(e) { audit$reason[b] <<- conditionMessage(e); NULL })
+    if (is.null(al) || isTRUE(al$failed)) {
+      if (!nzchar(audit$reason[b])) audit$reason[b] <- "Procrustes alignment failed"
       B.failed <- B.failed + 1L
       next
+    }
+    if (alignment_policy == "ordered_scores") {
+      al$aligned <- if (!inherits(ad,"error")) ad$ordered_scores else
+        matrix(NA_real_,nrow=length(ref_rows),ncol=n_ax)
+      if (!inherits(ad,"error")) {
+        m <- ad$correspondence[match(al$per_axis$axis,ad$correspondence$axis),,drop=FALSE]
+        al$per_axis$flagged <- !m$ordered_eligible
+        al$per_axis$swapped <- m$swapped
+        al$per_axis$cor <- ifelse(m$ordered_eligible,abs(m$raw_cor),NA_real_)
+        al$per_axis$abs_cor <- al$per_axis$cor
+      } else {
+        al$per_axis$flagged[] <- TRUE
+        al$per_axis$cor[] <- al$per_axis$abs_cor[] <- NA_real_
+      }
     }
     used <- used + 1L
+    audit$status[b] <- if (any(!is.finite(al$aligned))) "partial" else
+      if (cls == "EO_nmds" && !isTRUE(rep$converged)) "nonconverged" else "valid"
+    audit$successful_replica[b] <- used
+    successful_indices[[used]] <- idx
+    if (context == "species") sp_idx_mat[used, ] <- jdx
     boot_eig[used, ] <- if (length(rep$eigenvalues) >= max(axes)) {
       rep$eigenvalues[axes]
     } else if (length(rep$eigenvalues) > 0L) {
@@ -892,15 +1060,16 @@ EO_bootstrap <- function(object,
     proc_ss[used] <- al$ss
     proc_cor[used] <- al$correlation
     flag_list[[used]] <- cbind(replica = used, al$per_axis)
-    idx_mat[used, ] <- idx
+    if (length(idx) == n) idx_mat[used, ] <- idx
   }
 
   B.used <- used
   if (B.used == 0L) {
-    stop("All ", B, " bootstrap replicates failed; no intervals can be ",
-         "computed. Check the data and the ordination (e.g. duplicated ",
-         "sites with zero dissimilarity can break NMDS refits).",
-         call. = FALSE)
+    stop(structure(list(message = paste0("All ", B,
+      " bootstrap replicates failed; no intervals can be computed."), call = NULL,
+      audit = audit, draw_indices = draw_indices, warnings = draw_warnings,
+      axis_correspondence=do.call(rbind,axis_audit), subspace_diagnostics=do.call(rbind,geometry_audit)),
+      class = c("EO_bootstrap_failure", "error", "condition")))
   }
   keep <- seq_len(B.used)
   boot_eig <- boot_eig[keep, , drop = FALSE]
@@ -910,6 +1079,7 @@ EO_bootstrap <- function(object,
   proc_ss <- proc_ss[keep]
   proc_cor <- proc_cor[keep]
   idx_mat <- idx_mat[keep, , drop = FALSE]
+  successful_indices <- successful_indices[keep]
   if (!is.null(sp_idx_mat)) sp_idx_mat <- sp_idx_mat[keep, , drop = FALSE]
   alignment_flags <- do.call(rbind, flag_list[keep])
   rownames(alignment_flags) <- NULL
@@ -958,10 +1128,15 @@ EO_bootstrap <- function(object,
       ci <- eo_boot_ci_one(th, draws, jack = jk, level = level)
       row <- data.frame(
         axis = ax, estimate = th, boot_se = ci$se,
+        n_used = sum(is.finite(draws)),
         lower = switch(type, percentile = ci$lower_percentile,
-                       normal = ci$lower_normal, bca = ci$lower_bca),
+                       normal = ci$lower_normal, bca = ci$lower_bca,
+                       basic = 2*th-ci$upper_percentile,
+                       normal_bias_corrected = ci$lower_normal - ((if (any(is.finite(draws))) mean(draws[is.finite(draws)]) else NA_real_)-th)),
         upper = switch(type, percentile = ci$upper_percentile,
-                       normal = ci$upper_normal, bca = ci$upper_bca),
+                       normal = ci$upper_normal, bca = ci$upper_bca,
+                       basic = 2*th-ci$lower_percentile,
+                       normal_bias_corrected = ci$upper_normal - ((if (any(is.finite(draws))) mean(draws[is.finite(draws)]) else NA_real_)-th)),
         lower_percentile = ci$lower_percentile,
         upper_percentile = ci$upper_percentile,
         lower_normal = ci$lower_normal,
@@ -970,8 +1145,8 @@ EO_bootstrap <- function(object,
         upper_bca = ci$upper_bca,
         stringsAsFactors = FALSE)
       if (context == "null") {
-        row$p_null <- (1 + sum(draws >= th, na.rm = TRUE)) /
-          (1 + sum(is.finite(draws)))
+        row$p_null <- if (row$n_used > 0L)
+          (1 + sum(draws[is.finite(draws)] >= th)) / (1 + row$n_used) else NA_real_
       }
       row
     })
@@ -979,7 +1154,7 @@ EO_bootstrap <- function(object,
     rownames(ci_eig) <- NULL
   } else {
     ci_eig <- data.frame(
-      axis = integer(0), estimate = numeric(0), boot_se = numeric(0),
+      axis = integer(0), estimate = numeric(0), boot_se = numeric(0), n_used = integer(0),
       lower = numeric(0), upper = numeric(0),
       lower_percentile = numeric(0), upper_percentile = numeric(0),
       lower_normal = numeric(0), upper_normal = numeric(0),
@@ -1005,9 +1180,13 @@ EO_bootstrap <- function(object,
         site = site_names[s], axis = ax, estimate = th,
         boot_se = ci$se, n_used = n_used_s,
         lower = switch(type, percentile = ci$lower_percentile,
-                       normal = ci$lower_normal, bca = ci$lower_bca),
+                       normal = ci$lower_normal, bca = ci$lower_bca,
+                       basic = 2*th-ci$upper_percentile,
+                       normal_bias_corrected = ci$lower_normal - ((if (any(is.finite(draws))) mean(draws[is.finite(draws)]) else NA_real_)-th)),
         upper = switch(type, percentile = ci$upper_percentile,
-                       normal = ci$upper_normal, bca = ci$upper_bca),
+                       normal = ci$upper_normal, bca = ci$upper_bca,
+                       basic = 2*th-ci$lower_percentile,
+                       normal_bias_corrected = ci$upper_normal - ((if (any(is.finite(draws))) mean(draws[is.finite(draws)]) else NA_real_)-th)),
         lower_percentile = ci$lower_percentile,
         upper_percentile = ci$upper_percentile,
         lower_normal = ci$lower_normal,
@@ -1053,6 +1232,7 @@ EO_bootstrap <- function(object,
     B.used = B.used,
     B.failed = B.failed,
     seed = seed,
+    procrustes_contract = "symmetric_correlation_reference_centroid_v1",
     ci_eigenvalues = ci_eig,
     ci_scores = ci_scores,
     boot_eigenvalues = boot_eig,
@@ -1061,8 +1241,26 @@ EO_bootstrap <- function(object,
     stress_distribution = stress_distribution,
     procrustes = procrustes,
     alignment_flags = alignment_flags,
+    alignment_policy = alignment_policy,
+    alignment_thresholds = list(min_cor=alignment_min_cor,gap=alignment_gap),
+    axis_correspondence = do.call(rbind,axis_audit),
+    subspace_diagnostics = do.call(rbind,geometry_audit),
     degenerate_axes = degenerate_axes,
-    indices = if (context == "null") NULL else idx_mat,
+    indices = if (context == "null") NULL else if (!is.null(scheme) &&
+      scheme$type == "whole_cluster") successful_indices else idx_mat,
+    design = design,
+    sampling_scheme = if (is.null(scheme)) paste0("legacy_", context) else scheme$type,
+    audit = audit, draw_indices = draw_indices, draw_warnings = draw_warnings,
+    require_convergence = require_convergence,
+    resampling_summary = eo_boot_sampling_summary(audit, level),
+    cautions = c(if (type == "bca") "Incomplete deletion series and invalid adjusted probabilities yield missing BCa endpoints; site deletions can make site-score BCa unavailable.",
+      "Intervals are conditional on successful refits and, for site scores, inclusion in the draw and reference alignment.",
+      if (alignment_policy == "legacy") "Procrustes-aligned score intervals describe reference-oriented geometry, not individual spectral eigenvectors.",
+      if (alignment_policy == "ordered_scores") "Score intervals condition additionally on unique ordered correspondence and spectral separation; eigenvalues retain the original accepted-refit denominator.",
+      "Principal angles use matched sampled rows and do not establish population eigenspace coverage.",
+      if (is.null(design)) "Legacy sampling context: independence and exchangeability are not established.",
+      if (context == "null") "Legacy null scenario, not a certified hypothesis-specific permutation test; p_null is descriptive.",
+      if (!is.null(scheme) && scheme$n_units < 10L) "Few independent sampling units; interval calibration may be poor."),
     species_indices = sp_idx_mat,
     bca_note = bca_note,
     call = call
@@ -1249,9 +1447,9 @@ print.EO_bootstrap <- function(x, ...) {
 #' **Per-axis Procrustes.** For each replicate and each axis, the
 #' one-dimensional Procrustes sum of squares between the aligned
 #' bootstrap scores of that axis and the reference scores of the same
-#' axis is computed (a one-dimensional Procrustes fit is a sign flip
-#' plus a scaling, so this measures how far the axis moved after the
-#' full-configuration alignment). The correlation reported is the
+#' axis is computed in normalized form (one minus squared Pearson
+#' correlation); it is invariant to units and is distinct from the raw
+#' alignment sum of squares. The correlation reported is the
 #' absolute Pearson correlation between the aligned bootstrap axis
 #' and the reference axis, over the sites present in that replicate.
 #'
@@ -1283,7 +1481,8 @@ print.EO_bootstrap <- function(x, ...) {
 #' @param cor_threshold Mean absolute correlation below which an axis
 #'   is flagged unstable (default 0.9).
 #' @param ss_threshold Mean Procrustes sum of squares above which an
-#'   axis is flagged unstable (default 0.1).
+#'   axis is flagged unstable (default 0.1). Axes without usable
+#' correlations are unassessable, not stable.
 #' @param ... Arguments passed to `EO_bootstrap()` when `object` is
 #'   an ordination object (e.g. `context`, `B`, `seed`).
 #'
@@ -1348,6 +1547,9 @@ EO_stability <- function(object, cor_threshold = 0.9, ss_threshold = 0.1,
     ref_eig <- bt$ci_eigenvalues$estimate
     names(ref_eig) <- bt$ci_eigenvalues$axis
   }
+  if (is.null(bt$procrustes_contract)) {
+    warning("Historical bootstrap object: refit to obtain corrected alignment and correlation.", call. = FALSE)
+  }
   n_rep <- bt$B.used
   rows <- lapply(axes, function(ax) {
     j <- which(axes == ax)
@@ -1362,11 +1564,9 @@ EO_stability <- function(object, cor_threshold = 0.9, ss_threshold = 0.1,
       if (sum(ok) >= 3L) {
         cors[b] <- abs(suppressWarnings(
           stats::cor(ref[ok], ref_scores_ax[ok])))
-        pr <- tryCatch(
-          vegan::procrustes(ref_scores_ax[ok, drop = FALSE],
-                            ref[ok, drop = FALSE]),
-          error = function(e) NULL)
-        if (!is.null(pr)) sss[b] <- pr$ss
+        # In one dimension symmetric Procrustes correlation is |Pearson r|.
+        # The normalized residual is dimensionless, unlike the raw alignment SS.
+        if (is.finite(cors[b])) sss[b] <- max(0, 1 - cors[b]^2)
       }
     }
     n_flag <- sum(bt$alignment_flags$axis == ax &
@@ -1387,9 +1587,9 @@ EO_stability <- function(object, cor_threshold = 0.9, ss_threshold = 0.1,
       cor_max = suppressWarnings(max(cors, na.rm = TRUE)),
       n_replicates = sum(is.finite(cors)),
       n_axis_flagged = n_flag,
-      unstable = is.finite(mean(cors, na.rm = TRUE)) &&
-        (mean(cors, na.rm = TRUE) < cor_threshold ||
-           mean(sss, na.rm = TRUE) > ss_threshold),
+      unstable = if (!any(is.finite(cors))) NA else
+        mean(cors, na.rm = TRUE) < cor_threshold ||
+          mean(sss, na.rm = TRUE) > ss_threshold,
       stringsAsFactors = FALSE)
   })
   per_axis <- do.call(rbind, rows)
@@ -1397,12 +1597,15 @@ EO_stability <- function(object, cor_threshold = 0.9, ss_threshold = 0.1,
   per_axis$procrustes_ss_max[is.infinite(per_axis$procrustes_ss_max)] <- NA_real_
   per_axis$cor_min[is.infinite(per_axis$cor_min)] <- NA_real_
   per_axis$cor_max[is.infinite(per_axis$cor_max)] <- NA_real_
+  per_axis$cor_mean[is.nan(per_axis$cor_mean)] <- NA_real_
+  per_axis$procrustes_ss_mean[is.nan(per_axis$procrustes_ss_mean)] <- NA_real_
   rownames(per_axis) <- NULL
   overall <- data.frame(
     procrustes_ss_mean = mean(per_axis$procrustes_ss_mean, na.rm = TRUE),
     cor_mean = mean(per_axis$cor_mean, na.rm = TRUE),
     n_axes = nrow(per_axis),
-    n_unstable = sum(per_axis$unstable),
+    n_unstable = sum(per_axis$unstable, na.rm = TRUE),
+    n_unassessable = sum(is.na(per_axis$unstable)),
     stringsAsFactors = FALSE)
   out <- list(
     per_axis = per_axis,
@@ -1428,6 +1631,8 @@ print.EO_stability <- function(x, ...) {
   cat(sprintf("  Unstable axes: %d of %d (cor < %.2f or Procrustes ss > %.2f)\n",
               x$overall$n_unstable, x$overall$n_axes,
               x$cor_threshold, x$ss_threshold))
+  if (!is.null(x$overall$n_unassessable))
+    cat("  Unassessable axes:", x$overall$n_unassessable, "\n")
   print(x$per_axis, row.names = FALSE)
   invisible(x)
 }

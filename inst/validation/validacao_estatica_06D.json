@@ -1,0 +1,49 @@
+{
+  "source_version": "0.6.0.9040",
+  "version": "0.6.0.9041",
+  "source_sha256": "e2ed6204207a5b4bd686891ad9b6ec4308e8faaee65b64ea163be1b4cc0bd58b",
+  "modified_or_added": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/export-docx.R",
+    "R/export-table.R",
+    "README.md",
+    "inst/validation/RELATORIO_06D.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-06D.csv",
+    "inst/validation/validacao_estatica_06D.json",
+    "man/EO_export_table.Rd",
+    "tests/testthat/test-export-docx.R",
+    "vignettes/v43-table-export-docx.Rmd"
+  ],
+  "removed": [],
+  "lexical_balance_not_R_parse": {
+    "R/export-docx.R": true,
+    "R/export-table.R": true,
+    "inst/validation/check_candidate.R": true,
+    "inst/validation/run_validation.R": true,
+    "tests/testthat/test-export-docx.R": true
+  },
+  "exports": 79,
+  "rd": 79,
+  "test_files": 59,
+  "vignettes": 44,
+  "new_test_blocks": 5,
+  "optional_dependencies_added": [
+    "officer (>= 0.6.8)",
+    "flextable (>= 0.9.8)"
+  ],
+  "R_runtime": "missing",
+  "R_tests": "pending",
+  "docx_render": "pending",
+  "file_count": 560,
+  "structural_driver": {
+    "source_inventory": "PASS",
+    "R_runtime": "MISSING",
+    "exit": 2
+  },
+  "previous_tests_preserved": true,
+  "NAMESPACE_preserved": true
+}

@@ -18,7 +18,8 @@ EO_plot(
   ellipse_level = 0.95,
   envfit_significant = TRUE,
   point_size = 2.5,
-  ...
+  ...,
+  decimal_mark = c(".", ",")
 )
 }
 \arguments{
@@ -56,6 +57,8 @@ adjusted p < 0.05 (default `TRUE`).}
 \item{point_size}{Size of the site points.}
 
 \item{...}{Ignored.}
+
+\item{decimal_mark}{Decimal separator for method labels and continuous position ticks; does not translate the full plot.}
 }
 \value{
 A ggplot object with the alt text in its labels
@@ -86,7 +89,7 @@ are 3.5 in (89 mm, single column) or 7 in (178 mm, double column).
 `EO_table()` (over positive eigenvalues for PCoA). NMDS axes carry
 no inertia: the label is the dimension and the stress is given in
 the caption. CAP axes carry the share of the squared canonical
-correlations. DCA percentages are descriptive (rescaled scores).
+correlations. DCA percentages use additive eigenvalues relative to total inertia, when available.
 
 **Species.** `display = "species"` draws species scores. PCoA, dbRDA
 and CAP have no species scores: requesting species alone for them

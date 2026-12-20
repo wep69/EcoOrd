@@ -1,0 +1,46 @@
+{
+  "version": "0.6.0.9028",
+  "stage": "04E",
+  "changed": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/environment-importance.R",
+    "R/plot.R",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "man/EO_save_plot.Rd"
+  ],
+  "added": [
+    "R/metric-plot.R",
+    "inst/validation/RELATORIO_04E.md",
+    "inst/validation/contribution-capabilities-04E.csv",
+    "inst/validation/verificacao_graphics_04E.json",
+    "inst/validation/verificar_graphics_04E.py",
+    "man/EO_metric_plot.Rd",
+    "tests/testthat/test-metric-plot.R",
+    "vignettes/v30-metric-graphics.Rmd",
+    "inst/validation/validacao_estatica_04E.json"
+  ],
+  "removed": [],
+  "exports": 62,
+  "rd": 62,
+  "tests": 46,
+  "vignettes": 31,
+  "lexical": "PASS (not R parse)",
+  "lexical_files": [
+    "R/environment-importance.R",
+    "R/plot.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "R/metric-plot.R",
+    "tests/testthat/test-metric-plot.R"
+  ],
+  "source_inventory": "PASS",
+  "runtime": "MISSING",
+  "validator_exit": 2,
+  "python_specification": "PASS",
+  "R_tests": "NOT RUN",
+  "plot_rendering": "NOT RUN"
+}

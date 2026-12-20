@@ -1,10 +1,10 @@
 ---
-title: "RDA on Transformed Data: Hellinger, Chord, Biplots and Forward Selection"
+title: "RDA on Transformed Data. Hellinger, Chord, Biplots and Forward Selection"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{RDA on Transformed Data: Hellinger, Chord, Biplots and Forward Selection}
+  %\VignetteIndexEntry{RDA on Transformed Data. Hellinger, Chord, Biplots and Forward Selection}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

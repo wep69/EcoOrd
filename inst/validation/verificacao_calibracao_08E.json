@@ -1,0 +1,17 @@
+{
+  "raw_negative": true,
+  "centering": true,
+  "lingoes_constant": true,
+  "lingoes_identity": true,
+  "lingoes_psd": true,
+  "cailliez_constant": true,
+  "cailliez_psd": true,
+  "cailliez_minimal": true,
+  "sqrt_cycle_psd": true,
+  "sqrt_not_universal": true,
+  "cailliez_scale": true,
+  "signed_centroid": true,
+  "euclidean_centroid": true,
+  "pseudo_F_euclidean": true,
+  "pseudo_F_invariant_scale": true
+}

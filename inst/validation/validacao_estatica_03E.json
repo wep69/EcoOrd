@@ -1,0 +1,47 @@
+{
+  "base": "EcoOrd_0.6.0.9020_03D.zip",
+  "base_sha256": "e6031a00670bb130bac032374882cabe675f789bdaa19633e2550ddcec618d5d",
+  "version": "0.6.0.9021",
+  "exports": 55,
+  "rd_pages": 55,
+  "test_files": 39,
+  "vignettes": 24,
+  "changed_before_audit": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/interpret-complementary.R",
+    "R/interpret.R",
+    "README.md",
+    "inst/validation/RELATORIO_03E.md",
+    "man/EO_interpret.Rd",
+    "tests/testthat/test-complementary-interpret.R",
+    "vignettes/v23-complementary-interpretation.Rmd"
+  ],
+  "deleted": [],
+  "lexical_balance": {
+    "R/interpret-complementary.R": true,
+    "R/interpret.R": true,
+    "tests/testthat/test-complementary-interpret.R": true
+  },
+  "namespace_preserved": true,
+  "cookbook_preserved": true,
+  "references_preserved": true,
+  "validator_exit": 2,
+  "validator_summary": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "55 exports; 22 table classes; 55 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "runtime_R": "not executed"
+}

@@ -1,0 +1,32 @@
+{
+  "profile": "static",
+  "release_verdict": "PENDING_REVIEW",
+  "gates": [
+    {
+      "gate": "source-inventory",
+      "status": "PASS",
+      "detail": "57 exports; 22 table classes; 57 Rd pages; help examples and bibliography copies checked"
+    },
+    {
+      "gate": "R-runtime",
+      "status": "MISSING",
+      "detail": "R or Rscript not found; specify --r-bin"
+    }
+  ],
+  "previous_R_tests_cookbook_references_unchanged": true,
+  "exports_preserved": true,
+  "changed_before_report": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/contributions.R",
+    "README.md",
+    "inst/validation/contribution-capabilities-04A.csv",
+    "inst/validation/verificacao_contrib_04A.json",
+    "inst/validation/verificar_contrib_04A.py",
+    "man/EO_contributions.Rd",
+    "tests/testthat/test-contributions.R",
+    "vignettes/v26-contribution-geometry.Rmd"
+  ],
+  "R_tests_executed": false
+}

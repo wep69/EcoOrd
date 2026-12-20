@@ -1,0 +1,23 @@
+class,engines,role,tables,plot,inference,bootstrap,report,scope,complementary_views,diagnostic_views
+EO_pcoa,"ape,vegan",ordination,"eigenvalues,contributions,species_projection,species_fit",EO_plot,none,yes,primary,positive spectrum; negative axes diagnostic,none,"scree,spectrum"
+EO_nmds,vegan,ordination,"stress,species_projection,species_fit",EO_plot,none,yes,primary,"stress, not inertia",none,"shepard,shepard_residuals,stress"
+EO_ca,vegan,ordination,"eigenvalues,species,contributions",EO_plot,none,yes,primary,chi-square geometry,none,scree
+EO_dca,vegan,ordination,"eigenvalues,species,contributions",EO_plot,none,yes,primary,detrended gradient; heuristic axis criteria,none,scree
+EO_dbrda,vegan,ordination,"eigenvalues,inertia,constrained_axes,vif,inference,contributions,species_projection,species_fit,environment_associations,environment_coefficients,environment_biplot,environment_centroids,environment_sequential,environment_marginal",EO_plot,permutation,yes,primary,distance correction; imaginary axes,none,"scree,spectrum,vif"
+EO_rda,vegan,ordination,"eigenvalues,species,inertia,constrained_axes,vif,inference,contributions,environment_associations,environment_coefficients,environment_biplot,environment_centroids,environment_sequential,environment_marginal",EO_plot,permutation,yes,primary,transformed response; restricted and residual inertia,none,"scree,vif"
+EO_cca,vegan,ordination,"eigenvalues,species,optima,inertia,constrained_axes,vif,inference,contributions,environment_associations,environment_coefficients,environment_biplot,environment_centroids,environment_sequential,environment_marginal",EO_plot,permutation,yes,primary,"canonical correspondence, not correlation",none,"scree,vif"
+EO_cca_nonlinear,"vegan,glmnet",ordination,"eigenvalues,species,terms,contributions",EO_plot,permutation,yes,primary,"corrected global-null test, legacy not calibrated",none,none
+EO_cap,"ape,MASS,vegan",ordination,"accuracy_by_m,species_projection,species_fit",EO_plot,permutation,no,primary,canonical principal coordinates; internal LOO not external validation,none,none
+EO_varpart,vegan,partition,fractions,none,permutation,no,no,adjusted fractions may be negative,fractions,none
+EO_forward_sel,vegan,selection,steps,none,permutation,no,no,selection-dependent inference; multiplicity,none,none
+EO_permdisp,"vegan,permute",diagnostic,"test,groups,sites",EO_plot_dispersion,permutation,no,auxiliary,residual permutation; not a pretest,dispersion,none
+EO_permanova_diagnostic,"vegan,permute",diagnostic,"joint,test,groups,sites",EO_plot_dispersion,permutation,no,auxiliary,one factor; distinct hypotheses,dispersion,none
+EO_prc,"vegan,permute",ordination,"axes,curves,species,inertia,tests",EO_plot_prc,whole-profile permutation,no,no,complete profiles; reference treatment; blocks restrict only,"curves,species,inertia,axes",none
+EO_dbmem,adespatial,spatial basis,"spectrum,basis",EO_plot_mem,none,no,no,Cartesian coordinates; no automatic selection,"spectrum,moran,map",none
+EO_spatial_rda,"adespatial,vegan",partition,"fractions,combined,moran",none,none,no,no,explicit MEM subset; descriptive Moran I,"fractions,moran,combined",none
+EO_rlq,ade4,ordination,"axes,sites,species,environment,traits",EO_plot_rlq,none,no,no,co-inertia; distinct weighted panels,"axes,environment,traits,sites,species",none
+EO_fourthcorner,ade4,association,"tests,global",EO_plot_fourthcorner,permutation models 2 and 4,no,no,model 6; site and species exchangeability,heatmap,none
+EO_indicator,"indicspecies,permute",association,"species,patterns",EO_plot_species_association,permutation,no,no,selected combination; species family,"components,lollipop,bar,heatmap",none
+EO_simper,"vegan,permute",decomposition,"species,pairs",EO_plot_species_association,optional permutation,no,no,descriptive default; not differential abundance,"cumulative,lollipop,bar,heatmap",none
+EO_gllvm,gllvm,latent ordination,"diagnostics,sites,species,residuals,observed",EO_plot_model,none,no,no,independent equal-effort sites; Hessian unchecked,"residuals,qq,sites,species,observed",none
+EO_mvabund,mvabund,community inference,"diagnostics,tests,species,coefficients,residuals,observed",EO_plot_model,optional PIT-trap,no,no,independent equal-effort sites; not ordination,"residuals,qq,observed,coefficients,species_p",none

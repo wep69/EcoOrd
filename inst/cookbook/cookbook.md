@@ -1,5 +1,7 @@
 # EcoOrd Example Cookbook
 
+> **HISTORICAL / HISTÓRICO: EcoOrd 0.6.0. These archived examples and numeric outputs predate the current development candidate. They have not been re-executed for this candidate. / Estes exemplos e resultados numéricos arquivados antecedem o candidato atual e não foram reexecutados para ele.**
+
 One topic per public function (30 functions, EcoOrd 0.6.0 working
 copy, 2026-12-10; the validated tarball is 0.6.0 from Phase 7C — see
 `working/FASE7C-relatorio.md`). Each topic gives the minimal

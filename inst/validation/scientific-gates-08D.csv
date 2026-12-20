@@ -1,0 +1,6 @@
+gate,criterion,status
+08D-reference,Independent Euclidean geometry and residual permutation algebra,pass_independent_python
+08D-denominator,All-attempt bounds and joint state accounting,pass_independent_python
+08D-native,Native wrapper agreement and count verification,pending_R
+08D-calibration,Empirical size and power and joint interpretation,pending_R
+08D-vignette,Native vignette compilation,pending_R

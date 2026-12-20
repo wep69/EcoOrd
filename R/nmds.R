@@ -23,7 +23,7 @@
 #' As a rule of thumb (Kruskal 1964), stress below 0.05 is excellent,
 #' 0.05-0.10 good, 0.10-0.20 usable with caution, and above 0.20 the
 #' configuration may be a poor representation of the dissimilarities;
-#' `EO_nmds()` warns when the final stress exceeds 0.20.
+#' `EO_nmds()` warns when the final stress exceeds 0.20 on the known global monoMDS stress-1 scale. These thresholds are sample-size-dependent heuristics.
 #'
 #' Species scores are weighted averages of the site scores (as computed
 #' by `vegan::metaMDS()`); they are only available when the input is a
@@ -53,6 +53,9 @@
 #'     \item{`species_scores`}{Species scores (weighted averages), or
 #'       `NULL` when the input was a dissimilarity object.}
 #'     \item{`stress`}{Final stress of the reported solution.}
+#'     \item{`stress1_proportion`, `stress_screen_comparable`,
+#'       `stress_screen_engine`, `n_sites`}{Metadata for interpretation
+#'       and dimensional screening.}
 #'     \item{`stress_table`}{Data frame with the stress distribution
 #'       over random starts for `k = 1, 2, 3`: minimum, median and
 #'       maximum stress and number of converged starts.}
@@ -146,6 +149,13 @@ EO_nmds <- function(d, k = 2, nstarts = 20, seed = NULL, distance = NULL,
     set.seed(seed)
   }
   dots <- list(...)
+  # Only the default global monoMDS stress-1 geometry on the stored
+  # dissimilarities can be compared to the separate monoMDS screen.
+  default_engine <- is.null(dots$engine) || identical(dots$engine, "monoMDS")
+  stress1 <- default_engine && (is.null(dots$model) || identical(dots$model, "global")) &&
+    (is.null(dots$stress) || identical(as.numeric(dots$stress), 1))
+  comparable <- default_engine && all(names(dots) %in% c("try", "trymax", "trace", "autotransform", "engine", "wascores", "expand")) &&
+    (is.null(dots$autotransform) || identical(dots$autotransform, FALSE))
   if (is.null(dots$trymax)) dots$trymax <- nstarts
   if (is.null(dots$autotransform)) dots$autotransform <- FALSE
   if (is.null(dots$trace)) dots$trace <- 0
@@ -211,7 +221,7 @@ EO_nmds <- function(d, k = 2, nstarts = 20, seed = NULL, distance = NULL,
   }
 
   stress <- fit$stress
-  if (is.finite(stress) && stress > 0.2) {
+  if (stress1 && is.finite(stress) && stress > 0.2) {
     warning(sprintf(paste0(
       "Final stress is %.3f (> 0.20): the %d-dimensional configuration ",
       "may be a poor representation of the dissimilarities. Consider more ",
@@ -223,6 +233,10 @@ EO_nmds <- function(d, k = 2, nstarts = 20, seed = NULL, distance = NULL,
     site_scores = fit$points,
     species_scores = species_scores,
     stress = stress,
+    stress1_proportion = stress1,
+    stress_screen_comparable = comparable,
+    stress_screen_engine = "monoMDS default global stress-1",
+    n_sites = n,
     stress_table = stress_table,
     shepard = shepard,
     converged = isTRUE(fit$converged > 0),

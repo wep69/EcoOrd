@@ -1,0 +1,59 @@
+---
+title: "Integrated ordination metric reports"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Integrated ordination metric reports}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Scope / Escopo
+
+The metric report receives precomputed tables and metric bootstrap objects, not requests to fit models. Each supplied result is separate from the primary ordination. Check that its provenance, geometry, data, contrasts and axis labels match the intended analysis. Use `bootstrap=FALSE` to also disable the legacy automatic bootstrap.
+
+O relatório distingue inércia, quadrados ponderados descritivos, cos², correlações e R² suplementar. As tabelas e figuras usam os valores originais, sem renormalização após seleção. O dicionário de métricas define unidades; consulte também a base e as advertências específicas do método. As tabelas HTML podem ser limitadas por `max_rows`, sem alterar o objeto original. As figuras são PNG incorporados; use `EO_save_plot()` separadamente para saída vetorial. As advertências armazenadas mantêm seu idioma de origem.
+
+## Ecological workflow / Fluxo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_ca(dune)
+tab <- EO_table(f,"contributions",entity="species",axes=1:2,lang="pt")
+a <- EO_design_audit(rownames(dune),design="independent")
+b <- EO_metric_bootstrap(f,"contributions","contribution_relative",1,a,
+  B=999,seed=2026,lang="pt")
+EO_report_bundle(f,bootstrap=FALSE,lang="pt",
+  metric_sections=list(
+    "Contribuições"=list(table=tab,metric="contribution_relative",style="pareto",top_n=10),
+    "Qualidade de representação"=list(table=tab,metric="cos2",style="heatmap"),
+    "Ranking"=list(table=tab,metric="contribution_relative",style="table",top_n=5)),
+  metric_bootstraps=list("Incerteza"=b),metric_bootstrap_top_n=10,
+  file=file.path(tempdir(),"metric-report.html"),overwrite=TRUE)
+```
+
+## Environmental associations / Associações ambientais
+
+```{r, eval=FALSE}
+data(dune.env, package="vegan")
+f <- EO_rda(dune,~ Management+A1,dune.env,permutations=999,seed=2026)
+tab <- EO_table(f,"environment_associations",axes=1:2,lang="pt")
+EO_report_bundle(f,bootstrap=FALSE,lang="pt",
+  metric_sections=list(list(table=tab,metric="lc_correlation",style="circle")),
+  file=file.path(tempdir(),"environment-report.html"),overwrite=TRUE)
+```
+
+A circle is conditional on verified LC geometry, not a native biplot or a causal ranking. No permutation test is added by the metric report. Um círculo depende da ortogonalidade ponderada dos eixos LC. As correlações de contrastes não equivalem a efeitos independentes de fatores.
+
+## Uncertainty and review / Incerteza e revisão
+
+`B_valid`, `B_attempted` and `rank_valid` retain exact integer counts in the HTML. Percentile intervals use valid draws only and require the original thresholds. Top N frequency is conditional on valid rankings; plot selection follows the stored signed or magnitude ranking rule, but the display cutoff does not change the original frequency. The draw audit records failures. Neither coverage nor design validity is certified by the report. Inspect `attr(path,"failures")`, the section counts and original results. A failed graphic does not invalidate a displayed table. No draws, raw community or design matrices are serialized from bootstrap internals; explicitly supplied table columns and labels may identify observations.
+
+## Capability registry / Matriz de capacidades
+
+```{r, eval=FALSE}
+EO_capabilities()[,c("class","metric_basis","metric_table_views",
+                     "metric_graphics","metric_bootstrap","metric_report")]
+```
+
+The registry describes candidate code paths, not numerical validation. R execution, coverage calibration and graphic rendering require local validation.

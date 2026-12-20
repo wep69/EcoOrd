@@ -1,0 +1,8 @@
+gate,criterion,status
+05G-layout,Verify panel layout and external tags without modifying individual plot scales,pending_R
+05G-audit,Compare stored display tables with plot input and inspect layer transforms separately,pending_R
+05G-report,Verify embedded static figures alt text escaped labels and opt-in audit,pending_R
+05G-vector,Inspect PDF and SVG vector elements font availability and clipping,pending_R
+05G-raster,Verify PNG and TIFF dimensions resolution metadata and compression,pending_R
+05G-widget,Verify standalone Plotly HTML and separate static projections,pending_R
+05G-math,Inspect plotmath labels decimal formats and captions on Windows devices,pending_R

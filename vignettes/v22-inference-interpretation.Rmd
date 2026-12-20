@@ -1,0 +1,54 @@
+---
+title: "Interpreting CAP and multivariate inference"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interpreting CAP and multivariate inference}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+`EO_interpret()` reads stored results. CAP is canonical analysis of principal coordinates, not canonical correspondence analysis or canonical correlation. Squared canonical correlations sum to the CAP trace; their shares of that trace are not community inertia. Internal leave-one-out classification uses the full-data coordinate space and is not nested predictive validation. The nonlinear CCA fit difference is descriptive; the global permutation null does not isolate nonlinearity conditional on a linear association. Failed null refits invalidate the corrected inference rather than being discarded silently.
+
+PERMANOVA pseudo-F and term-specific R-squared depend on the distance and model. Sequential effects depend on term order; marginal R-squared values do not generally sum to one. PERMDISP tests distances to group centres and is not an automatic pretest. ANOSIM R contrasts dissimilarity ranks and is not R-squared. Mantel tests matrix association, not independent pairwise replication; partial Mantel does not guarantee removal of spatial confounding. Envfit R-squared describes association with the selected configuration; multiplicity is handled separately for vectors and factors. Forward-selected p-values are not confirmatory tests.
+
+## Português
+
+A interpretação não modifica o ajuste, não refaz testes e não seleciona métodos. O traço CAP é a soma das correlações canônicas ao quadrado. A classificação LOO interna não comprova generalização. O ajuste não linear da CCA pode aumentar a fração ajustada sem melhorar a previsão. A permutação global não isola a hipótese de não linearidade condicionada à associação linear. Resultados históricos não são tratados como valores-P calibrados.
+
+A PERMANOVA pode refletir localização e dispersão, especialmente em delineamentos desbalanceados. O PERMDISP avalia dispersão e não constitui preteste. Ausência de significância não demonstra igualdade. Os valores-P marginais ou sequenciais são recuperados da tabela original sem inventar um teste global. O erro Monte Carlo refere-se ao valor-P bruto; proximidade de até um EP de alfa é apenas uma advertência computacional, não intervalo de confiança ou regra de decisão. Contagens de envfit não são verificadas por variável. Verifique a unidade experimental, a dependência espacial e temporal e a permutabilidade para cada hipótese.
+
+## Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+# Use unrestricted permutations only if justified by the sampling design.
+f <- EO_test("permanova", formula=dune ~ Management + A1,
+             data=dune.env, by="margin", permutations=999, seed=2026)
+z <- EO_interpret(f, lang="pt")
+z$tests
+z$metrics
+cat(z$text, sep="\n")
+```
+
+## Exemplo agronômico simulado
+
+```{r, eval=FALSE}
+set.seed(2026)
+g <- factor(rep(c("Controle","A","B"), each=8))
+x <- matrix(rpois(24*6, lambda=8), 24, 6)
+x[g=="B",1] <- x[g=="B",1]+5
+rownames(x) <- paste0("P",seq_len(nrow(x)))
+f <- EO_permanova_diagnostic(x, g, permutations=999, seed=2026)
+z <- EO_interpret(f, lang="pt")
+z$inference$joint_state
+z$inference$dispersion$groups
+z$tests
+# The simulated rows are independent; do not reuse this permutation scheme
+# for repeated measurements or clustered sampling.
+```
+
+These examples are supplied as source code. Runtime validation remains pending.

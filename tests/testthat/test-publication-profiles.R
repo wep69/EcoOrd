@@ -1,0 +1,56 @@
+test_that("catalog has unique keys and covers all registered table classes", {
+  pt <- EO_publication_catalog("pt"); en <- EO_publication_catalog("en")
+  expect_false(anyDuplicated(pt[c("class","view")]) > 0)
+  expect_identical(pt[c("class","view","route","requirement")],en[c("class","view","route","requirement")])
+  expect_true(all(EO_capabilities()$class %in% pt$class))
+  expect_identical(pt$requirement[pt$class=="EO_dbmem" & pt$view=="basis"],"explicit_matrix_conversion")
+  expect_true(all(nzchar(pt$title)))
+})
+
+test_that("original and additional tests are retrieved without recomputation", {
+  a <- data.frame(df=2,F=3,p_value=.02,mc_se=.004,nperm=999L)
+  b <- data.frame(hypothesis="A",df=1,F=2,p_value=.04,p_adjusted=.08,mc_se=.006,nperm=999L)
+  f <- structure(list(global_test=a,terms_table=a,axis_tests=a,
+    constrained_diagnostics=list(tests=list(marginal_terms=b),adjust="holm")),class="EO_cca")
+  z <- EO_publication_table(f,"fit_global",lang="pt")
+  q <- EO_publication_table(f,"diagnostic_marginal",lang="pt")
+  expect_identical(z$data,a); expect_identical(q$data,b)
+  expect_identical(q$source$metadata$adjustment,"holm")
+  expect_identical(z$source$metadata$origin,"original_fit")
+  expect_identical(q$source$metadata$origin,"additional_diagnostics")
+  expect_true(any(grepl("marginais",q$notes,fixed=TRUE)))
+  expect_error(EO_publication_table(f,"diagnostic_global"),"unavailable")
+  expect_error(EO_publication_table(f,"native_test"),"not supported")
+})
+
+test_that("historical fraction counts are labelled without claiming verified precision", {
+  d <- data.frame(fraction="a",adj_r_squared=-.03,p_value=.05,mc_se=.01,nperm=99L)
+  f <- structure(list(tests=d),class="EO_varpart")
+  z <- EO_publication_table(f,"fraction_tests",lang="pt")
+  expect_identical(z$data,d)
+  expect_match(z$schema$header[z$schema$key=="nperm"],"solicitadas")
+  expect_true(any(grepl("não é certificado",z$notes,fixed=TRUE)))
+})
+
+test_that("contextual labels do not rescale percent and proportion", {
+  a <- data.frame(m=1L,accuracy=.8,percent=80)
+  f <- structure(list(accuracy_by_m=a),class="EO_cap")
+  z <- EO_publication_table(f,"accuracy_by_m",lang="pt")
+  expect_identical(z$data,a)
+  expect_identical(z$schema$unit[match(c("accuracy","percent"),z$schema$key)],c("proportion","%"))
+  expect_match(z$title,"Acurácia interna")
+  supplied <- EO_publication_table(a)
+  expect_null(supplied$title)
+  expect_identical(supplied$schema$unit[supplied$schema$key=="percent"],"")
+})
+
+test_that("fitted tables preserve original data and use method notes", {
+  data(dune,package="vegan")
+  f <- EO_ca(dune)
+  z <- EO_publication_table(f,"eigenvalues",lang="pt")
+  expect_identical(z$data,EO_table(f,"eigenvalues"))
+  expect_true(any(grepl("qui-quadrado",z$notes,fixed=TRUE)))
+  expect_identical(EO_publication_table(f,title="Literal")$title,"Literal")
+  a <- structure(list(basis=matrix(1:4,2)),class="EO_dbmem")
+  expect_error(EO_publication_table(a,"basis"),"explicit data-frame conversion")
+})

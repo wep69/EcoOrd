@@ -28,7 +28,7 @@
 ##      with the pseudo-F of eq. 14; the difference test against the
 ##      linear CCA (eq. 15) is EO_cca_compare().
 ##
-## EcoOrd decisions (the article is silent on these; see the
+## Historical 0.6.0 decisions (legacy mode only for permutation inference; see the
 ## specification, section 3, and the Details of EO_cca_nonlinear()):
 ## Pearson correlation with a two-sided t-test p-value in step 1;
 ## cv.glmnet with lambda.1se; standardize = FALSE, intercept = FALSE;
@@ -203,7 +203,8 @@ eo_ncca_ols <- function(X, y) {
 #' @noRd
 eo_ncca_fit_species <- function(y, Xw, mode = c("cv", "fixed"),
                                 lambda_choice = "1se",
-                                lambda_fixed = NULL, nfolds = 10L) {
+                                lambda_fixed = NULL, nfolds = 10L,
+                                foldid = NULL, strict = FALSE) {
   mode <- match.arg(mode)
   n <- nrow(Xw)
   info <- list(fitted = rep(0, n), selected = character(0),
@@ -219,13 +220,15 @@ eo_ncca_fit_species <- function(y, Xw, mode = c("cv", "fixed"),
   lambda_used <- NA_real_
   if (mode == "cv") {
     cv <- tryCatch(
-      suppressWarnings(glmnet::cv.glmnet(Xw, y, nfolds = nfolds,
+      suppressWarnings(glmnet::cv.glmnet(Xw, y, nfolds = nfolds, foldid = foldid,
                                          standardize = FALSE,
                                          intercept = FALSE,
                                          type.measure = "mse")),
-      error = function(e) NULL)
+      error = function(e) { if (strict) stop(e); NULL })
     if (is.null(cv)) return(info)
     lambda_used <- if (lambda_choice == "1se") cv$lambda.1se else cv$lambda.min
+    if (strict && (length(lambda_used) != 1L || !is.finite(lambda_used)))
+      stop("Invalid cross-validated penalty.", call. = FALSE)
     cf <- as.numeric(stats::coef(cv, s = lambda_used))[-1L]
     sel <- colnames(Xw)[cf != 0]
   } else {
@@ -519,7 +522,8 @@ eo_ncca_biplot <- function(site_scores1, X_star, X_orig, x_star_origin,
 #'   `EO_cca_nonlinear()` for the public fields built from it).
 #' @keywords internal
 #' @noRd
-eo_ncca_core <- function(x, X, functions, alpha, lambda_choice, nfolds) {
+eo_ncca_core <- function(x, X, functions, alpha, lambda_choice, nfolds,
+                         folds = NULL, null_refit = FALSE, strict = FALSE) {
   n <- nrow(x)
   p <- ncol(x)
   m <- ncol(X)
@@ -607,6 +611,8 @@ eo_ncca_core <- function(x, X, functions, alpha, lambda_choice, nfolds) {
     if (length(sel_terms) > cap) sel_terms <- sel_terms[seq_len(cap)]
   }
   if (length(sel_terms) == 0L) {
+    if (null_refit) return(list(no_selection = TRUE, var_explained = 0,
+                                var_total = eo_ncca_var(Ystar)))
     stop("No nonlinear term passed the correlation screening ",
          "(alpha = ", alpha, "): no term is significantly correlated ",
          "with any species and more strongly than its original ",
@@ -633,19 +639,26 @@ eo_ncca_core <- function(x, X, functions, alpha, lambda_choice, nfolds) {
   for (j in seq_len(p)) {
     fj <- eo_ncca_fit_species(Ystar[, j], Xw, mode = "cv",
                               lambda_choice = lambda_choice,
-                              nfolds = nfolds)
+                              nfolds = nfolds,
+                              foldid = if (is.null(folds)) NULL else folds[, j],
+                              strict = strict)
     species_fits[[j]] <- fj
     lambda_used[j] <- fj$lambda
     Yhat[, j] <- fj$fitted
   }
   if (!any(vapply(species_fits, function(f) length(f$selected) > 0L,
                   logical(1)))) {
+    if (null_refit) return(list(no_selection = TRUE, var_explained = 0,
+                                var_total = eo_ncca_var(Ystar)))
     stop("The LASSO selected no predictor for any species ",
          "(lambda = ", lambda_choice, "): the data are not suitable ",
          "for a nonlinear CCA with these settings. Try ",
          "`lambda = \"min\"` or a larger `alpha`, or use `EO_cca()` ",
          "for the linear CCA.", call. = FALSE)
   }
+  if (null_refit) return(list(no_selection = FALSE,
+                              var_explained = eo_ncca_var(Yhat),
+                              var_total = eo_ncca_var(Ystar)))
   ## X* (eq. 6): union of the per-species LASSO selections.
   union_terms <- unique(unlist(lapply(species_fits, function(f) f$selected)))
   union_terms <- intersect(expand_names, union_terms)
@@ -695,8 +708,8 @@ eo_ncca_fast_yhat <- function(Ystar_perm, core) {
 #' @param F_obs Observed pseudo-F.
 #' @param refit A function of one argument (a permuted row index
 #'   vector) returning the permuted pseudo-F.
-#' @param nperm Number of permutations requested.
-#' @param epsilon Early-stopping threshold on delta_p.
+#' @param nperm Number of historical permutations requested.
+#' @param epsilon Historical early-stopping threshold on delta_p.
 #' @param nperm_check Check the stopping rule every this many
 #'   permutations.
 #' @param n Number of sites (rows permuted).
@@ -704,7 +717,7 @@ eo_ncca_fast_yhat <- function(Ystar_perm, core) {
 #'   `nperm_requested`, `mc_se` and `early_stop`.
 #' @keywords internal
 #' @noRd
-eo_ncca_perm_loop <- function(F_obs, refit, nperm, epsilon, nperm_check, n) {
+eo_ncca_legacy_loop <- function(F_obs, refit, nperm, epsilon, nperm_check, n) {
   count <- 0L
   done <- 0L
   early_stop <- FALSE
@@ -727,6 +740,70 @@ eo_ncca_perm_loop <- function(F_obs, refit, nperm, epsilon, nperm_check, n) {
        nperm_requested = nperm,
        mc_se = if (done > 0L) sqrt(p_value * (1 - p_value) / done) else NA_real_,
        early_stop = early_stop)
+}
+
+# Corrected fixed-budget test. The legacy algorithm is isolated and its
+# frequency is never exposed as a corrected inferential p-value.
+eo_ncca_nperm <- function(nperm, allow_zero = FALSE) {
+  if (allow_zero && is.numeric(nperm) && length(nperm) == 1L &&
+      is.finite(nperm) && nperm == 0) return(0L)
+  eo_perm_input(nperm)
+}
+
+eo_ncca_perm_loop <- function(F_obs, refit, nperm, epsilon, nperm_check, n,
+                              mode = "corrected", ids = NULL) {
+  if (identical(mode, "legacy")) {
+    if (inherits(nperm, "EO_permutation_plan"))
+      stop("Legacy reproduction accepts only a numeric permutation count.", call. = FALSE)
+    old <- eo_ncca_legacy_loop(F_obs, refit, nperm, epsilon, nperm_check, n)
+    old$legacy_frequency <- old$p_value
+    old$legacy_mc_se <- old$mc_se
+    old$p_value <- old$mc_se <- NA_real_
+    old$mode <- "legacy"
+    old$nperm_valid <- old$nperm_failed <- NA_integer_
+    old$null_hypothesis <- "Historical approximation; not calibrated inference"
+    return(old)
+  }
+  planned <- inherits(nperm, "EO_permutation_plan")
+  # Numeric counts sample from the full group, including the identity.
+  # Generate indices first so that refit RNG cannot alter the null draws.
+  indices <- if (planned) eo_perm_arg(nperm, n, ids) else
+    t(vapply(seq_len(nperm), function(i) sample.int(n), integer(n)))
+  B <- nrow(indices)
+  stat <- rep(NA_real_, B)
+  errors <- rep(NA_character_, B)
+  for (b in seq_len(B)) {
+    ans <- tryCatch(refit(indices[b, ]), error = function(e) e)
+    if (inherits(ans, "error")) errors[b] <- conditionMessage(ans)
+    else if (!is.numeric(ans) || length(ans) != 1L || !is.finite(ans))
+      errors[b] <- "Non-finite or invalid statistic"
+    else stat[b] <- ans
+  }
+  valid <- sum(is.finite(stat))
+  exact <- planned && identical(eo_perm_mode(nperm, B), "exact")
+  ok <- valid == B && is.finite(F_obs)
+  # Numerical ties count as extreme. No conditional deletion of failed draws.
+  tol <- if (is.finite(F_obs)) sqrt(.Machine$double.eps) * max(1, abs(F_obs)) else NA_real_
+  count <- if (is.finite(F_obs)) sum(stat >= F_obs - tol, na.rm = TRUE) else NA_integer_
+  p <- if (ok) (count + 1) / (B + 1) else NA_real_
+  if (!ok) warning("NCCA permutation inference withheld: invalid observed or null statistic.", call. = FALSE)
+  list(F = F_obs, p_value = p, count = count, nperm_done = B,
+       nperm_requested = eo_perm_requested(nperm), nperm_valid = valid,
+       nperm_failed = B - valid, mc_se = if (!ok) NA_real_ else if (exact) 0 else eo_mc_se(p, B),
+       early_stop = FALSE, mode = if (exact) "exact" else "monte_carlo",
+       null_statistics = stat, errors = errors, indices = indices,
+       legacy_frequency = NA_real_, legacy_mc_se = NA_real_,
+       null_hypothesis = "Global exchangeability of community rows relative to environmental predictors")
+}
+
+eo_ncca_folds <- function(n, p, nfolds) {
+  vapply(seq_len(p), function(j) sample(rep(seq_len(nfolds), length.out = n)), integer(n))
+}
+
+eo_ncca_null_fit <- function(x, X, object) {
+  eo_ncca_core(x, X, object$functions, object$alpha, object$lambda_choice,
+               object$nfolds, folds = object$cv_folds, null_refit = TRUE,
+               strict = TRUE)
 }
 
 #' Pseudo-F of eq. 14 for a fitted Y-hat
@@ -853,36 +930,9 @@ eo_ncca_F14 <- function(var_hat, var_total) {
 #' they are used as they are. The strategy is recorded in the
 #' object (`biplot_strategy`).
 #'
-#' **Permutation test (eq. 14).** The pseudo-F is
-#' `var(Y-hat) / (var(Y*) - var(Y-hat))`, with
-#' `var(U) = sum(U^2)`. At each permutation the rows of `Y*`
-#' are permuted and the full NCCA is re-run with `X_expand`
-#' unpermuted; the p-value is the literal frequency
-#' of permutations with F_perm > F, divided by N. The loop stops early when the binomial
-#' standard error of `p` over the permutations done so far
-#' falls below `epsilon` (checked every `nperm_check`
-#' permutations). Two EcoOrd decisions: the permutation refits
-#' re-run the LASSO selection with `glmnet` at the lambda.1se
-#' fitted on the observed data instead of a fresh
-#' cross-validation per permutation (a full cross-validation
-#' inside every permutation would make the default 999
-#' permutations unaffordable; the selection rule is unchanged),
-#' and in step 3 the pairs are ranked by the eq. 8 adjusted
-#' R^2 but a merge is accepted only when the refitted augmented
-#' model improves the adjusted R^2 of the current model (the
-#' literal comparison of the eq. 8 value with the eq. 5
-#' adjusted R^2 would compare a share of the remaining
-#' variance with a share of the total variance; Table 6 of
-#' Zhou et al. is only attainable under the augmented-model
-#' reading). Both decisions are recorded in the object
-#' (`$decisions`).
+#' **Permutation test (eq. 14).** In corrected mode the raw community rows are permuted, chi-square weights, screening, LASSO cross-validation and interactions are recomputed using fixed fold assignments. No selection in a null draw gives a zero statistic, not a fitted NCCA. The global exchangeability hypothesis must match the design. With b extreme draws (ties included) among B draws, p = (b + 1)/(B + 1). No early stopping. Invalid observed or null statistics withhold inference. Monte Carlo SE is approximate; full enumeration has zero simulation error. Legacy mode preserves the historical fixed expansion, observed lambda, strict frequency and stopping rule; the frequency may be zero and is stored separately, not as a calibrated p-value. Neither test establishes nonlinearity conditional on a linear association. Screening is exploratory and unadjusted for multiplicity.
 #'
-#' **Cost.** A fit runs one `cv.glmnet()` per species plus a
-#' full refit per permutation, so the cost grows with the
-#' number of species and with `nperm`; with the default
-#' `nperm = 999` a fit of a 28 x 12 community takes of the
-#' order of a minute. Use a small `nperm` (e.g. 19 or 99) in
-#' examples and exploratory runs, and 999 for a final analysis.
+#' **Cost.** Corrected refits rerun screening and cross-validation and can be substantially slower than the historical algorithm. Use small budgets for exploratory code and calibrate larger budgets locally.
 #'
 #' @param comunidade A numeric matrix or data frame of counts or
 #'   abundances (sites in rows, species in columns). Sites and
@@ -914,13 +964,14 @@ eo_ncca_F14 <- function(var_hat, var_total) {
 #'   species scores; `scaling` selects the scaling of
 #'   `env_scores` (the scaling-2 scores are always stored in
 #'   `biplot_scores` for the plots).
-#' @param nperm Number of permutations of the eq. 14 test
+#' @param nperm An EO_permutation_plan in corrected mode, or number of permutations of the eq. 14 test
 #'   (default 999). `0` skips the permutation test (used by
 #'   `EO_bootstrap()` refits); the object then has
 #'   `perm_test = NULL`.
-#' @param epsilon Early-stopping threshold on the binomial
+#' @param permutation_mode Corrected (default) or legacy historical reproduction. Legacy frequency and its historical SE are separate fields; `p_value` and `mc_se` are NA in legacy mode.
+#' @param epsilon Legacy-only early-stopping threshold on the binomial
 #'   standard error of the permutation p-value (default 0.001).
-#' @param nperm_check Check the early-stopping rule every this
+#' @param nperm_check Legacy only. Check the early-stopping rule every this
 #'   many permutations (default 100).
 #' @param seed Seed for the random number generator
 #'   (reproducibility of the LASSO cross-validation folds and of
@@ -1018,7 +1069,7 @@ eo_ncca_F14 <- function(var_hat, var_total) {
 #'   data(varechem, package = "vegan")
 #'   eo_nl <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
 #'                             data = varechem, lambda = "min",
-#'                             nperm = 19, seed = 1)
+#'                             nperm = 3, seed = 1)
 #'   eo_nl
 #'   EO_table(eo_nl)
 #'   EO_table(eo_nl, what = "terms")
@@ -1031,20 +1082,20 @@ eo_ncca_F14 <- function(var_hat, var_total) {
 #' env_ag <- data.frame(moisture = sim$env$x1,
 #'                      fertiliser = sim$env$x2)
 #' eo_ag <- EO_cca_nonlinear(sim$x, ~ moisture + fertiliser,
-#'                           data = env_ag, nperm = 19, seed = 1)
+#'                           data = env_ag, nperm = 3, seed = 1)
 #' eo_ag$var_explained / eo_ag$tot_variance
 #' eo_ag$terms_table[, c("species", "r2adj_before", "r2adj_after")]
 #'
 #' # Diagnostic example: community simulated with known nonlinear
-#' # responses (sinusoidal and quadratic); the NCCA must beat the
-#' # linear CCA in the difference test
+#' # responses (sinusoidal and quadratic); compare the NCCA and the
+#' # linear CCA under the global null
 #' sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
 #' env_d <- data.frame(x1 = sim$env$x1, x2 = sim$env$x2)
 #' eo_nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d,
-#'                           nperm = 19, seed = 1)
+#'                           nperm = 3, seed = 1)
 #' eo_l <- EO_cca(sim$x, ~ x1 + x2, data = env_d,
 #'                permutations = 99, seed = 1)
-#' cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+#' cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 #' cmp
 #'
 #' @export
@@ -1057,8 +1108,10 @@ EO_cca_nonlinear <- function(comunidade, formula, data,
                              biplot = c("strategy2", "strategy1"),
                              scaling = 2,
                              nperm = 999, epsilon = 0.001,
-                             nperm_check = 100, seed = 1) {
+                             nperm_check = 100, seed = 1,
+                             permutation_mode = c("corrected", "legacy")) {
   call <- match.call()
+  permutation_mode <- match.arg(permutation_mode)
   lambda_choice <- match.arg(lambda)
   biplot_strategy <- match.arg(biplot)
   if (!scaling %in% c(1, 2)) {
@@ -1070,11 +1123,7 @@ EO_cca_nonlinear <- function(comunidade, formula, data,
   if (length(alpha) != 1L || is.na(alpha) || alpha <= 0 || alpha >= 1) {
     stop("`alpha` must be between 0 and 1.", call. = FALSE)
   }
-  nperm <- as.integer(nperm)
-  if (length(nperm) != 1L || is.na(nperm) || nperm < 0L) {
-    stop("`nperm` must be a non-negative integer (0 skips the permutation test).",
-         call. = FALSE)
-  }
+  nperm <- eo_ncca_nperm(nperm, allow_zero = TRUE)
   if (length(epsilon) != 1L || is.na(epsilon) || epsilon <= 0) {
     stop("`epsilon` must be positive.", call. = FALSE)
   }
@@ -1095,7 +1144,7 @@ EO_cca_nonlinear <- function(comunidade, formula, data,
     stop("`formula` must name at least one environmental variable.",
          call. = FALSE)
   }
-  data <- eo_validate_env(data, n, "data")
+  data <- eo_validate_env(data, n, "data", rownames(x))
   ## Only plain numeric variables: no factors, no transformations,
   ## no interactions in the formula.
   for (tm in terms_all) {
@@ -1132,13 +1181,19 @@ EO_cca_nonlinear <- function(comunidade, formula, data,
     }
   }
   if (is.null(nfolds)) nfolds <- if (n >= 30L) 10L else 5L
-  nfolds <- as.integer(nfolds)
-  if (length(nfolds) != 1L || is.na(nfolds) || nfolds < 2L || nfolds > n) {
-    stop("`nfolds` must be an integer between 2 and the number of sites (",
+  if (!is.numeric(nfolds) || length(nfolds) != 1L || !is.finite(nfolds) ||
+      nfolds != floor(nfolds) || nfolds < 3L || nfolds > n) {
+    stop("`nfolds` must be an integer between 3 and the number of sites (",
          n, ").", call. = FALSE)
   }
   eo_set_seed(seed)
-  core <- eo_ncca_core(x, X, functions, alpha, lambda_choice, nfolds)
+  folds <- if (permutation_mode == "corrected") eo_ncca_folds(n, ncol(x), nfolds) else NULL
+  if (inherits(nperm, "EO_permutation_plan")) {
+    if (permutation_mode == "legacy") stop("Legacy reproduction does not accept a permutation plan.", call. = FALSE)
+    eo_perm_arg(nperm, n, rownames(x))
+  }
+  core <- eo_ncca_core(x, X, functions, alpha, lambda_choice, nfolds,
+                       folds = folds, strict = permutation_mode == "corrected")
   axes <- core$axes
   eig <- axes$eigenvalues
   k <- length(eig)
@@ -1179,15 +1234,22 @@ EO_cca_nonlinear <- function(comunidade, formula, data,
   })
   ## Permutation test (eq. 14).
   perm_test <- NULL
-  if (nperm > 0L) {
+  if (inherits(nperm, "EO_permutation_plan") || nperm > 0L) {
     F_obs <- eo_ncca_F14(core$var_explained, core$var_total)
     refit <- function(perm) {
-      Yp <- core$Ystar[perm, , drop = FALSE]
-      eo_ncca_F14(eo_ncca_var(eo_ncca_fast_yhat(Yp, core)),
-                  core$var_total)
+      if (permutation_mode == "legacy") {
+        Yp <- core$Ystar[perm, , drop = FALSE]
+        return(eo_ncca_F14(eo_ncca_var(eo_ncca_fast_yhat(Yp, core)), core$var_total))
+      }
+      # Recompute chi-square weights, screening, tuning and fit on raw permuted rows.
+      cp <- eo_ncca_core(x[perm, , drop = FALSE], X, functions, alpha,
+                         lambda_choice, nfolds, folds = folds,
+                         null_refit = TRUE, strict = TRUE)
+      if (isTRUE(cp$no_selection)) return(0)
+      eo_ncca_F14(cp$var_explained, cp$var_total)
     }
     perm_test <- eo_ncca_perm_loop(F_obs, refit, nperm, epsilon,
-                                   nperm_check, n)
+                                   nperm_check, n, permutation_mode, rownames(x))
   }
   out <- list(
     eigenvalues = eig,
@@ -1227,13 +1289,15 @@ EO_cca_nonlinear <- function(comunidade, formula, data,
     alpha = alpha,
     lambda_choice = lambda_choice,
     nfolds = nfolds,
+    permutation_mode = permutation_mode,
+    cv_folds = folds,
     decisions = list(
       lambda_rule = "cv.glmnet with lambda.1se (or lambda.min); the article does not specify how lambda is chosen",
       var_definition = "var(U) = sum(U^2) = tr(U^T U)",
-      p_value = "literal frequency of permutations with F_perm > F, divided by N (strict inequality, no +1 correction)",
-      early_stop = "binomial standard error delta_p = sqrt(p (1 - p) / N_done) < epsilon",
+      p_value = if (permutation_mode == "legacy") "Historical strict frequency only; not an inferential p-value" else "(b + 1)/(B + 1), ties included",
+      early_stop = if (permutation_mode == "legacy") "Historical threshold" else "Disabled; fixed budget",
       step3_comparator = "pairs ranked by the eq. 8 adjusted R2 of the residual regression; a merge is accepted only when the refitted augmented model improves the adjusted R2 of the current model (the literal comparison with the eq. 5 adjusted R2 would compare a share of the remaining variance with a share of the total variance)",
-      perm_refit = "permutation refits re-run the LASSO with glmnet at the observed lambda.1se instead of a fresh cv.glmnet per permutation",
+      perm_refit = if (permutation_mode == "legacy") "Historical fixed expansion and lambda" else "Raw community rows permuted; weights, screening, LASSO CV and interactions refitted with fixed fold assignments",
       scores = "standard CCA scores (Legendre & Legendre 2012, Table 11.5), validated against vegan::cca() to 1e-14 in the linear case; eqs. (C.6)-(C.11) are in the online supplement E083-018-A3"
     ),
     x = x,
@@ -1268,10 +1332,13 @@ summary.EO_cca_nonlinear <- function(object, ...) {
               nrow(object$screening),
               ncol(object$X_expand), ncol(object$X_star)))
   if (!is.null(object$perm_test)) {
-    cat(sprintf("  Permutation test (eq. 14): F = %.4f, p = %.4f (Monte Carlo SE %.4f, %d permutations%s)\n",
+    cat(sprintf("  Permutation test (eq. 14): F = %.4f, p = %.8g (Monte Carlo SE %.4g, %d permutations%s)\n",
                 object$perm_test$F, object$perm_test$p_value,
                 object$perm_test$mc_se, object$perm_test$nperm_done,
                 if (isTRUE(object$perm_test$early_stop)) ", early stop" else ""))
+    if (!is.null(object$perm_test$mode)) cat("  Permutation mode:", object$perm_test$mode, "\n")
+    if (identical(object$perm_test$mode, "legacy"))
+      cat("  Historical frequency:", object$perm_test$legacy_frequency, "historical SE:", object$perm_test$legacy_mc_se, "(not an inferential p-value)\n")
   } else {
     cat("  Permutation test (eq. 14): not run (nperm = 0)\n")
   }
@@ -1279,11 +1346,12 @@ summary.EO_cca_nonlinear <- function(object, ...) {
               object$biplot_strategy, object$scaling))
   if (!is.null(object$comparison)) {
     cmp <- object$comparison
-    cat(sprintf("  Difference test vs linear CCA (eq. 15): F = %.4f, p = %.4f (%d permutations); %s\n",
+    cat(sprintf("  Difference test vs linear CCA (eq. 15): F = %.4f, p = %.8g (%d permutations); %s\n",
                 cmp$F, cmp$p_value, cmp$nperm_done, cmp$conclusion))
     cat(sprintf("  Recommendation: %s\n", cmp$recommendation))
+    if (identical(cmp$mode, "legacy")) cat("  Historical frequency:", cmp$legacy_frequency, "historical SE:", cmp$legacy_mc_se, "(not an inferential p-value)\n")
   } else {
-    cat("  Difference test vs linear CCA (eq. 15): not run -- run EO_cca_compare() before recommending the NCCA over the linear CCA.\n")
+    cat("  Difference test vs linear CCA (eq. 15): not run; compare descriptive fit and predictive validation before choosing a method.\n")
   }
   invisible(object)
 }
@@ -1300,15 +1368,7 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #' Difference test between the nonlinear and the linear CCA
 #'
 #' @description
-#' `EO_cca_compare()` tests whether the nonlinear CCA describes the
-#' data better than the linear CCA (Zhou et al. 2023, eq. 15). Both
-#' models can reject their own null hypothesis on nonlinear data
-#' (Table 2 of Zhou et al.: at alpha = 0.01 the linear CCA rejects
-#' in 96.8% of the nonlinear simulations), so a significant NCCA
-#' alone does not justify reporting it instead of the linear CCA:
-#' only this difference test separates the two. The recommendation
-#' is therefore: use the NCCA only when this test rejects its null
-#' hypothesis of no difference at `alpha`.
+#' `EO_cca_compare()` compares the observed fits using the eq. 15 statistic. The corrected reference distribution tests global exchangeability, not incremental nonlinearity conditional on a genuine linear relationship. It never automatically recommends either model.
 #'
 #' @details
 #' The pseudo-F of the difference (eq. 15) is
@@ -1321,12 +1381,7 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #' values stored in an `EO_cca` object live in a different metric
 #' (`vegan::fitted.cca()` through the decostand transformation)
 #' and must not be used for this test. The permutation procedure
-#' is the same as for the eq. 14 test (Zhou et al. 2023, p. 5):
-#' at each permutation the rows of `Y*` are permuted and *both*
-#' models are refitted (the NCCA with its fast refit, see
-#' `EO_cca_nonlinear()`), the p-value is the literal frequency
-#' of permutations with F_perm > F, divided by N, and the loop stops early when the
-#' binomial standard error of `p` falls below `epsilon`.
+#' uses the corrected fixed-budget refit of eq. 14, with both models recomputed in the permuted chi-square metric. A draw with no selected nonlinear model has zero improvement statistic. The legacy approximation is available only for historical reproduction. Corrected comparisons require identical predictors, observations and stored CV folds.
 #' A partial (linear) CCA -- a model with `Condition()` -- is
 #' refused: the difference test compares two models on the same
 #' unconditioned response.
@@ -1336,10 +1391,11 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #' @param eo_ncca An object of class `"EO_cca_nonlinear"`.
 #' @param alpha Significance level of the difference test
 #'   (default 0.05).
-#' @param nperm Number of permutations (default 999).
-#' @param epsilon Early-stopping threshold on the binomial
+#' @param nperm An EO_permutation_plan in corrected mode, or number of permutations (default 999).
+#' @param permutation_mode Corrected (default) or legacy historical reproduction. Legacy frequency and historical SE are separate fields; `p_value` and `mc_se` are NA in legacy mode.
+#' @param epsilon Legacy-only early-stopping threshold on the binomial
 #'   standard error of the p-value (default 0.001).
-#' @param nperm_check Check the early-stopping rule every this
+#' @param nperm_check Legacy only. Check the early-stopping rule every this
 #'   many permutations (default 100).
 #' @param seed Seed for the random number generator. If `NULL`,
 #'   the global RNG state is used.
@@ -1349,18 +1405,14 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #'     \item{`F`, `p_value`, `count`, `nperm_done`,
 #'       `nperm_requested`, `mc_se`, `early_stop`}{The
 #'       pseudo-F of eq. 15, the permutation p-value, the count
-#'       of permutations with `F_perm > F`, the permutations done
+#'       of permutations at least as extreme as observed (strict inequality in legacy mode), the permutations done
 #'       and requested, the Monte Carlo standard error of the
 #'       p-value and whether the loop stopped early.}
 #'     \item{`var_total`, `var_ncca`, `var_lcca`}{`var(Y*)`,
 #'       `var(Y-hat)` of the NCCA and of the linear CCA.}
 #'     \item{`alpha`}{Significance level used.}
 #'     \item{`conclusion`, `recommendation`}{The conclusion
-#'       ("NCCA significantly better than the linear CCA" or
-#'       "No significant difference between the NCCA and the
-#'       linear CCA") and the recommendation ("Use the NCCA"
-#'       when the test rejects, "Keep the linear CCA"
-#'       otherwise).}
+#'       (global-null comparison and caution; no automatic selection).}
 #'     \item{`ncca`}{A copy of the NCCA object with the result
 #'       of this test attached in `$comparison`, so its
 #'       `print()` / `summary()` reports it.}
@@ -1376,8 +1428,7 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #' @examples
 #' # Ecological example: spruce forest floor vegetation (varespec),
 #' # NCCA vs linear CCA on soil pH, humus depth and bare soil
-#' # (varechem); on this data the NCCA does not beat the linear
-#' # CCA, and the test says so -- that is the point of the test
+#' # (varechem); compare observed fits; no automatic selection
 #' if (requireNamespace("vegan", quietly = TRUE)) {
 #'   data(varespec, package = "vegan")
 #'   data(varechem, package = "vegan")
@@ -1385,8 +1436,8 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #'                  data = varechem, permutations = 99, seed = 1)
 #'   eo_nl <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
 #'                             data = varechem, lambda = "min",
-#'                             nperm = 19, seed = 1)
-#'   cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+#'                             nperm = 3, seed = 1)
+#'   cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 #'   cmp
 #'   cmp$ncca
 #' }
@@ -1399,27 +1450,29 @@ print.EO_cca_nonlinear <- function(x, ...) {
 #' eo_l <- EO_cca(sim$x, ~ moisture + fertiliser, data = env_ag,
 #'                permutations = 99, seed = 1)
 #' eo_nl <- EO_cca_nonlinear(sim$x, ~ moisture + fertiliser,
-#'                           data = env_ag, nperm = 19, seed = 1)
-#' cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+#'                           data = env_ag, nperm = 3, seed = 1)
+#' cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 #' cmp$recommendation
 #'
 #' # Diagnostic example: community simulated with known nonlinear
-#' # responses; the NCCA must beat the linear CCA here
+#' # responses; compare the NCCA and the linear CCA here
 #' sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
 #' env_d <- data.frame(x1 = sim$env$x1, x2 = sim$env$x2)
 #' eo_l <- EO_cca(sim$x, ~ x1 + x2, data = env_d,
 #'                permutations = 99, seed = 1)
 #' eo_nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d,
-#'                           nperm = 19, seed = 1)
-#' cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+#'                           nperm = 3, seed = 1)
+#' cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 #' cmp$F
 #' cmp$p_value
 #'
 #' @export
 EO_cca_compare <- function(eo_cca, eo_ncca, alpha = 0.05,
                            nperm = 999, epsilon = 0.001,
-                           nperm_check = 100, seed = 1) {
+                           nperm_check = 100, seed = 1,
+                             permutation_mode = c("corrected", "legacy")) {
   call <- match.call()
+  permutation_mode <- match.arg(permutation_mode)
   if (!inherits(eo_cca, "EO_cca")) {
     stop("`eo_cca` must be an object of class \"EO_cca\".", call. = FALSE)
   }
@@ -1434,17 +1487,14 @@ EO_cca_compare <- function(eo_cca, eo_ncca, alpha = 0.05,
          "`Condition()`.", call. = FALSE)
   }
   if (!identical(dim(eo_cca$x), dim(eo_ncca$x)) ||
-      !isTRUE(all.equal(eo_cca$x, eo_ncca$x, check.attributes = FALSE))) {
+      !isTRUE(all.equal(eo_cca$x, eo_ncca$x, check.attributes = TRUE))) {
     stop("`eo_cca` and `eo_ncca` must be fitted on the same community ",
          "matrix.", call. = FALSE)
   }
   if (length(alpha) != 1L || is.na(alpha) || alpha <= 0 || alpha >= 1) {
     stop("`alpha` must be between 0 and 1.", call. = FALSE)
   }
-  nperm <- as.integer(nperm)
-  if (length(nperm) != 1L || is.na(nperm) || nperm < 1L) {
-    stop("`nperm` must be a positive integer.", call. = FALSE)
-  }
+  nperm <- eo_ncca_nperm(nperm)
   if (length(epsilon) != 1L || is.na(epsilon) || epsilon <= 0) {
     stop("`epsilon` must be positive.", call. = FALSE)
   }
@@ -1452,6 +1502,8 @@ EO_cca_compare <- function(eo_cca, eo_ncca, alpha = 0.05,
   if (length(nperm_check) != 1L || is.na(nperm_check) || nperm_check < 1L) {
     stop("`nperm_check` must be a positive integer.", call. = FALSE)
   }
+  if (permutation_mode == "legacy" && identical(eo_ncca$permutation_mode, "corrected"))
+    stop("Refit NCCA with permutation_mode = 'legacy' for historical reproduction.", call. = FALSE)
   x <- eo_ncca$x
   chi <- eo_chi_square(x)
   Ystar <- chi$Ystar
@@ -1468,6 +1520,16 @@ EO_cca_compare <- function(eo_cca, eo_ncca, alpha = 0.05,
   rhs <- if (length(terms_l) == 0L) "1" else paste(terms_l, collapse = " + ")
   fml <- stats::as.formula(paste("~", rhs))
   environment(fml) <- fml_env
+  if (permutation_mode == "corrected") {
+    if (is.null(eo_ncca$cv_folds) || !identical(eo_ncca$permutation_mode, "corrected"))
+      stop("Refit the NCCA with permutation_mode = 'corrected' before comparing.", call. = FALSE)
+    tn <- eo_rhs_terms(eo_ncca$formula)
+    if (!setequal(terms_l, tn) ||
+        !isTRUE(all.equal(eo_cca$data[, tn, drop = FALSE],
+                          eo_ncca$data[, tn, drop = FALSE], check.attributes = TRUE)))
+      stop("Corrected comparison requires identical environmental predictors and site order.", call. = FALSE)
+    Xn <- as.matrix(eo_ncca$data[, tn, drop = FALSE])
+  }
   Xl <- stats::model.matrix(fml, data = eo_cca$data)
   Xl <- Xl[, colnames(Xl) != "(Intercept)", drop = FALSE]
   if (ncol(Xl) == 0L) {
@@ -1489,44 +1551,43 @@ EO_cca_compare <- function(eo_cca, eo_ncca, alpha = 0.05,
   core_like <- list(p_row = p_row, X_expand = eo_ncca$X_expand,
                     lambda_used = eo_ncca$lambda_used)
   refit <- function(perm) {
-    Yp <- Ystar[perm, , drop = FALSE]
-    var_np <- eo_ncca_var(eo_ncca_fast_yhat(Yp, core_like))
-    var_lp <- eo_ncca_var(qr.fitted(ql, Yp))
+    if (permutation_mode == "legacy") {
+      Yp <- Ystar[perm, , drop = FALSE]
+      var_np <- eo_ncca_var(eo_ncca_fast_yhat(Yp, core_like))
+      var_lp <- eo_ncca_var(qr.fitted(ql, Yp))
+    } else {
+      xp <- x[perm, , drop = FALSE]
+      cp <- eo_ncca_null_fit(xp, Xn, eo_ncca)
+      # No selected nonlinear model means no positive improvement statistic.
+      if (isTRUE(cp$no_selection)) return(0)
+      chp <- eo_chi_square(xp)
+      Xlp <- sqrt(chp$p_row) * sweep(Xl, 2L, colSums(Xl * chp$p_row), `-`)
+      var_lp <- eo_ncca_var(qr.fitted(qr(Xlp), chp$Ystar))
+      var_np <- cp$var_explained
+    }
     den <- var_total - var_np
     if (!(den > 0)) return(Inf)
     (var_np - var_lp) / den
   }
-  loop <- eo_ncca_perm_loop(F_obs, refit, nperm, epsilon, nperm_check, n)
-  rejects <- is.finite(loop$p_value) && loop$p_value < alpha
-  conclusion <- if (rejects) {
-    "NCCA significantly better than the linear CCA"
+  loop <- eo_ncca_perm_loop(F_obs, refit, nperm, epsilon, nperm_check, n,
+                            permutation_mode, rownames(x))
+  conclusion <- if (permutation_mode == "legacy") {
+    "Historical frequency only; not calibrated inference"
+  } else if (!is.finite(loop$p_value)) {
+    "Global-null comparison unavailable"
+  } else if (loop$p_value < alpha) {
+    "Difference statistic extreme under global exchangeability; not a specific test of nonlinearity"
   } else {
-    "No significant difference between the NCCA and the linear CCA"
+    "Difference statistic not extreme under global exchangeability; not evidence of equivalence"
   }
-  recommendation <- if (rejects) {
-    "Use the NCCA: it describes the data significantly better than the linear CCA."
-  } else {
-    "Keep the linear CCA: the NCCA does not describe the data significantly better."
-  }
-  comparison <- list(F = loop$F, p_value = loop$p_value,
-                     count = loop$count, nperm_done = loop$nperm_done,
-                     nperm_requested = loop$nperm_requested,
-                     mc_se = loop$mc_se, early_stop = loop$early_stop,
-                     alpha = alpha, conclusion = conclusion,
-                     recommendation = recommendation)
+  recommendation <- "Compare descriptive fit and independent predictive validation; no automatic method selection."
+  comparison <- c(loop, list(alpha = alpha, conclusion = conclusion,
+                              recommendation = recommendation))
   ncca2 <- eo_ncca
   ncca2$comparison <- comparison
-  out <- list(
-    F = loop$F, p_value = loop$p_value, count = loop$count,
-    nperm_done = loop$nperm_done,
-    nperm_requested = loop$nperm_requested,
-    mc_se = loop$mc_se, early_stop = loop$early_stop,
+  out <- c(comparison, list(
     var_total = var_total, var_ncca = var_ncca, var_lcca = var_lcca,
-    alpha = alpha, conclusion = conclusion,
-    recommendation = recommendation,
-    ncca = ncca2, lcca = eo_cca,
-    call = call, seed = seed
-  )
+    ncca = ncca2, lcca = eo_cca, call = call, seed = seed))
   class(out) <- "EO_cca_compare"
   out
 }
@@ -1539,9 +1600,10 @@ summary.EO_cca_compare <- function(object, ...) {
   cat("EcoOrd difference test: nonlinear CCA vs linear CCA (Zhou et al. 2023, eq. 15)\n")
   cat(sprintf("  var(Y*): %.4f; var(Y-hat NCCA): %.4f; var(Y-hat linear CCA): %.4f\n",
               object$var_total, object$var_ncca, object$var_lcca))
-  cat(sprintf("  Pseudo-F: %.4f; p = %.4f (Monte Carlo SE %.4f, %d permutations%s)\n",
+  cat(sprintf("  Pseudo-F: %.4f; p = %.8g (Monte Carlo SE %.4g, %d permutations%s)\n",
               object$F, object$p_value, object$mc_se, object$nperm_done,
               if (isTRUE(object$early_stop)) ", early stop" else ""))
+  if (identical(object$mode, "legacy")) cat("  Historical frequency:", object$legacy_frequency, "historical SE:", object$legacy_mc_se, "(not an inferential p-value)\n")
   cat(sprintf("  Conclusion (alpha = %.2f): %s\n", object$alpha, object$conclusion))
   cat(sprintf("  Recommendation: %s\n", object$recommendation))
   invisible(object)

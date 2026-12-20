@@ -1,0 +1,5 @@
+# Subfase 10A: preparação da candidata para validação
+
+Base 0.6.0.9059; candidata de desenvolvimento 0.6.0.9060. Revisão da política CRAN, metadados de dependências e roteiro Windows 11. Sem alterações de API ou código de produção. A declaração R >= 4.1.0 e os mínimos existentes permanecem inalterados até evidência local. Os metadados CRAN de vegan 2.7-8 (R >= 4.1.0), ape 5.8-1 (R >= 3.2.0), glmnet 5.2 (R >= 3.6.0) e ggplot2 4.0.5 (R >= 4.1) foram conferidos; não comprovam compatibilidade transitiva nem o mínimo de ggplot2 3.4.0 declarado. Ver fontes no roteiro 10A. Não foi estabelecida uma versão definitiva para publicação.
+
+Adicionados preflight portátil, auditoria da identidade R/Rscript, inventário de dependências e ferramentas, seleção explícita de bibliotecas e vínculo dos novos logs/evidências ao dossiê. A revisão humana da matriz e de licenciamento continua obrigatória. O guia antigo é histórico; novo roteiro em Markdown, sem regenerar PDF antigo. A verificação de caminhos é lexical e não confirma suporte do sistema a caminhos longos. Nenhuma instalação, execução R, compilação, verificação de URLs do pacote, nem submissão foi realizada.

@@ -1,0 +1,47 @@
+test_that("site identity contracts reject conflicting labels without sorting", {
+  x <- matrix(1:12, 4, dimnames = list(letters[1:4], LETTERS[1:3]))
+  env <- data.frame(v = 1:4, row.names = letters[1:4])
+  expect_identical(EcoOrd:::eo_validate_env(env, 4, site_ids = rownames(x)), env)
+  expect_error(EcoOrd:::eo_validate_env(env[4:1, , drop = FALSE], 4, site_ids = rownames(x)), "same order")
+  expect_error(EcoOrd:::eo_check_site_order(as.character(1:4), as.character(4:1), 4, "env"), "same order")
+  expect_no_error(EcoOrd:::eo_validate_env(data.frame(v = 1:4), 4, site_ids = rownames(x)))
+  env$v[2] <- Inf
+  expect_error(EcoOrd:::eo_validate_env(env, 4, site_ids = rownames(x)), "non-finite")
+  rownames(x)[2] <- rownames(x)[1]
+  expect_error(EcoOrd:::eo_validate_community(x), "unique")
+})
+test_that("distance and group contracts detect mismatches", {
+  x <- matrix(1:12, 4, dimnames = list(letters[1:4], NULL))
+  d <- stats::dist(x)
+  expect_error(EcoOrd:::eo_check_distance_pair(d, stats::dist(x[4:1, ]), "y"), "same order")
+  expect_error(EcoOrd:::eo_check_distance_pair(d, stats::dist(x[-1, ]), "y"), "number of sites")
+  expect_error(EcoOrd:::eo_validate_site_factor(c("a", NA, "b", "b"), 4), "missing")
+  expect_error(EcoOrd:::eo_validate_strata(1:4, 4), "no non-identity")
+  expect_error(EcoOrd:::eo_validate_site_factor(setNames(1:4, letters[4:1]), 4, letters[1:4]), "same order")
+  attr(d, "Size") <- 6L
+  expect_error(EcoOrd:::eo_as_dist(d), "invalid dissimilarity dimensions")
+})
+test_that("design audit identifies repeated units without certifying exchangeability", {
+  ids <- paste0("S", 1:6)
+  independent <- EO_design_audit(ids)
+  expect_true(independent$unrestricted_rows_candidate)
+  expect_false(independent$exchangeability_certified)
+  repeated <- EO_design_audit(ids, rep(1:3, each = 2), "repeated", time = rep(1:2, 3))
+  expect_equal(repeated$n_units, 3)
+  expect_true(repeated$repeated_units)
+  expect_false(repeated$unrestricted_rows_candidate)
+  expect_match(paste(repeated$caution, collapse = " "), "pseudoreplication")
+  expect_error(EO_design_audit(ids, design = "blocked"), "requires")
+  expect_error(EO_design_audit(ids, design = "spatial", coordinates = matrix(0, 6, 3)), "coordinates")
+})
+test_that("stratified bootstrap preserves a singleton stratum", {
+  skip_if_not_installed("vegan")
+  data(dune, package = "vegan")
+  fit <- EO_pcoa(dune, distance = "bray")
+  strata <- c(rep("A", 19), "B")
+  expect_warning(bt <- EO_bootstrap(fit, context = "strata", B = 19,
+                                    strata = strata, seed = 11), "single site")
+  expect_gt(bt$B.used, 0L)
+  expect_true(all(rowSums(bt$indices == 20L) == 1L))
+  expect_s3_class(bt, "EO_bootstrap")
+})

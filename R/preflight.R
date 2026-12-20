@@ -11,9 +11,8 @@
 #' * **Zeros.** Community data usually contain many zeros. A high
 #'   proportion of zeros is the double-zero problem (Legendre & Legendre
 #'   2012, section 7.2): two sites sharing the absence of a species are
-#'   not necessarily similar, so Euclidean-based methods are
-#'   inappropriate and dissimilarities such as Bray-Curtis or Jaccard
-#'   are preferred.
+#'   not necessarily similar, so raw Euclidean distance may be misleading. Consider Hellinger
+#'   transformation, Bray-Curtis or binary Jaccard according to the question.
 #' * **Rare species.** A species is *rare* here if it occurs in fewer
 #'   than 5\% of the sites. Rare species can dominate correspondence
 #'   analysis axes; they are listed by name so the user can decide
@@ -25,12 +24,10 @@
 #'   gradients longer than about 4 SD are long (unimodal responses,
 #'   DCA is appropriate); 3-4 SD is intermediate. A long gradient is
 #'   also the case for CCA (`EO_cca()`): when environmental variables
-#'   are available to test, the long gradient should be analysed with
-#'   a constrained unimodal method, not only described with DCA/CA.
+#'   are available to test, a constrained unimodal method may be considered; the gradient is not a proof of response shape.
 #' * **Bray-Curtis semimetricity.** Bray-Curtis is semimetric, so a
 #'   PCoA of it can produce negative eigenvalues (imaginary axes). The
-#'   number of negative eigenvalues is reported; if it is greater than
-#'   zero, `EO_pcoa()` with a Lingoes correction is recommended.
+#'   number of negative eigenvalues is reported; if positive, inspect distortion and consider a Lingoes correction.
 #'
 #' The textual recommendation is a heuristic guide, not a decision rule:
 #' it combines gradient length, the proportion of zeros and the number
@@ -130,10 +127,10 @@ EO_preflight <- function(x) {
   if (!is.na(gradient_length) && gradient_length >= 4) {
     rec <- c(rec, paste0(
       "Long gradient (DCA axis 1 = ", sprintf("%.2f", gradient_length),
-      " SD): unimodal species responses are expected; ",
-      "use DCA (EO_dca) or CA (EO_ca) with attention to rare species, ",
+      " SD): unimodal species responses may be plausible; ",
+      "consider DCA (EO_dca) or CA (EO_ca) with attention to rare species, ",
       "and, when environmental variables are available to test, ",
-      "use CCA (EO_cca) to test them formally."))
+      "consider CCA (EO_cca) with a justified permutation design."))
   } else if (!is.na(gradient_length) && gradient_length >= 3) {
     rec <- c(rec, paste0(
       "Intermediate gradient (DCA axis 1 = ", sprintf("%.2f", gradient_length),
@@ -142,20 +139,20 @@ EO_preflight <- function(x) {
   } else if (!is.na(gradient_length)) {
     rec <- c(rec, paste0(
       "Short gradient (DCA axis 1 = ", sprintf("%.2f", gradient_length),
-      " SD): species respond approximately linearly; ",
-      "prefer PCoA or NMDS with Bray-Curtis (EO_pcoa, EO_nmds)."))
+      " SD): linear responses may be plausible; ",
+      "consider PCoA or NMDS (EO_pcoa, EO_nmds) and transformed RDA if predictors are available."))
   } else {
     rec <- c(rec, "Gradient length could not be estimated (DCA failed); check the data for empty sites or species.")
   }
   if (pct_zeros > 50) {
     rec <- c(rec, paste0(
       "Many zeros (", sprintf("%.1f%%", pct_zeros),
-      "): the double-zero problem applies; avoid Euclidean distances and use Bray-Curtis or Jaccard."))
+      "): the double-zero problem applies; consider Bray-Curtis, binary Jaccard or Hellinger followed by Euclidean distance; justify the geometry."))
   }
   if (!is.na(n_negative_bray) && n_negative_bray > 0L) {
     rec <- c(rec, paste0(
       "Bray-Curtis is semimetric here (", n_negative_bray,
-      " negative eigenvalue(s) in its PCoA); if you run a PCoA, apply the Lingoes correction (EO_pcoa(correction = \"lingoes\"))."))
+      " negative eigenvalue(s) in its PCoA); inspect distortion and consider the Lingoes correction (EO_pcoa(correction = \"lingoes\"))."))
   }
   if (sum(rare) > 0L) {
     rec <- c(rec, paste0(
@@ -165,7 +162,7 @@ EO_preflight <- function(x) {
   if (n_empty_sites > 0L || n_empty_species > 0L) {
     rec <- c(rec, paste0(
       "There are ", n_empty_sites, " empty site(s) and ", n_empty_species,
-      " empty species; remove them before ordination."))
+      " empty species; review their ecological meaning and explicitly decide how to handle them before ordination."))
   }
 
   out <- list(

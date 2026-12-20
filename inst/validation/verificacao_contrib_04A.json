@@ -1,0 +1,23 @@
+{
+  "eigenvalues": [
+    0.028067802743418375,
+    0.004484644809029167
+  ],
+  "errors": {
+    "sites": {
+      "absolute_sum_error": 3.469446951953614e-18,
+      "relative_sum_error": 2.220446049250313e-16,
+      "cos2_sum_error": 0.0,
+      "scale_invariance_error": 1.1102230246251565e-16,
+      "svd_relative_error": 2.220446049250313e-16
+    },
+    "species": {
+      "absolute_sum_error": 3.469446951953614e-18,
+      "relative_sum_error": 0.0,
+      "cos2_sum_error": 1.1102230246251565e-16,
+      "scale_invariance_error": 1.1102230246251565e-16,
+      "svd_relative_error": 3.3306690738754696e-16
+    }
+  },
+  "scope": "Independent Python SVD, not R execution"
+}

@@ -1,0 +1,33 @@
+---
+title: "Prospective permutation-test calibration"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prospective permutation-test calibration}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The local protocol `inst/validation/calibrate_permutation_08C.R` assesses global PERMANOVA, ANOSIM, Hellinger RDA, CCA and Euclidean dbRDA tests in three randomized designs. No production API changes are required. The null is no treatment effect on positive community profiles with constant row totals. The alternatives add a signed shift of magnitude 0.025 or 0.05 to the first two species in opposite directions. This is a profile-scale shift, not a standardized effect size. Bounded continuous residuals and block/cluster random offsets generate variation without empty sites.
+
+The independent design has 36 sites, the randomized complete block design has eight blocks of four sites (two per treatment), and the clustered design has 12 independent units of three sites with treatment assigned to the whole unit. For dependent designs, unrestricted row permutations are included **only as negative controls**. The analysis uses a global one-factor statistic, not a partial model; the block restriction follows treatment randomization, without fitting block as a covariate. Whole-cluster permutations retain within-unit order. For all methods the same permutation plan and dataset are used within a scenario/replicate/scheme.
+
+For RDA, dbRDA and PERMANOVA the response geometry is Euclidean on Hellinger profiles. For CCA, equal row totals allow an independent pseudo-F calculation using column-mass standardized profiles. If $SS_B$ and $SS_W$ are between- and within-group sums of squares, the reference is
+
+$$F = \frac{SS_B/(k-1)}{SS_W/(n-k)}.$$
+
+ANOSIM compares mean ranks of between- and within-group distances, using the same Hellinger distances. The reference permutation p-value includes the observed ordering once:
+
+$$p = \frac{1 + \sum_{b=1}^{B} I(T_b \ge T_0 - \epsilon)}{B+1}.$$
+
+The reference follows the supplied permutation direction for each engine (response rows for pseudo-F, labels for ANOSIM). The numerical tolerance is $\epsilon=\sqrt{\mathrm{machine\ epsilon}}$. See [vegan global tests](https://vegandevs.github.io/vegan/reference/anova.cca.html) and [ANOSIM source](https://github.com/vegandevs/vegan/blob/master/R/anosim.R); verify installed engine behavior during local validation. The global F is a randomization statistic in the dependent scenarios, not a parametric F reference distribution.
+
+```{r, eval=FALSE}
+# After installing the candidate, run in a terminal:
+# Rscript inst/validation/calibrate_permutation_08C.R ../calibration08C 400 499 20261216 0.05
+```
+
+The script reports rejection rates, conditional binomial confidence intervals, Monte Carlo standard errors across outer replicates, and best/worst bounds over unresolved attempts. Independent reference mismatches are unresolved and not treated as non-rejections. Unverified engine permutation counts are separately recorded. The default 400 replicates are a screening study (MCSE about 0.011 at rate 0.05); increase M for precise conclusions. There are 75 scenario/scheme/effect/method cells. Methods share data and permutations, so comparisons are paired descriptively, not independent-binomial tests. No automatic pass threshold is applied. The independent Python checks are algebraic and finite enumeration controls, not EcoOrd runtime results.
+
+## Nota em português
+
+O protocolo estima erro tipo I sob efeito nulo e poder sob dois deslocamentos de composição. A unidade de randomização é respeitada por permutações dentro de blocos ou de conglomerados inteiros. A permutação livre de linhas nos cenários dependentes constitui controle negativo, sem validade inferencial garantida. O estudo não abrange testes parciais, por eixo, marginais ou sequenciais, Mantel, PERMDISP, correções de distâncias não euclidianas, dependência temporal/espacial, dispersão heterogênea isolada ou delineamentos desbalanceados. A execução nativa permanece pendente.

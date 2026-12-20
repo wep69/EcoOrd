@@ -1,0 +1,29 @@
+{
+  "base": "EcoOrd_0.6.0.9008_02A.zip",
+  "version": "0.6.0.9009",
+  "files_changed_or_added_before_validation_record": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "inst/references/EcoOrd-References.bib",
+    "inst/references/EcoOrd-References.md",
+    "inst/references/EcoOrd-References.ris",
+    "inst/references/REFERENCES_VERIFIED.md",
+    "inst/references/cran-versions-02B.csv",
+    "inst/references/doi-audit-02B.csv",
+    "inst/validation/RELATORIO_02B.md",
+    "inst/validation/method-roadmap-02B.csv",
+    "vignettes/references.bib",
+    "vignettes/v10-state-of-the-art.Rmd"
+  ],
+  "source_and_tests_byte_identical": true,
+  "namespace_identical": true,
+  "cookbook_identical": true,
+  "bibtex_keys": 40,
+  "ris_doi_match": true,
+  "vignette_bib_identical": true,
+  "potential_missing_citation_keys": [],
+  "R_available": false,
+  "Rscript_available": false,
+  "runtime": "NOT_RUN",
+  "pdfs_unchanged": true
+}

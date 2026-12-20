@@ -1,0 +1,8 @@
+gate,criterion,status
+07D-intervals,Stored metrics preserve attempted denominator and interval family,pending_R
+07D-ranks,Competition ranks and ties with complete reference competitors,pass_independent_python
+07D-concordance,Spearman and Kendall with fixed competitors and undefined constants,partial_python_pending_R
+07D-signs,Sign categories and threshold,partial_python_pending_R
+07D-direction,Complete signed profiles and degenerate norms,pass_independent_python
+07D-runtime,Native testthat and vignette execution,pending_R
+07D-calibration,Method and design specific coverage,pending_R

@@ -1,7 +1,7 @@
 Package: EcoOrd
 Type: Package
-Version: 0.6.0
-Date: 2026-12-10
+Version: 0.6.0.9064
+Date: 2026-12-15
 Title: Ordination for Ecological Data
 Description: Unconstrained and constrained ordination of community
     (sites x species) data with an emphasis on interpretation,
@@ -9,8 +9,13 @@ Description: Unconstrained and constrained ordination of community
     of 'vegan' and 'ape' (principal coordinates analysis, non-metric
     multidimensional scaling, correspondence analysis, detrended
     correspondence analysis, distance-based redundancy analysis,
-    redundancy analysis on transformed data, variation partitioning,
-    PERMANOVA, ANOSIM, Mantel tests and environmental fitting) and
+    redundancy analysis on transformed data, principal response curves, variation partitioning,
+    spatial eigenfunction workflows through optional 'adespatial',
+    RLQ and fourth-corner analysis through optional 'ade4',
+    indicator species analysis through optional 'indicspecies', SIMPER,
+    pilot model-based ordination and community inference through optional
+    'gllvm' and 'mvabund',
+    PERMANOVA, PERMDISP, ANOSIM, Mantel tests and environmental fitting) and
     adds a pre-flight diagnostic, a consolidated interpretation table
     (eigenvalues, broken-stick and Kaiser-Guttman criteria, species
     contributions and quality of representation), a report of the
@@ -21,8 +26,8 @@ Description: Unconstrained and constrained ordination of community
     and nonlinear canonical correspondence analysis (Zhou et al.
     2023, with its own five-step engine: nonlinear expansion,
     correlation screening, LASSO selection per species with an
-    ordinary-least-squares refit, cross-term interactions, and the
-    permutation test of the difference against the linear CCA),
+    ordinary-least-squares refit, cross-term interactions, and a
+    global-null permutation comparison with linear CCA),
     the original
     canonical analysis of principal coordinates of Anderson & Willis
     (2003) -- PCoA followed by linear discriminant analysis, not
@@ -30,10 +35,11 @@ Description: Unconstrained and constrained ordination of community
     and forward selection of explanatory
     variables with the double stopping criterion of Blanchet et al.
     (2008), and bootstrap uncertainty in five contexts (sites,
-    species, strata, model residuals and the permutation null) with
+    species, strata, model residuals and the permutation null), including
+    declared independent-unit, fixed-block and whole-cluster sampling, with
     Procrustes alignment of the replicates, percentile, normal and
-    BCa intervals, and a per-axis stability summary. Every permutation p-value is reported with its Monte Carlo
-    standard error. Publication graphics in 'ggplot2' (ordination
+    BCa intervals, and a per-axis stability summary. Permutation p-values are accompanied by Monte Carlo standard errors
+    when the effective permutation count and sampling scheme are known. Publication graphics in 'ggplot2' (ordination
     plots with the Okabe-Ito colourblind-safe palette, bootstrap
     confidence ellipses, environmental arrows with a documented
     scale, scree plots with the broken-stick criterion, Shepard
@@ -56,19 +62,25 @@ Imports:
     ggplot2 (>= 3.4.0),
     glmnet (>= 5.2),
     MASS,
-    methods,
     permute,
     stats,
-    graphics,
+    tools,
     grDevices,
+    grid,
     utils,
     vegan (>= 2.7-8)
 Suggests:
     ade4 (>= 1.7-24),
     adespatial (>= 0.3-30),
     BiodiversityR (>= 2.18-1),
+    flextable (>= 0.9.8),
+    gllvm,
     htmlwidgets (>= 1.6.0),
+    indicspecies,
     knitr,
+    mvabund,
+    officer (>= 0.6.8),
+    openxlsx (>= 4.2.5),
     plotly (>= 4.10.0),
     rmarkdown,
     testthat (>= 3.0.0)

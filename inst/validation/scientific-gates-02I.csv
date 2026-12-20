@@ -1,0 +1,12 @@
+phase,method,priority,limitation,acceptance
+02C,PERMDISP,high,One-factor diagnostic only; shared permutation indices do not certify residual exchangeability,Compare vegan betadisper/permutest; null simulation balanced and unbalanced; inspect correction and degeneracy
+02D,PRC,high,Complete profiles only; blocks not covariates; no unit bootstrap,"Compare vegan prc and anova; enforce whole-unit randomization, test profile resampling and confidence bands"
+02E,dbMEM / spatial RDA,high,Descriptive Moran I; no spatial inference or automatic selection; CRS not validated,Compare adespatial and vegan; verify negative fractions and spatial null; separate confirmatory selection
+02F,RLQ / fourth corner,high,Unrestricted exchangeability of both axes; no signed or factor-level tests,Compare ade4 model 6; validate MCSE and multiplicity under site/species dependence
+02G,IndVal / SIMPER,high,Engine-dependent effective draws; SIMPER contributions not treatment effects,"Exact small-case tests, null calibration, optional engines absent, no hidden filtering"
+02H,GLLVM,high,Independent equal-effort sites; Hessian unchecked; convergence flag not certificate,"Compare native scores and loadings; gradient, convergence, residuals, failure cases, starts"
+02H,manyglm,high,PIT-trap count convention and calibration untested; global tests only,"Compare mvabund and separate GLMs; check finite null statistics, effective draws, type I"
+02I,Cross-method,medium,Generic report and bootstrap not available for new primary classes,Review capability registry and use method-specific outputs; implement method-specific uncertainty later
+02I,Documentation,medium,Historical PDF/cookbook remain historical; examples and Rd not rendered,"Build vignettes, manual and rerun historical sources with candidate; review changes in estimands"
+02I,Dependency versions,medium,Installed versions not proof of compatibility; minimum R/dependencies untested,Separate minimal/full installations and current/minimum dependency matrix
+02I,Deferred engines,low,Hmsc and boral not implemented,Keep deferred pending independent model contract and scientific benefit

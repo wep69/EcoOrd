@@ -1,0 +1,35 @@
+---
+title: "Candidate environment / Ambiente da versão candidata"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Candidate environment and Windows preflight}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+The source preflight checks DESCRIPTION fields, dependency declarations,
+NAMESPACE imports and Windows-incompatible paths. The local driver checks
+that R and Rscript refer to the same R home and version. The dependency
+inventory records actual namespace versions, library paths and tools, not
+just repository versions. Explicit `--dependency-lib` options select
+pre-provisioned libraries; the R installation library remains available.
+This is not a lockfile or system sandbox. See
+`inst/validation/VALIDACAO_LOCAL_10A.md` in the source tree for Windows commands.
+The declared R minimum remains 4.1.0; compatibility is pending native
+minimum-version testing. Full validation requires all suggested packages
+and Pandoc; missing optional packages in smoke are recorded. The historical
+Windows PDF does not describe the current candidate. No installation or
+release authorization is automatic.
+
+## Português
+
+A inspeção estática verifica campos do DESCRIPTION, dependências declaradas,
+imports do NAMESPACE e nomes de caminhos incompatíveis com Windows. O
+validador compara a instalação e versão efetiva de R e Rscript, registra
+versões e caminhos de namespaces e bibliotecas, além das ferramentas externas.
+O roteiro atual está em `inst/validation/VALIDACAO_LOCAL_10A.md` na fonte.
+Use Rtools correspondente ao R escolhido, não a versão fixa do guia histórico.
+A compatibilidade do mínimo declarado (R 4.1.0) não foi demonstrada. O perfil
+completo exige todos os Suggests e Pandoc, sem aprovação automática.

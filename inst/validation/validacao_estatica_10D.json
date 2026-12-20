@@ -1,0 +1,29 @@
+{
+  "version": "0.6.0.9063",
+  "phase": "10D",
+  "new_tests": 16,
+  "regression_tests": 56,
+  "source_gates": "4 PASS; R-runtime MISSING",
+  "native_R": "PENDING_LOCAL",
+  "production_R_preserved": true,
+  "help_tests_vignettes_preserved": true,
+  "archive_files": 724,
+  "changed_previous_files": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "README.md",
+    "inst/documentation/catalogo.csv",
+    "inst/documentation/catalogo.html",
+    "inst/validation/VALIDACAO_LOCAL_10B.md",
+    "inst/validation/documentation_10C.py",
+    "inst/validation/verificar_documentation_10C.py",
+    "inst/validation/windows-11-validation-guide.md"
+  ],
+  "added_files": [
+    "inst/validation/DISTRIBUICAO_10D.md",
+    "inst/validation/RELATORIO_10D.md",
+    "inst/validation/distribution_10D.py",
+    "inst/validation/validacao_estatica_10D.json",
+    "inst/validation/verificar_distribution_10D.py"
+  ]
+}

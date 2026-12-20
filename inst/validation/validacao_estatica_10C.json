@@ -1,0 +1,36 @@
+{
+  "version": "0.6.0.9062",
+  "phase": "10C",
+  "new_catalog_tests": 9,
+  "regression_tests": 47,
+  "source_gates": "4 PASS; R-runtime MISSING",
+  "production_R_preserved": true,
+  "history_preserved": true,
+  "native_R": "PENDING_LOCAL",
+  "vignette_render": "PENDING_LOCAL",
+  "catalog_records": 232,
+  "changed_previous_files": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "README.md",
+    "inst/validation/VALIDACAO_LOCAL_10B.md",
+    "inst/validation/release_audit_09E.py",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/windows-11-validation-guide.md",
+    "inst/validation/windows_runner_10B.py"
+  ],
+  "added_files": [
+    "inst/documentation/catalogo.csv",
+    "inst/documentation/catalogo.html",
+    "inst/documentation/manual.html",
+    "inst/documentation/manual.md",
+    "inst/documentation/manual.pdf",
+    "inst/documentation/proposta-artigo.md",
+    "inst/validation/RELATORIO_10C.md",
+    "inst/validation/documentation_10C.py",
+    "inst/validation/validacao_estatica_10C.json",
+    "inst/validation/verificar_documentation_10C.py",
+    "vignettes/v64-documentation-map.Rmd"
+  ],
+  "archive_files": 719
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Independent Python algebra only, not R package execution",
+  "raw_ss": 4.441025641025644,
+  "legacy_correlation": 0.0,
+  "symmetric_correlation": 0.9552896081361301,
+  "scaled_raw_ss": 44410.25641026018,
+  "scaled_symmetric_correlation": 0.9552896081361261,
+  "swapped_symmetric_correlation": 0.9552896081361302,
+  "centroid_restoration_max_error": 3.552713678800501e-15,
+  "lingoes_constant": 1.5000000000000004,
+  "minimum_eigenvalue_before": -1.5000000000000004,
+  "minimum_eigenvalue_after": -5.072357029351214e-17,
+  "lingoes_reconstruction_max_error": 4.440892098500626e-16
+}

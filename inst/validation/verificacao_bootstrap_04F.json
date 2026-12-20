@@ -1,0 +1,28 @@
+{
+  "scope": "independent Python examples; R execution and coverage calibration pending",
+  "draws_checked": 1000,
+  "whole_cluster_ok": true,
+  "fixed_block_ok": true,
+  "orthogonality_error": 0.0,
+  "alignment_error_no_dilation": 0.0,
+  "procrustes_similarity": 1.0000000000000002,
+  "valid_counts": [
+    3,
+    4
+  ],
+  "rank_counts": [
+    3,
+    3
+  ],
+  "top_frequency": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "interval": [
+    null,
+    [
+      0.40750000000000003,
+      0.785
+    ]
+  ]
+}

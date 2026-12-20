@@ -1,0 +1,25 @@
+---
+title: "Prospective calibration of CA, CCA, RDA and dbRDA"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prospective calibration of CA, CCA, RDA and dbRDA}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The protocol in `inst/validation/calibrate_constrained_08B.R` evaluates marginal coverage for **ordered population eigenvalues**, not the identity of individual axes or the coverage of site/species scores. The population is a uniform distribution over six positive four-species profiles. Three environmental groups have equal probability, with two equally probable noise signs per group. Every profile sums to one.
+
+Let $P$ be a random profile, $G$ the environmental group, $\mu=E(P)$ and $Z=\operatorname{diag}(\mu)^{-1/2}(P-\mu)$. CA targets the three positive eigenvalues of $E(ZZ^\top)$; CCA targets the two positive eigenvalues of $E[E(Z\mid G)E(Z\mid G)^\top]$. Because row totals are identical, the site weights are uniform. For Hellinger RDA, define $Y=\sqrt P-E(\sqrt P)$ (elementwise square root); the two targets are the positive eigenvalues of $E[E(Y\mid G)E(Y\mid G)^\top]$. Euclidean dbRDA on the Hellinger profiles shares the latter population target. The unadjusted vegan dbRDA inertia is on a sum-of-squares scale for these distances (all below 4); both reference and bootstrap eigenvalues are divided by $n-1$ to match sample RDA. The protocol checks the fitted adjustment and the independent sample spectral identity. See [vegan dbrda source](https://github.com/vegandevs/vegan/blob/master/R/dbrda.R) and [documentation](https://vegandevs.github.io/vegan/reference/dbrda.html).
+
+Two sampling scenarios share the same marginal population: 48 independent profiles or 12 independent clusters of four profiles with shared environmental group and independent noise signs. Cluster resampling draws whole clusters. Row resampling in the clustered scenario is a deliberate negative control; it is not an appropriate design for inference. The reference wrappers' incidental permutation tests are not calibration targets; cluster fits use whole-cluster permutations. Missing group levels, deficient rank, failed alignment and insufficient valid draws remain unresolved rather than being replaced. Percentile, basic and bias-corrected normal intervals use the same stored draws per fit. Coverage summaries condition on evaluable outcomes and also show bounds for all attempts, Monte Carlo error and interval width. Methods/scenarios share datasets where applicable; no independent comparison test is implied.
+
+```{r, eval=FALSE}
+# Terminal after installing this candidate:
+# Rscript inst/validation/calibrate_constrained_08B.R ../calibration08B 400 499 20261216 0.95
+```
+
+This is an intentionally narrow prospective experiment: no variable row totals, structural zeros, unequal clusters, partial constraints, non-Euclidean dbRDA, BCa or permutation-test size calibration. Results must not be extrapolated to those cases. Independent Python algebra checks are not tests of the native R implementation.
+
+## Nota em português
+
+O protocolo avalia cobertura marginal dos autovalores populacionais ordenados da CA, CCA, RDA de Hellinger e dbRDA euclidiana. A população de seis perfis permite calcular os alvos sem depender de um ajuste EcoOrd. As falhas permanecem no denominador. A cobertura empírica, a compilação da vinheta e a validação nativa ainda dependem da execução local.

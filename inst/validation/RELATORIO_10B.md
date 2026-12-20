@@ -1,0 +1,3 @@
+# Subfase 10B: executor local em etapas
+
+Base 0.6.0.9060; candidata 0.6.0.9061. Implementado orquestrador portátil para Windows 11, com planejamento sem execução, perfis estático/smoke/completo, ambiente secundário opcional, logs, códigos de saída conservadores, verificação de identidade de fonte, bloqueio após falha, checkpoint JSON e dossiê 09E. Não instala dependências, não retoma resultados antigos e não autoriza publicação. A execução completa e a comparação entre ambientes são prospectivas. O cabeçalho do README foi atualizado; código R de produção preservado. O guia e a vinheta v63 são fontes não compiladas. O executor não tem timeout global nem garantia de término dos processos descendentes após interrupção.

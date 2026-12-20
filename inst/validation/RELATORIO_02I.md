@@ -1,0 +1,20 @@
+# EcoOrd 0.6.0.9016
+
+## Subfase 02I
+
+Base efetivamente examinada: EcoOrd 0.6.0.9015 (02H). Consolidação estática da Etapa 02, sem execução de R. Os 52 pontos públicos anteriores foram preservados. O novo EO_capabilities() retorna uma matriz de 22 classes com EO_table, motores, versões detectáveis, tipo de análise, saídas, gráficos, inferência, bootstrap, relatório e restrições. O inventário não é uma certificação, não inclui utilitários sem EO_table, e a existência da biblioteca não comprova a compatibilidade. A coluna tables indica saídas e não necessariamente os valores literais de what nos métodos legados. Report primary significa aceitação como objeto principal; auxiliary significa aceitação como argumento test. Bootstrap yes significa rota existente, condicionada ao contexto e ao método, não cobertura validada.
+
+A revisão da interface mostrou quatro classes sem registro do idioma já escolhido: EO_dbmem, EO_spatial_rda, EO_rlq e EO_fourthcorner. Acrescentado lang aos objetos sem alteração dos cálculos. A comparação textual do código R anterior sem comentários roxygen mostrou somente essas alterações de metadados. O README estava na versão 0.6.0.9012; atualizado, com importação de dune.env e atribuição do objeto eo_cca antes do exemplo de optima. A descrição da comparação NCCA foi limitada à hipótese nula global. Foram acrescentados exemplos em 18 arquivos Rd que não os continham, com os mesmos exemplos na documentação roxygen. Exemplos de motores opcionais são protegidos por requireNamespace e, quando indicado, donttest; ainda precisam de execução. Não se considera a regra histórica de três exemplos por função integralmente atendida por esta intervenção.
+
+A auditoria científica integrada está na matriz scientific-gates-02I.csv. A separação das hipóteses de dispersão e localização, o controle de perfis completos em PRC, a ausência de teste espacial confirmatório, a permutabilidade dos dois eixos do quarto canto, a interpretação de IndVal/SIMPER e a distinção entre ordenação latente e inferência GLM permanecem explícitas. Os métodos novos não possuem bootstrap genérico nem relatório primário. O PERMDISP é integrado como teste auxiliar. A integração futura precisa usar contratos específicos; não se deve aplicar métricas de inércia clássica aos escores latentes. Hmsc e boral permanecem postergados. Não houve mudanças nos motores ou nas dependências declaradas.
+
+## Resultados efetivos
+
+- 53 exportações com aliases em 53 páginas Rd, 34 arquivos de testes e 19 vinhetas. A matriz corresponde exatamente às 22 classes de métodos EO_table registrados, exceto default. Um bloco de teste adicional foi escrito.
+- 44 chaves BibTeX únicas, 44 registros RIS e 44 campos DOI coincidentes entre formatos; cópia de bibliografia das vinhetas idêntica à central. Não houve nova resolução externa dos DOI. O DOI do livro histórico continua pendente de confirmação, conforme 02A.
+- Todos os arquivos do cookbook preservados byte a byte. Nenhum arquivo da base removido. Balanceamento lexical dos scripts R e testes conferido em Python; não equivale a parse() em R.
+- O driver portátil recebeu uma verificação estrutural independente de R, verificação de registro de capacidades na instalação e revisão explícita de skips. Executado com perfil static: source-inventory PASS, R-runtime MISSING, código de saída 2. A análise sintática em R e todos os testes estatísticos permanecem bloqueados. A versão mínima de R e das dependências não foi alterada.
+
+## Pendências
+
+R CMD check, testes, execução dos exemplos e compilação da documentação estão pendentes. Os resultados congelados e PDFs históricos não foram recalculados. Os critérios de erro tipo I, cobertura, convergência, compatibilidade de versões, ausência de Suggests e validação visual ainda exigem PC local. Skills personalizados indisponíveis no catálogo previamente consultado; procedimento equivalente manual, sem execução independente de agentes. Nenhuma publicação. Próxima subfase 03A: estrutura da interpretação bilíngue com base nos resultados e advertências de cada método.

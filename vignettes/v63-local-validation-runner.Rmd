@@ -1,0 +1,31 @@
+---
+title: "Staged local validation / Validação local em etapas"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Staged local validation runner}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+The source launcher `inst/validation/windows_runner_10B.py` uses Python 3.9
+or later to run static, smoke and, on request, full validation in fresh
+folders. A secondary environment is optional and never substitutes for
+the full primary run. Each stage is checked against recorded gates and
+source identity. A failed or blocked stage prevents later execution
+stages; the dossier is still attempted. Inspect `execution.json`, the
+per-stage logs and `dossier/dossier.json`. Exit 2 denotes pending evidence
+or review, not scientific acceptance. No dependencies are installed or
+publication authorized. The launcher has not yet been executed on Windows.
+
+## Português
+
+O executor da fonte usa Python 3.9 ou superior e organiza os perfis
+estático, smoke e completo em diretórios novos. O perfil estático do
+validador interno ainda requer R para concluir a etapa nativa. Falhas e
+bloqueios impedem etapas posteriores de execução; tenta-se gerar o dossiê
+mesmo assim. Consulte `VALIDACAO_LOCAL_10B.md` na árvore-fonte para os
+comandos PowerShell. O código de saída 2 indica evidências ou revisão
+pendentes. Não há instalação automática de dependências nem autorização
+de publicação. A execução em Windows e R permanece pendente.

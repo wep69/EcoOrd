@@ -1,0 +1,38 @@
+{
+  "scope": "Independent Python specification check; R not executed",
+  "ties_included": [
+    {
+      "id": "a",
+      "share": 0.4,
+      "rank_input": 1,
+      "rank_eligible": 1,
+      "cumulative_input": 0.8
+    },
+    {
+      "id": "b",
+      "share": 0.4,
+      "rank_input": 1,
+      "rank_eligible": 1,
+      "cumulative_input": 0.8
+    }
+  ],
+  "filtered": [
+    {
+      "id": "c",
+      "share": 0.2,
+      "rank_input": 3,
+      "rank_eligible": 1,
+      "cumulative_input": 1.0
+    }
+  ],
+  "first": [
+    {
+      "id": "a",
+      "share": 0.4,
+      "rank_input": 1,
+      "rank_eligible": 1,
+      "cumulative_input": 0.4
+    }
+  ],
+  "status": "PASS"
+}

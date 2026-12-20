@@ -1,0 +1,15 @@
+{
+  "historical_records": 28,
+  "historic_doi_title_matches": 27,
+  "historic_isbn_only": 1,
+  "new_records": 4,
+  "bib_keys": 32,
+  "ris_records": 32,
+  "package_versions_checked": 12,
+  "missing_vignette_citation_keys": {},
+  "bibliographies_identical": true,
+  "ris_bib_doi_sets_identical": true,
+  "R_tests_namespace_cookbook_unchanged": true,
+  "R_execution": "not run",
+  "vignette_rendering": "not run"
+}

@@ -31,8 +31,8 @@ chosen by leave-one-out classification success over
 `1..m_max`.}
 
 \item{m_max}{Maximum number of PCoA axes considered when `m` is
-chosen automatically. Default: the smaller of 10 and the number
-of positive eigenvalues.}
+chosen automatically. Default: at most 10 positive axes, bounded by n minus
+the number of groups minus one; extended to a supplied fixed m.}
 
 \item{correction}{Correction for negative eigenvalues in the PCoA:
 `"lingoes"` (default), `"none"` or `"cailliez"`. Passed to
@@ -42,7 +42,7 @@ of positive eigenvalues.}
 \item{distance}{Dissimilarity method passed to `vegan::vegdist()`
 when `d` is a community matrix (e.g. `"bray"`).}
 
-\item{permutations}{Number of permutations for the tests of the
+\item{permutations}{Number of permutations (or an EO_permutation_plan) for the tests of the
 classification success and of the trace statistic.}
 
 \item{seed}{Seed for the random number generator (reproducibility
@@ -75,7 +75,7 @@ An object of class `"EO_cap"`, a list with:
       discriminant axes.}
     \item{`trace_statistic`}{Sum of the squared canonical
       correlations.}
-    \item{`variance_explained_m`}{Percentage of the total PCoA
+    \item{`variance_explained_m`}{Percentage of the positive PCoA
       eigenvalue sum carried by the first `m` axes.}
     \item{`tests`}{Data frame with the permutation tests of the
       classification success and of the trace statistic: observed
@@ -83,7 +83,7 @@ An object of class `"EO_cap"`, a list with:
       permutations.}
     \item{`manova_pillai_p`}{P-value of Pillai's trace from the
       MANOVA of the first `m` axes on the grouping (supplementary;
-      `NA` if it cannot be computed).}
+      `NA` for selected m, an explicit plan, or if it cannot be computed).}
     \item{`pcoa`}{The fitted `EO_pcoa()` object.}
     \item{`permutations`, `seed`}{Settings used.}
     \item{`method_note`}{Character string stating that this is the
@@ -149,27 +149,34 @@ rising with `m` even when the extra axes carry no group signal
 by chance), so `EO_cap()` prints a caution when the chosen `m` is
 at least half the number of sites, and the full
 `accuracy_by_m` table is always returned so the user can see the
-profile. Only axes with positive eigenvalues are candidates.
+profile. Posterior ties use the first factor level deterministically.
+Only positive axes with full within-group and leave-one-out
+training rank are candidates. Invalid candidates are recorded in the profile.
 
 **Canonical scores and correlations.** The final discriminant
 analysis (without cross-validation) on the first `m` axes gives
-the canonical scores (`predict(lda)$x`) and the singular values
-`svd` of `MASS::lda()`. The canonical correlations are
-`sqrt(svd^2 / (1 + svd^2))`. The trace statistic is the sum of
-the squared canonical correlations.
+the canonical scores (`predict(lda)$x`) from `MASS::lda()`. Canonical correlations
+are singular values of the cross-product of orthonormal bases of the
+centered coordinate space and group indicator space. The trace is the
+sum of squared canonical correlations (Pillai trace).
 
-**Permutation tests.** Group labels are permuted `permutations`
-times. For each permutation the whole `m`-selection is repeated
+**Permutation tests.** Group labels are permuted using the numeric count or supplied plan.
+For automatic m, the whole selection is repeated per permutation
 (as in the reference implementation) and the best leave-one-out
 classification success is recorded; the p-value of the observed
 success is `(1 + N_ge) / (1 + nperm)`, where `N_ge` is the number
 of permutations with a success at least as large as the observed
-one. The trace statistic is tested the same way, at the chosen
-`m`. Every
-p-value is reported with its Monte Carlo standard error
-`sqrt(p * (1 - p) / nperm)`. A multivariate analysis of variance
-of the first `m` axes on the grouping (Pillai's trace) is also
-reported, as in the reference implementation.
+one. Both statistics use the selected dimension of each permutation,
+or the prespecified dimension if `m` is fixed. A permutation with no
+estimable candidate makes the affected test unavailable. Monte Carlo SE
+is `sqrt(p * (1 - p) / nperm)` for complete usable sampled draws,
+zero for complete exact enumeration, and NA for incomplete tests.
+The supplementary parametric Pillai p-value is only returned for
+fixed m with numeric permutations, conditional on classical assumptions.
+LOO accuracy uses full-data PCoA and is not nested or external validation.
+The result also records dimension_selection, dimension_limit, permutation_plan,
+permutation_null and prediction_caution; tests include counts of generated,
+valid and failed draws and the sampling mode.
 }
 \examples{
 # Ecological example: dune meadow vegetation, groups = Management

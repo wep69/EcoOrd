@@ -1,0 +1,68 @@
+{
+  "base": "EcoOrd_0.6.0.9018_03B.zip",
+  "base_sha256": "ae31ec4c08d2e2fe1c123a8fc8adaae763d2a19c5b587fb514a006db3f999e86",
+  "version": "0.6.0.9019",
+  "exports": 55,
+  "rd_pages": 55,
+  "test_files": 37,
+  "vignettes": 22,
+  "changed_before_audit": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/cca.R",
+    "R/dbrda.R",
+    "R/interpret-constrained.R",
+    "R/interpret.R",
+    "R/permutation.R",
+    "R/plot.R",
+    "R/rda.R",
+    "R/table.R",
+    "README.md",
+    "inst/validation/RELATORIO_03C.md",
+    "inst/validation/method-capabilities-02I.csv",
+    "man/EO_constrained_diagnostics.Rd",
+    "man/EO_interpret.Rd",
+    "man/EO_plot_3d.Rd",
+    "man/EO_table.Rd",
+    "tests/testthat/test-cca.R",
+    "tests/testthat/test-constrained-interpret.R",
+    "tests/testthat/test-plot3d.R",
+    "vignettes/v21-constrained-interpretation.Rmd"
+  ],
+  "deleted": [],
+  "lexical_balance": {
+    "R/cca.R": true,
+    "R/dbrda.R": true,
+    "R/interpret-constrained.R": true,
+    "R/interpret.R": true,
+    "R/permutation.R": true,
+    "R/plot.R": true,
+    "R/rda.R": true,
+    "R/table.R": true,
+    "tests/testthat/test-cca.R": true,
+    "tests/testthat/test-constrained-interpret.R": true,
+    "tests/testthat/test-plot3d.R": true
+  },
+  "namespace_preserved": true,
+  "cookbook_preserved": true,
+  "references_preserved": true,
+  "validator_exit": 2,
+  "validator_summary": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "55 exports; 22 table classes; 55 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "runtime_R": "not executed"
+}

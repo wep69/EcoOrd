@@ -1,0 +1,51 @@
+---
+title: "Multivariate dispersion and PERMANOVA"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Multivariate dispersion and PERMANOVA}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Separate hypotheses
+
+PERMDISP compares distances to estimated group centres. PERMANOVA partitions dissimilarity-based variation and can be affected by location and dispersion. A non-significant PERMDISP result does not establish equal dispersion. A significant result does not automatically invalidate PERMANOVA. Interpret effect sizes, group sizes, sampling design and plots together.
+
+The spatial median is the default; centroid and small-sample bias correction are explicit options. Square-root distances and Lingoes or Cailliez corrections change the geometry and must be applied consistently to both tests. No correction is selected silently. The joint function is restricted to one grouping factor; it is not a conditional dispersion test adjusted for covariates.
+
+## Ecological example
+
+```{r}
+library(EcoOrd)
+data(dune, package = "vegan")
+data(dune.env, package = "vegan")
+z <- EO_permanova_diagnostic(dune, dune.env$Management,
+  permutations = 99, seed = 2026, lang = "en")
+EO_table(z)
+EO_table(z, "groups")
+EO_plot_dispersion(z)
+```
+
+## Exemplo agronômico simulado
+
+O exemplo abaixo representa abundâncias de espécies de plantas espontâneas em parcelas independentes, com três manejos. Não são dados experimentais reais. O gráfico apresenta distâncias observadas, não intervalos bootstrap. Os testes têm hipóteses distintas, mesmo quando usam a mesma matriz de índices.
+
+```{r}
+set.seed(2026)
+x <- matrix(stats::rpois(18 * 6, lambda = 8), 18, 6,
+            dimnames = list(paste0("P", 1:18), paste0("sp", 1:6)))
+g <- factor(rep(c("Convencional", "Direto", "Orgânico"), each = 6))
+z <- EO_permanova_diagnostic(x, g, permutations = 99,
+                             seed = 2026, lang = "pt")
+EO_table(z)
+EO_table(z, "groups")
+z$interpretation
+EO_plot_dispersion(z, lang = "pt")
+```
+
+## Permutações e limitações
+
+Use um plano explícito para dependência experimental. A permutação de resíduos do PERMDISP exige justificativa própria. Restrições por blocos não ajustam o modelo de dispersão para blocos. Enumeração completa implica erro Monte Carlo de amostragem zero, condicionado à hipótese e aos índices admissíveis. O erro de Monte Carlo para amostragem é uma aproximação binomial. Falhas numéricas suspendem a inferência de dispersão. Grupos com menos de duas observações são recusados; grupos pequenos ainda podem produzir distâncias pouco informativas. Comparações par a par e bootstrap ficam para etapas posteriores.
+
+See [@anderson2006; @andersonWalsh2013]. The runtime validation of this development candidate is pending.

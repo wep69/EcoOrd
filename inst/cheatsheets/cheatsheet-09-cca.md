@@ -131,6 +131,8 @@ interactions; (4) axes from $\hat{Y}^T\hat{Y}$.
 `EO_table(nl, what = "terms")` is the audit table: selected terms,
 adjusted $R^2$ before/after, joins per species.
 
+**Historical 0.6.0 examples below.** Frequencies shown as p in the old output are historical only; recommendations are withdrawn. The corrected default refits screening and CV, uses ties and (b+1)/(B+1), and never automatically selects NCCA. Eq. 15 is not a conditional test of nonlinearity.
+
 * **Simulated nonlinear data** (`eo_sim_nonlinear`, seed 20261210;
   Sp01 $\sin(x_1)$, Sp02 $x_1^2$, Sp03 $\log(x_1+1)$, Sp04 Gaussian
   optimum 1.5, Sp05 $\sqrt{x_1+1}$, Sp06 linear, Sp07 $x_1 \cdot

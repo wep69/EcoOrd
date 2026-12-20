@@ -1,10 +1,10 @@
 ---
-title: "CA and DCA: Correspondence Analysis, Rare Species and the Arch Effect"
+title: "CA and DCA. Correspondence Analysis, Rare Species and the Arch Effect"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{CA and DCA: Correspondence Analysis, Rare Species and the Arch Effect}
+  %\VignetteIndexEntry{CA and DCA. Correspondence Analysis, Rare Species and the Arch Effect}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -138,11 +138,7 @@ dc$axis_lengths
 DCA axis 1 is 3.70 SD long, axis 2 is 3.12 SD, axis 3 is 1.30 SD and
 axis 4 is 1.48 SD. The first axis is therefore an intermediate
 gradient: turnover is substantial but not complete. Note that the
-DCA eigenvalues (0.5117, 0.3036, 0.1213, 0.1427) are not ordered
-after detrending -- axis 4 exceeds axis 3 -- and the broken-stick
-criterion does not apply to DCA in the same way: `EO_table()` marks
-retention accordingly, and the axis lengths, not the eigenvalues,
-are the primary diagnostic for DCA.
+Historical decorana values are not additive. `EO_table()` preserves these values but uses additive eigenvalues for shares of total inertia. Broken-stick and Kaiser-Guttman are withheld for the truncated spectrum; examine axis lengths and sensitivity to detrending and rescaling.
 
 ```{r dca-plot, fig.cap="DCA of the dune meadow. Axes are rescaled in SD of species turnover."}
 EO_plot(dc, group = dune.env$Management)

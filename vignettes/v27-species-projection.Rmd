@@ -1,0 +1,48 @@
+---
+title: "Supplementary species projections and species fit"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Supplementary species projections and species fit}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Geometry / Geometria
+
+For site scores $z_{ik}$ and nonnegative abundance $x_{ij}$, the unexpanded centroid of species $j$ on axis $k$ is $a_{jk}=\sum_i x_{ij}z_{ik}/\sum_i x_{ij}$. Pearson correlation $r_{jk}=\mathrm{cor}(x_{\cdot j},z_{\cdot k})$ gives a distinct, signed association. The regression of abundance on a selected score basis with intercept yields $R_j^2=1-\mathrm{SSE}_j/\mathrm{SST}_j$. Squared correlations sum to joint R-squared only for orthogonal centered axes. Centroid directional shares use squared deviations from the unweighted site centroid divided by their sum across the full basis. They describe the position of the centroid, not explained abundance variation or intrinsic species cos2.
+
+A média ponderada não expandida localiza a espécie nos escores dos sítios. Correlações de Pearson descrevem associações assinadas. O R² por espécie é calculado por mínimos quadrados com intercepto, separadamente para os eixos solicitados e para a base completa. Os quadrados das correlações não são parcelas aditivas quando os eixos centrados não são ortogonais. A fração direcional do centroide não é R² nem contribuição de inércia. Espécies constantes têm correlações e R² indefinidos. Espécies raras e de baixo ajuste são sinalizadas, nunca removidas automaticamente.
+
+The vegan documentation distinguishes supplementary species scores from intrinsic species scores in distance-based ordinations ([sppscores](https://vegandevs.github.io/vegan/reference/sppscores.html), [wascores](https://search.r-project.org/CRAN/refmans/vegan/help/wascores.html)). This implementation uses `wascores(expand = FALSE)` and distinct OLS diagnostics. The original stored community is used unless a user supplies another named matrix. It may differ from the abundance transformation used for the distance. In dbRDA the basis is the positive fitted LC space; these are not partial species regressions controlling for covariates. CAP projections are conditional on the fitted discriminant solution.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_pcoa(dune, distance="bray", correction="lingoes")
+p <- EO_species_projection(f, axes=1:2, min_prevalence=.1, min_r2=.2, lang="pt")
+p$species
+p$axis
+p$cautions
+```
+
+## Agronomic example / Exemplo agronômico
+
+The following simulated weed abundance matrix has 12 independent plots. No observations represent real field measurements.
+
+```{r, eval=FALSE}
+set.seed(2026)
+env <- data.frame(treatment=factor(rep(c("Control","Mulch","Cover"), each=4)))
+rownames(env) <- paste0("P",1:12)
+x <- matrix(rpois(48, lambda=rep(c(9,5,3),each=4)),12,4,
+            dimnames=list(rownames(env),paste0("Weed",1:4)))
+f <- EO_dbrda(x, ~ treatment, data=env, distance="bray", permutations=99)
+p <- EO_species_projection(f, axes=1, lang="pt")
+p$species
+p$axis
+```
+
+## Limits / Limitações
+
+The full real score basis can span the centered site space, giving R-squared equal to one by construction. Adjusted R-squared is undefined at zero residual degrees of freedom. These fits are descriptive and conditional on the ordination, not independent prediction or hypothesis tests. The CAP trace is not a sum of species inertia contributions. Nonlinear CCA intrinsic fitted geometry is available separately through `EO_contributions()` using the LC and species principal scores and abundance masses. Bootstrap, plotting and report integration are deferred. R execution and comparison with the engines remain pending for this development candidate.

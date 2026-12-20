@@ -18,8 +18,8 @@
 #' the axis lengths and eigenvalues to them. DCA should be used when
 #' the gradient is long (see `EO_preflight()`), not by default.
 #'
-#' Axis lengths are the ranges of the rescaled site scores
-#' (`decorana()$rproj`) per axis, in standard deviation units. Species
+#' Axis lengths are the ranges of the site scores
+#' (`decorana()$rproj`) per axis, in approximate SD units only after rescaling and detrending. Species
 #' contributions for DCA are computed with the same weighted
 #' sum-of-squares formula as in `EO_ca()`, but because DCA scores are
 #' rescaled, they are descriptive, not CA contributions; see
@@ -41,7 +41,11 @@
 #' @return An object of class `"EO_dca"`, a list with:
 #'   \describe{
 #'     \item{`eigenvalues`}{Eigenvalues (decorana values).}
-#'     \item{`axis_lengths`}{Axis lengths in standard deviation units.}
+#'     \item{`additive_eigenvalues`, `axiswise_eigenvalues`}{Engine-derived
+#'       additive and non-additive axiswise eigenvalues.}
+#'     \item{`rescaling`, `detrended`}{Recorded rescaling and detrending.}
+#'     \item{`axis_lengths`}{Ranges of scores; approximate SD units only
+#'       for a detrended, rescaled fit.}
 #'     \item{`site_scores`}{Site scores (rescaled).}
 #'     \item{`species_scores`}{Species scores.}
 #'     \item{`total_inertia`}{Total inertia (scaled chi-square).}
@@ -117,7 +121,11 @@ EO_dca <- function(x, segments = 26, rescaling = 4, iweigh = 0, ...) {
   sp_contrib <- eo_entity_contrib(species_scores, col_weights)
   si_contrib <- eo_entity_contrib(site_scores, row_weights)
   out <- list(
-    eigenvalues = fit$evals,
+    eigenvalues = fit$evals, # legacy decorana values
+    additive_eigenvalues = as.numeric(vegan::eigenvals(fit, kind = "additive")),
+    axiswise_eigenvalues = as.numeric(vegan::eigenvals(fit, kind = "axiswise")),
+    rescaling = rescaling,
+    detrended = isTRUE(is.null(list(...)$ira) || list(...)$ira == 0),
     axis_lengths = axis_lengths,
     site_scores = site_scores,
     species_scores = species_scores,
@@ -142,9 +150,9 @@ print.EO_dca <- function(x, ...) {
   cat("EcoOrd detrended correspondence analysis (DCA)\n")
   cat("  Segments:", x$n_segments,
       " Total inertia:", sprintf("%.4f", x$total_inertia), "\n")
-  cat("  Axis lengths (SD):",
+  cat(if (isTRUE(x$detrended) && isTRUE(x$rescaling > 0)) "  Axis lengths (approximate SD):" else "  Axis lengths (score units):",
       paste(sprintf("%.2f", x$axis_lengths), collapse = ", "), "\n")
-  cat("  Eigenvalues:",
+  cat("  Legacy decorana values:",
       paste(sprintf("%.4f", x$eigenvalues), collapse = ", "), "\n")
   invisible(x)
 }

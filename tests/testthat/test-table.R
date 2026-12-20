@@ -8,8 +8,10 @@ test_that("EO_table PCoA: percentages sum to 100 over positive axes", {
   ## Percentages over the positive eigenvalues sum to 100
   expect_equal(sum(tab$pct_inertia[pos]), 100, tolerance = 1e-6)
   ## Broken-stick percentages decrease and sum to 100
-  expect_true(all(diff(tab$broken_stick_pct) < 0))
-  expect_equal(sum(tab$broken_stick_pct), 100, tolerance = 1e-6)
+  expect_true(all(diff(tab$broken_stick_pct[pos]) < 0))
+  expect_equal(sum(tab$broken_stick_pct[pos]), 100, tolerance = 1e-6)
+  expect_true(all(is.na(tab$broken_stick_pct[!pos])))
+  expect_true(all(tab$pct_inertia[!pos] == 0))
   ## Axis 1 is retained by both criteria on dune
   expect_true(tab$retained_broken_stick[1])
   expect_true(tab$retained_kaiser_guttman[1])

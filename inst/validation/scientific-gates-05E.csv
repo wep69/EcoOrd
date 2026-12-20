@@ -1,0 +1,10 @@
+gate,criterion,status
+05E-source,Compare stored source and pre-statistic plot data for every view,pending_R
+05E-fractions,Retain negative adjusted fractions and no renormalization,pending_R
+05E-spatial,Preserve missing Moran values and explicit MEM selection,pending_R
+05E-prc-rlq,Verify PRC inertia denominators and RLQ coinertia and native panels,pending_R
+05E-fourthcorner,Facet statistic types and classify unrounded stored p values and missing status,pending_R
+05E-species,Verify IndVal components and original SIMPER cumulative denominators,pending_R
+05E-model,Verify predictor scale residual missingness signed coefficients and latent labels,pending_R
+05E-render,Build all views with optional engines and inspect SVG PDF PNG and alt text,pending_R
+05E-p-labels,Confirm unadjusted or adjusted p labels and alpha reference without recomputation,pending_R

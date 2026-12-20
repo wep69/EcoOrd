@@ -1,0 +1,23 @@
+{
+  "version": "0.6.0.9058",
+  "source_inventory": "PASS",
+  "editorial_source": "PASS",
+  "python_synthetic_tests": 13,
+  "python_synthetic_failures": 0,
+  "production_R_unchanged": true,
+  "previous_files_removed": 0,
+  "R_runtime": "MISSING",
+  "native_editorial": "PENDING",
+  "visual_review": "PENDING",
+  "release": "PENDING_REVIEW",
+  "source_editorial_details": {
+    "vignettes": 61,
+    "bib_keys": 45,
+    "cited_keys": 39,
+    "infographics": 28,
+    "historical_quantitative": 8,
+    "historical_example_sources": 31,
+    "historical_minimal_outputs": 30,
+    "historical_version": "0.6.0"
+  }
+}

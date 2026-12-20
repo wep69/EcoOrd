@@ -4,13 +4,15 @@
 \alias{EO_shepard}
 \title{Shepard diagram of an NMDS solution}
 \usage{
-EO_shepard(object, ...)
+EO_shepard(object, ..., decimal_mark = c(".", ","))
 }
 \arguments{
 \item{object}{An object of class `"EO_nmds"` with Shepard data
 (fitted from a community matrix or a dissimilarity).}
 
 \item{...}{Ignored.}
+
+\item{decimal_mark}{Decimal separator for method labels and continuous position ticks; does not translate the full plot.}
 }
 \value{
 A ggplot object with the alt text in its labels
@@ -20,11 +22,10 @@ A ggplot object with the alt text in its labels
 `EO_shepard()` draws the Shepard diagram of an NMDS solution:
 observed dissimilarities against ordination distances (points), with
 the fitted monotone regression (disparities, `dhat`) as a step line.
-The subtitle reports the final stress and the non-metric fit
-`R^2 = 1 - stress^2` (Kruskal's stress-1 is the square root of the
-residual sum of squares of the monotone regression, so `1 - stress^2`
-is the share of the variation in the dissimilarities explained by the
-monotone fit). The numbers are those of the `EO_nmds` object, whose
+The subtitle reports the final stress and, only for verified global stress-1
+on the proportion scale, the descriptive non-metric fit
+`R^2 = 1 - stress^2`. This is not regression or predictive R-squared.
+The numbers are those of the `EO_nmds` object, whose
 stress table in `EO_table()` stays the accessible textual version.
 }
 \examples{

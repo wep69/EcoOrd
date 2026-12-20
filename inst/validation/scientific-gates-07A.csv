@@ -1,0 +1,10 @@
+gate,criterion,status
+07A-unit,Whole cluster copies preserve all observations and within-unit order,pending_R
+07A-block,Fixed block sampling preserves row counts within each block,pending_R
+07A-dependence,Reject unsupported spatial crossed and inconsistent designs,pending_R
+07A-replay,Verify constrained refit rank and factor levels and coding,pending_R
+07A-rng,Seeded calls restore RNG state and precompute non-null draws,pending_R
+07A-audit,Every attempt recorded including failed fits and species index mapping,pending_R
+07A-mcse,Effective counts and valid-fraction simulation precision,pending_R
+07A-bca,Explicit designs reject BCa pending appropriate replay jackknife,pending_R
+07A-coverage,Assess conditional interval calibration and informative cluster size,pending_scientific_review

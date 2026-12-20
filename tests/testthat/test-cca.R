@@ -353,8 +353,12 @@ test_that("EO_plot, EO_biplot, EO_contrib_plot and EO_scree accept EO_cca", {
   expect_s3_class(cp, "ggplot")
   sc <- EO_scree(eo)
   expect_s3_class(sc, "ggplot")
-  p3 <- EO_plot_3d(eo, interactive = FALSE)
-  expect_s3_class(p3, "ggplot")
+  if (isTRUE(EcoOrd:::eo_justify_3d(eo)$justified)) {
+    expect_s3_class(EO_plot_3d(eo, interactive = FALSE), "ggplot")
+  } else {
+    expect_warning(p3 <- EO_plot_3d(eo, interactive = FALSE, require_justification = FALSE), class = "EO_plot3d_not_justified")
+    expect_s3_class(p3, "ggplot")
+  }
 })
 
 test_that("EO_bootstrap and EO_stability accept EO_cca; residuals refused", {

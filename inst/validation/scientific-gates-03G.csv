@@ -1,0 +1,8 @@
+phase,method,priority,limitation,acceptance
+03G,report integration,high,No runtime tests here,Run test-interpret-report and installed-smoke in both languages; compare with source objects
+03G,source provenance,high,Auxiliary objects may differ in samples or hypotheses,Review site identity design geometry and hypothesis for every supplied object
+03G,nonlinear inference,high,Historical unverified frequencies are excluded from structured inference,Confirm legacy objects and current modes exact and monte_carlo in local tests
+03G,bootstrap,high,Legacy site bootstrap remains automatic with NULL,Verify independent unit or use FALSE or justified precomputed object
+03G,display,medium,Legacy sections and plots not localized by lang,Visual check UTF-8 and scientific sections; review truncation and numerical precision
+03G,supplementary,medium,Interpretation only for complementary classes,Check all class routes locally; native figures and report tables pending
+03G,privacy,medium,Derived identifiers may appear without raw data,Review HTML prior to sharing; test explicit raw-data opt-in and HTML escaping

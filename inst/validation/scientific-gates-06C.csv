@@ -1,0 +1,7 @@
+gate,criterion,status
+06C-source,Editorial display and source numeric data unchanged after export,pending_R
+06C-html,UTF-8 valid HTML with escaped literals accessible headers and all rows,pending_R
+06C-tex,Escaped literal characters and repeated longtable headers with no command injection,pending_R
+06C-math,Numeric scientific notation preserves displayed mantissa and exponent and decimal separator,pending_R
+06C-protection,Explicit extension and overwrite policy and empty table handling,pending_R
+06C-render,Compile actual exported standalone files and inspect page breaks fonts and units on local PC,pending_R_and_visual

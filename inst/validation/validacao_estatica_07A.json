@@ -1,0 +1,43 @@
+{
+  "version": "0.6.0.9045",
+  "base_zip": "EcoOrd_0.6.0.9044_06G.zip",
+  "base_sha256": "03d70f520a0aeb076baa1e6d1997300feb3eded21e156cff7ce81c7ee8624edf",
+  "changed_or_added": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/bootstrap-design.R",
+    "R/bootstrap.R",
+    "R/metric-bootstrap.R",
+    "README.md",
+    "inst/references/EcoOrd-References.bib",
+    "inst/validation/RELATORIO_07A.md",
+    "inst/validation/VALIDACAO_LOCAL_07A.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-07A.csv",
+    "man/EO_bootstrap.Rd",
+    "man/EO_metric_bootstrap.Rd",
+    "tests/testthat/test-bootstrap-design.R",
+    "vignettes/references.bib",
+    "vignettes/v47-bootstrap-design.Rmd",
+    "inst/validation/validacao_estatica_07A.json"
+  ],
+  "removed": [],
+  "exports": 80,
+  "rd": 80,
+  "test_files": 63,
+  "vignettes": 48,
+  "lexical_balance": {
+    "R/bootstrap-design.R": true,
+    "R/bootstrap.R": true,
+    "R/metric-bootstrap.R": true,
+    "inst/validation/check_candidate.R": true,
+    "inst/validation/run_validation.R": true,
+    "tests/testthat/test-bootstrap-design.R": true
+  },
+  "prior_namespace_preserved": true,
+  "prior_tests_preserved": true,
+  "R_runtime": "MISSING",
+  "validation_gates": "gate,status,detail\nsource-inventory,PASS,\"80 exports; 22 table classes; 80 Rd pages; metric registry, help examples and bibliography copies checked\"\nR-runtime,MISSING,R or Rscript not found; specify --r-bin\n"
+}

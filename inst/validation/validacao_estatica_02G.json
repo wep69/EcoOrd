@@ -1,0 +1,41 @@
+{
+  "version": "0.6.0.9014",
+  "base": "0.6.0.9013",
+  "changed_before_audit_record": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/species-association.R",
+    "README.md",
+    "inst/references/EcoOrd-References.bib",
+    "inst/references/EcoOrd-References.md",
+    "inst/references/EcoOrd-References.ris",
+    "inst/references/REFERENCES_VERIFIED.md",
+    "inst/validation/RELATORIO_02G.md",
+    "inst/validation/verificacao_species_02G.json",
+    "inst/validation/verificar_species_02G.py",
+    "man/EO_indicator.Rd",
+    "man/EO_plot_species_association.Rd",
+    "tests/testthat/test-species-association.R",
+    "vignettes/references.bib",
+    "vignettes/v10-state-of-the-art.Rmd",
+    "vignettes/v17-species-association.Rmd"
+  ],
+  "removed": [],
+  "exports": 48,
+  "new_exports": [
+    "EO_indicator",
+    "EO_plot_species_association",
+    "EO_simper"
+  ],
+  "test_files": 32,
+  "vignettes": 18,
+  "bibliography_keys": 44,
+  "prior_R_tests_cookbook_pdfs_byte_identical": true,
+  "new_R_lexical_balance": true,
+  "R_available": false,
+  "Rscript_available": false,
+  "R_tests_executed": false,
+  "independent_exact_enumeration_executed": true,
+  "notes": "Lexical balance is not R syntax or runtime validation."
+}

@@ -1,0 +1,63 @@
+---
+title: "Diagnostic and sensitivity graphics for ecological ordination"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Diagnostic and sensitivity graphics for ecological ordination}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Scope / Escopo
+
+The diagnostic interface consumes stored results. It does not fit alternative models, perform tests or drop sites. Each candidate analysis must be justified and requested explicitly. The audit `attr(p, "eo_diagnostic_data")` contains source and plot data before graphical transformations.
+
+O scree usa a inércia total na CA, a base positiva na PCoA, a inércia aditiva na DCA e a inércia restrita na RDA, dbRDA e CCA. Broken-stick e Kaiser-Guttman são heurísticas, não testes. Na presença de espectro indefinido ou incompleto, as referências não são inventadas. O espectro com sinal preserva a cauda negativa. Na dbRDA, os painéis distinguem as frações restrita e residual, não uma comparação antes/depois da correção.
+
+```{r, fig.width=7, fig.height=4}
+library(EcoOrd)
+data(dune, package="vegan")
+a <- EO_pcoa(dune, distance="bray", correction="lingoes")
+EO_diagnostic_plot(a,"scree",lang="pt")
+EO_diagnostic_plot(a,"spectrum",lang="pt")
+```
+
+## Shape sensitivity / Sensibilidade da configuração
+
+For matching sites, centered matrices $X_c,Y_c$ are each divided by their Frobenius norm to give $A,B$. For $B^TA=U\Sigma V^T$, the optimal orthogonal transform is $Q=UV^T$. Similarity $r=\sum_j\sigma_j$ lies in $[0,1]$ up to numerical tolerance. The aligned residual norm for site $i$ is $d_i=\|A_i-(BQ)_i\|$. Thus $\sum_i d_i^2=2(1-r)$; the symmetric scaled Procrustes statistic is $1-r^2$, a distinct quantity. Compare [vegan Procrustes documentation](https://vegandevs.github.io/vegan/reference/procrustes.html). No p-value is calculated.
+
+A comparação usa as coordenadas dos sítios da interface gráfica, WA nas ordenações restritas, escala 1 quando disponível. A rotação elimina diferenças de orientação; não demonstra concordância entre eixos individuais. A similaridade remove a escala global, mas não o efeito de reescalonamentos relativos dos eixos. Transformações e distâncias diferentes devem ser cientificamente justificadas.
+
+```{r, fig.width=7, fig.height=4}
+b <- EO_pcoa(dune, distance="jaccard", correction="lingoes")
+s <- EO_sensitivity_compare(a,list(Jaccard=b),lang="pt")
+s$summary
+EO_diagnostic_plot(s,"similarity",lang="pt")
+EO_diagnostic_plot(s,"alignment",scenario="Jaccard",lang="pt")
+```
+
+An explicit omission is an exploratory sensitivity scenario, not a formal influence statistic. For clustered observations, remove whole experimental units in an appropriate external workflow instead of treating rows as independent. Different matched subsets change the comparison target.
+
+```{r}
+b1 <- EO_pcoa(dune[-1,,drop=FALSE], distance="bray",correction="lingoes")
+s1 <- EO_sensitivity_compare(a,list(omit_first=b1),allow_subset=TRUE)
+s1$omitted
+EO_diagnostic_plot(s1,"omission",lang="pt")
+```
+
+## NMDS, collinearity and bootstrap / NMDS, colinearidade e bootstrap
+
+`shepard` uses stored observed dissimilarities, distances and fitted disparities. `shepard_residuals` shows pair discrepancies, not independent residuals or formal influence. Point goodness from the engine needs the full fit, not retained in legacy NMDS objects. `stress` displays screen medians and minima/maxima, not confidence intervals. See [vegan goodness and stressplot](https://vegandevs.github.io/vegan/reference/goodness.metaMDS.html).
+
+`vif` identifica colunas do modelo, com limiar descritivo configurável. Infinitos e ausentes permanecem na auditoria; não são convertidos em valores finitos. `stability` apresenta similaridades armazenadas por tentativa bootstrap. `rank_frequency` mostra frequências condicionais a rankings válidos, respeitando os limiares de validade. Para um painel, gere os gráficos individualmente e organize-os no documento. O suporte à composição automática fica reservado à integração gráfica.
+
+```{r, eval=FALSE}
+data(dune.env,package="vegan")
+fit <- EO_rda(dune,~Management+A1,data=dune.env,permutations=99,seed=2026)
+EO_diagnostic_plot(fit,"vif",lang="pt")
+nm <- EO_nmds(dune,distance="bray",k=2,nstarts=10,seed=2026)
+plots <- lapply(c("shepard","shepard_residuals","stress"),function(v)
+  EO_diagnostic_plot(nm,v,lang="pt"))
+for(p in plots) print(p)
+```
+
+All runtime checks and visual verification are pending local R validation. Todos os testes em R e a verificação visual aguardam execução local.

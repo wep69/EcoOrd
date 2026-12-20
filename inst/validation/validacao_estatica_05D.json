@@ -1,0 +1,52 @@
+{
+  "source": "EcoOrd_0.6.0.9033_05C.zip",
+  "candidate": "0.6.0.9034",
+  "candidate_origin": "existing local 05D candidate, compared byte-for-byte to 05C; hover metrics added and validation repeated",
+  "exports": 72,
+  "rd_pages": 72,
+  "testthat_files": 52,
+  "vignettes": 37,
+  "new_test_blocks": 7,
+  "changed_files": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/ordination-3d.R",
+    "README.md",
+    "inst/validation/RELATORIO_05D.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-05D.csv",
+    "inst/validation/validacao_estatica_05D.json",
+    "inst/validation/verificacao_3d_05D.json",
+    "inst/validation/verificar_3d_05D.py",
+    "man/EO_ordination_3d.Rd",
+    "tests/testthat/test-ordination-3d.R",
+    "vignettes/v36-ordination-3d.Rmd"
+  ],
+  "removed_files": [],
+  "lexical_balance_R": [
+    "R/ordination-3d.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "tests/testthat/test-ordination-3d.R"
+  ],
+  "prior_R_tests_vignettes_bibliography": "byte-identical",
+  "structural_validator": "gate,status,detail\nsource-inventory,PASS,\"72 exports; 22 table classes; 72 Rd pages; metric registry, help examples and bibliography copies checked\"\nR-runtime,MISSING,R or Rscript not found; specify --r-bin\n",
+  "runtime": "not run: R and Rscript missing",
+  "independent_numeric_checks": {
+    "scope": "independent numerical identities; not R execution",
+    "dispersion": {
+      "boundary_max_error": 5.329070518200751e-15,
+      "projected_boundary_max_error": 6.217248937900877e-15,
+      "multiplier": 7.814727903251179
+    },
+    "confidence": {
+      "boundary_max_error": 2.220446049250313e-16,
+      "projected_boundary_max_error": 2.7755575615628914e-16,
+      "multiplier": 0.31796366012565663
+    }
+  },
+  "zip_files": 506,
+  "changed_count": 15
+}

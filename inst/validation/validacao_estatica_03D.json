@@ -1,0 +1,49 @@
+{
+  "base": "EcoOrd_0.6.0.9019_03C.zip",
+  "base_sha256": "61d331b4c718f3e3f7b1ae468c91f088b733295b5295bbeb57ea5809daf73bb8",
+  "version": "0.6.0.9020",
+  "exports": 55,
+  "rd_pages": 55,
+  "test_files": 38,
+  "vignettes": 23,
+  "changed_before_audit": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/interpret-inference.R",
+    "R/interpret.R",
+    "R/test.R",
+    "README.md",
+    "inst/validation/RELATORIO_03D.md",
+    "man/EO_interpret.Rd",
+    "tests/testthat/test-inference-interpret.R",
+    "vignettes/v22-inference-interpretation.Rmd"
+  ],
+  "deleted": [],
+  "lexical_balance": {
+    "R/interpret-inference.R": true,
+    "R/interpret.R": true,
+    "R/test.R": true,
+    "tests/testthat/test-inference-interpret.R": true
+  },
+  "namespace_preserved": true,
+  "cookbook_preserved": true,
+  "references_preserved": true,
+  "validator_exit": 2,
+  "validator_summary": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "55 exports; 22 table classes; 55 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "runtime_R": "not executed"
+}

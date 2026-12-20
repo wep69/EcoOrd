@@ -1,0 +1,22 @@
+{
+  "version": "0.6.0.9046",
+  "source_inventory": "PASS",
+  "R_runtime": "MISSING",
+  "exports": 81,
+  "Rd_pages": 81,
+  "testthat_files": 64,
+  "vignettes": 49,
+  "changed_or_added_before_final_record": 19,
+  "removed": [],
+  "lexical_checked_R_files": [
+    "R/axis-alignment.R",
+    "R/bootstrap.R",
+    "R/metric-bootstrap.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "tests/testthat/test-axis-alignment.R"
+  ],
+  "new_test_blocks": 5,
+  "prior_test_files_preserved": true,
+  "R_tests_executed": false
+}

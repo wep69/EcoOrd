@@ -1,0 +1,378 @@
+"file","context","test","nb","failed","skipped","error","warning","user","system","real","passed"
+"test-audit-inputs.R","audit-inputs","shared validators reject non-finite input",3,0,FALSE,FALSE,0,0.05,0.01,0.0499999999999999,3
+"test-audit-inputs.R","audit-inputs","permutation count is a positive integer, not rounded",9,0,FALSE,FALSE,0,0.0499999999999999,0,0.05,9
+"test-axis-alignment.R","axis-alignment","sign and translation preserve ordered axes without dilation",4,0,FALSE,FALSE,0,0.02,0,0.0099999999999999,4
+"test-axis-alignment.R","axis-alignment","swaps and exact ties do not masquerade as eigenaxis stability",7,0,FALSE,FALSE,0,0.03,0,0.02,7
+"test-axis-alignment.R","axis-alignment","within-subspace rotation and rank loss are distinguished",9,0,FALSE,FALSE,0,0.05,0.02,0.0700000000000001,9
+"test-axis-alignment.R","axis-alignment","row matching is explicit and allows repeated sampled rows",4,0,FALSE,FALSE,0,0.0099999999999999,0,0.0199999999999999,4
+"test-axis-alignment.R","axis-alignment","ordered score policy preserves accepted eigenvalue draws",6,0,FALSE,FALSE,0,0.93,0.08,1,6
+"test-bootstrap-design.R","bootstrap-design","whole-unit draws retain all observations in original unit order",302,0,FALSE,FALSE,0,0.75,0.22,0.97,302
+"test-bootstrap-design.R","bootstrap-design","fixed blocks preserve counts; incompatible dependence is refused",13,0,FALSE,FALSE,0,0.0500000000000003,0,0.0600000000000001,13
+"test-bootstrap-design.R","bootstrap-design","ordination bootstrap shares the design and audits every draw",10,0,FALSE,FALSE,0,0.7,0.06,0.77,10
+"test-bootstrap-design.R","bootstrap-design","species indices remain aligned after failed draws",4,0,FALSE,FALSE,0,0.39,0.03,0.43,4
+"test-bootstrap-design.R","bootstrap-design","simulation precision uses attempted draws and seeded RNG can be restored",4,0,FALSE,FALSE,0,0,0.02,0.0200000000000005,4
+"test-bootstrap-interval.R","bootstrap-interval","basic and corrected normal intervals agree with their definitions",3,0,FALSE,FALSE,0,0.02,0,0.0200000000000005,3
+"test-bootstrap-interval.R","bootstrap-interval","attempt denominators and unresolved Monte Carlo tails are explicit",4,0,FALSE,FALSE,0,0.00999999999999979,0,0.0199999999999996,4
+"test-bootstrap-interval.R","bootstrap-interval","BCa requires complete compatible deletion statistics",6,0,FALSE,FALSE,0,0.02,0,0.0300000000000002,6
+"test-bootstrap-interval.R","bootstrap-interval","Bonferroni counts the full declared family and checks names",3,0,FALSE,FALSE,0,0.00999999999999979,0.01,0.00999999999999979,3
+"test-bootstrap-interval.R","bootstrap-interval","new EO_bootstrap interval choices use stored accepted draws",2,0,FALSE,FALSE,0,0.2,0,0.19,2
+"test-bootstrap.R","bootstrap","EO_bootstrap sites context runs and returns the documented structure",18,0,FALSE,FALSE,0,0.39,0.03,0.41,18
+"test-bootstrap.R","bootstrap","EO_bootstrap is reproducible with the same seed",2,0,FALSE,FALSE,0,0.52,0,0.53,2
+"test-bootstrap.R","bootstrap","EO_bootstrap species context resamples species",4,0,FALSE,FALSE,0,0.28,0,0.26,4
+"test-bootstrap.R","bootstrap","EO_bootstrap species context refuses dissimilarity-only fits",2,0,FALSE,FALSE,0,0.0199999999999996,0,0.0199999999999996,2
+"test-bootstrap.R","bootstrap","EO_bootstrap strata context resamples within strata only",4,0,FALSE,FALSE,0,0.28,0,0.28,4
+"test-bootstrap.R","bootstrap","EO_bootstrap residuals context works for RDA and dbRDA only",5,0,FALSE,FALSE,0,0.5,0.0599999999999999,0.529999999999999,5
+"test-bootstrap.R","bootstrap","EO_bootstrap null context returns a null distribution with p_null",6,0,FALSE,FALSE,0,0.359999999999999,0.05,0.41,6
+"test-bootstrap.R","bootstrap","EO_bootstrap refuses non-ordination objects with a clear error",2,0,FALSE,FALSE,0,0.28,0,0.279999999999999,2
+"test-bootstrap.R","bootstrap","EO_bootstrap works for NMDS, CA and DCA and reports stress",7,0,FALSE,FALSE,0,0.86,0.0499999999999999,0.890000000000001,7
+"test-bootstrap.R","bootstrap","BCa intervals are finite and within plausible bounds",10,0,FALSE,FALSE,0,1.06,0.05,1.11,10
+"test-bootstrap.R","bootstrap","BCa is skipped with a note when B is too small",2,0,FALSE,FALSE,0,0.220000000000001,0.03,0.25,2
+"test-bootstrap.R","bootstrap","Procrustes alignment of identical configurations gives ss ~ 0",7,0,FALSE,FALSE,0,0.0299999999999994,0,0.0200000000000014,7
+"test-ca.R","ca","EO_ca matches vegan::cca on dune",9,0,FALSE,FALSE,0,0.0199999999999996,0.01,0.0399999999999991,9
+"test-ca.R","ca","EO_ca contributions sum to 1 per axis and cos2 sums to 1 per entity",4,0,FALSE,FALSE,0,0.00999999999999979,0,0.00999999999999979,4
+"test-ca.R","ca","EO_ca matches ade4::dudi.coa eigenvalues",1,0,FALSE,FALSE,0,0.0500000000000007,0,0.0500000000000007,1
+"test-ca.R","ca","EO_ca flags rare species that dominate axes",98,0,FALSE,FALSE,0,0.0600000000000005,0.0299999999999999,0.0999999999999996,98
+"test-ca.R","ca","EO_ca rejects empty sites and species",2,0,FALSE,FALSE,0,0.0199999999999996,0,0.00999999999999979,2
+"test-ca.R","ca","summary.EO_ca runs",2,0,FALSE,FALSE,0,0.00999999999999979,0,0.0200000000000014,2
+"test-calibration-constrained.R","calibration-constrained","finite population spectra and transformations have independent references",7,0,FALSE,FALSE,0,0.0500000000000007,0,0.0499999999999989,7
+"test-calibration-constrained.R","calibration-constrained","all four native wrappers agree with sample targets and retain attempts",19,0,FALSE,FALSE,0,1.91,0.05,1.93,19
+"test-calibration-constrained.R","calibration-constrained","clustered RDA smoke preserves whole-unit draws and denominator",3,0,FALSE,FALSE,0,0.42,0,0.440000000000001,3
+"test-calibration-dispersion.R","calibration-dispersion","dispersion generator and Euclidean centroid calculations respect allocation",3,0,FALSE,FALSE,0,0.00999999999999979,0,0.00999999999999979,3
+"test-calibration-dispersion.R","calibration-dispersion","native joint tests agree with reference and preserve PERMANOVA across centre choices",9,0,FALSE,FALSE,0,0.210000000000001,0.03,0.220000000000001,9
+"test-calibration-dispersion.R","calibration-dispersion","unresolved endpoints remain in denominators and joint states",6,0,FALSE,FALSE,0,0.0299999999999994,0,0.0299999999999994,6
+"test-calibration-geometry.R","calibration-geometry","reference geometry separates euclidification from square-root sensitivity",7,0,FALSE,FALSE,0,0.0400000000000009,0.01,0.0500000000000007,7
+"test-calibration-geometry.R","calibration-geometry","community distances and native endpoints agree with references",42,0,FALSE,FALSE,0,0.69,0.0299999999999999,0.73,42
+"test-calibration-geometry.R","calibration-geometry","missing plans stay unresolved without losing geometric checks",4,0,FALSE,FALSE,0,0.00999999999999979,0.02,0.0499999999999989,4
+"test-calibration-pcoa.R","calibration-pcoa","local calibration preserves population targets and attempted denominators",9,0,FALSE,FALSE,0,0.0300000000000011,0,0.0500000000000007,9
+"test-calibration-pcoa.R","calibration-pcoa","PCoA calibration smoke runs native bootstrap without dropping attempts",4,0,FALSE,FALSE,0,0.44,0,0.44,4
+"test-calibration-permutation.R","calibration-permutation","generated profiles and plans respect the declared randomization unit",17,0,FALSE,FALSE,0,0.140000000000001,0,0.140000000000001,17
+"test-calibration-permutation.R","calibration-permutation","five native wrapper statistics and p-values match independent references",16,0,FALSE,FALSE,0,0.17,0.01,0.18,16
+"test-calibration-permutation.R","calibration-permutation","whole-plot and blocked plans agree with native PERMANOVA",2,0,FALSE,FALSE,0,0.0499999999999989,0,0.0700000000000003,2
+"test-cap-contracts.R","cap-contracts","CAP trace equals independent Pillai trace and corrected MASS roots",6,0,FALSE,FALSE,0,0.0699999999999985,0,0.0700000000000003,6
+"test-cap-contracts.R","cap-contracts","CAP selected m is recomputed for both null statistics",35,0,FALSE,FALSE,0,0.200000000000001,0.03,0.209999999999999,35
+"test-cap-contracts.R","cap-contracts","CAP exact and incomplete permutation outputs are distinct",7,0,FALSE,FALSE,0,0.0199999999999996,0,0.0300000000000011,7
+"test-cap-contracts.R","cap-contracts","CAP rejects rank deficient training folds",1,0,FALSE,FALSE,0,0.00999999999999979,0,0.00999999999999979,1
+"test-cap-contracts.R","cap-contracts","CAP respects a complete blocked permutation plan",5,0,FALSE,FALSE,0,0.0299999999999994,0,0.0399999999999991,5
+"test-cap.R","cap","EO_cap on dune: m chosen by LOO accuracy, known values",12,0,FALSE,FALSE,0,1.25,0.03,1.3,12
+"test-cap.R","cap","EO_cap (correction = 'none') matches the cmdscale + lda pipeline",3,0,FALSE,FALSE,0,1.26,0,1.26,3
+"test-cap.R","cap","EO_cap matches BiodiversityR::CAPdiscrim when available",2,0,FALSE,FALSE,0,2.47,0.28,2.96,2
+"test-cap.R","cap","EO_cap recovers well-separated groups (factorial truth)",4,0,FALSE,FALSE,0,1.22,0.0799999999999998,1.29,4
+"test-cap.R","cap","EO_cap with a fixed m and invalid grouping",4,0,FALSE,FALSE,0,0.199999999999999,0.03,0.219999999999999,4
+"test-capabilities.R","capabilities","capability registry covers registered table classes without loading optional engines",7,0,FALSE,FALSE,0,0.0700000000000003,0,0.0599999999999987,7
+"test-cca.R","cca","EO_cca matches vegan::cca on dune",25,0,FALSE,FALSE,0,0.0899999999999999,0.01,0.129999999999999,25
+"test-cca.R","cca","EO_cca partial matches vegan::cca with Condition()",10,0,FALSE,FALSE,0,0.0799999999999983,0,0.0700000000000003,10
+"test-cca.R","cca","EO_cca contributions sum to 1 per axis and cos2 sums to 1 per entity",5,0,FALSE,FALSE,0,0.0500000000000007,0.02,0.0700000000000003,5
+"test-cca.R","cca","EO_cca flags rare species that dominate axes (same criterion as EO_ca)",21,0,FALSE,FALSE,0,0.0599999999999987,0.01,0.0599999999999987,21
+"test-cca.R","cca","EO_cca canonical coefficients, intra-set and species-environment correlations",7,0,FALSE,FALSE,0,0.0800000000000018,0.02,0.110000000000003,7
+"test-cca.R","cca","EO_cca_species recovers known optima on the simulated gradient",7,0,FALSE,FALSE,0,0.0500000000000007,0,0.0599999999999987,7
+"test-cca.R","cca","EO_cca stores what the nonlinear-CCA difference test needs",6,0,FALSE,FALSE,0,0.0800000000000018,0,0.0599999999999987,6
+"test-cca.R","cca","Greenacre stacked tables: single categorical restriction",3,0,FALSE,FALSE,0,0.0399999999999991,0,0.0700000000000003,3
+"test-cca.R","cca","EO_forward_sel for CCA records marginal and conditional effects",16,0,FALSE,FALSE,0,0.23,0.01,0.280000000000001,16
+"test-cca.R","cca","EO_forward_sel for partial CCA keeps Condition() in every model",6,0,FALSE,FALSE,0,0.359999999999999,0.0799999999999998,0.399999999999999,6
+"test-cca.R","cca","EO_cca guards refuse invalid inputs",9,0,FALSE,FALSE,0,0.170000000000002,0.02,0.190000000000001,9
+"test-cca.R","cca","EO_table for EO_cca returns eigenvalues, species and optima",7,0,FALSE,FALSE,0,0.109999999999999,0.01,0.120000000000001,7
+"test-cca.R","cca","EO_plot, EO_biplot, EO_contrib_plot and EO_scree accept EO_cca",8,0,FALSE,FALSE,0,0.329999999999998,0.0800000000000001,0.41,8
+"test-cca.R","cca","EO_bootstrap and EO_stability accept EO_cca; residuals refused",13,0,FALSE,FALSE,0,1.19,0.05,1.2,13
+"test-cca.R","cca","EO_report_bundle accepts EO_cca",4,0,FALSE,FALSE,0,0.73,0.0799999999999998,0.84,4
+"test-cca.R","cca","EO_preflight signals a long gradient suggesting CCA",3,0,FALSE,FALSE,0,0.0199999999999996,0,0.0199999999999996,3
+"test-cca.R","cca","EO_envfit works on an EO_cca object",2,0,FALSE,FALSE,0,0.0599999999999987,0,0.0599999999999987,2
+"test-cca_nonlinear.R","cca_nonlinear","EO_cca_nonlinear fits the nonlinear simulation and its invariants hold",21,0,FALSE,FALSE,0,0.870000000000001,0.0700000000000001,0.939999999999998,21
+"test-cca_nonlinear.R","cca_nonlinear","EO_cca_nonlinear is reproducible with a seed",4,0,FALSE,FALSE,0,4.92,0.29,5.17,4
+"test-cca_nonlinear.R","cca_nonlinear","EO_cca_nonlinear biplot strategy 1 draws one arrow per X* column",3,0,FALSE,FALSE,0,0.459999999999997,0.0299999999999998,0.490000000000002,3
+"test-cca_nonlinear.R","cca_nonlinear","EO_cca_nonlinear guards: cap n-1, domain, no selection, factors, Condition()",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-cca_nonlinear.R","cca_nonlinear","EO_cca_compare: comparison is exploratory under global exchangeability",12,0,FALSE,FALSE,0,6.38,0.36,6.78,12
+"test-cca_nonlinear.R","cca_nonlinear","EO_cca_compare guards: partial CCA and mismatched data",2,0,FALSE,FALSE,0,0.520000000000003,0.0299999999999998,0.549999999999997,2
+"test-cca_nonlinear.R","cca_nonlinear","EO_table, EO_plot and EO_biplot accept EO_cca_nonlinear",10,0,FALSE,FALSE,0,0.649999999999999,0.0300000000000002,0.68,10
+"test-cca_nonlinear.R","cca_nonlinear","EO_bootstrap and EO_stability accept EO_cca_nonlinear; residuals refused",13,0,FALSE,FALSE,0,11.64,0.53,12.18,13
+"test-cca_nonlinear.R","cca_nonlinear","EO_report_bundle accepts EO_cca_nonlinear",3,0,FALSE,FALSE,0,1.02,0.11,1.17,3
+"test-complementary-interpret.R","complementary-interpret","PRC reads retained axis and both inertia denominators without refitting",4,0,FALSE,FALSE,0,0.00999999999999801,0,0.0300000000000011,4
+"test-complementary-interpret.R","complementary-interpret","spatial diagnostics retain signed fractions and compare only finite pairs",6,0,FALSE,FALSE,0,0,0.0300000000000002,0.029999999999994,6
+"test-complementary-interpret.R","complementary-interpret","RLQ and fourth corner retain distinct statistics and test families",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0200000000000031,5
+"test-complementary-interpret.R","complementary-interpret","species association summaries preserve IndVal and undefined SIMPER percentages",3,0,FALSE,FALSE,0,0.019999999999996,0,0.0200000000000031,3
+"test-complementary-interpret.R","complementary-interpret","model diagnostics do not fabricate convergence or global hypothesis labels",5,0,FALSE,FALSE,0,0,0.02,0.00999999999999801,5
+"test-complementary-interpret.R","complementary-interpret","actual PRC fit supplies native tables to interpretation",2,0,FALSE,FALSE,0,0.0200000000000031,0.00999999999999979,0.0200000000000031,2
+"test-complementary-plot.R","complementary-plot","negative adjusted fractions and spatial diagnostic NAs are retained",5,0,FALSE,FALSE,0,0.149999999999999,0,0.159999999999997,5
+"test-complementary-plot.R","complementary-plot","fourth corner keeps statistic types, unavailable cells and unrounded decisions",5,0,FALSE,FALSE,0,0.100000000000001,0,0.110000000000007,5
+"test-complementary-plot.R","complementary-plot","SIMPER cumulative uses original within-pair denominators",4,0,FALSE,FALSE,0,0.0799999999999983,0,0.0899999999999963,4
+"test-complementary-plot.R","complementary-plot","indicator components retain values and no new tests occur",3,0,FALSE,FALSE,0,0.110000000000007,0,0.100000000000001,3
+"test-complementary-plot.R","complementary-plot","model plots retain residual scales and signed point estimates",6,0,FALSE,FALSE,0,0.0799999999999983,0.0300000000000002,0.119999999999997,6
+"test-complementary-plot.R","complementary-plot","PERMDISP source coordinates and exports remain auditable",8,0,FALSE,FALSE,0,0.530000000000001,0.0299999999999998,1.06,8
+"test-complementary-plot.R","complementary-plot","PRC and dbMEM spectra use named denominators and no selected MEM",4,0,FALSE,FALSE,0,0.109999999999999,0.02,0.149999999999999,4
+"test-complementary-plot.R","complementary-plot","stored PRC, SIMPER and variation partition fit routes build",9,0,FALSE,FALSE,0,0.75,0.04,0.810000000000002,9
+"test-complementary-plot.R","complementary-plot","p-value labels identify absent multiplicity adjustment",5,0,FALSE,FALSE,0,0.189999999999998,0,0.189999999999998,5
+"test-constrained-2d.R","constrained-2d","linear triplot extracts common native scaling and preserves LC/WA identity",36,0,FALSE,FALSE,0,0.950000000000003,0.02,0.950000000000003,36
+"test-constrained-2d.R","constrained-2d","dbRDA supplementary centroids use exactly the plotted basis",4,0,FALSE,FALSE,0,0.100000000000001,0.00999999999999979,0.130000000000003,4
+"test-constrained-2d.R","constrained-2d","partial model and ranking retain denominator and site points",6,0,FALSE,FALSE,0,0.100000000000001,0.02,0.140000000000001,6
+"test-constrained-2d.R","constrained-2d","nonlinear strategy 2 is audited without arrows and legacy p is suppressed",5,0,FALSE,FALSE,0,0.149999999999999,0,0.159999999999997,5
+"test-constrained-2d.R","constrained-2d","CAP uses canonical scores and trace inference rather than inertia",7,0,FALSE,FALSE,0,0.0799999999999983,0,0.0600000000000023,7
+"test-constrained-interpret.R","constrained-interpret","partial RDA and CCA inertia closes and denominators are distinct",14,0,FALSE,FALSE,0,0.0799999999999983,0.0100000000000002,0.109999999999999,14
+"test-constrained-interpret.R","constrained-interpret","explicit tests use vegan marginal and axis hypotheses and preserve the fit",7,0,FALSE,FALSE,0,0.110000000000007,0,0.100000000000001,7
+"test-constrained-interpret.R","constrained-interpret","CCA adjusted R2 is an explicitly requested engine estimate",4,0,FALSE,FALSE,0,0.0599999999999952,0,0.0600000000000023,4
+"test-constrained-interpret.R","constrained-interpret","indefinite dbRDA suppresses constrained retention and 3D",3,0,FALSE,FALSE,0,0.0200000000000031,0,0.0499999999999972,3
+"test-contribution-tables.R","contribution-tables","dictionary has unique metrics and language-independent units",3,0,FALSE,FALSE,0,0.00999999999999801,0,0.00999999999999801,3
+"test-contribution-tables.R","contribution-tables","rankings preserve original shares and ties independently by axis",10,0,FALSE,FALSE,0,0.0499999999999972,0,0.0500000000000043,10
+"test-contribution-tables.R","contribution-tables","nonadditive metrics and invalid filters are not conflated",7,0,FALSE,FALSE,0,0.0300000000000011,0,0.029999999999994,7
+"test-contribution-tables.R","contribution-tables","intrinsic views preserve legacy outputs and add prevalence by identity",6,0,FALSE,FALSE,0,0.0600000000000023,0,0.0500000000000043,6
+"test-contribution-tables.R","contribution-tables","supplementary views join the selected fit without changing values",6,0,FALSE,FALSE,0,0.0300000000000011,0.02,0.0500000000000043,6
+"test-contribution-tables.R","contribution-tables","environmental views reuse stored inference without new tests",5,0,FALSE,FALSE,0,0.0399999999999991,0.00999999999999979,0.0599999999999952,5
+"test-contributions.R","contributions","weighted geometry uses complete basis and handles origin",5,0,FALSE,FALSE,0,0.0200000000000031,0,0.00999999999999801,5
+"test-contributions.R","contributions","CA contributions reconstruct the chi-square SVD",3,0,FALSE,FALSE,0,0.0200000000000031,0,0.0200000000000031,3
+"test-contributions.R","contributions","PCoA contribution ratios are invariant to distance units",4,0,FALSE,FALSE,0,0,0.02,0.019999999999996,4
+"test-contributions.R","contributions","constrained LC contribution reconstructs fitted inertia",8,0,FALSE,FALSE,0,0.0499999999999972,0.0300000000000002,0.0900000000000034,8
+"test-contributions.R","contributions","unsupported methods do not receive invented inertia",1,0,FALSE,FALSE,0,0,0.00999999999999979,0.0200000000000031,1
+"test-contributions.R","contributions","dbRDA uses real constrained site axes only",3,0,FALSE,FALSE,0,0.0200000000000031,0.02,0.029999999999994,3
+"test-contributions.R","contributions","DCA is explicitly descriptive",2,0,FALSE,FALSE,0,0.00999999999999801,0,0.0200000000000031,2
+"test-dbrda.R","dbrda","EO_dbrda matches vegan::dbrda (no correction) on dune",16,0,FALSE,FALSE,0,0.0799999999999983,0,0.0600000000000023,16
+"test-dbrda.R","dbrda","EO_dbrda Lingoes matches vegan::dbrda(add = 'lingoes')",3,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,3
+"test-dbrda.R","dbrda","EO_dbrda Cailliez raises the structured warning",2,0,FALSE,FALSE,0,0,0.0299999999999998,0.0300000000000011,2
+"test-dbrda.R","dbrda","EO_dbrda handles the null model and rejects bad input",4,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,4
+"test-dbrda.R","dbrda","EO_dbrda recovers known factorial effects",3,0,FALSE,FALSE,0,0.0200000000000031,0.0100000000000002,0.0200000000000031,3
+"test-dca.R","dca","EO_dca matches vegan::decorana on dune",10,0,FALSE,FALSE,0,0.029999999999994,0,0.0300000000000011,10
+"test-dca.R","dca","EO_dca exposes segments, rescaling and iweigh",5,0,FALSE,FALSE,0,0.0200000000000031,0.02,0.0300000000000011,5
+"test-dca.R","dca","EO_dca recovers a known long gradient",4,0,FALSE,FALSE,0,0,0,0.00999999999999801,4
+"test-design-contracts.R","design-contracts","site identity contracts reject conflicting labels without sorting",6,0,FALSE,FALSE,0,0.00999999999999801,0,0.00999999999999801,6
+"test-design-contracts.R","design-contracts","distance and group contracts detect mismatches",6,0,FALSE,FALSE,0,0.0300000000000011,0,0.0399999999999991,6
+"test-design-contracts.R","design-contracts","design audit identifies repeated units without certifying exchangeability",8,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,8
+"test-design-contracts.R","design-contracts","stratified bootstrap preserves a singleton stratum",4,0,FALSE,FALSE,0,0.289999999999999,0.00999999999999979,0.280000000000001,4
+"test-diagnostic-plot.R","diagnostic-plot","sensitivity matches IDs and removes translation, rotation and scale",7,0,FALSE,FALSE,0,0.140000000000001,0,0.130000000000003,7
+"test-diagnostic-plot.R","diagnostic-plot","omissions require permission and matched sites are audited",5,0,FALSE,FALSE,0,0.0700000000000003,0,0.0700000000000003,5
+"test-diagnostic-plot.R","diagnostic-plot","scree retains full denominator and signed spectrum retains negative tail",7,0,FALSE,FALSE,0,0.109999999999999,0.0700000000000003,0.170000000000002,7
+"test-diagnostic-plot.R","diagnostic-plot","NMDS pair residuals and dimensional screen preserve source data",4,0,FALSE,FALSE,0,0.140000000000001,0.0299999999999998,0.159999999999997,4
+"test-diagnostic-plot.R","diagnostic-plot","restricted scree and VIF use stored model diagnostics",3,0,FALSE,FALSE,0,0.159999999999997,0,0.140000000000001,3
+"test-diagnostic-plot.R","diagnostic-plot","bootstrap stability retains missing attempts and rank validity",4,0,FALSE,FALSE,0,0.0900000000000034,0.0100000000000002,0.109999999999999,4
+"test-editorial-audit.R","editorial-audit","stale displays and missing counts are rejected before writing",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0500000000000043,5
+"test-editorial-audit.R","editorial-audit","collection captions do not display two numbers in longtable",3,0,FALSE,FALSE,0,0.0799999999999983,0.02,0.619999999999997,3
+"test-editorial-audit.R","editorial-audit","CSV rejects hidden format characters before formula prefixes",6,0,FALSE,FALSE,0,0.0300000000000011,0,0.0499999999999972,6
+"test-editorial-audit.R","editorial-audit","all five formats consume one prepared table without mutating it",9,0,FALSE,FALSE,0,0.810000000000002,0.23,2.75000000000001,9
+"test-envfit.R","envfit","EO_envfit on a vegan object matches vegan::envfit",9,0,FALSE,FALSE,0,0.0599999999999952,0.0200000000000005,0.0699999999999932,9
+"test-envfit.R","envfit","EO_envfit on an EcoOrd object matches envfit on its scores",4,0,FALSE,FALSE,0,0.0500000000000043,0.00999999999999979,0.0700000000000074,4
+"test-envfit.R","envfit","EO_envfit p.adjust.method = 'none' disables adjustment",2,0,FALSE,FALSE,0,0.00999999999999801,0.0200000000000005,0.0300000000000011,2
+"test-envfit.R","envfit","EO_envfit recovers the known gradient",2,0,FALSE,FALSE,0,0.019999999999996,0,0.00999999999999091,2
+"test-envfit.R","envfit","EO_envfit validates env dimensions",1,0,FALSE,FALSE,0,0.0200000000000031,0,0.0200000000000102,1
+"test-environment-importance.R","environment-importance","weighted association kernel matches direct weighted correlations",3,0,FALSE,FALSE,0,0,0,0.019999999999996,3
+"test-environment-importance.R","environment-importance","environmental metrics preserve native scores and separate geometry from effects",8,0,FALSE,FALSE,0,0.0600000000000023,0,0.0700000000000074,8
+"test-environment-importance.R","environment-importance","CCA uses row masses and partial models remove conditions",5,0,FALSE,FALSE,0,0.0499999999999972,0,0.0499999999999972,5
+"test-environment-importance.R","environment-importance","marginal test is explicit, adjusted and compatible with a fixed plan",5,0,FALSE,FALSE,0,0.0500000000000043,0,0.0600000000000023,5
+"test-environment-importance.R","environment-importance","dbRDA returns only positive constrained axes",2,0,FALSE,FALSE,0,0.029999999999994,0,0.0299999999999869,2
+"test-eo_test.R","eo_test","EO_test permanova matches vegan::adonis2 on dune",8,0,FALSE,FALSE,0,0.0500000000000043,0,0.0499999999999972,8
+"test-eo_test.R","eo_test","EO_test permanova by='terms' reports per-term p-values",3,0,FALSE,FALSE,0,0.00999999999999801,0,0.0100000000000051,3
+"test-eo_test.R","eo_test","EO_test anosim matches vegan::anosim on dune",5,0,FALSE,FALSE,0,0.0799999999999983,0,0.0799999999999983,5
+"test-eo_test.R","eo_test","EO_test mantel and partial mantel match vegan::mantel",5,0,FALSE,FALSE,0,0.0600000000000023,0,0.0400000000000063,5
+"test-eo_test.R","eo_test","EO_test recovers known factorial differences",3,0,FALSE,FALSE,0,0.029999999999994,0,0.0499999999999972,3
+"test-eo_test.R","eo_test","EO_test validates its arguments",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-export-docx.R","export-docx","DOCX options reject incompatible paths and layout before rendering",8,0,FALSE,FALSE,0,0.0300000000000011,0.00999999999999979,0.0499999999999972,8
+"test-export-docx.R","export-docx","editable Word cells retain literals and scientific superscripts",14,0,FALSE,FALSE,0,0.199999999999996,0.0600000000000005,0.459999999999994,14
+"test-export-docx.R","export-docx","long Word tables retain all rows and landscape orientation",5,0,FALSE,FALSE,0,1.88,0.13,2.39,5
+"test-export-docx.R","export-docx","template is retained and empty tables are explicitly identified",7,0,FALSE,FALSE,0,0.210000000000001,0.0899999999999999,2.03999999999999,7
+"test-export-docx.R","export-docx","oversized tables and unavailable styles fail without output",4,0,FALSE,FALSE,0,0.129999999999995,0.0199999999999996,0.960000000000008,4
+"test-export-spreadsheet.R","export-spreadsheet","CSV retains original keys and numeric precision in both locales",7,0,FALSE,FALSE,0,0.0300000000000011,0,0.0499999999999972,7
+"test-export-spreadsheet.R","export-spreadsheet","CSV rejects risky literal prefixes without rewriting input or existing files",21,0,FALSE,FALSE,0,0.140000000000001,0,0.140000000000001,21
+"test-export-spreadsheet.R","export-spreadsheet","CSV represents exceptional numeric values and empty tables",2,0,FALSE,FALSE,0,0.0200000000000031,0,0.019999999999996,2
+"test-export-spreadsheet.R","export-spreadsheet","XLSX keeps numeric cells, editorial text, row IDs and exceptions separate",10,0,FALSE,FALSE,0,0.109999999999999,0.11,1.76000000000001,10
+"test-export-spreadsheet.R","export-spreadsheet","XLSX contains literal strings rather than formula elements and preserves headers",9,0,FALSE,FALSE,0,0.0700000000000003,0.04,0.469999999999999,9
+"test-export-spreadsheet.R","export-spreadsheet","XLSX records values beyond its numeric range and handles empty tables",4,0,FALSE,FALSE,0,0.159999999999997,0.0599999999999996,1.75,4
+"test-export-table.R","export-table","HTML export preserves display and escapes literal data and metadata",13,0,FALSE,FALSE,0,0.0200000000000031,0.0199999999999996,0.0300000000000011,13
+"test-export-table.R","export-table","LaTeX uses escaped text and scientific math only for numeric cells",12,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,12
+"test-export-table.R","export-table","fragments and empty tables have explicit behavior",7,0,FALSE,FALSE,0,0.0200000000000031,0,0.0299999999999869,7
+"test-export-table.R","export-table","paths, formats and overwrite protection are explicit",8,0,FALSE,FALSE,0,0.029999999999994,0.0100000000000007,0.0500000000000114,8
+"test-export-table.R","export-table","large tables preserve order and repeated headers without refits",4,0,FALSE,FALSE,0,0.0300000000000011,0,0.0499999999999972,4
+"test-forward_sel.R","forward_sel","EO_forward_sel on dune RDA selects Management and Moisture",10,0,FALSE,FALSE,0,0.109999999999999,0.00999999999999979,0.120000000000005,10
+"test-forward_sel.R","forward_sel","EO_forward_sel agrees with vegan::ordiR2step on the dune set",1,0,FALSE,FALSE,0,0.170000000000002,0,0.169999999999987,1
+"test-forward_sel.R","forward_sel","EO_forward_sel on dune dbRDA selects the same set",3,0,FALSE,FALSE,0,0.100000000000001,0,0.100000000000009,3
+"test-forward_sel.R","forward_sel","EO_forward_sel recovers the factorial truth, ignoring noise",3,0,FALSE,FALSE,0,0.0899999999999963,0,0.0799999999999983,3
+"test-forward_sel.R","forward_sel","EO_forward_sel agrees with adespatial::forward.sel when available",3,0,FALSE,FALSE,0,5.59,0.74,6.38,3
+"test-forward_sel.R","forward_sel","EO_forward_sel validates its arguments",3,0,FALSE,FALSE,0,0.0200000000000102,0.00999999999999979,0.0300000000000011,3
+"test-geometry-contracts.R","geometry-contracts","symmetric Procrustes concordance is invariant to units and order",5,0,FALSE,FALSE,0,0.019999999999996,0,0.0300000000000011,5
+"test-geometry-contracts.R","geometry-contracts","bootstrap alignment restores the sampled reference centroid",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-geometry-contracts.R","geometry-contracts","PCoA correction reconstructs all distances and reports spectrum",9,0,FALSE,FALSE,0,0.0100000000000051,0.0300000000000002,0.0499999999999972,9
+"test-geometry-contracts.R","geometry-contracts","PCoA does not invent a correction for Euclidean or zero distances",3,0,FALSE,FALSE,0,0.019999999999996,0,0.0100000000000051,3
+"test-geometry-contracts.R","geometry-contracts","dbRDA marks imaginary axes and does not justify 3D by signed shares",5,0,FALSE,FALSE,0,0.0799999999999983,0,0.0799999999999983,5
+"test-geometry-contracts.R","geometry-contracts","dbRDA refits keep square-root distance settings",3,0,FALSE,FALSE,0,0.0400000000000063,0,0.0300000000000011,3
+"test-graphic-panel.R","graphic-panel","panel preserves plots and deterministic layout",9,0,FALSE,FALSE,0,0.0499999999999972,0,0.0499999999999972,9
+"test-graphic-panel.R","graphic-panel","panels use the target device and export static formats",3,0,FALSE,FALSE,0,0.170000000000002,0.0299999999999994,0.25,3
+"test-graphic-panel.R","graphic-panel","raster and SVG panels are supported when devices exist",3,0,FALSE,FALSE,0,0.519999999999996,0.0500000000000007,1.25,3
+"test-graphic-panel.R","graphic-panel","report integrates supplied static figures and opt-in audit",7,0,FALSE,FALSE,0,1.12,0.0599999999999996,1.54000000000001,7
+"test-graphic-style.R","graphic-style","central themes and palettes preserve publication defaults",10,0,FALSE,FALSE,0,0.0599999999999881,0,0.0999999999999943,10
+"test-graphic-style.R","graphic-style","locale labels and math leave numeric inputs and options unchanged",12,0,FALSE,FALSE,0,0.13000000000001,0,0.120000000000005,12
+"test-graphic-style.R","graphic-style","ordination decimal formatting does not change coordinates",5,0,FALSE,FALSE,0,0.140000000000001,0.0100000000000007,0.159999999999997,5
+"test-graphic-style.R","graphic-style","Shepard does not claim nonmetric R2 for unverified stress",2,0,FALSE,FALSE,0,0.0499999999999972,0.0299999999999994,0.0799999999999983,2
+"test-graphic-style.R","graphic-style","export profiles and plotmath produce files with expected signatures",6,0,FALSE,FALSE,0,0.319999999999993,0.04,0.370000000000005,6
+"test-inference-interpret.R","inference-interpret","PERMANOVA term tests retain their native hypotheses and R2",4,0,FALSE,FALSE,0,0.0300000000000011,0,0.0100000000000051,4
+"test-inference-interpret.R","inference-interpret","joint interpretation recomputes threshold reading without changing tests",4,0,FALSE,FALSE,0,0.019999999999996,0,0.0100000000000051,4
+"test-inference-interpret.R","inference-interpret","CAP correlation squared and parametric p are separate",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0299999999999869,5
+"test-inference-interpret.R","inference-interpret","nonlinear comparison distinguishes fit difference and valid draws",4,0,FALSE,FALSE,0,0.00999999999999091,0,0.0200000000000102,4
+"test-inference-interpret.R","inference-interpret","envfit and selection retain descriptive evidence and scope",4,0,FALSE,FALSE,0,0.0200000000000102,0,0.019999999999996,4
+"test-interpret-report.R","interpret-report","report integrates separate fitted results and explicitly supplied guidance",13,0,FALSE,FALSE,0,0.480000000000004,0.0700000000000003,0.659999999999997,13
+"test-interpret-report.R","interpret-report","scientific HTML uses native interpretation values and exact displayed counts",7,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,7
+"test-interpret-report.R","interpret-report","supplementary methods use interpretation only and record failures",7,0,FALSE,FALSE,0,0.530000000000001,0.0200000000000005,0.700000000000003,7
+"test-interpret-report.R","interpret-report","historical nonlinear frequencies without verified mode are excluded",5,0,FALSE,FALSE,0,0.00999999999999091,0,0.0300000000000011,5
+"test-interpret.R","interpret","interpretation is bilingual and does not modify numerical results",6,0,FALSE,FALSE,0,0.0300000000000011,0,0.00999999999999091,6
+"test-interpret.R","interpret","raw and adjusted values and conditional precision are not conflated",5,0,FALSE,FALSE,0,0.019999999999996,0,0.019999999999996,5
+"test-interpret.R","interpret","unknown denominators and legacy frequencies are not treated as exact",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-interpret.R","interpret","NMDS and latent models do not acquire inertia metrics",7,0,FALSE,FALSE,0,0.00999999999999091,0.0199999999999996,0.0300000000000011,7
+"test-interpret.R","interpret","every registered table class has bilingual interpretation text",50,0,FALSE,FALSE,0,0.100000000000009,0,0.0799999999999983,50
+"test-metric-bootstrap.R","metric-bootstrap","metric resampling preserves whole sampling units",23,0,FALSE,FALSE,0,0.039999999999992,0.04,0.0999999999999943,23
+"test-metric-bootstrap.R","metric-bootstrap","spectral matching preserves eigenaxis order and rejects ties",5,0,FALSE,FALSE,0,0.0200000000000102,0,0.0100000000000051,5
+"test-metric-bootstrap.R","metric-bootstrap","nonmetric alignment rotates without dilating",3,0,FALSE,FALSE,0,0.019999999999996,0,0.019999999999996,3
+"test-metric-bootstrap.R","metric-bootstrap","metric intervals and ranking counts have distinct denominators",6,0,FALSE,FALSE,0,0.0300000000000011,0,0.0100000000000051,6
+"test-metric-bootstrap.R","metric-bootstrap","CA bootstrap replays a fixed seed and preserves contribution units",8,0,FALSE,FALSE,0,0.260000000000005,0.0199999999999996,0.280000000000001,8
+"test-metric-bootstrap.R","metric-bootstrap","standard constrained refits replay paired predictor columns",2,0,FALSE,FALSE,0,0.0999999999999943,0,0.109999999999999,2
+"test-metric-bootstrap.R","metric-bootstrap","distance and correspondence refits recover identity-draw geometry",6,0,FALSE,FALSE,0,0.0400000000000063,0.0100000000000007,0.0600000000000023,6
+"test-metric-plot.R","metric-plot","metric plot uses ranked rows and retains signed values",6,0,FALSE,FALSE,0,0.0900000000000034,0.0299999999999994,0.140000000000001,6
+"test-metric-plot.R","metric-plot","Pareto requires normalized unfiltered input and preserves cumulative ties",6,0,FALSE,FALSE,0,0.140000000000001,0,0.170000000000002,6
+"test-metric-plot.R","metric-plot","heatmaps display actual finite cells without filling gaps",4,0,FALSE,FALSE,0,0.0900000000000034,0.0200000000000005,0.0999999999999943,4
+"test-metric-plot.R","metric-plot","LC circle requires certified weighted orthogonal axes and matched pairs",7,0,FALSE,FALSE,0,0.140000000000001,0.0199999999999996,0.159999999999997,7
+"test-metric-plot.R","metric-plot","real metric views feed figures and LC orthogonality is recorded",3,0,FALSE,FALSE,0,0.159999999999997,0,0.140000000000001,3
+"test-metric-plot.R","metric-plot","PNG PDF and Cairo SVG exports retain alternative text sidecars",9,0,FALSE,FALSE,0,0.47999999999999,0.04,0.799999999999997,9
+"test-metric-plot.R","metric-plot","absolute cumulative curves retain units and input totals",3,0,FALSE,FALSE,0,0.0700000000000074,0.0200000000000005,0.0600000000000023,3
+"test-metric-report.R","metric-report","explicit metric report sections use displayed original rows",7,0,FALSE,FALSE,0,0.0300000000000011,0,0.0400000000000063,7
+"test-metric-report.R","metric-report","bootstrap report counts are exact and inconsistent audits are rejected",2,0,FALSE,FALSE,0,0,0.00999999999999979,0.0100000000000051,2
+"test-metric-report.R","metric-report","bootstrap plot cutoff uses original signed or magnitude rule",3,0,FALSE,FALSE,0,0.0600000000000023,0.0499999999999998,0.0999999999999943,3
+"test-metric-report.R","metric-report","metric report includes supplied figures and bootstrap without modifying results",12,0,FALSE,FALSE,0,0.920000000000002,0.0899999999999999,1.26000000000001,12
+"test-metric-report.R","metric-report","capability inventory distinguishes explicit metrics from unsupported metrics",4,0,FALSE,FALSE,0,0.0300000000000011,0.0200000000000005,0.0400000000000063,4
+"test-metric-stability.R","metric-stability","complete competitors, ties and attempted denominators are preserved",9,0,FALSE,FALSE,0,0.0699999999999932,0,0.0699999999999932,9
+"test-metric-stability.R","metric-stability","constant competitors, magnitude ranks, and nonfinite reference are explicit",7,0,FALSE,FALSE,0,0.0300000000000011,0.0499999999999998,0.0600000000000023,7
+"test-metric-stability.R","metric-stability","signed directions have explicit zero and orthogonal cases",7,0,FALSE,FALSE,0,0.0600000000000023,0,0.0700000000000074,7
+"test-model-based.R","model-based","model-based contract refuses invalid responses and unverified designs",6,0,FALSE,FALSE,0,0.0200000000000102,0.00999999999999979,0.0300000000000011,6
+"test-model-based.R","model-based","model input retains all-zero sites and does not silently filter",2,0,FALSE,FALSE,0,0.019999999999996,0,0.019999999999996,2
+"test-model-based.R","model-based","manyglm coefficients agree with independent Poisson GLM fits",7,0,FALSE,FALSE,0,0.0699999999999932,0.0300000000000002,0.109999999999999,7
+"test-model-based.R","model-based","PIT-trap raw p-values are tied to engine evidence",6,0,FALSE,FALSE,0,0.0499999999999972,0,0.0600000000000023,6
+"test-model-based.R","model-based","descriptive agreement checks identifiers and invariance",2,0,FALSE,FALSE,0,0.0100000000000051,0,0,2
+"test-model-based.R","model-based","GLLVM latent and diagnostic outputs match the native engine",5,0,FALSE,FALSE,0,0.0999999999999943,0.04,0.120000000000005,5
+"test-model-based.R","model-based","manyglm pilot accepts binary and negative binomial observations",4,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,4
+"test-ncca-permutation-contracts.R","ncca-permutation-contracts","corrected NCCA fixed-budget null counts ties and avoids zero",7,0,FALSE,FALSE,0,0.0299999999999869,0,0.0499999999999972,7
+"test-ncca-permutation-contracts.R","ncca-permutation-contracts","NCCA invalid draws withhold inference and are audited",7,0,FALSE,FALSE,0,0.0200000000000102,0.00999999999999979,0.0300000000000011,7
+"test-ncca-permutation-contracts.R","ncca-permutation-contracts","NCCA historical zero frequency is separated from calibrated output",5,0,FALSE,FALSE,0,0.019999999999996,0,0.019999999999996,5
+"test-ncca-permutation-contracts.R","ncca-permutation-contracts","NCCA audited exact plans use effective count and site order",5,0,FALSE,FALSE,0,0.0400000000000063,0,0.0900000000000034,5
+"test-ncca-permutation-contracts.R","ncca-permutation-contracts","identity refit reproduces the observed statistic with frozen CV folds",5,0,FALSE,FALSE,0,0.890000000000001,0.0499999999999998,0.939999999999998,5
+"test-nmds.R","nmds","EO_nmds is reproducible with the same seed",4,0,FALSE,FALSE,0,0.0600000000000023,0,0.0600000000000023,4
+"test-nmds.R","nmds","EO_nmds stress is lower in 2D than in 1D",5,0,FALSE,FALSE,0,0.019999999999996,0.0100000000000007,0.0499999999999972,5
+"test-nmds.R","nmds","EO_nmds reports how often the best solution was repeated",4,0,FALSE,FALSE,0,0.039999999999992,0,0.0300000000000011,4
+"test-nmds.R","nmds","EO_nmds Shepard data are consistent",4,0,FALSE,FALSE,0,0.0500000000000114,0,0.0500000000000114,4
+"test-nmds.R","nmds","EO_nmds warns when stress exceeds 0.2",2,0,FALSE,FALSE,0,0.019999999999996,0.0199999999999996,0.0300000000000011,2
+"test-nmds.R","nmds","EO_nmds rejects invalid k",3,0,FALSE,FALSE,0,0.0100000000000051,0,0.019999999999996,3
+"test-nmds.R","nmds","EO_nmds species scores are weighted averages",3,0,FALSE,FALSE,0,0.0499999999999972,0.00999999999999979,0.0600000000000023,3
+"test-ordination-2d.R","ordination-2d","group regions preserve fitted coordinates and distinct denominators",6,0,FALSE,FALSE,0,0.00999999999999091,0.0200000000000005,0.0300000000000011,6
+"test-ordination-2d.R","ordination-2d","PCoA supplementary coordinates and plotted points agree",7,0,FALSE,FALSE,0,0.190000000000012,0.0199999999999996,0.219999999999999,7
+"test-ordination-2d.R","ordination-2d","confidence requires an explicit matching independent audit",5,0,FALSE,FALSE,0,0.0999999999999943,0,0.0899999999999892,5
+"test-ordination-2d.R","ordination-2d","trajectories respect explicit order and labels do not remove points",7,0,FALSE,FALSE,0,0.0699999999999932,0.0100000000000007,0.100000000000009,7
+"test-ordination-2d.R","ordination-2d","DCA and NMDS retain native geometry",3,0,FALSE,FALSE,0,0.13000000000001,0,0.120000000000005,3
+"test-ordination-3d.R","ordination-3d","static projections preserve the same three-dimensional coordinates",7,0,FALSE,FALSE,0,0.149999999999991,0.00999999999999979,0.189999999999998,7
+"test-ordination-3d.R","ordination-3d","linear constrained geometry uses native LC and WA scaling",4,0,FALSE,FALSE,0,0.199999999999989,0,0.219999999999999,4
+"test-ordination-3d.R","ordination-3d","ellipsoid wire and conditional Hotelling multiplier are correct",6,0,FALSE,FALSE,0,0.0200000000000102,0,0.0300000000000011,6
+"test-ordination-3d.R","ordination-3d","confidence requires a matching independent design; hull is planar",3,0,FALSE,FALSE,0,0.0500000000000114,0.0300000000000002,0.109999999999999,3
+"test-ordination-3d.R","ordination-3d","widget requests data aspect and orthographic projection",4,0,FALSE,FALSE,0,0.109999999999999,0,0.109999999999999,4
+"test-ordination-3d.R","ordination-3d","static projection PDF and PNG exports retain accessible sidecars",6,0,FALSE,FALSE,0,0.530000000000001,0.0599999999999996,0.799999999999997,6
+"test-ordination-3d.R","ordination-3d","hover metrics preserve original denominators and exclude supplementary species",5,0,FALSE,FALSE,0,0.129999999999995,0.0300000000000002,0.150000000000006,5
+"test-pcoa.R","pcoa","EO_pcoa matches ape::pcoa (no correction) on dune",19,0,FALSE,FALSE,0,0.0100000000000051,0.0299999999999994,0.0499999999999972,19
+"test-pcoa.R","pcoa","EO_pcoa matches vegan::wcmdscale (no correction) on dune",6,0,FALSE,FALSE,0,0.019999999999996,0,0.00999999999999091,6
+"test-pcoa.R","pcoa","EO_pcoa Lingoes matches ape::pcoa corrected values and wcmdscale",25,0,FALSE,FALSE,0,0.0499999999999972,0,0.0500000000000114,25
+"test-pcoa.R","pcoa","EO_pcoa Cailliez warns and matches ape::pcoa corrected values",24,0,FALSE,FALSE,0,0.0300000000000011,0.0200000000000005,0.0499999999999972,24
+"test-pcoa.R","pcoa","EO_pcoa accepts a community matrix with distance",1,0,FALSE,FALSE,0,0,0,0.00999999999999091,1
+"test-pcoa.R","pcoa","EO_pcoa rejects invalid input",5,0,FALSE,FALSE,0,0,0.0199999999999996,0.0400000000000063,5
+"test-permdisp.R","permdisp","dispersion matches vegan on the same explicit permutation indices",7,0,FALSE,FALSE,0,0.0600000000000023,0,0.0600000000000023,7
+"test-permdisp.R","permdisp","joint tests use the same geometry and retain separate interpretations",8,0,FALSE,FALSE,0,0.109999999999999,0.0300000000000002,0.139999999999986,8
+"test-permdisp.R","permdisp","singleton and degenerate group dispersion are handled explicitly",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0400000000000063,5
+"test-permdisp.R","permdisp","complete blocked enumeration has no Monte Carlo sampling error",4,0,FALSE,FALSE,0,0.0100000000000051,0,0.0300000000000011,4
+"test-permutation-contracts.R","permutation-contracts","blocked plans enumerate non-observed arrangements",13,0,FALSE,FALSE,0,0.039999999999992,0.00999999999999979,0.0499999999999972,13
+"test-permutation-contracts.R","permutation-contracts","explicit plan matches vegan and reports actual count",8,0,FALSE,FALSE,0,0.0499999999999972,0,0.170000000000002,8
+"test-permutation-contracts.R","permutation-contracts","null distribution counts are not replaced with requests",5,0,FALSE,FALSE,0,0.0100000000000051,0,0.019999999999996,5
+"test-permutation-contracts.R","permutation-contracts","a sampled plan is reproducible and does not certify independence",3,0,FALSE,FALSE,0,0.0299999999999869,0,0.0100000000000051,3
+"test-plot.R","plot","EO_plot returns a ggplot with axis percentages and alt text",8,0,FALSE,FALSE,0,0.109999999999999,0.0200000000000005,0.109999999999999,8
+"test-plot.R","plot","EO_plot works for all seven ordination classes",18,0,FALSE,FALSE,0,1.80000000000001,0.149999999999999,1.95999999999999,18
+"test-plot.R","plot","EO_plot draws species selectively and warns only when asked alone",5,0,FALSE,FALSE,0,0.189999999999998,0,0.180000000000007,5
+"test-plot.R","plot","EO_plot draws envfit arrows and bootstrap ellipses",4,0,FALSE,FALSE,0,0.390000000000001,0.04,0.5,4
+"test-plot.R","plot","EO_plot_alt_text returns NULL for a plot without alt text",2,0,FALSE,FALSE,0,0.0900000000000034,0,0.0999999999999943,2
+"test-plot.R","plot","EO_save_plot writes the figure and the .alt.txt sidecar",6,0,FALSE,FALSE,0,0.659999999999997,0.0700000000000003,0.75,6
+"test-plot.R","plot","EO_scree matches EO_table numerically",5,0,FALSE,FALSE,0,0.140000000000001,0.0200000000000005,0.159999999999997,5
+"test-plot.R","plot","EO_shepard plots the Shepard data with R2 = 1 - stress^2",5,0,FALSE,FALSE,0,0.109999999999999,0.0199999999999996,0.109999999999999,5
+"test-plot.R","plot","EO_biplot draws species and envfit arrows (triplot)",4,0,FALSE,FALSE,0,0.25,0.0300000000000002,0.280000000000001,4
+"test-plot.R","plot","EO_dist_heatmap orders by the first axis and reports the range",6,0,FALSE,FALSE,0,0.149999999999991,0.0299999999999994,0.200000000000003,6
+"test-plot.R","plot","EO_contrib_plot shows the top species per axis from EO_table",6,0,FALSE,FALSE,0,0.109999999999999,0,0.140000000000001,6
+"test-plot.R","plot","EO_plot facets by a grouping vector",3,0,FALSE,FALSE,0,0.0499999999999972,0.0300000000000002,0.0799999999999983,3
+"test-plot3d.R","plot3d","EO_plot_3d is justified for dune PCoA (axis 3: 9.1%)",9,0,FALSE,FALSE,0,0.039999999999992,0.0300000000000002,0.0600000000000023,9
+"test-plot3d.R","plot3d","EO_plot_3d uses only constrained axes for automatic dbRDA justification",4,0,FALSE,FALSE,0,0.0700000000000074,0,0.0600000000000023,4
+"test-plot3d.R","plot3d","EO_plot_3d static fallback encodes axis 3 as point size",5,0,FALSE,FALSE,0,0.120000000000005,0,0.120000000000005,5
+"test-plot3d.R","plot3d","EO_plot_3d works for NMDS k = 3 and refuses NMDS k = 2",4,0,FALSE,FALSE,0,0.0599999999999881,0,0.0699999999999932,4
+"test-plot3d.R","plot3d","EO_plot_3d saves as HTML with an .alt.txt sidecar",4,0,FALSE,FALSE,0,0.0500000000000114,0.0300000000000002,0.640000000000001,4
+"test-prc.R","prc","PRC extracts the vegan geometry and explicit reference",10,0,FALSE,FALSE,0,0.140000000000001,0.0299999999999994,0.170000000000002,10
+"test-prc.R","prc","whole-profile plans match direct vegan inference",4,0,FALSE,FALSE,0,0.0999999999999943,0,0.109999999999999,4
+"test-prc.R","prc","PRC refuses incomplete or ambiguous data and row-wise permutations",6,0,FALSE,FALSE,0,0.0400000000000063,0,0.0499999999999972,6
+"test-prc.R","prc","declared blocks cannot be crossed",3,0,FALSE,FALSE,0,0.0299999999999869,0,0.0499999999999972,3
+"test-preflight.R","preflight","EO_preflight reports known quantities on a known matrix",13,0,FALSE,FALSE,0,0.0499999999999972,0,0.0499999999999972,13
+"test-preflight.R","preflight","EO_preflight counts rare species correctly",2,0,FALSE,FALSE,0,0.0100000000000051,0,0.00999999999999091,2
+"test-preflight.R","preflight","EO_preflight on dune matches direct computation",6,0,FALSE,FALSE,0,0.019999999999996,0.0200000000000005,0.0400000000000063,6
+"test-preflight.R","preflight","EO_preflight rejects invalid input",3,0,FALSE,FALSE,0,0.00999999999999091,0,0.0100000000000051,3
+"test-preflight.R","preflight","print.EO_preflight runs",1,0,FALSE,FALSE,0,0.0300000000000011,0,0.0999999999999943,1
+"test-publication-collection.R","publication-collection","collections number copies and manifest covers every payload",9,0,FALSE,FALSE,0,0.100000000000009,0.0300000000000002,1.83,9
+"test-publication-collection.R","publication-collection","failed collections never publish partial files",5,0,FALSE,FALSE,0,0.0300000000000011,0.0199999999999996,0.259999999999991,5
+"test-publication-collection.R","publication-collection","report copies retain formatting and disclose display truncation",7,0,FALSE,FALSE,0,0.019999999999996,0,0.0400000000000063,7
+"test-publication-collection.R","publication-collection","report bundle embeds explicitly supplied publication tables",3,0,FALSE,FALSE,0,0.540000000000006,0,0.75,3
+"test-publication-collection.R","publication-collection","optional document and spreadsheet collection backends are separate",3,0,FALSE,FALSE,0,0.329999999999998,0.0599999999999996,2.14,3
+"test-publication-profiles.R","publication-profiles","catalog has unique keys and covers all registered table classes",5,0,FALSE,FALSE,0,0.0600000000000023,0.0199999999999996,0.0699999999999932,5
+"test-publication-profiles.R","publication-profiles","original and additional tests are retrieved without recomputation",8,0,FALSE,FALSE,0,0.0499999999999972,0,0.0300000000000011,8
+"test-publication-profiles.R","publication-profiles","historical fraction counts are labelled without claiming verified precision",3,0,FALSE,FALSE,0,0.019999999999996,0,0.019999999999996,3
+"test-publication-profiles.R","publication-profiles","contextual labels do not rescale percent and proportion",5,0,FALSE,FALSE,0,0.0100000000000051,0,0.0300000000000011,5
+"test-publication-profiles.R","publication-profiles","fitted tables preserve original data and use method notes",4,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,4
+"test-publication-table.R","publication-table","publication display preserves source data, identifiers and locale",10,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,10
+"test-publication-table.R","publication-table","tiny probabilities and signed fractions are not rounded to zero",7,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,7
+"test-publication-table.R","publication-table","editorial overrides, notation and unsupported types are explicit",12,0,FALSE,FALSE,0,0.0499999999999972,0,0.039999999999992,12
+"test-publication-table.R","publication-table","fitted and interpreted results keep exact table data",8,0,FALSE,FALSE,0,0.0600000000000023,0.00999999999999979,0.0800000000000125,8
+"test-publication-table.R","publication-table","bootstrap metadata and interval bounds remain unchanged",5,0,FALSE,FALSE,0,0.019999999999996,0.0200000000000005,0.0299999999999869,5
+"test-rda.R","rda","EO_rda matches vegan::rda (Hellinger) on dune",19,0,FALSE,FALSE,0,0.0600000000000023,0.0100000000000007,0.0600000000000023,19
+"test-rda.R","rda","EO_rda chord transformation equals the chord distance",3,0,FALSE,FALSE,0,0.00999999999999091,0.0199999999999996,0.0300000000000011,3
+"test-rda.R","rda","EO_rda handles the null model and recovers the gradient",4,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,4
+"test-recommend.R","recommend","recommendation is bilingual and does not use RNG or change input",7,0,FALSE,FALSE,0,0.0300000000000011,0,0.0499999999999972,7
+"test-recommend.R","recommend","data type, empty profiles and external scope are explicit",6,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,6
+"test-recommend.R","recommend","design and site identity gate model pilots",5,0,FALSE,FALSE,0,0.0299999999999869,0,0.0300000000000011,5
+"test-recommend.R","recommend","missing predictors and trait identities are not silently supplied",4,0,FALSE,FALSE,0,0.0400000000000063,0,0.0300000000000011,4
+"test-report-bundle.R","report-bundle","EO_report_bundle writes a self-contained HTML with tables and figures",22,0,FALSE,FALSE,0,0.810000000000002,0.0600000000000005,1.08999999999999,22
+"test-report-bundle.R","report-bundle","raw data are excluded by default and embedded only with opt-in",5,0,FALSE,FALSE,0,0.890000000000001,0.0599999999999996,1.52000000000001,5
+"test-report-bundle.R","report-bundle","overwrite protection works",3,0,FALSE,FALSE,0,0.810000000000002,0.14,1.25,3
+"test-report-bundle.R","report-bundle","invalid inputs are refused with informative errors",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-report-bundle.R","report-bundle","fixed seed reproduces the bootstrap numbers and RNG state is preserved",3,0,FALSE,FALSE,0,1.42,0.109999999999999,2,3
+"test-report-bundle.R","report-bundle","supplied EO_bootstrap is reused and bootstrap = FALSE skips it",4,0,FALSE,FALSE,0,1.08999999999999,0.140000000000001,1.80999999999999,4
+"test-report-bundle.R","report-bundle","EO_test, EO_envfit and EO_preflight sections are included",5,0,FALSE,FALSE,0,0.460000000000008,0.0999999999999996,0.88000000000001,5
+"test-report-bundle.R","report-bundle","NMDS report works and the missing scree is recorded, not fatal",5,0,FALSE,FALSE,0,0.269999999999996,0.00999999999999979,0.329999999999998,5
+"test-report-bundle.R","report-bundle","CAP report works without bootstrap support",3,0,FALSE,FALSE,0,1.39,0.130000000000001,1.56999999999999,3
+"test-report-bundle.R","report-bundle","internal base64 encoder and HTML escape are correct",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0100000000000051,5
+"test-rlq.R","rlq","RLQ respects identity, weights and engine spectrum",10,0,FALSE,FALSE,0,0.109999999999999,0,0.109999999999999,10
+"test-rlq.R","rlq","fourth-corner model 6 agrees with ade4 and reports both denominators",10,0,FALSE,FALSE,0,0.109999999999999,0.00999999999999979,0.120000000000005,10
+"test-rlq.R","rlq","MCSE of maximum is computed from its distribution",2,0,FALSE,FALSE,0,0,0,0.019999999999996,2
+"test-spatial.R","spatial","spatial identity and geometry are checked before optional engine",4,0,FALSE,FALSE,0,0.019999999999996,0,0.019999999999996,4
+"test-spatial.R","spatial","dbMEM delegates eigenvalues and span to adespatial",8,0,FALSE,FALSE,0,0.980000000000004,0.0500000000000007,1.03,8
+"test-spatial.R","spatial","explicit spatial selection and partial RDA preserve the variance partition",11,0,FALSE,FALSE,0,0.439999999999998,0.0199999999999996,0.469999999999999,11
+"test-species-association.R","species-association","SIMPER decomposes Bray-Curtis and retains complete family",10,0,FALSE,FALSE,0,0.159999999999997,0,0.159999999999997,10
+"test-species-association.R","species-association","SIMPER inference uses supplied draws and family adjustment",5,0,FALSE,FALSE,0,0.0499999999999972,0,0.0499999999999972,5
+"test-species-association.R","species-association","IndVal matches engine, components and maximum search",6,0,FALSE,FALSE,0,0.0300000000000011,0.0600000000000005,0.0900000000000034,6
+"test-species-association.R","species-association","inference refuses unjustified and uninformative permutations",6,0,FALSE,FALSE,0,0.0799999999999983,0,0.0600000000000023,6
+"test-species-association.R","species-association","exact enumeration includes ties in a hand-checkable case",8,0,FALSE,FALSE,0,0.0300000000000011,0.00999999999999979,0.0499999999999972,8
+"test-species-projection.R","species-projection","supplementary centroids, correlations and OLS match independent R references",17,0,FALSE,FALSE,0,0.0599999999999881,0.0199999999999996,0.0799999999999983,17
+"test-species-projection.R","species-projection","PCoA supplementary species do not become intrinsic and full basis can saturate",6,0,FALSE,FALSE,0,0.0200000000000102,0.00999999999999979,0.0300000000000011,6
+"test-species-projection.R","species-projection","dbRDA species projection uses the full positive LC basis",4,0,FALSE,FALSE,0,0.0300000000000011,0.0199999999999996,0.0499999999999972,4
+"test-species-projection.R","species-projection","nonlinear CCA contributions follow the fitted SVD and not WA scores",4,0,FALSE,FALSE,0,0.019999999999996,0.0200000000000014,0.0100000000000051,4
+"test-species-projection.R","species-projection","CAP supplementary projection is conditional on stored discriminant scores",3,0,FALSE,FALSE,0,0,0.00999999999999979,0.00999999999999091,3
+"test-stability.R","stability","EO_stability flags no unstable axis for a strong gradient (PCoA)",6,0,FALSE,FALSE,0,0.359999999999999,0.0299999999999994,0.390000000000001,6
+"test-stability.R","stability","EO_stability works from an EO_bootstrap object and from NMDS",6,0,FALSE,FALSE,0,0.609999999999999,0.0199999999999996,0.660000000000011,6
+"test-stability.R","stability","EO_stability thresholds are honoured",3,0,FALSE,FALSE,0,0.280000000000001,0.0300000000000011,0.299999999999997,3
+"test-stability.R","stability","EO_nmds_stress returns the stress distribution over starts",10,0,FALSE,FALSE,0,0,0.0499999999999989,0.039999999999992,10
+"test-stability.R","stability","EO_nmds_stress works on simulated agronomic and gradient data",3,0,FALSE,FALSE,0,0.0499999999999972,0,0.0500000000000114,3
+"test-subspace-stability.R","subspace-stability","joint support preserves attempted and conditional denominators",8,0,FALSE,FALSE,0,0.0499999999999972,0,0.0499999999999972,8
+"test-subspace-stability.R","subspace-stability","batch is invariant to row order and records mismatched sites",5,0,FALSE,FALSE,0,0.0600000000000023,0,0.0600000000000023,5
+"test-subspace-stability.R","subspace-stability","third-axis screen separates identification and geometry",3,0,FALSE,FALSE,0,0.0400000000000063,0,0.0499999999999972,3
+"test-subspace-stability.R","subspace-stability","stored stability section renders with explicit denominators",3,0,FALSE,FALSE,0,0.170000000000002,0,0.189999999999998,3
+"test-table.R","table","EO_table PCoA: percentages sum to 100 over positive axes",8,0,FALSE,FALSE,0,0.039999999999992,0,0.0300000000000011,8
+"test-table.R","table","EO_table CA: percentages sum to 100 and criteria behave",5,0,FALSE,FALSE,0,0.0200000000000102,0,0.0300000000000011,5
+"test-table.R","table","EO_table species: contributions per axis sum to 1",7,0,FALSE,FALSE,0,0.0499999999999972,0,0.0300000000000011,7
+"test-table.R","table","EO_table NMDS returns the stress table",1,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,1
+"test-table.R","table","EO_table rejects unsupported combinations",3,0,FALSE,FALSE,0,0.00999999999999091,0,0.0100000000000051,3
+"test-table3.R","table3","EO_table works for the Phase 3 classes",8,0,FALSE,FALSE,0,1.36,0.0600000000000005,1.48999999999999,8
+"test-unrestricted-interpret.R","unrestricted-interpret","DCA preserves legacy values and uses additive inertia only",10,0,FALSE,FALSE,0,0.0200000000000102,0.0299999999999994,0.0600000000000023,10
+"test-unrestricted-interpret.R","unrestricted-interpret","CA reports criteria without claiming rarity or selecting axes",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-unrestricted-interpret.R","unrestricted-interpret","PCoA interprets actual spectral geometry before and after correction",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0300000000000011,5
+"test-unrestricted-interpret.R","unrestricted-interpret","NMDS stress and 3D eligibility depend on scale and actual dimension",9,0,FALSE,FALSE,0,0.0499999999999972,0,0.0600000000000023,9
+"test-unrestricted-interpret.R","unrestricted-interpret","new NMDS objects record the default stress screening contract",5,0,FALSE,FALSE,0,0.0300000000000011,0,0.0499999999999972,5
+"test-varpart.R","varpart","EO_varpart matches vegan::varpart (2 tables) on dune",14,0,FALSE,FALSE,0,0.0600000000000023,0,0.0600000000000023,14
+"test-varpart.R","varpart","EO_varpart fractions sum to 1 (3 tables) and tests run",4,0,FALSE,FALSE,0,0.0600000000000023,0,0.0600000000000023,4
+"test-varpart.R","varpart","EO_varpart diagnostic: shared fraction dominates",3,0,FALSE,FALSE,0,0.019999999999996,0.0200000000000014,0.0300000000000011,3
+"test-varpart.R","varpart","EO_varpart rejects 1 or 5 tables",2,0,FALSE,FALSE,0,0.0100000000000051,0,0.019999999999996,2

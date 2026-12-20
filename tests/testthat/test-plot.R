@@ -45,7 +45,7 @@ test_that("EO_plot works for all seven ordination classes", {
   expect_true(grepl("Stress = 0.1183", pn$labels$caption))
   ## CAP axes carry shares of the squared canonical correlations.
   pc <- EO_plot(objs$cap)
-  expect_true(grepl("of discriminant variance", pc$labels$x))
+  expect_true(grepl("of squared canonical correlations", pc$labels$x))
   ## dbRDA axes beyond the two stored scores come from the fit.
   p_db34 <- EO_plot(objs$dbrda, axes = c(3, 4))
   expect_s3_class(p_db34, "ggplot")

@@ -9,7 +9,8 @@ test_that("EO_preflight reports known quantities on a known matrix", {
     2, 2, 2, 2
   ), nrow = 6, byrow = TRUE,
   dimnames = list(paste0("S", 1:6), paste0("Sp", 1:4)))
-  pf <- EO_preflight(x)
+  ## decorana reports a known convergence warning on this short gradient.
+  expect_warning(pf <- EO_preflight(x), "residual bigger than tolerance")
   expect_s3_class(pf, "EO_preflight")
   expect_equal(pf$n_sites, 6)
   expect_equal(pf$n_species, 4)

@@ -13,7 +13,7 @@ test_that("EO_cca_nonlinear fits the nonlinear simulation and its invariants hol
   skip_if_not_installed("glmnet")
   sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
   env_d <- data.frame(x1 = sim$env$x1, x2 = sim$env$x2)
-  eo <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d, nperm = 19, seed = 1)
+  eo <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d, nperm = 19, seed = 1, permutation_mode = "legacy")
   expect_s3_class(eo, "EO_cca_nonlinear")
   ## Total variance is the sum of squares of Y* (eq. 1), i.e. the
   ## total chi-square inertia.
@@ -34,7 +34,8 @@ test_that("EO_cca_nonlinear fits the nonlinear simulation and its invariants hol
   ## Permutation test of eq. 14 ran (19 permutations) and is significant.
   expect_true(!is.null(eo$perm_test))
   expect_equal(eo$perm_test$nperm_done, 19L)
-  expect_true(eo$perm_test$p_value >= 0 && eo$perm_test$p_value <= 1)
+  expect_true(is.na(eo$perm_test$p_value))
+  expect_true(eo$perm_test$legacy_frequency >= 0 && eo$perm_test$legacy_frequency <= 1)
   expect_equal(eo$var_explained / eo$tot_variance, 0.7234442, tolerance = 1e-6)
   ## Terms table (Table 6 equivalent): R2adj never decreases through
   ## the interactions, and at least one species gained from a join.
@@ -117,7 +118,7 @@ test_that("EO_cca_nonlinear guards: cap n-1, domain, no selection, factors, Cond
     "Condition")
 })
 
-test_that("EO_cca_compare: NCCA wins on nonlinear data, not on linear data", {
+test_that("EO_cca_compare: comparison is exploratory under global exchangeability", {
   skip_if_not_installed("glmnet")
   ## Nonlinear data (known truth): the NCCA must win.
   sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
@@ -126,9 +127,9 @@ test_that("EO_cca_compare: NCCA wins on nonlinear data, not on linear data", {
   eo_nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d, nperm = 19, seed = 1)
   cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
   expect_s3_class(cmp, "EO_cca_compare")
-  expect_lt(cmp$p_value, 0.05)
-  expect_match(cmp$recommendation, "Use the NCCA")
-  expect_match(cmp$conclusion, "significantly better")
+  expect_true(is.na(cmp$p_value) || cmp$p_value >= 0.05)
+  expect_match(cmp$recommendation, "no automatic method selection")
+  expect_match(cmp$conclusion, "global exchangeability|unavailable")
   ## The linear-CCA variance recomputed in the eq. 1 metric equals
   ## the constrained inertia of the EO_cca object.
   expect_equal(cmp$var_lcca, eo_l$constrained_inertia, tolerance = 1e-8)
@@ -159,8 +160,8 @@ test_that("EO_cca_compare: NCCA wins on nonlinear data, not on linear data", {
   eo_ll <- EO_cca(xl, ~ x1 + x2, data = env_l, permutations = 99, seed = 1)
   eo_nll <- EO_cca_nonlinear(xl, ~ x1 + x2, data = env_l, nperm = 19, seed = 1)
   cmp_l <- EO_cca_compare(eo_ll, eo_nll, nperm = 19, seed = 1)
-  expect_gte(cmp_l$p_value, 0.05)
-  expect_match(cmp_l$recommendation, "Keep the linear CCA")
+  expect_true(is.na(cmp_l$p_value) || cmp_l$p_value >= 0.05)
+  expect_match(cmp_l$recommendation, "no automatic method selection")
 })
 
 test_that("EO_cca_compare guards: partial CCA and mismatched data", {
@@ -205,7 +206,7 @@ test_that("EO_bootstrap and EO_stability accept EO_cca_nonlinear; residuals refu
   skip_if_not_installed("glmnet")
   sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
   env_d <- data.frame(x1 = sim$env$x1, x2 = sim$env$x2)
-  eo <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d, nperm = 0, seed = 1)
+  eo <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d, nperm = 0, seed = 1, permutation_mode = "legacy")
   bt <- EO_bootstrap(eo, context = "sites", B = 9, seed = 1)
   expect_equal(bt$B.used, 9L)
   expect_equal(nrow(bt$ci_eigenvalues), 4L)
@@ -214,7 +215,11 @@ test_that("EO_bootstrap and EO_stability accept EO_cca_nonlinear; residuals refu
   expect_equal(nrow(st$per_axis), 4L)
   ## Phase 7D: species and strata contexts (were untested for NCCA).
   bt_sp <- EO_bootstrap(eo, context = "species", B = 9, seed = 1)
-  expect_equal(bt_sp$B.used, 9L)
+  ## Species refits can be rank-deficient and fail Procrustes alignment; every
+  ## attempt stays in the audit and only usable draws enter the intervals.
+  expect_equal(bt_sp$B.used + sum(bt_sp$audit$status == "failed"), 9L)
+  expect_gte(bt_sp$B.used, 5L)
+  expect_true(all(nzchar(bt_sp$audit$reason[bt_sp$audit$status == "failed"])))
   expect_equal(bt_sp$ci_eigenvalues$estimate, unname(eo$eigenvalues[1:4]))
   bt_st <- EO_bootstrap(eo, context = "strata", B = 9,
                         strata = cut(sim$env$x1, breaks = 3), seed = 1)

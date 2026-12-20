@@ -26,11 +26,11 @@ EO_table(object, ...)
 
 \method{EO_table}{EO_dca}(object, what = c("eigenvalues", "species"), axes = 1:2, ...)
 
-\method{EO_table}{EO_dbrda}(object, what = c("eigenvalues", "species"), axes = 1:2, ...)
+\method{EO_table}{EO_dbrda}(object, what = c("eigenvalues", "species", "inertia", "constrained_axes", "vif", "inference"), axes = 1:2, ...)
 
-\method{EO_table}{EO_rda}(object, what = c("eigenvalues", "species"), axes = 1:2, ...)
+\method{EO_table}{EO_rda}(object, what = c("eigenvalues", "species", "inertia", "constrained_axes", "vif", "inference"), axes = 1:2, ...)
 
-\method{EO_table}{EO_cca}(object, what = c("eigenvalues", "species", "optima"), axes = 1:2, ...)
+\method{EO_table}{EO_cca}(object, what = c("eigenvalues", "species", "optima", "inertia", "constrained_axes", "vif", "inference"), axes = 1:2, ...)
 
 \method{EO_table}{EO_cca_nonlinear}(object, what = c("eigenvalues", "species", "terms"), axes = 1:2, ...)
 
@@ -52,7 +52,7 @@ fractions table; for `"EO_forward_sel"` the selection steps
 (for CCA, with the marginal and conditional eigenvalues of
 each step).}
 
-\item{...}{Ignored.}
+\item{...}{Forwarded to the relevant metric interface for new views; ignored for legacy views. New views use all available axes when axes is omitted. See \code{EO_contributions()}, \code{EO_species_projection()} and \code{EO_environment_importance()}.}
 
 \item{what}{What to tabulate: `"eigenvalues"` (default),
 `"species"` (species contributions; only for `"EO_ca"`,
@@ -79,7 +79,7 @@ A data frame. For `what = "eigenvalues"`, one row per axis
   For `"EO_nmds"`, the stress-by-k table (`k`, `nstarts`,
   `stress_min`, `stress_median`, `stress_max`, `n_converged`).
 }
-\description{
+\description{For RDA, dbRDA and CCA, additional views are \code{"inertia"}, \code{"constrained_axes"}, \code{"vif"} and \code{"inference"}. 
 `EO_table()` builds the consolidated interpretation table of an
 ordination: eigenvalues, percentage of inertia, cumulative
 percentage, expected percentage under the broken-stick model, and
@@ -98,14 +98,18 @@ functions point back to the table in their documentation, and their
 alt text (see `EO_plot_alt_text()`) is built from the same numbers.
 }
 \details{
+New exact views are \code{contributions}, \code{species_projection}, \code{species_fit}, \code{environment_associations}, \code{environment_coefficients}, \code{environment_biplot}, \code{environment_centroids}, \code{environment_sequential} and \code{environment_marginal}. Only applicable methods are supported; missing tests return an empty table with metadata. Use \code{EO_rank_table()} for display filters. Legacy views remain unchanged. The contributions view also accepts min_prevalence (default 0.05) for rarity flags based on the original species matrix when available.
+
 **Broken-stick.** The expected percentage of inertia for axis `k`
 under the broken-stick null model (Frontier 1976; Legendre &
 Legendre 2012, section 9.1) is 100 times (1/p) times the sum of
 1/i for i = k, ..., p, where `p` is the number of axes in the table.
 An axis is retained when its observed percentage exceeds the
 expected one. This is the textbook definition, used identically for
-PCoA, CA and DCA; note that `ape::pcoa()` reports a different
+PCoA and CA; note that `ape::pcoa()` reports a different
 internal variant in its `Broken_stick` column.
+
+For DCA, eigenvalue retains the legacy decorana value; additive_eigenvalue supplies the numerator for percentages of total inertia. Retention flags are NA because the four-axis spectrum is truncated. Historical objects without additive values have unavailable percentages.
 
 **Kaiser-Guttman.** An axis is retained when its eigenvalue exceeds
 the mean eigenvalue (total inertia divided by the number of axes).
@@ -114,7 +118,7 @@ the mean eigenvalue (total inertia divided by the number of axes).
 eigenvalues only; negative eigenvalues carry no inertia in the
 Euclidean representation. The table includes all eigenvalues of the
 reported run (corrected eigenvalues when a correction was applied),
-so the percentages of the negative axes are negative and the
+so the percentages of the negative axes are zero and the
 cumulative percentage is over the positive part only in the sense
 that the denominator is the sum of the positive eigenvalues.
 }

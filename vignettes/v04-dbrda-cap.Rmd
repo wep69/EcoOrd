@@ -1,10 +1,10 @@
 ---
-title: "dbRDA and CAP: Constrained Ordination on Distances, and the Original CAP"
+title: "dbRDA and CAP. Constrained Ordination on Distances, and the Original CAP"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{dbRDA and CAP: Constrained Ordination on Distances, and the Original CAP}
+  %\VignetteIndexEntry{dbRDA and CAP. Constrained Ordination on Distances, and the Original CAP}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -141,7 +141,7 @@ cp$method_note
 cp$accuracy_by_m
 ```
 
-Accuracy rises from 0.40 at $m = 1$ to 0.60 at $m = 8$ and 0.80 at
+In the historical 0.6.0 run, accuracy rises from 0.40 at $m = 1$ to 0.60 at $m = 8$ and 0.80 at
 $m = 9$, then falls to 0.70 at $m = 10$. The chosen $m = 9$ gives
 80% leave-one-out accuracy. The non-monotone profile is the point:
 adding axes eventually adds noise, and the maximum, not the largest
@@ -158,12 +158,19 @@ cp$per_class_accuracy
 ```
 
 BF is the hardest group (66.67% correct, one site misclassified as
-NM), HF 80%, NM 83.33% and SF 83.33%. The canonical correlations
-are 0.997, 0.972 and 0.925, and the $m = 9$ axes explain 86.50% of
-the variation in the discriminant space (`variance_explained_m`).
-A high canonical correlation with a low leave-one-out accuracy
-would mean the discrimination does not generalise; here both are
-high, which is the pattern to report.
+NM), HF 80%, NM 83.33% and SF 83.33% in the historical 0.6.0
+run. Recompute all values for the current version. The canonical
+correlations and trace now use the centered coordinate and group
+spaces. `variance_explained_m` is the proportion of positive PCoA
+inertia, not discriminant inertia. LOO uses full-data coordinates and
+selected m; it does not establish external predictive performance.
+The parametric Pillai p-value is unavailable after m selection.
+
+```{r cap-trace}
+cp$canonical_correlations
+cp$tests
+cp$variance_explained_m
+```
 
 ```{r cap-plot, fig.cap="CAP of the dune meadow (m = 9, leave-one-out accuracy 80%). Canonical axes LD1 and LD2."}
 EO_plot(cp, group = dune.env$Management)

@@ -1,0 +1,16 @@
+{
+  "scope": "Independent Python mathematical specification; no R or plot rendering",
+  "weighted_axis_orthogonality_error": 4.440892098500626e-16,
+  "max_squared_correlation_radius": 0.5167174047764876,
+  "pareto_tie_end": [
+    0.8,
+    0.8,
+    1.0
+  ],
+  "incomplete_shares_sum": 0.6000000000000001,
+  "absolute_cumulative_top2": [
+    3.0,
+    5.0
+  ],
+  "status": "PASS"
+}

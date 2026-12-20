@@ -1,0 +1,8 @@
+{
+  "independent_python_not_R": true,
+  "rotation_max_angle_deg": 1.7075472925031877e-06,
+  "similarity_error": 2.220446049250313e-16,
+  "rank_loss_projection_distance": 1.0000000000000009,
+  "scipy_angle_error_rad": 2.220446049250313e-16,
+  "swap_detected": true
+}

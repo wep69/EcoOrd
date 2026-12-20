@@ -1,0 +1,126 @@
+# win-builder R-release (R 4.6.2, x86_64-w64-mingw32) — EcoOrd 0.6.0.9064 (dist5)
+# Tarball: EcoOrd_0.6.0.9064.tar.gz (2.965.828 bytes)
+# SHA-256: 9c8ec1f8c6e1c80240d5749432ed2f0c26a8d17e6f214a6581a7750b905921c1
+# Enviado em 2026-12-19 (~14:20 America/Sao_Paulo) ao win-builder (R-devel e R-release)
+# Log recebido por e-mail (R-release), current time 2026-12-19 17:25:40 UTC
+# RESULTADO: Status: 3 NOTEs (0 ERROR, 0 WARNING)
+# Abaixo, transcricao literal do log recebido.
+
+* using log directory 'd:/RCompile/CRANguest/R-release/EcoOrd.Rcheck'
+* using R version 4.6.2 (2026-10-29 ucrt)
+* using platform: x86_64-w64-mingw32
+* R was compiled by
+    gcc.exe (GCC) 14.3.0
+    GNU Fortran (GCC) 14.3.0
+* running under: Windows Server 2022 x64 (build 20348)
+* using session charset: UTF-8
+* current time: 2026-12-19 17:25:40 UTC
+* checking for file 'EcoOrd/DESCRIPTION' ... OK
+* checking extension type ... Package
+* this is package 'EcoOrd' version '0.6.0.9064'
+* package encoding: UTF-8
+* checking CRAN incoming feasibility ... [11s] NOTE
+Maintainer: 'Walter Esfrain Pereira <walterufpb@yahoo.com.br>'
+
+New submission
+
+Version contains large components (0.6.0.9064)
+
+Possibly misspelled words in DESCRIPTION:
+  ANOSIM (18:26)
+  BCa (41:5)
+  Blanchet (36:53)
+  Guttman (20:43)
+  Okabe (43:20)
+  PCoA (33:15)
+  PERMANOVA (18:5)
+  PERMDISP (18:16)
+  RLQ (14:5)
+  Zhou (26:54)
+  al (26:62, 36:65)
+  eigenfunction (13:13)
+  et (26:59, 36:62)
+  pre (19:12)
+  triplots (46:27)
+
+Found the following (possibly) invalid URLs:
+  URL: https://cran.r-project.org/web/packages/vegan/refman/vegan.html
+    From: inst/doc/v59-reference-validation.html
+    Status: 200
+    Message: OK
+    CRAN URL not in canonical form
+  URL: https://cran.stat.auckland.ac.nz/web/packages/gllvm/vignettes/vignette6.html
+    From: inst/doc/v10-state-of-the-art.html
+    Status: 200
+    Message: OK
+    CRAN URL not in canonical form
+The canonical URL of the CRAN page for a package is 
+  https://CRAN.R-project.org/package=pkgname
+Canonical CRAN.R-project.org URLs use https.
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking whether package 'EcoOrd' can be installed ... OK
+* checking installed package size ... OK
+* checking package directory ... OK
+* checking for future file timestamps ... OK
+* checking 'build' directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... OK
+* checking whether the package can be loaded with stated dependencies ... OK
+* checking whether the package can be unloaded cleanly ... OK
+* checking whether the namespace can be loaded with stated dependencies ... OK
+* checking whether the namespace can be unloaded cleanly ... OK
+* checking loading without being on the library search path ... OK
+* checking use of S3 registration ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... [56s] OK
+* checking Rd files ... OK
+* checking Rd metadata ... OK
+* checking Rd line widths ... NOTE
+Rd file 'EO_ordination_3d.Rd':
+  \usage lines wider than 90 characters:
+       labels=c("none","sites","species","both"),label_metric=c("distance","contribution_relative","cos2"),
+
+Rd file 'EO_table.Rd':
+  \usage lines wider than 90 characters:
+     EO_table(object, what = c("eigenvalues", "species", "inertia", "constrained_axes", "vif", "inference"), axes = 1:2, ...)
+     EO_table(object, what = c("eigenvalues", "species", "inertia", "constrained_axes", "vif", "inference"), axes = 1:2, ...)
+     EO_table(object, what = c("eigenvalues", "species", "optima", "inertia", "constrained_axes", "vif", "inference"), axes = 1:2, ...)
+
+These lines will be truncated in the PDF manual.
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking installed files from 'inst/doc' ... OK
+* checking files in 'vignettes' ... OK
+* checking examples ... [95s] NOTE
+Examples with CPU (user + system) or elapsed time > 10s
+                  user system elapsed
+EO_cca_compare   22.37    0.26   22.64
+EO_cca_nonlinear 15.05    0.10   15.14
+* checking for unstated dependencies in 'tests' ... OK
+* checking tests ... [218s] OK
+  Running 'testthat.R' [217s]
+* checking for unstated dependencies in vignettes ... OK
+* checking package vignettes ... OK
+* checking re-building of vignette outputs ... [216s] OK
+* checking PDF version of manual ... [23s] OK
+* checking HTML version of manual ... [23s] OK
+* DONE
+Status: 3 NOTEs

@@ -36,17 +36,7 @@ eo_okabe_ito <- function() {
 #' @return Character vector of length `n`.
 #' @keywords internal
 #' @noRd
-eo_palette <- function(n) {
-  n <- as.integer(n)
-  pal <- eo_okabe_ito()
-  if (n <= length(pal)) return(pal[seq_len(n)])
-  warning("More than ", length(pal), " groups: the Okabe-Ito palette has ",
-          "only ", length(pal), " colours, so evenly spaced hues are used ",
-          "instead; colours may be harder to tell apart.",
-          call. = FALSE)
-  grDevices::hcl(h = seq(15, 375, length.out = n + 1L)[seq_len(n)],
-                 c = 100, l = 65)
-}
+eo_palette <- function(n) EO_plot_palette(n)$colours
 
 #' Shapes for grouped points
 #'
@@ -79,19 +69,7 @@ eo_shapes <- function(n) {
 #' @return A ggplot2 theme object.
 #' @keywords internal
 #' @noRd
-eo_theme_publication <- function(base_size = 11) {
-  ggplot2::theme_bw(base_size = base_size) +
-    ggplot2::theme(
-      panel.grid.major.x = ggplot2::element_blank(),
-      panel.grid.minor = ggplot2::element_blank(),
-      axis.title = ggplot2::element_text(face = "bold"),
-      strip.text = ggplot2::element_text(face = "bold"),
-      panel.border = ggplot2::element_rect(linewidth = 0.6),
-      axis.ticks = ggplot2::element_line(linewidth = 0.5),
-      legend.key.height = ggplot2::unit(0.9, "lines"),
-      plot.margin = ggplot2::margin(7, 9, 7, 7, "pt")
-    )
-}
+eo_theme_publication <- function(base_size = 11) EO_plot_theme(base_size=base_size)
 
 #' Format a number with three significant figures (alt text)
 #'
@@ -119,7 +97,9 @@ eo_alt_num <- function(x) {
 #'   caption and is shortened there, the full note stays in the alt text).
 #' @keywords internal
 #' @noRd
-eo_axis_info <- function(object, axes) {
+eo_axis_info <- function(object, axes, decimal_mark=".") {
+  decimal_mark <- match.arg(decimal_mark,c(".",","))
+  pct_label <- function(x) ifelse(is.finite(x),paste0(" (",eo_plot_fixed(x,1,decimal_mark),"%)"),"")
   cls <- class(object)[1L]
   pct_of <- function(tab, idx) {
     if (!all(c("pct_inertia") %in% names(tab))) return(rep(NA_real_, length(idx)))
@@ -128,15 +108,16 @@ eo_axis_info <- function(object, axes) {
   if (inherits(object, "EO_pcoa")) {
     tab <- EO_table(object)
     pct <- pct_of(tab, axes)
-    lab <- sprintf("PCoA %d (%.1f%%)", axes, pct)
+    lab <- paste0("PCoA ",axes,pct_label(pct))
     return(list(labels = lab, short = paste0("PCoA", axes), pct = pct,
-                method = "principal coordinates analysis (PCoA)", note = "",
-                caption = ""))
+                method = "principal coordinates analysis (PCoA)",
+                note = "Percentages use the positive eigenvalue sum of the fitted distance geometry.",
+                caption = if (any(object$eigenvalues < -sqrt(.Machine$double.eps))) "Percentages of positive inertia; negative eigenvalues excluded." else ""))
   }
   if (inherits(object, "EO_ca")) {
     tab <- EO_table(object)
     pct <- pct_of(tab, axes)
-    lab <- sprintf("CA %d (%.1f%%)", axes, pct)
+    lab <- paste0("CA ",axes,pct_label(pct))
     return(list(labels = lab, short = paste0("CA", axes), pct = pct,
                 method = "correspondence analysis (CA)", note = "",
                 caption = ""))
@@ -144,7 +125,7 @@ eo_axis_info <- function(object, axes) {
   if (inherits(object, "EO_dca")) {
     tab <- EO_table(object)
     pct <- pct_of(tab, axes)
-    lab <- sprintf("DCA %d (%.1f%%)", axes, pct)
+    lab <- paste0("DCA ",axes,pct_label(pct))
     return(list(labels = lab, short = paste0("DCA", axes), pct = pct,
                 method = "detrended correspondence analysis (DCA)",
                 note = "DCA contributions are descriptive (rescaled scores).",
@@ -153,7 +134,7 @@ eo_axis_info <- function(object, axes) {
   if (inherits(object, "EO_cca")) {
     tab <- EO_table(object)
     pct <- pct_of(tab, axes)
-    lab <- sprintf("%s (%.1f%%)", tab$axis[axes], pct)
+    lab <- paste0(tab$axis[axes],pct_label(pct))
     return(list(labels = lab, short = tab$axis[axes], pct = pct,
                 method = "canonical correspondence analysis (CCA)",
                 note = paste0("Percentages are of total inertia; the ",
@@ -164,7 +145,7 @@ eo_axis_info <- function(object, axes) {
   if (inherits(object, "EO_cca_nonlinear")) {
     tab <- EO_table(object)
     pct <- pct_of(tab, axes)
-    lab <- sprintf("%s (%.1f%%)", tab$axis[axes], pct)
+    lab <- paste0(tab$axis[axes],pct_label(pct))
     return(list(labels = lab, short = tab$axis[axes], pct = pct,
                 method = paste0("nonlinear canonical correspondence ",
                                 "analysis (NCCA, Zhou et al. 2023)"),
@@ -175,26 +156,28 @@ eo_axis_info <- function(object, axes) {
   }
   if (inherits(object, c("EO_dbrda", "EO_rda"))) {
     tab <- EO_table(object)
+    if (inherits(object, "EO_dbrda")) tab <- tab[tab$eigenvalue > 0, , drop = FALSE]
     pct <- pct_of(tab, axes)
     prefix <- if (inherits(object, "EO_dbrda")) "dbRDA" else "RDA"
-    lab <- sprintf("%s (%.1f%%)", tab$axis[axes], pct)
+    lab <- paste0(tab$axis[axes],pct_label(pct))
     return(list(labels = lab, short = tab$axis[axes], pct = pct,
                 method = if (inherits(object, "EO_dbrda")) {
                   "distance-based redundancy analysis (dbRDA)"
                 } else {
                   "redundancy analysis (RDA)"
-                }, note = "", caption = ""))
+                }, note = if (inherits(object,"EO_dbrda")) "Percentages use signed total inertia; only real positive axes are drawn." else "Percentages use total inertia, including conditioned inertia.",
+                caption = if (inherits(object,"EO_dbrda") && any(c(object$eigenvalues_constrained,object$eigenvalues_unconstrained)<0)) "Percentages of signed total inertia; imaginary axes not shown." else ""))
   }
   if (inherits(object, "EO_nmds")) {
     lab <- paste0("NMDS ", axes)
-    note <- sprintf("Stress = %.4f (k = %d). NMDS axes carry no inertia; ",
-                    object$stress, object$k)
+    note <- sprintf("Stress = %s (k = %d). NMDS axes carry no inertia; ",
+                    eo_plot_fixed(object$stress,4,decimal_mark), object$k)
     note <- paste0(note, "only the rank order of the dissimilarities is preserved.")
     ## The full note is too long for a caption: ggplot2 right-aligns
     ## captions, so a long one overflows to the left and is clipped.
     ## The caption keeps only the stress; the full note stays in the
     ## alt text.
-    caption <- sprintf("Stress = %.4f (k = %d).", object$stress, object$k)
+    caption <- sprintf("Stress = %s (k = %d).", eo_plot_fixed(object$stress,4,decimal_mark), object$k)
     return(list(labels = lab, short = paste0("NMDS", axes),
                 pct = rep(NA_real_, length(axes)),
                 method = "non-metric multidimensional scaling (NMDS)",
@@ -207,7 +190,7 @@ eo_axis_info <- function(object, axes) {
       stop("`axes` exceeds the ", length(cc), " canonical axes available.",
            call. = FALSE)
     }
-    lab <- sprintf("LD %d (%.1f%% of discriminant variance)", axes, share[axes])
+    lab <- paste0("LD ",axes, ifelse(is.finite(share[axes]),paste0(" (",eo_plot_fixed(share[axes],1,decimal_mark),"% of squared canonical correlations)"),""))
     return(list(labels = lab, short = paste0("LD", axes), pct = share[axes],
                 method = "canonical analysis of principal coordinates (CAP)",
                 note = paste0("Percentages are shares of the squared canonical ",
@@ -589,8 +572,10 @@ eo_env_arrows <- function(object, envfit, site_scores, axes,
     }
     vec <- envfit$vectors
     if (is.null(vec) || nrow(vec) == 0L) return(NULL)
-    fixed <- c("variable", "r2", "p_value", "mc_se", "p_adj")
+    fixed <- c("variable", "r2", "p_value", "mc_se", "p_adj", "nperm", "nperm_basis")
     coord_cols <- setdiff(names(vec), fixed)
+    # Metadata columns added over time must never be mistaken for coordinates.
+    coord_cols <- coord_cols[vapply(vec[coord_cols], is.numeric, logical(1))]
     if (length(coord_cols) < 2L) return(NULL)
     ## Arrows were fitted on `envfit$choices`; match them positionally
     ## to the plotted axes when the choices agree, otherwise still use
@@ -855,7 +840,7 @@ eo_build_alt_text <- function(info, n_sites, group = NULL,
 #' `EO_table()` (over positive eigenvalues for PCoA). NMDS axes carry
 #' no inertia: the label is the dimension and the stress is given in
 #' the caption. CAP axes carry the share of the squared canonical
-#' correlations. DCA percentages are descriptive (rescaled scores).
+#' correlations. DCA percentages use additive eigenvalues relative to total inertia, when available.
 #'
 #' **Species.** `display = "species"` draws species scores. PCoA, dbRDA
 #' and CAP have no species scores: requesting species alone for them
@@ -918,6 +903,7 @@ eo_build_alt_text <- function(info, n_sites, group = NULL,
 #' @param envfit_significant Draw only environmental arrows with
 #'   adjusted p < 0.05 (default `TRUE`).
 #' @param point_size Size of the site points.
+#' @param decimal_mark Decimal separator for method labels and continuous position ticks; does not translate the full plot.
 #' @param ... Ignored.
 #'
 #' @return A ggplot object with the alt text in its labels
@@ -961,13 +947,14 @@ EO_plot <- function(object, axes = c(1, 2),
                     bootstrap = NULL, scaling = 1,
                     species_labels = c("selective", "all", "none"),
                     max_labels = 10, ellipse_level = 0.95,
-                    envfit_significant = TRUE, point_size = 2.5, ...) {
+                    envfit_significant = TRUE, point_size = 2.5, ..., decimal_mark=c(".",",")) {
+  decimal_mark <- match.arg(decimal_mark)
   display <- match.arg(display, several.ok = TRUE)
   species_labels <- match.arg(species_labels)
   if (length(axes) != 2L) stop("`axes` must select exactly two axes.", call. = FALSE)
   axes <- as.integer(axes)
   if (!scaling %in% c(1, 2)) stop("`scaling` must be 1 or 2.", call. = FALSE)
-  info <- eo_axis_info(object, axes)
+  info <- eo_axis_info(object, axes, decimal_mark)
   site_mat <- eo_plot_site_scores(object, axes, scaling = scaling)
   n_sites <- nrow(site_mat)
   if (!is.null(group)) {
@@ -1213,9 +1200,14 @@ EO_plot <- function(object, axes = c(1, 2),
     left_mult <- if (left_chars > 0L) side_room(left_chars) else 0.04
     p <- p +
       ggplot2::scale_x_continuous(
-        expand = ggplot2::expansion(mult = c(left_mult, right_mult))) +
+        expand = ggplot2::expansion(mult = c(left_mult, right_mult)),
+        labels = eo_plot_tick_labels(decimal_mark)) +
       ggplot2::scale_y_continuous(
-        expand = ggplot2::expansion(mult = c(0.14, 0.18)))
+        expand = ggplot2::expansion(mult = c(0.14, 0.18)),
+        labels = eo_plot_tick_labels(decimal_mark))
+  } else {
+    p <- p + ggplot2::scale_x_continuous(labels=eo_plot_tick_labels(decimal_mark)) +
+      ggplot2::scale_y_continuous(labels=eo_plot_tick_labels(decimal_mark))
   }
   p <- p +
     ggplot2::labs(x = info$labels[1L], y = info$labels[2L],
@@ -1241,7 +1233,7 @@ EO_plot <- function(object, axes = c(1, 2),
 #' the figure.
 #'
 #' @param plot A ggplot object returned by an `EO_*` plot function, a
-#'   plotly object returned by `EO_plot_3d()`, or a list of them.
+#'   plotly object returned by `EO_plot_3d()`, an `EO_plot_panel`, or a list of them.
 #' @return A single character string, a list of strings for a list of
 #'   plots, or `NULL` when the plot carries no alt text (e.g. a plot
 #'   not made by an `EO_*` plot function).
@@ -1269,6 +1261,7 @@ EO_plot <- function(object, axes = c(1, 2),
 #'
 #' @export
 EO_plot_alt_text <- function(plot) {
+  if (inherits(plot, "EO_plot_panel")) return(attr(plot,"eo_alt_text",exact=TRUE))
   if (inherits(plot, "ggplot")) {
     alt <- plot$labels$alt
     if (is.null(alt) || !length(alt) || !nzchar(alt)) alt <- attr(plot, "eo_alt_text")
@@ -1285,10 +1278,31 @@ EO_plot_alt_text <- function(plot) {
        call. = FALSE)
 }
 
+# Runtime probe for the Cairo SVG device. capabilities("cairo") reports
+# compile-time support only: on macOS CRAN builds the cairo module needs
+# XQuartz and, without it, svg() warns and writes no file.
+eo_svg_device_ok <- function() {
+  if (!isTRUE(capabilities("cairo"))) return(FALSE)
+  f <- tempfile(fileext = ".svg")
+  on.exit(unlink(f), add = TRUE)
+  before <- grDevices::dev.cur()
+  ok <- FALSE
+  tryCatch(
+    withCallingHandlers({
+      grDevices::svg(f)
+      if (!identical(grDevices::dev.cur(), before)) grDevices::dev.off()
+      ok <- file.exists(f) && isTRUE(file.info(f)$size > 0)
+    }, warning = function(w) invokeRestart("muffleWarning")),
+    error = function(e) NULL)
+  ok
+}
+
 #' Save an EcoOrd plot for publication
 #'
 #' PDF and SVG are written as vector graphics (the `dpi` argument is
-#' ignored for them). Raster formats (PNG, TIFF, JPEG) default to 600
+#' ignored for them). SVG uses base R Cairo when available at run time (probed
+#' by actually opening the device; on macOS it needs XQuartz) unless a device
+#' is supplied; otherwise ggsave requires an available SVG device. Raster formats (PNG, TIFF, JPEG) default to 600
 #' dpi; the requested resolution is written into the file metadata (PNG
 #' `pHYs` chunk, TIFF resolution tags), so a 7 x 5 in figure at 600 dpi
 #' is stored as 4200 x 3000 px. JPEG files written by the R jpeg device
@@ -1312,7 +1326,7 @@ EO_plot_alt_text <- function(plot) {
 #' extension required) with the same `.alt.txt` sidecar.
 #'
 #' @param plot A ggplot object returned by an `EO_*` plot function, or
-#'   a plotly object returned by `EO_plot_3d()`.
+#'   a plotly object returned by `EO_plot_3d()`, or an `EO_plot_panel`.
 #' @param filename Output filename.
 #' @param width,height Dimensions.
 #' @param units Units used by `ggplot2::ggsave()`.
@@ -1365,9 +1379,20 @@ EO_save_plot <- function(plot, filename, width = 7, height = 5,
            call. = FALSE)
     }
     htmlwidgets::saveWidget(plot, file = filename, selfcontained = TRUE, ...)
-  } else if (inherits(plot, "ggplot")) {
-    ggplot2::ggsave(filename = filename, plot = plot, width = width,
-                    height = height, units = units, dpi = dpi, ...)
+  } else if (inherits(plot, c("ggplot", "EO_plot_panel"))) {
+    if (inherits(plot,"EO_plot_panel") && !tolower(tools::file_ext(filename)) %in% c("png","tif","tiff","pdf","svg"))
+      stop("Panel export requires PNG, TIFF, PDF or SVG.",call.=FALSE)
+    # Base R Cairo SVG is vector output and avoids a hidden svglite dependency.
+    # Preserve an explicitly supplied device and fall back to ggsave otherwise.
+    if (grepl("\\.svg$", filename, ignore.case = TRUE) &&
+        !"device" %in% names(list(...)) && isTRUE(eo_svg_device_ok())) {
+      ggplot2::ggsave(filename = filename, plot = plot, width = width,
+                      height = height, units = units, dpi = dpi,
+                      device = grDevices::svg, ...)
+    } else {
+      ggplot2::ggsave(filename = filename, plot = plot, width = width,
+                      height = height, units = units, dpi = dpi, ...)
+    }
   } else {
     stop("'plot' must be a ggplot or plotly object returned by an EO_* plot function.",
          call. = FALSE)
@@ -1376,7 +1401,7 @@ EO_save_plot <- function(plot, filename, width = 7, height = 5,
     alt <- EO_plot_alt_text(plot)
     if (is.character(alt) && length(alt) == 1L && nzchar(alt)) {
       alt.file <- paste0(tools::file_path_sans_ext(filename), ".alt.txt")
-      writeLines(alt, con = alt.file)
+      writeLines(enc2utf8(alt), con = alt.file, useBytes = TRUE)
     }
   }
   invisible(filename)
@@ -1448,17 +1473,24 @@ EO_scree <- function(object, max_axes = 10, ...) {
          "(NMDS has stress instead -- use `EO_shepard()`; CAP has ",
          "classification accuracy -- use `EO_table()`).", call. = FALSE)
   }
+  if (inherits(object, "EO_dca") && !any(is.finite(tab$pct_inertia)))
+    stop("DCA additive inertia unavailable; refit with EO_dca before drawing a scree plot.", call. = FALSE)
   k <- min(max_axes, nrow(tab))
   df <- tab[seq_len(k), , drop = FALSE]
   df$axis <- factor(df$axis, levels = df$axis)
-  df$retained <- ifelse(df$retained_broken_stick, "Retained", "Not retained")
+  df_bs <- df[is.finite(df$broken_stick_pct), , drop = FALSE]
+  df$retained <- ifelse(is.na(df$retained_broken_stick), "Not applicable",
+                        ifelse(df$retained_broken_stick, "Retained", "Not retained"))
   alt <- paste0(
     "EcoOrd figure: scree plot of ", class(object)[1L], ". ",
     "Percentage of inertia per axis (bars) and the broken-stick ",
     "expectation (line). Axes retained by the broken-stick criterion: ",
-    paste(df$axis[df$retained_broken_stick], collapse = ", "),
+    paste(df$axis[which(df$retained_broken_stick)], collapse = ", "),
     ". Axis 1: ", eo_alt_num(df$pct_inertia[1L]),
     "% (broken-stick ", eo_alt_num(df$broken_stick_pct[1L]), "%).")
+  if (inherits(object, "EO_dca")) alt <- paste0(
+    "DCA additive inertia as a percentage of total inertia. No broken-stick criterion on truncated spectrum. Axis 1: ",
+    eo_alt_num(df$pct_inertia[1L]), "%.")
   ## `fill` lives only on the bars: the top-level aesthetic used to
   ## leak into the line/point layers, which then drew a black point
   ## over each fill key in the legend and duplicated the
@@ -1466,15 +1498,16 @@ EO_scree <- function(object, max_axes = 10, ...) {
   p <- ggplot2::ggplot(df, ggplot2::aes(x = .data$axis)) +
     ggplot2::geom_col(ggplot2::aes(y = .data$pct_inertia,
                                    fill = .data$retained), width = 0.7) +
-    ggplot2::geom_line(ggplot2::aes(y = .data$broken_stick_pct,
+    ggplot2::geom_line(data = df_bs, ggplot2::aes(y = .data$broken_stick_pct,
                                     group = 1,
                                     colour = "Broken-stick expectation"),
-                       linewidth = 0.8) +
-    ggplot2::geom_point(ggplot2::aes(y = .data$broken_stick_pct,
+                       linewidth = 0.8, na.rm = TRUE) +
+    ggplot2::geom_point(data = df_bs, ggplot2::aes(y = .data$broken_stick_pct,
                                      colour = "Broken-stick expectation"),
-                        size = 2) +
+                        size = 2, na.rm = TRUE) +
     ggplot2::scale_fill_manual(
-      values = c("Retained" = "#0072B2", "Not retained" = "#999999"),
+      values = c("Retained" = "#0072B2", "Not retained" = "#999999",
+                 "Not applicable" = "#BBBBBB"),
       name = "Broken-stick criterion") +
     ggplot2::scale_colour_manual(values = c("Broken-stick expectation" = "#D55E00"),
                                  name = "") +
@@ -1499,15 +1532,15 @@ EO_scree <- function(object, max_axes = 10, ...) {
 #' `EO_shepard()` draws the Shepard diagram of an NMDS solution:
 #' observed dissimilarities against ordination distances (points), with
 #' the fitted monotone regression (disparities, `dhat`) as a step line.
-#' The subtitle reports the final stress and the non-metric fit
-#' `R^2 = 1 - stress^2` (Kruskal's stress-1 is the square root of the
-#' residual sum of squares of the monotone regression, so `1 - stress^2`
-#' is the share of the variation in the dissimilarities explained by the
-#' monotone fit). The numbers are those of the `EO_nmds` object, whose
+#' The subtitle reports the final stress and, only for verified global stress-1
+#' on the proportion scale, the descriptive non-metric fit
+#' `R^2 = 1 - stress^2`. This is not regression or predictive R-squared.
+#' The numbers are those of the `EO_nmds` object, whose
 #' stress table in `EO_table()` stays the accessible textual version.
 #'
 #' @param object An object of class `"EO_nmds"` with Shepard data
 #'   (fitted from a community matrix or a dissimilarity).
+#' @param decimal_mark Decimal separator for method labels and continuous position ticks; does not translate the full plot.
 #' @param ... Ignored.
 #'
 #' @return A ggplot object with the alt text in its labels
@@ -1537,7 +1570,8 @@ EO_scree <- function(object, max_axes = 10, ...) {
 #' EO_shepard(eo_g)
 #'
 #' @export
-EO_shepard <- function(object, ...) {
+EO_shepard <- function(object, ..., decimal_mark=c(".",",")) {
+  decimal_mark <- match.arg(decimal_mark)
   if (!inherits(object, "EO_nmds")) {
     stop("`EO_shepard()` needs an object of class \"EO_nmds\".", call. = FALSE)
   }
@@ -1545,13 +1579,14 @@ EO_shepard <- function(object, ...) {
   if (is.null(sh) || nrow(sh) == 0L) {
     stop("This NMDS object has no Shepard data.", call. = FALSE)
   }
-  r2 <- 1 - object$stress^2
+  known <- isTRUE(object$stress1_proportion) && is.finite(object$stress) && object$stress >= 0 && object$stress <= 1
+  r2 <- if (known) 1 - object$stress^2 else NA_real_
   alt <- paste0(
     "EcoOrd figure: Shepard diagram of a ", object$k,
     "-dimensional NMDS. Observed dissimilarity (x axis) against ",
     "ordination distance (y axis); the step line is the fitted monotone ",
     "regression (disparities). Final stress ", eo_alt_num(object$stress),
-    "; non-metric fit R-squared (1 - stress^2) ", eo_alt_num(r2), ".")
+    if (known) paste0("; non-metric fit R-squared (1 - stress^2) ", eo_plot_fixed(r2,3,decimal_mark), ".") else "; non-metric fit R-squared unavailable for unverified stress definition.")
   ord <- order(sh$dissimilarity)
   line_df <- sh[ord, , drop = FALSE]
   p <- ggplot2::ggplot(sh, ggplot2::aes(x = .data$dissimilarity,
@@ -1563,10 +1598,12 @@ EO_shepard <- function(object, ...) {
     ggplot2::labs(
       x = "Observed dissimilarity",
       y = "Ordination distance",
-      subtitle = sprintf("NMDS, k = %d; stress = %.4f; non-metric R\u00b2 = %.3f",
-                         object$k, object$stress, r2),
+      subtitle = paste0(sprintf("NMDS, k = %d; stress = %s",object$k,eo_plot_fixed(object$stress,4,decimal_mark)),
+                        if (known) paste0("; non-metric R\u00b2 = ",eo_plot_fixed(r2,3,decimal_mark)) else "; non-metric fit R2 unavailable"),
       alt = alt) +
     eo_theme_publication()
+  p <- p + ggplot2::scale_x_continuous(labels=eo_plot_tick_labels(decimal_mark)) +
+    ggplot2::scale_y_continuous(labels=eo_plot_tick_labels(decimal_mark))
   attr(p, "eo_alt_text") <- alt
   p
 }
@@ -1610,6 +1647,7 @@ EO_shepard <- function(object, ...) {
 #'   site), or `NULL`.
 #' @param envfit_significant Draw only environmental arrows with
 #'   adjusted p < 0.05 (default `TRUE`).
+#' @param decimal_mark Decimal separator for method labels and continuous position ticks; does not translate the full plot.
 #' @param ... Ignored.
 #'
 #' @return A ggplot object with the alt text in its labels
@@ -1647,11 +1685,12 @@ EO_shepard <- function(object, ...) {
 EO_biplot <- function(object, axes = c(1, 2), scaling = 1, envfit = NULL,
                       species_labels = c("selective", "all", "none"),
                       max_labels = 10, group = NULL,
-                      envfit_significant = TRUE, ...) {
+                      envfit_significant = TRUE, ..., decimal_mark=c(".",",")) {
+  decimal_mark <- match.arg(decimal_mark)
   EO_plot(object, axes = axes, display = c("sites", "species"),
           group = group, envfit = envfit, scaling = scaling,
           species_labels = species_labels, max_labels = max_labels,
-          envfit_significant = envfit_significant)
+          envfit_significant = envfit_significant, decimal_mark=decimal_mark)
 }
 
 ## Dissimilarity heatmap -------------------------------------------------------
@@ -1716,7 +1755,7 @@ EO_dist_heatmap <- function(object, group = NULL, ...) {
   order_by <- NULL
   order_note <- NULL
   if (inherits(object, c("EO_pcoa", "EO_dbrda"))) {
-    d <- object$distance
+    d <- if (inherits(object, "EO_dbrda")) object$Y else object$distance
     order_by <- eo_plot_site_scores(object, 1L)[, 1L]
     order_note <- "ordered by the first-axis site scores"
   } else if (inherits(object, "EO_nmds")) {
@@ -1895,7 +1934,7 @@ EO_contrib_plot <- function(object, axes = 1:2, top_n = 10, ...) {
 #' information. The criterion is registered here and in the report, one
 #' per method family:
 #'
-#' * Eigenvalue methods (PCoA, CA, DCA, dbRDA, RDA, CCA): the third axis is
+#' * Eigenvalue methods (PCoA, CA, dbRDA, RDA, CCA): the third axis is
 #'   justified when its percentage of inertia is at least 5%, **or**
 #'   when it is retained by the broken-stick criterion (observed
 #'   percentage above the broken-stick expectation). Both numbers come
@@ -1905,7 +1944,9 @@ EO_contrib_plot <- function(object, axes = 1:2, top_n = 10, ...) {
 #' * NMDS: there is no inertia, so the criterion is on stress: the 3D
 #'   solution is justified when the median stress at k = 3 is below
 #'   0.10 **and** at least 25% below the median stress at k = 2
-#'   (from the stress table in `EO_table()`).
+#'   (from the stress table in `EO_table()`). Also requires a comparable
+#'   default screen, fitted k = 3, n > 7 and final stress below 0.10.
+#' * DCA: no automatic justification from the truncated spectrum.
 #'
 #' When the criterion fails, `EO_plot_3d()` refuses with a structured
 #' error of class `"EO_plot3d_not_justified"` (unless
@@ -1920,16 +1961,24 @@ EO_contrib_plot <- function(object, axes = 1:2, top_n = 10, ...) {
 #' @keywords internal
 #' @noRd
 eo_justify_3d <- function(object, axes = 1:3) {
+  if (inherits(object, c("EO_rda", "EO_dbrda", "EO_cca"))) return(eo_constrained_3d(object, axes))
   if (inherits(object, "EO_nmds")) {
     tab <- EO_table(object)
     s2 <- tab$stress_median[tab$k == 2L]
     s3 <- tab$stress_median[tab$k == 3L]
-    justified <- length(s3) == 1L && length(s2) == 1L &&
-      is.finite(s3) && is.finite(s2) && s3 < 0.10 && s3 <= 0.75 * s2
+    n <- if (is.matrix(object$site_scores)) nrow(object$site_scores) else object$n_sites
+    justified <- isTRUE(object$stress_screen_comparable) &&
+      isTRUE(object$k == 3L) && isTRUE(n > 7L) &&
+      isTRUE(object$stress1_proportion) && isTRUE(object$stress < 0.10) &&
+      isTRUE(object$stress >= 0) &&
+      length(s3) == 1L && length(s2) == 1L &&
+      is.finite(s3) && is.finite(s2) && s2 > 0 && s3 >= 0 &&
+      s3 < 0.10 && s3 <= 0.75 * s2
     return(list(
       justified = isTRUE(justified),
-      criterion = paste0("NMDS: median stress at k = 3 below 0.10 and at ",
-                         "least 25% below the median stress at k = 2"),
+      criterion = paste0("NMDS: comparable default stress-1 screen; fitted k = 3, n > 7, ",
+                         "final and median k = 3 stress below 0.10, ",
+                         "median at least 25% below k = 2"),
       stress2 = if (length(s2)) s2 else NA_real_,
       stress3 = if (length(s3)) s3 else NA_real_))
   }
@@ -1952,8 +2001,19 @@ eo_justify_3d <- function(object, axes = 1:3) {
     stop("`EO_plot_3d()` needs eigenvalues or an NMDS stress table.",
          call. = FALSE)
   }
-  pct3 <- tab$pct_inertia[3L]
-  bs3 <- tab$broken_stick_pct[3L]
+  if (inherits(object, "EO_dbrda")) {
+    if (any(tab$eigenvalue < 0)) {
+      return(list(justified = FALSE,
+                  criterion = "Indefinite dbRDA spectrum: ordinary inertia-based 3D justification unavailable"))
+    }
+    tab <- tab[tab$eigenvalue > 0, , drop = FALSE]
+  }
+  if (inherits(object, "EO_dca")) {
+    return(list(justified = FALSE,
+      criterion = "DCA: no automatic 3D justification from a truncated spectrum; inspect gradients and sensitivity"))
+  }
+  pct3 <- tab$pct_inertia[axes[3L]]
+  bs3 <- tab$broken_stick_pct[axes[3L]]
   justified <- is.finite(pct3) &&
     (pct3 >= 5 || (is.finite(bs3) && pct3 > bs3))
   list(
@@ -1978,13 +2038,18 @@ eo_justify_3d <- function(object, axes = 1:3) {
 #'
 #' @details
 #' **Justification criterion (registered).** Eigenvalue methods (PCoA,
-#' CA, DCA, dbRDA, RDA, CCA): the third axis is justified when its percentage
+#' CA, dbRDA, RDA, CCA): the third axis is justified when its percentage
 #' of inertia is at least 5%, or when it is retained by the broken-stick
 #' criterion. CAP: the third canonical axis is justified when its share
 #' of the squared canonical correlations is at least 5%. NMDS: the 3D
 #' solution is justified when the median stress at k = 3 is below 0.10
-#' and at least 25% below the median stress at k = 2. All numbers come
-#' from `EO_table()`. When the criterion fails, `EO_plot_3d()` stops
+#' and at least 25% below the median stress at k = 2, with comparable default
+#' stress-1 screening, a fitted k = 3, n > 7 and final stress below 0.10.
+#' For RDA, dbRDA and CCA, automatic justification requires three real
+#' constrained axes, a complete positive constrained spectrum, and the
+#' third displayed axis at least 5% of total inertia or above its
+#' constrained broken-stick expectation.
+#' DCA has no automatic justification from its truncated spectrum. When the criterion fails, `EO_plot_3d()` stops
 #' with a structured error of class `"EO_plot3d_not_justified"` giving
 #' the numbers, unless `require_justification = FALSE`, in which case
 #' it warns with the same class and draws the plot anyway.
@@ -2006,6 +2071,7 @@ eo_justify_3d <- function(object, axes = 1:3) {
 #' @param interactive Use `plotly` when available (default `TRUE`).
 #' @param require_justification Refuse (error) when the 3D criterion
 #'   fails (default `TRUE`); with `FALSE`, warn and draw anyway.
+#' @param decimal_mark Decimal separator for method labels and continuous position ticks; does not translate the full plot.
 #' @param ... Ignored.
 #'
 #' @return A plotly object (class `c("EO_plot_3d", "plotly",
@@ -2048,8 +2114,11 @@ eo_justify_3d <- function(object, axes = 1:3) {
 #' @export
 EO_plot_3d <- function(object, axes = 1:3, group = NULL,
                        interactive = TRUE, require_justification = TRUE,
-                       ...) {
-  if (length(axes) != 3L) stop("`axes` must select exactly three axes.", call. = FALSE)
+                       ..., decimal_mark=c(".",",")) {
+  decimal_mark <- match.arg(decimal_mark)
+  if (!is.numeric(axes) || length(axes) != 3L || any(!is.finite(axes)) ||
+      any(axes != floor(axes)) || any(axes < 1) || anyDuplicated(axes))
+    stop("`axes` must select exactly three distinct positive integer axes.", call. = FALSE)
   axes <- as.integer(axes)
   ## How many axes does this ordination actually have? (dbRDA/RDA store
   ## only some scores, but the fit holds them all.)
@@ -2057,7 +2126,9 @@ EO_plot_3d <- function(object, axes = 1:3, group = NULL,
     object$k
   } else if (inherits(object, "EO_cap")) {
     length(object$canonical_correlations)
-  } else if (inherits(object, c("EO_dbrda", "EO_rda", "EO_cca"))) {
+  } else if (inherits(object, "EO_dbrda")) {
+    sum(c(object$eigenvalues_constrained, object$eigenvalues_unconstrained) > 0)
+  } else if (inherits(object, c("EO_rda", "EO_cca"))) {
     length(object$eigenvalues_constrained) +
       length(object$eigenvalues_unconstrained)
   } else if (inherits(object, "EO_cca_nonlinear")) {
@@ -2100,7 +2171,7 @@ EO_plot_3d <- function(object, axes = 1:3, group = NULL,
     warning(structure(list(message = msg, call = NULL),
                       class = c("EO_plot3d_not_justified", "warning", "condition")))
   }
-  info <- eo_axis_info(object, axes)
+  info <- eo_axis_info(object, axes, decimal_mark)
   site_mat <- eo_plot_site_scores(object, axes)
   n_sites <- nrow(site_mat)
   if (!is.null(group)) {
@@ -2135,6 +2206,7 @@ EO_plot_3d <- function(object, axes = 1:3, group = NULL,
                          marker = list(size = 4))
     p <- plotly::layout(
       p,
+      separators = if (decimal_mark==",") ",." else ".,",
       scene = list(xaxis = list(title = info$labels[1L]),
                    yaxis = list(title = info$labels[2L]),
                    zaxis = list(title = info$labels[3L])))
@@ -2187,6 +2259,8 @@ EO_plot_3d <- function(object, axes = 1:3, group = NULL,
                   caption = "Static fallback of the 3D plot: point size is the rescaled third-axis score.",
                   alt = alt_static) +
     eo_theme_publication()
+  p <- p + ggplot2::scale_x_continuous(labels=eo_plot_tick_labels(decimal_mark)) +
+    ggplot2::scale_y_continuous(labels=eo_plot_tick_labels(decimal_mark))
   attr(p, "eo_alt_text") <- alt_static
   attr(p, "eo_justification") <- just
   p

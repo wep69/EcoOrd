@@ -1,0 +1,78 @@
+test_that("dictionary has unique metrics and language-independent units", {
+  en <- EO_metric_dictionary(); pt <- EO_metric_dictionary("pt")
+  expect_false(anyDuplicated(en$metric)>0)
+  expect_identical(en[,1:3],pt[,1:3])
+  expect_false(identical(en$description,pt$description))
+})
+
+test_that("rankings preserve original shares and ties independently by axis", {
+  d <- data.frame(id=rep(c("b","a","c","d"),2), axis_index=rep(1:2,each=4),
+    contribution_relative=c(.4,.4,.2,NA,.1,.2,.3,.4),cos2=c(.2,.8,.9,NA,.9,.9,.9,.9))
+  z <- EO_rank_table(d,"contribution_relative",top_n=1)
+  expect_identical(z$id,c("a","b","d"))
+  expect_equal(z$cumulative_input,c(.8,.8,.4))
+  expect_equal(z$rank_input,c(1,1,1))
+  f <- EO_rank_table(d,"contribution_relative",top_n=1,min_cos2=.5,ties="first")
+  expect_identical(f$id,c("a","d"))
+  expect_equal(f$contribution_relative,c(.4,.4))
+  expect_equal(f$cumulative_input,c(.4,.4))
+  expect_equal(attr(f,"ranking")$n_undefined,1)
+  g <- EO_rank_table(d,"contribution_relative",min_cos2=.85,top_n=1)
+  expect_equal(g$rank_input,c(3,1))
+  expect_equal(g$rank_eligible,c(1,1))
+  expect_equal(g$cumulative_input,c(1,.4))
+})
+
+test_that("nonadditive metrics and invalid filters are not conflated", {
+  d <- data.frame(id=c("a","b","c"),axis_index=1,correlation=c(-.9,.7,NA),
+    r2_selected=c(.8,.5,NA),prevalence=c(.1,.5,0),rare=c(TRUE,FALSE,TRUE))
+  z <- EO_rank_table(d,"correlation",absolute=TRUE,top_n=1,rarity="rare",min_r2=.2)
+  expect_identical(z$id,"a")
+  expect_equal(z$correlation,-.9)
+  expect_true(all(is.na(z$cumulative_input)))
+  expect_error(EO_rank_table(d,"correlation",min_cos2=.1),"unavailable")
+  expect_error(EO_rank_table(d,"correlation",top_n=0),"top_n")
+  expect_error(EO_rank_table(rbind(d,d),"correlation"),"unique")
+  expect_equal(nrow(EO_rank_table(d,"correlation",min_prevalence=.9)),0)
+})
+
+test_that("intrinsic views preserve legacy outputs and add prevalence by identity", {
+  data(dune,package="vegan")
+  f <- EO_ca(dune)
+  legacy <- EO_table(f,"species")
+  d <- EO_table(f,"contributions",entity="species",axes=1,min_prevalence=.2)
+  ref <- EO_contributions(f,"species",axes=1)
+  expect_equal(d$contribution_absolute,ref$contribution_absolute)
+  expect_equal(d$cos2,ref$cos2)
+  expect_equal(d$prevalence,unname(colMeans(dune>0)[d$id]))
+  expect_identical(d$rare,d$prevalence<.2)
+  expect_identical(EO_table(f,"species"),legacy)
+  expect_equal(length(unique(EO_table(f,"contributions")$axis)),length(f$eigenvalues))
+})
+
+test_that("supplementary views join the selected fit without changing values", {
+  data(dune,package="vegan")
+  f <- EO_pcoa(dune,distance="bray",correction="lingoes")
+  d <- EO_table(f,"species_projection",axes=1:2)
+  ref <- EO_species_projection(f,axes=1:2)
+  expect_equal(d$r2_selected,ref$species$r2_selected[match(d$id,ref$species$id)])
+  expect_equal(d$weighted_centroid,ref$axis$weighted_centroid)
+  expect_equal(EO_table(f,"species_fit",axes=1:2)$r2_selected,ref$species$r2_selected)
+  z <- EO_rank_table(d,"correlation_squared",top_n=2,min_prevalence=.1)
+  expect_true(all(z$prevalence>=.1))
+  expect_true(all(is.na(z$cumulative_input)))
+  expect_error(EO_table(f,"contributions",entity="species"),"not intrinsic")
+})
+
+test_that("environmental views reuse stored inference without new tests", {
+  data(dune,package="vegan"); data(dune.env,package="vegan")
+  f <- EO_rda(dune,~ A1 + Management,dune.env,permutations=19,seed=1)
+  set.seed(42); old <- .Random.seed
+  z <- EO_table(f,"environment_associations",axes=1)
+  expect_identical(.Random.seed,old)
+  ref <- EO_environment_importance(f,axes=1)
+  expect_equal(z$lc_correlation,ref$associations$lc_correlation)
+  expect_equal(nrow(EO_table(f,"environment_marginal")),0)
+  expect_equal(EO_table(f,"environment_sequential")$p_value,f$terms_table$p_value)
+  expect_true(all(is.na(EO_rank_table(z,"lc_cos2")$cumulative_input)))
+})

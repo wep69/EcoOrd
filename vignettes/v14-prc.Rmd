@@ -1,0 +1,58 @@
+---
+title: "Principal response curves for repeated community profiles"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Principal response curves for repeated community profiles}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+PRC is a partial redundancy analysis of treatment and treatment-by-time variation conditioned on time [@vanDenBrink1999]. The reference treatment has zero contrast at every time. The species weights indicate direction and magnitude along the displayed axis; their sign changes jointly with curve orientation. A small weight is not evidence of no response. Relative squared weights are not cos-squared or species-level tests. The time axis is categorical, not an interpolation of unequally spaced dates.
+
+## Ecological example
+
+The vegan pyrifos data contain ditch community responses over repeated sampling weeks. The observations are in time-major order. The treatment reference is the unexposed control. This first example is descriptive, with no permutation test requested.
+
+```{r}
+library(EcoOrd)
+data(pyrifos, package = "vegan")
+week <- rep(c(-4, -1, 0.1, 1, 2, 4, 8, 12, 15, 19, 24), each = 12)
+dose <- rep(c(0.1, 0, 0, 0.9, 0, 44, 6, 0.1, 44, 0.9, 0, 6), 11)
+ditch <- rep(1:12, 11)
+z <- EO_prc(pyrifos, dose, week, ditch, reference = "0")
+EO_table(z, "inertia")
+EO_table(z, "axes")
+EO_plot_prc(z)
+EO_plot_prc(z, "species")
+```
+
+## Exemplo agronômico simulado
+
+Seis parcelas independentes recebem dois manejos e são avaliadas em três datas. Os dados são simulados, sem pretensão de representar resultados reais. Para ilustrar a casualização de parcelas inteiras, os perfis são permutados conjuntamente, preservando a posição temporal. O delineamento real deve justificar a permutabilidade dos resíduos do modelo reduzido.
+
+```{r}
+set.seed(2026)
+u <- rep(1:6, each = 3)
+tempo <- rep(c(0, 15, 45), 6)
+tr <- rep(rep(c("Controle", "Manejo"), each = 3), each = 3)
+x <- matrix(stats::rpois(18 * 5, 12), 18, 5,
+  dimnames = list(paste0("P", 1:18), paste0("sp", 1:5)))
+x[tr == "Manejo" & tempo > 0, 1:2] <- x[tr == "Manejo" & tempo > 0, 1:2] + 15
+ad <- EO_design_audit(rownames(x), u, design = "repeated", time = tempo)
+pl <- EO_permutation_plan(ad, 39, seed = 2026,
+  control = permute::how(plots = permute::Plots(strata = factor(u), type = "free"),
+    within = permute::Within(type = "none")),
+  rationale = "Casualização simulada de parcelas com perfis completos")
+z <- EO_prc(x, tr, tempo, u, "Controle", transform = "log1p",
+            permutations = pl, lang = "pt")
+EO_table(z, "tests")
+EO_table(z, "species")
+z$interpretation
+EO_plot_prc(z, lang = "pt")
+EO_plot_prc(z, "species", lang = "pt")
+```
+
+## Scope and limitations
+
+The global test covers treatment and interaction together; the first-axis test concerns PRC1, not interaction alone. Reported p-values are unadjusted. Full enumeration has no Monte Carlo sampling error conditional on the specified admissible permutations; validity remains design dependent. Blocks limit permutation movement but do not enter the PRC model as covariates. Missing visits, treatment crossover, pseudoreplication within visits and arbitrary serial shifts are not supported. Explicit transformations change the interpretation scale. Bootstrap of complete experimental units, confidence bands, species-specific inference, and generic report integration remain pending. The development candidate has not yet been executed in R in the development environment.

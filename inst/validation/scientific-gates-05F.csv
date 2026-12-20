@@ -1,0 +1,9 @@
+gate,criterion,status
+05F-scree,Compare full denominator and admissible reference lines with stored tables,pending_R
+05F-spectrum,Retain complete signed spectra including negative tail,pending_R
+05F-nmds,Verify source Shepard residuals and screen comparability and stress scale,pending_R
+05F-vif,Verify finite values and explicitly identify infinite or missing VIF,pending_R
+05F-shape,Match IDs and compare Procrustes similarity with vegan and verify residual identities,pending_R
+05F-omission,Reject undeclared or incompatible subsets and preserve omitted IDs,pending_R
+05F-bootstrap,Check stored attempts and rank validity without reamostragem,pending_R
+05F-render,Build every diagnostic view and inspect PNG SVG PDF and bilingual captions,pending_R

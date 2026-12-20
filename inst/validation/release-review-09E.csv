@@ -1,0 +1,13 @@
+id,criterion
+R01,Review current check NOTEs and every warning or skip; no unresolved scientific or build defect
+R02,Review all 384 calibration endpoints and unresolved/reference flags; justify deviations from screens and limit claims
+R03,Review power and negative controls; separate location from dispersion and confirm exchangeability
+R04,Review benchmark convergence and failed bootstrap draws; describe hardware and heap limitations
+R05,Review reference agreement and dependency matrix including declared minimum R and dependency versions; record unsupported combinations
+R06,Review all 20 editorial checklist items against current artifacts including visual inspection and typography
+R07,Review all current Rd examples and vignette build logs; reconcile historical cookbook and infographic claims
+R08,Review bibliographic metadata DOI URLs author metadata and licensing; confirm distribution rights
+R09,Review experimental unit and limitations of all resampling and optional methods; no unsupported inferential claims
+R10,Review Windows 11 evidence and any additional supported platform evidence; document untested platforms
+R11,Review final documentation distribution inventory and links; identify the exact tarball and source seal
+R12,Confirm no unresolved blocking issue remains; record scope limitations and separate authorization decision

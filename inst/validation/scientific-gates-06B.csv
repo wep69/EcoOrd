@@ -1,0 +1,7 @@
+gate,criterion,status
+06B-catalog,Unique class and view pairs and all registered table classes,pending_R
+06B-source,Original and additional stored tables retain exact columns values and attributes,pending_R
+06B-inference,Sequential and marginal notes match hypothesis and family without new permutations,pending_R
+06B-fraction,Historical requested counts and unverified MCSE explicitly labelled,pending_R
+06B-schema,Contextual titles and units preserve percent versus proportion and negative fractions,pending_R
+06B-matrix,Explicit matrix conversion and unavailable stored view errors,pending_R

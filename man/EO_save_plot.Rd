@@ -17,7 +17,7 @@ EO_save_plot(
 }
 \arguments{
 \item{plot}{A ggplot object returned by an `EO_*` plot function, or
-a plotly object returned by `EO_plot_3d()`.}
+a plotly object returned by `EO_plot_3d()`, or an \code{EO_plot_panel}.}
 
 \item{filename}{Output filename.}
 
@@ -38,7 +38,7 @@ The filename invisibly.
 }
 \description{
 PDF and SVG are written as vector graphics (the `dpi` argument is
-ignored for them). Raster formats (PNG, TIFF, JPEG) default to 600
+ignored for them). SVG uses base R Cairo when available at run time (probed by actually opening the device; on macOS it needs XQuartz) unless a device is supplied; otherwise ggsave requires an available SVG device. Raster formats (PNG, TIFF, JPEG) default to 600
 dpi; the requested resolution is written into the file metadata (PNG
 `pHYs` chunk, TIFF resolution tags), so a 7 x 5 in figure at 600 dpi
 is stored as 4200 x 3000 px. JPEG files written by the R jpeg device

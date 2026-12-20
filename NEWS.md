@@ -1,5 +1,266 @@
 # EcoOrd NEWS
 
+## EcoOrd 0.6.0.9064 (final development candidate)
+
+* Fixed Word export with flextable >= 0.9.8: `set_table_properties()` now receives `word_description` together with `word_title`, and the DOCX regression test checks both alternative-text fields. No statistical API changes.
+* SVG export now probes the Cairo device at run time: `capabilities("cairo")` is compile-time only and on macOS CRAN builds without XQuartz `svg()` fails. `EO_save_plot()` and the SVG tests use the actual device availability. No statistical API changes.
+* Added a verified local validation and evidence-bound review entry point for the final development candidate. Native R, Windows and CRAN validation remain pending. No automatic publication or statistical API changes.
+
+## EcoOrd 0.6.0.9063 (development candidate)
+
+* Added deterministic source ZIP packaging, independent external SHA-256 manifests, strict archive and extracted-source verification, and distribution instructions. No native build or automatic publication. No statistical API changes.
+
+## EcoOrd 0.6.0.9062 (development candidate)
+
+* Consolidated the technical manual, source documentation catalog, prospective article outline and documentation map (v64). Historical assets remain unchanged and native validation is pending. No statistical API changes.
+
+## EcoOrd 0.6.0.9061 (development candidate)
+
+* Added a staged Windows-friendly validation launcher with fresh output directories, fail-closed gate inspection, per-stage logs, source identity and dossier orchestration. No automatic release. Native Windows and R validation pending.
+
+## EcoOrd 0.6.0.9060 (development candidate)
+
+* Added Windows source portability and metadata checks, R/Rscript identity comparison, explicit pre-provisioned library selection, and native dependency inventories. No change to the statistical API or declared minimum R version; compatibility and CRAN checks remain pending.
+
+## EcoOrd 0.6.0.9059 (development candidate)
+
+* Added a prospective full-suite release dossier, independent source/evidence integrity audit, cross-environment review and evidence-bound manual checklist. No automatic approval; native validation pending. No production API changes.
+
+## EcoOrd 0.6.0.9058 (development candidate)
+
+* Added editorial source audit and prospective bilingual publication fixture, cross-format manifest checks and manual rendering checklist. Fixed the missing EcoOrd library call in v45 and labelled historical cookbook and infographic indexes. Native execution pending. No production API changes.
+
+## EcoOrd 0.6.0.9057 (development candidate)
+
+* Added prospective numerical reference checks with fixed positive and sparse fixtures, exhaustive paired permutations, independent matrix checks and vegan agreement, dependency inventories, and a cross-environment comparison auditor. Native results pending. No production API changes.
+
+## EcoOrd 0.6.0.9056 (development candidate)
+
+* Added prospective fresh-process benchmarks across ten workloads, paired dimensions and effort levels, per-attempt timeouts, R managed heap maxima, object sizes and conditional scaling summaries. Native measurements remain pending. No production API changes.
+
+## EcoOrd 0.6.0.9055 (development candidate)
+
+* Consolidated the five prospective calibration studies in the local driver, with source hashes, elapsed timings, independent endpoint integrity audit and descriptive scientific screening. Native execution and scientific review pending.
+
+## EcoOrd 0.6.0.9054 (development candidate)
+
+* Added prospective paired geometry sensitivity calibration for Bray-Curtis and binary Jaccard, raw, square-root, Lingoes and Cailliez, with independent Gram, PCoA, centroid and permutation references. Native checks and empirical rejection rates pending.
+
+## EcoOrd 0.6.0.9053 (development candidate)
+
+* Added prospective joint PERMANOVA/PERMDISP calibration for independent Euclidean Gaussian samples, crossed location and dispersion effects, imbalance direction, centroid/median and bias correction. Independent residual-permutation F references and unresolved endpoint accounting. Native calibration pending.
+
+## EcoOrd 0.6.0.9052 (development candidate)
+
+* Added prospective global permutation-test calibration for PERMANOVA, ANOSIM, Hellinger RDA, CCA and Euclidean dbRDA under independent, blocked and whole-cluster randomization. Includes negative controls, independent statistic and p-value references, and unresolved-attempt bounds. Native size and power remain pending.
+
+## EcoOrd 0.6.0.9051 (development candidate)
+
+* Added prospective finite-population calibration for CA, CCA, Hellinger RDA and Euclidean dbRDA ordered spectra, including independent and clustered designs, row negative control and sample normalization identities. No new exported API. Native coverage and runtime pending.
+
+## EcoOrd 0.6.0.9050 (development candidate)
+
+* Added a local prospective calibration protocol for Euclidean PCoA ordered covariance eigenvalues with known population spectra, tied eigenvalues, independent and clustered sampling, and a row-resampling negative control. No new exported API. Runtime and empirical EcoOrd coverage pending.
+
+## EcoOrd 0.6.0.9049 (development candidate)
+
+* Added joint bootstrap geometry summaries, all-pairs sensitivity of fitted configurations, descriptive third-axis support, bilingual stability plots and optional report sections. No new sampling or automatic method selection. Runtime validation pending.
+
+## EcoOrd 0.6.0.9048 (development candidate)
+
+* Added stored metric stability: conditional intervals, complete-competitor rank distributions, Top N frequencies, Spearman and Kendall concordance, signed profile agreement and direction angles. No refit or automatic BCa. Runtime validation pending.
+
+## EcoOrd 0.6.0.9047 (development candidate)
+
+* Added calibration diagnostics for stored bootstrap statistics, basic and bias-corrected normal intervals, complete declared deletion jackknife for BCa, conditional binomial quantile rank bounds and optional Bonferroni families. Legacy normal remains uncorrected. Legacy BCa no longer silently drops missing deletion estimates. Runtime validation pending.
+
+## EcoOrd 0.6.0.9046 (development candidate)
+
+* Added pre-rotation axis correspondence, spectral-gap and matched-row rank diagnostics, principal angles and optional ordered score masking. Legacy Procrustes score geometry and accepted eigenvalue draws remain available. Corrected CA replay to request all axes and added metric-bootstrap rank diagnostics. Runtime validation pending.
+
+## EcoOrd 0.6.0.9045 (development candidate)
+
+* Added declared-design pairs bootstrap for independent sites, fixed blocks and whole independent clusters through the shared metric bootstrap sampler. Added attempted-draw audit, effective eigenvalue counts, conditional valid-draw Monte Carlo precision and seeded RNG restoration. Corrected species-index bookkeeping after failed draws. Explicit BCa, spatial and parametric bootstrap remain unavailable. Runtime validation pending.
+
+## EcoOrd 0.6.0.9044 (development candidate)
+
+* Added editorial consistency checks before export, explicit grouping-free numeric formatting, additional CSV formula-prefix protection, and single visible numbering for LaTeX collections. Added cross-format regression tests and local audit guidance. Runtime validation pending.
+
+## EcoOrd 0.6.0.9043 (development candidate)
+
+* Added explicit publication table sections in HTML reports and staged multi-format table collections, numbered captions, relative-file integrity manifest and session metadata. No new inference or automatic cross-object matching. Runtime validation pending.
+
+## EcoOrd 0.6.0.9042 (development candidate)
+
+* Added XLSX export with separate numeric and editorial sheets, dictionary, metadata, row IDs and exceptions through optional openxlsx. Added UTF-8 CSV with 17 significant digits, international and Brazilian locales, and rejection of potentially formula-like text. Runtime and Excel inspection pending.
+
+## EcoOrd 0.6.0.9041 (development candidate)
+
+* Added editable DOCX table export with optional officer and flextable, booktabs styling, repeated headers, superscript scientific notation, page orientation, explicit numbering and append-to-template support. Runtime and visual validation pending.
+
+## EcoOrd 0.6.0.9040 (development candidate)
+
+* Added UTF-8 HTML and LaTeX export of prepared publication tables, with escaped literal text, accessible headers, booktabs, repeated longtable headers, scientific notation and explicit overwrite protection. Runtime and export rendering validation pending.
+
+## EcoOrd 0.6.0.9039 (development candidate)
+
+* Added a bilingual publication catalog and method-specific titles, headers and cautions. Original constrained tests and explicitly computed diagnostic families have separate stored views; historical fraction counts remain labelled requested. No new inference or export backends. Runtime validation pending.
+
+## EcoOrd 0.6.0.9038 (development candidate)
+
+* Added bilingual publication table objects with unchanged source values, editorial display strings, column metadata and provenance. Explicit table, interpretation and stored bootstrap views; tiny nonzero values use scientific notation where necessary. Export backends and runtime validation pending.
+
+## EcoOrd 0.6.0.9037 (development candidate)
+
+* Added static publication panels with independent scales, external numeric tags, alternative text and original plot objects. Extended export and report integration with optional stored display tables. Widgets remain separate HTML files. Runtime, device and visual validation pending.
+
+## EcoOrd 0.6.0.9036 (development candidate)
+
+* Added auditable diagnostic graphics and explicit shape sensitivity comparisons. Signed spectra, eligible retention references, Shepard residuals, stress screens, VIF, matched Procrustes residuals, explicit omissions and bootstrap stability. No refit or automatic selection. Runtime validation pending.
+
+## EcoOrd 0.6.0.9035 (development candidate)
+
+* Added auditable complementary graphics for twelve classes, including signed adjusted fractions, descriptive spatial diagnostics, PRC and RLQ spectra, fourth-corner panels, indicator components, SIMPER cumulative shares and model diagnostics. Central theme and decimal labels; explicit unadjusted p-value labels when adjustment is none; no refit or test. Runtime validation pending.
+
+## EcoOrd 0.6.0.9034 (development candidate)
+
+* Added auditable three-dimensional ordination, orthographic/perspective Plotly views and equal-unit planar projections, explicit arrow scaling, conditional ellipsoid regions, projected hulls, selective labels and optional intrinsic hover metrics. Preserves legacy graphics. Runtime and device validation pending.
+
+## EcoOrd 0.6.0.9033 (development candidate)
+
+* Added auditable constrained 2D biplots and triplots with LC/WA pairs, matched native scaling, explicit arrow multiplier, supplementary species, factor centroids, descriptive rankings and stored global inference. Unsigned NCCA strategy 2 magnitudes are retained but not drawn as directional vectors. CAP uses its own discriminant coordinates. Runtime validation pending.
+
+## EcoOrd 0.6.0.9032 (development candidate)
+
+* Added auditable unconstrained 2D graphics with explicit native/supplementary scores, fixed aspect ratio, unweighted group centroids, convex hulls, descriptive dispersion regions, conditional Hotelling mean regions, ordered trajectories and selective labels. Legacy plot API unchanged. Runtime validation pending.
+
+## EcoOrd 0.6.0.9031 (development candidate)
+
+* Central publication theme, qualitative and continuous palettes, decimal labels, plotmath statistical expressions and export profiles. Optional decimal separators on core ordination plots. Correct CAP axis shares and guard Shepard nonmetric R-squared by verified stress definition. Runtime, device and visual validation pending.
+
+## EcoOrd 0.6.0.9030 (development candidate)
+
+* Integrated explicit metric tables, ranking settings, table-driven graphics and stored metric bootstrap summaries/audits into HTML reports. Added metric capability registry to EO_capabilities and aligned bootstrap plot selection with the stored signed or magnitude ranking rule. No new resampling in the added report sections. Runtime validation pending.
+
+## EcoOrd 0.6.0.9029 (development candidate)
+
+* Added explicit unit-level metric bootstrap, ordered spectral sign matching, NMDS orthogonal alignment, effective draw counts, conditional percentile intervals, Top N frequency and interval graphics. No change to legacy bootstrap. Runtime and coverage calibration pending.
+
+## EcoOrd 0.6.0.9028 (development candidate)
+
+* Added table-driven metric graphics, guarded Pareto and weighted LC correlation circles, bilingual labels and audit data. Cairo SVG export avoids an implicit device dependency when available. Runtime validation pending.
+
+## EcoOrd 0.6.0.9027 (development candidate)
+
+* Added explicit metric table views, bilingual metric dictionary and axis-wise rankings with tie policies and display-only filters. Original denominators and legacy tables are retained. Runtime validation pending.
+
+## EcoOrd 0.6.0.9026 (development candidate)
+
+* Added environmental geometry and conditional term effect tables for RDA, dbRDA and CCA. Weighted LC/WA correlations, conditional correlations, native scores, VIF and explicitly requested marginal tests remain separate. Runtime validation pending.
+
+## EcoOrd 0.6.0.9025 (development candidate)
+
+* Added supplementary species projections for PCoA, NMDS, dbRDA and CAP, unexpanded centroids, Pearson correlations, selected/full descriptive OLS fit and rarity flags. Extended intrinsic contributions to nonlinear CCA fitted SVD scores. Runtime validation pending.
+
+## EcoOrd 0.6.0.9024 (development candidate)
+
+* Added explicit contribution geometry for CA, PCoA, RDA, CCA, dbRDA and descriptive DCA. Legacy tables preserved. Runtime validation pending.
+
+## EcoOrd 0.6.0.9023 (development candidate)
+
+* Integrated bilingual scientific readings, explicit method guidance, interpretation-only supplementary objects, count provenance and display limits in the HTML report. Original and auxiliary test sources remain distinct. Preserved existing bootstrap defaults and primary report scope. Added UTF-8 output and local smoke checks. Runtime validation pending.
+
+## EcoOrd 0.6.0.9022 (development candidate)
+
+* Added bilingual conditional method guidance, explicit measurement and design declarations, candidate prerequisites and distance alternatives. No automatic fitting or selection. Runtime validation pending.
+
+## EcoOrd 0.6.0.9021 (development candidate)
+
+* Expanded bilingual interpretation for PRC, dbMEM, spatial RDA, RLQ, fourth-corner, IndVal, SIMPER, GLLVM and manyglm. Added complementary structured diagnostics and corrected global PIT-trap hypothesis labels. No refitting; runtime validation pending.
+
+## EcoOrd 0.6.0.9020 (development candidate)
+
+* Detailed bilingual CAP, nonlinear CCA, PERMANOVA, PERMDISP, ANOSIM, Mantel, envfit and forward selection interpretation. Preserve term-level PERMANOVA results and distinguish computational precision, design assumptions and descriptive fit. Runtime validation pending.
+
+## EcoOrd 0.6.0.9019 (development candidate)
+
+* Bilingual constrained ordination interpretation, semipartial inertia partition, explicit additional inference and CCA adjusted R-squared, VIF and constrained-spectrum retention criteria. 3D screening now requires real constrained axes for RDA, dbRDA and CCA. Runtime validation pending.
+
+## EcoOrd 0.6.0.9018 (development candidate)
+
+* Expanded bilingual interpretation of CA, DCA, PCoA and NMDS. DCA percentages now use additive eigenvalues, with retention criteria unavailable for the truncated spectrum and legacy values preserved. NMDS stress thresholds and 3D screening require verified scale and comparable geometry. Historical outputs may differ; refit and validate locally.
+
+## EcoOrd 0.6.0.9017 (development candidate)
+
+* Added bilingual EO_interpret for 22 table-bearing classes and three auxiliary inferential classes. Stored metrics and raw/adjusted p-values remain separate; unavailable precision and conditional counts are flagged. No refit or automatic selection. Runtime validation pending.
+
+## EcoOrd 0.6.0.9016 (development candidate)
+
+* Consolidated method capability registry, language metadata, help examples, candidate validation inventory and documentation. No numerical engines changed. Runtime and scientific gates pending.
+
+## EcoOrd 0.6.0.9015 (development candidate)
+
+* Added optional independent-site GLLVM and manyglm pilot adapters for count and binary data, latent score and residual panels, descriptive Procrustes agreement, a joint PIT-trap nested-model test, and explicit resampling and multiplicity diagnostics. Runtime validation pending.
+
+## EcoOrd 0.6.0.9014 (development candidate)
+
+* Added optional indicator species analysis and vegan SIMPER, explicit permutation rationale, multiplicity families, raw Monte Carlo error, bilingual cautions, tables and species association graphics. Runtime validation pending.
+
+## EcoOrd 0.6.0.9013 (development candidate)
+
+* Added weighted three-table RLQ and fourthcorner2 model 6 with strict identifiers, explicit unrestricted exchangeability, component and combined Monte Carlo uncertainty, pair-family multiplicity adjustment, score panels and heatmap. Runtime validation pending.
+
+## EcoOrd 0.6.0.9012 (development candidate)
+
+* Added optional dbMEM workflows, explicit Cartesian coordinate and site identity checks, descriptive Moran I, exploratory marginal screening, user-selected environmental and spatial RDA partitioning, observed-site maps and bilingual interpretation. No spatial permutation inference or automatic selection. Runtime validation pending.
+
+## EcoOrd 0.6.0.9011 (development candidate)
+
+* Added principal response curves using vegan, complete repeated-profile checks, explicit reference treatment and transformations, whole-profile permutation validation, global and first-axis tests, bilingual interpretation, tables and figures. Runtime validation pending.
+
+## EcoOrd 0.6.0.9010 (development candidate)
+
+* Added one-factor PERMDISP and joint PERMANOVA diagnostics using vegan, explicit permutation plans, effective draw counts, conservative failed-draw handling, bilingual interpretation, tables, observed-distance figures and report integration. No automatic pretest decision. Runtime validation pending.
+
+## EcoOrd 0.6.0.9009 (development candidate)
+
+* Reviewed ten complementary methods and recorded a staged scientific roadmap, eight additional article references, five observed CRAN versions and candidate acceptance contracts. No changes to statistical engines, exports or dependencies. R validation and vignette rendering remain pending.
+
+## EcoOrd 0.6.0.9008 (development candidate)
+
+* Audited historic bibliography against external sources, recorded one unresolved book DOI and secondary-source limitations, synchronized BibTeX and RIS, added four method references, and revised the state-of-the-art vignette to separate historic validation from the candidate. No numerical code changes; R rendering pending.
+
+## EcoOrd 0.6.0.9007 (development candidate)
+
+* Consolidated dependency audit and portable local validation driver with isolated candidate installation, explicit dependency checks, fresh logs and historical cookbook replay. Removed unused direct declarations of graphics and methods. Kept glmnet as a required engine pending optional-path validation. No minimum-version reductions without execution evidence. R runtime pending.
+
+## EcoOrd 0.6.0.9006 (development candidate)
+
+* Corrected symmetric Procrustes concordance separately from raw alignment residuals; restored sampled-reference centroids in bootstrap scores, refused rank-deficient alignment, and normalized per-axis stability residuals. PCoA reports signed-spectrum diagnostics, full-distance reconstruction and actual correction. dbRDA records imaginary axes and actual correction, guards 3D justification and retains square-root distance in ordinary refits. Historical numerical results require regeneration. R runtime and calibration pending.
+
+## EcoOrd 0.6.0.9005 (development candidate)
+
+* NCCA corrected mode repeats raw-row transformation, screening, CV and fitting for each permutation. Counts ties, fixed budget, suppresses inference on failed draws, supports audited plans. Historical strict frequency and SE available separately in explicit legacy mode. Eq. 15 is a global-null comparison, not a conditional test of nonlinearity. Historical cookbook and figures need regeneration; runtime and calibration pending.
+
+## EcoOrd 0.6.0.9004 (development candidate)
+
+* Corrected CAP canonical correlations and trace, using orthonormal coordinate and group bases. Fixed m and selected m now use matching permutation procedures; invalid candidate dimensions and failed draws are recorded. Added explicit permutation-plan support and conditional LOO cautions. Suppress parametric Pillai p-values after m selection or when a plan is supplied. CAP cookbook outputs from 0.6.0 are historical and require local regeneration. Runtime validation pending.
+
+## EcoOrd 0.6.0.9003 (development candidate)
+
+* Added explicit site-index permutation plans for vegan-backed tests, with complete-enumeration detection and hypothesis-specific design warnings.
+* Use engine-returned permutation counts where available instead of requested counts; retain original numeric-input RNG paths. Unknown denominators produce NA uncertainty. Runtime validation remains pending.
+
+## EcoOrd 0.6.0.9002 (development candidate)
+
+* Added site identity checks, environmental finite-value checks, distance size and label checks, and group/stratum validation. Positional inputs remain supported, with no implicit reordering.
+* Added `EO_design_audit()` for explicit observation and experimental-unit diagnostics. It does not certify exchangeability or implement dependent resampling.
+* Fixed singleton-stratum sampling in the bootstrap; nonlinear CCA bootstrap refits use unique replicate-position labels. Runtime validation remains pending.
+
+## EcoOrd 0.6.0.9001 (development candidate)
+
+* Corrected the README vignette count. Reject non-finite community and dissimilarity inputs and invalid non-integer permutation counts in the shared validators. Added regression tests. Runtime validation remains pending; frozen cookbook evidence pertains to 0.6.0 only.
+
 ## EcoOrd 0.6.0 (2026-12-10)
 
 * Sixth release: canonical correspondence analysis, linear and

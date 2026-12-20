@@ -1,0 +1,7 @@
+gate,criterion,status
+05B-coordinates,Compare plotted site and species coordinates with exact stored bases and fixed aspect ratio,pending_R
+05B-regions,Verify Hotelling and normal contour multipliers and omit singular groups,pending_R
+05B-design,Reject dependent units and mismatched named vectors for conditional confidence,pending_R
+05B-paths,Check unique time within trajectory and exact temporal ordering,pending_R
+05B-labels,Check intrinsic metric rankings and retained points; inspect collision and clipping in final device,pending_R
+05B-render,Inspect CA DCA PCoA NMDS plots in both languages and export PNG PDF SVG,pending_R

@@ -1,0 +1,13 @@
+{
+  "scope": "independent numerical identities; not R execution",
+  "dispersion": {
+    "boundary_max_error": 5.329070518200751e-15,
+    "projected_boundary_max_error": 6.217248937900877e-15,
+    "multiplier": 7.814727903251179
+  },
+  "confidence": {
+    "boundary_max_error": 2.220446049250313e-16,
+    "projected_boundary_max_error": 2.7755575615628914e-16,
+    "multiplier": 0.31796366012565663
+  }
+}

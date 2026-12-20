@@ -10,7 +10,8 @@ EO_plot_3d(
   group = NULL,
   interactive = TRUE,
   require_justification = TRUE,
-  ...
+  ...,
+  decimal_mark = c(".", ",")
 )
 }
 \arguments{
@@ -29,6 +30,8 @@ or `NULL`.}
 fails (default `TRUE`); with `FALSE`, warn and draw anyway.}
 
 \item{...}{Ignored.}
+
+\item{decimal_mark}{Decimal separator for method labels and continuous position ticks; does not translate the full plot.}
 }
 \value{
 A plotly object (class `c("EO_plot_3d", "plotly",
@@ -49,13 +52,14 @@ the third dimension stays visible in print.
 }
 \details{
 **Justification criterion (registered).** Eigenvalue methods (PCoA,
-CA, DCA, dbRDA, RDA, CCA): the third axis is justified when its percentage
+CA, dbRDA, RDA, CCA): the third axis is justified when its percentage
 of inertia is at least 5%, or when it is retained by the broken-stick
 criterion. CAP: the third canonical axis is justified when its share
 of the squared canonical correlations is at least 5%. NMDS: the 3D
 solution is justified when the median stress at k = 3 is below 0.10
-and at least 25% below the median stress at k = 2. All numbers come
-from `EO_table()`. When the criterion fails, `EO_plot_3d()` stops
+and at least 25% below the median stress at k = 2, with comparable default
+stress-1 screening, a fitted k = 3, n > 7 and final stress below 0.10.
+For RDA, dbRDA and CCA, automatic justification requires three real constrained axes, a complete positive constrained spectrum and the third displayed axis at least 5 percent of total inertia or above its constrained broken-stick expectation. DCA has no automatic justification from its truncated spectrum. When the criterion fails, `EO_plot_3d()` stops
 with a structured error of class `"EO_plot3d_not_justified"` giving
 the numbers, unless `require_justification = FALSE`, in which case
 it warns with the same class and draws the plot anyway.

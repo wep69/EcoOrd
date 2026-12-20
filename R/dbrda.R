@@ -18,6 +18,10 @@
 #' Cailliez correction can inflate type I error in distance-based
 #' tests, so it should not be used in a testing context without a
 #' specific reason. The same warning class is used by `EO_pcoa()`.
+#' The fitted spectrum diagnostics in `geometry` distinguish real and
+#' imaginary axes. Negative eigenvalues imply signed inertia shares, not
+#' ordinary variance percentages. `correction_applied`, `correction_constant`
+#' and `sqrt_distance` record the engine settings actually used.
 #'
 #' **Contributions.** The contribution of constrained axis `k` is its
 #' eigenvalue divided by the total inertia, and also divided by the
@@ -48,7 +52,8 @@
 #'   when `d` is a community matrix (e.g. `"bray"`).
 #' @param correction Correction for negative eigenvalues:
 #'   `"lingoes"` (default), `"none"` or `"cailliez"`.
-#' @param permutations Number of permutations for the global and
+#' @param permutations Positive requested number or an explicit plan from
+#'   `EO_permutation_plan()`. For numeric input, number of permutations for the global and
 #'   by-term tests.
 #' @param seed Seed for the random number generator (reproducibility
 #'   of the permutation tests). If `NULL`, the global RNG state is
@@ -142,7 +147,7 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
                      permutations = 999, seed = NULL, ...) {
   call <- match.call()
   correction <- match.arg(correction)
-  permutations <- eo_validate_permutations(permutations)
+  permutations <- eo_perm_input(permutations)
   terms <- eo_rhs_terms(formula)
   x_in <- if ((is.matrix(d) || is.data.frame(d)) && !is.null(distance)) {
     eo_validate_community(d, "d")
@@ -151,7 +156,8 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
   }
   d_dist <- eo_as_dist(d, distance = distance, what = "d")
   n <- attr(d_dist, "Size")
-  data <- eo_validate_env(data, n, "data")
+  data <- eo_validate_env(data, n, "data", attr(d_dist, "Labels"))
+  perm_arg <- eo_perm_arg(permutations, n, attr(d_dist, "Labels"))
   if (correction == "cailliez") {
     msg <- paste0(
       "Cailliez correction is not recommended in a testing context: ",
@@ -185,7 +191,12 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
   tot <- fit$tot.chi
   con <- fit$CCA$tot.chi
   if (is.null(con)) con <- 0
-  unc <- fit$CA$tot.chi
+  unc <- if (is.null(fit$CA$tot.chi)) 0 else fit$CA$tot.chi
+  spectrum <- eo_spectrum_geometry(c(eig_c, eig_u))
+  if (spectrum$n_negative > 0L) {
+    warning("dbRDA has negative eigenvalues: inertia shares are signed, not ordinary variance percentages.",
+            call. = FALSE)
+  }
   if (length(eig_c) == 0L) {
     axis_table <- data.frame(
       axis = character(0), eigenvalue = numeric(0),
@@ -196,20 +207,21 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
     axis_table <- data.frame(
       axis = names(eig_c),
       eigenvalue = as.numeric(eig_c),
-      pct_total = 100 * as.numeric(eig_c) / tot,
-      pct_constrained = 100 * as.numeric(eig_c) / con,
+      pct_total = if (is.finite(tot) && tot != 0) 100 * as.numeric(eig_c) / tot else NA_real_,
+      pct_constrained = if (is.finite(con) && con != 0) 100 * as.numeric(eig_c) / con else NA_real_,
       stringsAsFactors = FALSE
     )
   }
   eo_set_seed(seed)
-  an_global <- stats::anova(fit, permutations = permutations)
+  an_global <- stats::anova(fit, permutations = perm_arg)
   g <- eo_anova_row(an_global, "Model")
   global_test <- data.frame(
     df = g$df, sumsq = g$sumsq, F = g$F, p_value = g$p,
-    mc_se = eo_mc_se(g$p, permutations),
-    nperm = permutations, stringsAsFactors = FALSE
+    mc_se = eo_perm_se(g$p, eo_anova_nperm(an_global, permutations), permutations),
+    nperm = eo_anova_nperm(an_global, permutations),
+    stringsAsFactors = FALSE
   )
-  an_terms <- stats::anova(fit, by = "terms", permutations = permutations)
+  an_terms <- stats::anova(fit, by = "terms", permutations = perm_arg)
   term_rows <- rownames(an_terms)
   term_rows <- term_rows[!(term_rows %in% c("Residual", "Model"))]
   terms_table <- do.call(rbind, lapply(term_rows, function(tr) {
@@ -218,7 +230,8 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
       term = tr, df = r$df, sumsq = r$sumsq,
       share_constrained = r$sumsq / con,
       F = r$F, p_value = r$p,
-      mc_se = eo_mc_se(r$p, permutations),
+      mc_se = eo_perm_se(r$p, eo_anova_nperm(an_terms, permutations, tr), permutations),
+      nperm = eo_anova_nperm(an_terms, permutations, tr),
       stringsAsFactors = FALSE
     )
   }))
@@ -226,7 +239,7 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
     terms_table <- data.frame(
       term = character(0), df = numeric(0), sumsq = numeric(0),
       share_constrained = numeric(0), F = numeric(0),
-      p_value = numeric(0), mc_se = numeric(0),
+      p_value = numeric(0), mc_se = numeric(0), nperm = integer(0),
       stringsAsFactors = FALSE
     )
   }
@@ -240,10 +253,11 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
     eigenvalues_constrained = eig_c,
     eigenvalues_unconstrained = eig_u,
     total_inertia = tot,
+    conditional_inertia = if (is.null(fit$pCCA$tot.chi)) 0 else fit$pCCA$tot.chi,
     constrained_inertia = con,
     unconstrained_inertia = unc,
-    r_squared = eo_num0(r2$r.squared),
-    adj_r_squared = eo_num0(r2$adj.r.squared),
+    r_squared = if (con == 0 && tot > 0) 0 else eo_constrained_scalar(r2$r.squared),
+    adj_r_squared = if (con == 0 && tot > 0 && is.null(fit$pCCA)) 0 else eo_constrained_scalar(r2$adj.r.squared),
     axis_table = axis_table,
     terms_table = terms_table,
     global_test = global_test,
@@ -252,12 +266,19 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
     biplot_scores = biplot_scores,
     species_scores = NULL,
     correction = correction,
+    correction_applied = if (!is.null(fit$ac) && fit$ac > 0) correction else "none",
+    correction_constant = if (is.null(fit$ac)) 0 else fit$ac,
+    sqrt_distance = isTRUE(fit$sqrt.dist),
+    geometry = list(constrained = eo_spectrum_geometry(eig_c),
+                    unconstrained = eo_spectrum_geometry(eig_u),
+                    fitted = spectrum),
     distance = distance,
     Y = d_dist,
     x = x_in,
     formula = formula,
     data = data,
-    permutations = permutations,
+    permutations = eo_perm_requested(permutations),
+    permutation_plan = if (inherits(permutations, "EO_permutation_plan")) permutations else NULL,
     seed = seed,
     fit = fit,
     call = call
@@ -272,7 +293,11 @@ EO_dbrda <- function(d, formula, data, distance = "bray",
 #' @export
 print.EO_dbrda <- function(x, ...) {
   cat("EcoOrd distance-based redundancy analysis (dbRDA)\n")
-  cat("  Correction:", x$correction, "\n")
+  cat("  Requested correction:", x$correction)
+  if (!is.null(x$correction_applied)) cat("; applied:", x$correction_applied)
+  cat("\n")
+  if (!is.null(x$geometry)) cat("  Negative fitted eigenvalues:",
+                                x$geometry$fitted$n_negative, "\n")
   cat(sprintf("  Total inertia: %.4f; constrained: %.4f (%.1f%%); unconstrained: %.4f\n",
               x$total_inertia, x$constrained_inertia,
               100 * x$constrained_inertia / x$total_inertia,

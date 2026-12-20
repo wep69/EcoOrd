@@ -1,0 +1,73 @@
+---
+title: "Spreadsheet and CSV exports / Exportações XLSX e CSV"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Spreadsheet and CSV exports}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+`EO_export_table()` accepts a prepared publication table. XLSX requires optional
+`openxlsx` (>= 4.2.5). It writes six worksheets: Data (numeric values and literal
+text), Display (editorial strings), Dictionary (original column keys, headers,
+units and storage), Metadata (selected provenance, settings and notes), Rows
+(original row identifiers), and Exceptions (missing values, NaN, infinities and
+numbers outside the Excel range, located by row index and column key). No
+formula cells are intended. Excel has about 15 significant digits of precision;
+Data is not an exact serialization of R doubles. The spreadsheet locale controls
+numeric cell decimal display. Display preserves the chosen editorial decimal
+separator. Dates are ISO text; timestamps are UTC, with up to six fractional
+second digits. Complex attributes and factor levels are not reconstructed.
+
+CSV uses raw values, original column keys, UTF-8, CRLF and 17 significant digits
+for finite numbers. The international locale uses comma separators and decimal
+points; `br` uses semicolons and decimal commas. UTF-8 BOM is optional. CSV has
+no embedded schema, notes or row names. Literal formula-like text in headers or
+cells is rejected rather than changed. Use XLSX for such text. CSV imports can
+coerce leading zero identifiers, missing tokens and dates; specify column types
+and missing-value policy during import. Neither format is a substitute for
+saving the original object with `saveRDS()`.
+
+## Português
+
+A exportação XLSX utiliza `openxlsx` (>= 4.2.5) opcional. As seis abas são Dados
+(valores numéricos e textos), Apresentacao (strings editoriais), Dicionario
+(chaves originais, cabeçalhos, unidades e armazenamento), Metadados (procedência
+selecionada, configurações e notas), Linhas (identificadores originais) e
+Ocorrencias (ausências, NaN, infinitos e números fora do intervalo do Excel,
+localizados pelo índice da linha e chave da coluna). O Excel dispõe de cerca de
+15 algarismos significativos; a aba Dados não serializa exatamente todos os
+doubles do R. A configuração regional do Excel controla o separador decimal das
+células numéricas; Apresentacao conserva o separador editorial. Datas são textos
+ISO e instantes são UTC, com até seis casas decimais nos segundos. Atributos
+complexos e níveis de fatores não são reconstruídos.
+
+O CSV utiliza valores originais, chaves das colunas, UTF-8, CRLF e 17 algarismos
+significativos para números finitos. O padrão internacional usa vírgula como
+delimitador e ponto decimal; `br` utiliza ponto e vírgula e vírgula decimal. BOM
+UTF-8 é opcional. O CSV não incorpora dicionário, notas ou nomes das linhas.
+Textos com prefixos potencialmente interpretados como fórmulas são rejeitados,
+sem modificação. Utilize XLSX nesses casos. A importação pode modificar
+identificadores com zeros iniciais, datas e marcadores de ausência; declare tipos
+na leitura. A conservação integral do objeto exige `saveRDS()`.
+
+```{r}
+library(EcoOrd)
+d <- data.frame(id=c("001","002"),r2=c(.1234567890123,-.04),p_raw=c(1e-9,.05))
+t <- EO_publication_table(d,lang="pt",digits=3)
+csv <- EO_export_table(t,tempfile(fileext=".csv"),csv_options=list(locale="br"))
+back <- utils::read.csv2(csv,colClasses=c("character","numeric","numeric"))
+stopifnot(identical(back$id,d$id),isTRUE(all.equal(back$r2,d$r2,tolerance=1e-14)))
+unlink(csv)
+if (requireNamespace("openxlsx",quietly=TRUE) && utils::packageVersion("openxlsx") >= "4.2.5") {
+  f <- EO_export_table(t,tempfile(fileext=".xlsx"))
+  print(openxlsx::getSheetNames(f))
+  unlink(f)
+}
+```
+
+Documentation / Documentação: [openxlsx writeData](https://ycphs.github.io/openxlsx/reference/writeData.html),
+[R Data Import/Export](https://cran.r-project.org/doc/manuals/r-release/R-data.html),
+[OWASP CSV injection](https://owasp.org/www-community/attacks/CSV_Injection).

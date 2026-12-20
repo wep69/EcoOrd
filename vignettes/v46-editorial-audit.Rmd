@@ -1,0 +1,49 @@
+---
+title: "Editorial audit of scientific tables / Auditoria editorial de tabelas científicas"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Editorial audit of scientific tables}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+Prepare tables anew when the source data or formatting settings change. Exports
+check the stored display against the formatter and check missing-value counts;
+date and timestamp displays are not regenerated because the timezone may differ.
+This is an editorial consistency check, not validation of the fitted model.
+Numbered collections use a literal caption in LaTeX, avoiding a second visible
+number. The underlying longtable counter may still advance. CSV rejects formula-like
+text, including invisible format prefixes; XLSX uses literal strings. CSV numeric
+recovery requires explicit column types and locale. Excel precision is limited.
+Review probability adjustment provenance, interval methods, units, page breaks,
+and typography in each final file. Save the original R object separately.
+
+## Português
+
+Prepare novamente as tabelas quando os dados de origem ou as configurações
+editoriais mudarem. A exportação confere os textos formatados e a contagem de
+valores ausentes; datas e instantes não são reformatados, pois o fuso pode mudar.
+Essa conferência editorial não valida o modelo estatístico. As coleções numeradas
+usam uma legenda literal no LaTeX, sem repetir a numeração visível. O contador
+interno de longtable ainda pode avançar. O CSV rejeita textos semelhantes a
+fórmulas, inclusive com caracteres de formatação invisíveis antes do prefixo.
+O XLSX usa textos literais. A recuperação do CSV exige tipos e padrão decimal
+explícitos. O Excel tem precisão limitada. Confira a procedência do ajuste dos
+valores-P, o método dos intervalos, as unidades, a paginação e a tipografia.
+Conserve o objeto R original separadamente.
+
+```{r}
+library(EcoOrd)
+d <- data.frame(id=c("001", "Ação"), p_raw=c(1e-9, .04), r2=c(.2, -.01))
+t <- EO_publication_table(d, lang="pt", digits=3, title="Resultados")
+t$data
+t$display
+t$schema
+out <- tempfile("ecoord-editorial-")
+z <- EO_export_collection(list(t), out, formats=c("html", "latex", "csv"),
+                          lang="pt", csv_options=list(locale="br"))
+z$manifest
+unlink(out,recursive=TRUE)
+```

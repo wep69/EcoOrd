@@ -1,0 +1,55 @@
+---
+title: "Indicator species and SIMPER"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Indicator species and SIMPER}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Indicator species analysis addresses association with a group or a union of groups [@deCaceres2009; @deCaceres2010]. The IndVal index is $A B$, where $A$ is specificity and $B$ is fidelity. The group-equalized version adjusts specificity for unequal group sizes. `multipatt()` reports $\sqrt{AB}$ and repeats the best-combination search under permutation. The pattern table is descriptive, not a table of separate tests for every combination. The combination of all groups is excluded by design.
+
+SIMPER [@clarke1993] is a decomposition of average between-group Bray-Curtis dissimilarity into species contributions. For sites $i,h$, the contribution of species $j$ is $|x_{ij}-x_{hj}|/\sum_k(x_{ik}+x_{hk})$. High abundance and variability can drive the ranking even without systematic changes in mean abundance [@warton2012]. Contributions are not species-specific causal or differential-abundance effects.
+
+## Observed ecological example
+
+Use the original dune abundances and management groups. Because exchangeability of the field observations has not been established here, only descriptive SIMPER is shown.
+
+```{r}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_simper(dune, dune.env$Management)
+head(EO_table(f))
+EO_table(f,"pairs")
+EO_plot_species_association(f,"heatmap",top_n=8)
+```
+
+## Simulated agricultural experiment
+
+The data represent weed abundances in independently randomized plots with three treatments, six plots per treatment, and five species. The simulation is an illustration, not evidence of a real treatment effect. Permutations are appropriate for this simulated completely randomized design under the corresponding null of label exchangeability.
+
+```{r}
+set.seed(2026)
+g <- factor(rep(c("Control","Mulch","Cover"),each=6))
+mu <- rbind(c(12,2,8,4,3),c(3,10,8,4,3),c(2,3,8,10,3))
+x <- matrix(rpois(90,lambda=as.vector(mu[as.integer(g),])),18,5)
+rownames(x) <- paste0("Plot",1:18)
+colnames(x) <- paste0("Weed",1:5)
+plan <- EO_permutation_plan(EO_design_audit(rownames(x)),99,seed=12)
+s <- EO_simper(x,g,permutations=plan,exchangeable=TRUE,
+               rationale="Simulated independently randomized plots",lang="pt")
+head(EO_table(s))
+EO_plot_species_association(s,"bar",lang="pt")
+if (requireNamespace("indicspecies",quietly=TRUE)) {
+  i <- EO_indicator(x,g,max_order=2,permutations=plan,exchangeable=TRUE,
+                   rationale="Simulated independently randomized plots",lang="pt")
+  EO_table(i)
+  EO_plot_species_association(i,"lollipop",lang="pt")
+}
+```
+
+## Interpretação em português
+
+IndVal descreve a especificidade e a fidelidade de cada espécie ao grupo selecionado. SIMPER descreve a contribuição para a dissimilaridade média, não o efeito causal nem a diferença de médias de cada espécie. Os testes requerem permutabilidade justificada. Holm considera todas as espécies (IndVal) ou todos os pares de grupos por espécie (SIMPER), incluindo testes indisponíveis na dimensão da família. BH e BY também são disponibilizados, sob seus respectivos pressupostos. O erro Monte Carlo é aproximado para valores-P brutos, não ajustados; o motor não fornece a distribuição nula por réplica. A enumeração completa não implica validade do delineamento. Nenhuma filtragem ou transformação é automática. Bootstrap e integração no relatório geral são etapas futuras. A execução local em R permanece necessária para confirmar os exemplos e testes.

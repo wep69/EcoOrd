@@ -1,10 +1,10 @@
 ---
-title: "NMDS and Stress: Preserving Rank Order, Not Magnitudes"
+title: "NMDS and Stress. Preserving Rank Order, Not Magnitudes"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{NMDS and Stress: Preserving Rank Order, Not Magnitudes}
+  %\VignetteIndexEntry{NMDS and Stress. Preserving Rank Order, Not Magnitudes}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

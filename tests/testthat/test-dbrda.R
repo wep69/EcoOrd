@@ -2,9 +2,10 @@ test_that("EO_dbrda matches vegan::dbrda (no correction) on dune", {
   skip_if_not_installed("vegan")
   data(dune, package = "vegan")
   data(dune.env, package = "vegan")
-  eo <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
+  ## Bray-Curtis is semimetric; the documented negative-eigenvalue warning is expected.
+  expect_warning(eo <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
                  distance = "bray", correction = "none",
-                 permutations = 99, seed = 1)
+                 permutations = 99, seed = 1), "negative eigenvalues")
   fit <- vegan::dbrda(dune ~ Management + A1, data = dune.env,
                       distance = "bray")
   expect_s3_class(eo, "EO_dbrda")

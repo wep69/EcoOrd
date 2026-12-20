@@ -1,0 +1,57 @@
+---
+title: "Auditable two-dimensional unconstrained ordination"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Auditable two-dimensional unconstrained ordination}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Geometry / Geometria
+
+`EO_ordination_2d()` uses the stored coordinates of CA, DCA, PCoA and NMDS, with a 1:1 coordinate aspect ratio. CA uses its selected native scaling. Native species scores and unexpanded weighted supplementary centroids (PCoA/NMDS) have different meanings. No point is deleted by the label selection. Centroids are unweighted arithmetic means, including for CA. DCA uses rescaled coordinates and NMDS has no axis inertia.
+
+A seleção dos rótulos usa distância à origem, contribuição relativa somada nos eixos selecionados ou cos² somado, quando disponíveis na base intrínseca. A soma de contribuições relativas em dois eixos não é um percentual global de inércia. As métricas não são recalculadas a partir dos escores escalonados do gráfico. O espaçamento de rótulos é heurístico; a camada de texto pode suprimir candidatos adicionais na renderização. Os pontos permanecem intactos.
+
+## Regions / Regiões
+
+For a group with sample covariance $S$, mean $\bar z$ and $n$ sites, the region boundary has form $(z-\bar z)^T S^{-1}(z-\bar z)=a$. For dispersion, $a=\chi^2_{2;\gamma}$. For a conditional mean confidence region, $a=2(n-1)F_{2,n-2;\gamma}/[n(n-2)]$. The latter requires a matching independent-unit audit, normal coordinates and a fixed map. Since the ordination is estimated from the same observations, this is a conditional approximation, not unconditional coverage. See [Penn State STAT 505, Lesson 7](https://online.stat.psu.edu/stat505/Lesson07).
+
+A elipse de dispersão é um contorno normal ajustado, não um intervalo de confiança, nem garantia de que determinada fração observada esteja contida. A envoltória convexa é a envoltória dos pontos observados. Grupos degenerados são registrados no diagnóstico. Nenhuma sobreposição ou separação de regiões constitui um teste de tratamentos. Para incerteza da ordenação, é necessário reamostrar unidades válidas e alinhar os ajustes.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_pcoa(dune, distance="bray", correction="lingoes")
+p <- EO_ordination_2d(f, group=dune.env$Management,
+  species="supplementary", centroid=TRUE, region="dispersion",
+  labels="species", max_labels=8, lang="pt")
+print(p)
+attr(p,"eo_2d_data")$audit
+EO_save_plot(p, "pcoa.pdf")
+```
+
+## Agronomic illustration / Ilustração agronômica
+
+The following artificial dataset illustrates ordered measurements in four plots, not a real experiment. Paths are descriptive and do not establish temporal effects. Confidence ellipses must not be requested for repeated observations.
+
+```{r, eval=FALSE}
+set.seed(2026)
+x <- matrix(rpois(12*6, lambda=8), 12, 6,
+  dimnames=list(paste0("obs",1:12),paste0("sp",1:6)))
+f <- EO_ca(x)
+plot_id <- rep(1:4, each=3)
+day <- rep(c(0,15,30),4)
+p <- EO_ordination_2d(f, trajectory=plot_id, time=day,
+  group=rep(c("A","B"),each=6), species="native", labels="species",
+  label_metric="cos2", lang="pt")
+print(p)
+attr(p,"eo_2d_data")$trajectories
+```
+
+## Validation / Validação
+
+The plotted data are stored in `eo_2d_data`. Named group and trajectory vectors must match the site order. Unnamed vectors are positional. Render and inspect the figure, labels, regions and export devices locally. Runtime validation is pending.

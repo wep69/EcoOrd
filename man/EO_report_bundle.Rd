@@ -23,7 +23,20 @@ EO_report_bundle(
   overwrite = FALSE,
   width = 7,
   height = 5,
-  dpi = 150
+  dpi = 150,
+  lang = "en",
+  recommendation = NULL,
+  supplementary = list(),
+  alpha = 0.05,
+  digits = 4L,
+  max_rows = 200L,
+  metric_sections = list(),
+  metric_bootstraps = list(),
+  metric_bootstrap_top_n = NULL,
+  figure_sections = list(),
+  figure_audit = FALSE,
+  publication_tables = list(),
+  stability_sections = list()
 )
 }
 \arguments{
@@ -78,6 +91,20 @@ Requires `raw.data`.}
 \item{width, height}{Figure width and height in inches (default 7 x 5).}
 
 \item{dpi}{Figure resolution in dots per inch (default 150).}
+
+\item{lang}{Language of the new scientific sections ("en" or "pt"). Existing headings, native tables and plots retain their original language.}
+\item{recommendation}{Optional result of \code{EO_recommend()}; displayed in its stored language. The caller must verify correspondence with the analysis.}
+\item{supplementary}{List of additional fitted EcoOrd objects supported by \code{EO_interpret()}. Only interpretation tables and text are added; no new fits, tests, figures or bootstrap are run for these objects.}
+\item{alpha}{Reference threshold passed to \code{EO_interpret()}, not a new test.}
+\item{digits}{Significant digits for the new scientific sections (2 to 10).}
+\item{max_rows}{Maximum displayed rows per new table and narrative summary. Original objects retain all rows; truncation is disclosed.}
+\item{metric_sections}{List of named specifications with an unranked \code{table}, \code{metric}, and optional named \code{EO_metric_plot()} arguments except lang. Use style = "table" for a ranked table without a figure.}
+\item{metric_bootstraps}{List of existing \code{EO_metric_bootstrap()} results.}
+\item{metric_bootstrap_top_n}{Optional display cutoff per axis for bootstrap figures. Does not alter the original Top N frequencies.}
+\item{figure_sections}{List of existing static ggplot or \code{EO_plot_panel} objects. Figures are embedded as PNG with alternative text and separate captions. Export interactive widgets separately.}
+\item{figure_audit}{Logical; explicitly include available stored display tables. They may identify observations. These tables are not a reconstruction of rendered layers. No raw model matrix is collected by this route.}
+\item{stability_sections}{List of stored subspace, batch sensitivity or third-axis stability results. Verify provenance against the primary fit.}
+\item{publication_tables}{List of prepared publication tables. Stored formatting and notes are retained. Numbering and display truncation apply to copies only. Verify provenance against the primary fit.}
 }
 \value{
 Invisibly, the path of the HTML file written, of class
@@ -102,6 +129,8 @@ URIs and the stylesheet is inline. No external file is required to
 read the report and no external URL is referenced.
 }
 \details{
+Scientific sections keep sources separate and report count provenance. The legacy report may still compute a site bootstrap when \code{bootstrap = NULL}; explicitly use \code{bootstrap = FALSE} to avoid resampling. Derived labels may identify sites or species even when the raw-data option is disabled. Explicit metric sections show the displayed rows, definitions and ranking settings, and optional figures. Metric bootstrap sections use stored summaries and draw audits, not new resampling. The caller checks provenance and compatibility; additional table columns may identify observations. Stored cautions retain their language. Attributes \code{n.metric.sections} and \code{n.metric.bootstraps} count included sections, not successful figure renders; consult failures.
+
 **Raw data are never exported by default.** They are embedded only
 when the caller explicitly opts in with `include.raw = TRUE` *and*
 supplies the data frame in `raw.data`; `include.raw = TRUE` without
@@ -126,9 +155,8 @@ reported, even without `test`.
 **Computational failures are recorded, never fatal.** A failed
 figure, scree plot or bootstrap leaves a note in the
 "Computational failures" section instead of aborting the report.
-Only an invalid ordination object, an invalid output path, a
-missing `raw.data` under an explicit opt-in, or a refused
-overwrite stops the function with an error.
+Invalid inputs, unavailable output paths and refused overwrites
+stop the function with an error. Other I/O failures may also stop it.
 
 The user's random-number state is preserved: `.Random.seed` is
 saved on entry and restored on exit.

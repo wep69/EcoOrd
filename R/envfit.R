@@ -34,11 +34,16 @@
 #' `nperm` permutations is reported with its Monte Carlo standard
 #' error `sqrt(p * (1 - p) / nperm)`.
 #'
+#' The generated permutation count is not a verified valid count per variable.
+#' Monte Carlo errors for sampled plans assume all draws are usable; for exact
+#' plans the error is NA because the engine does not return valid counts.
+#'
 #' @param object An EcoOrd ordination object, a vegan ordination
 #'   object, or a numeric matrix of site scores.
 #' @param env A data frame of environmental variables (numeric
 #'   vectors and/or factors), with one row per site.
-#' @param permutations Number of permutations.
+#' @param permutations Positive requested number or an explicit plan from
+#'   `EO_permutation_plan()`. For numeric input, number of permutations.
 #' @param seed Seed for the random number generator (reproducibility
 #'   of the permutation tests). If `NULL`, the global RNG state is
 #'   used.
@@ -47,6 +52,7 @@
 #' @param p.adjust.method Multiplicity adjustment applied to the
 #'   p-values within each type (see Details); passed to
 #'   `stats::p.adjust()`.
+#' @param strata Optional within-block restriction, supplied by name. Do not combine with a permutation plan.
 #' @param ... Further arguments passed to `vegan::envfit()`.
 #'
 #' @return An object of class `"EO_envfit"`, a list with:
@@ -103,25 +109,33 @@
 #'
 #' @export
 EO_envfit <- function(object, env, permutations = 999, seed = NULL,
-                      choices = 1:2, p.adjust.method = "holm", ...) {
+                      choices = 1:2, p.adjust.method = "holm", ..., strata = NULL) {
   call <- match.call()
-  permutations <- eo_validate_permutations(permutations)
+  permutations <- eo_perm_input(permutations)
   if (is.null(env) || !is.data.frame(env)) {
     stop("`env` must be a data frame of environmental variables.",
          call. = FALSE)
   }
+  check_scores <- eo_site_scores(object, choices = choices)
+  if (nrow(env) != nrow(check_scores)) {
+    stop("`env` has ", nrow(env), " rows but the ordination has ",
+         nrow(check_scores), " sites.", call. = FALSE)
+  }
+  env <- eo_validate_env(env, nrow(check_scores), "env", rownames(check_scores))
+  if (!is.null(strata)) strata <- eo_validate_strata(strata, nrow(check_scores), rownames(check_scores))
+  perm_arg <- eo_perm_arg(permutations, nrow(check_scores), rownames(check_scores), strata)
   eo_set_seed(seed)
   if (inherits(object, c("cca", "rda", "dbrda", "capscale", "metaMDS",
                          "decorana"))) {
-    fit <- vegan::envfit(object, env, permutations = permutations,
-                         choices = choices, ...)
+    fit <- vegan::envfit(object, env, permutations = perm_arg,
+                         choices = choices, strata = strata, ...)
   } else {
     scores <- eo_site_scores(object, choices = choices)
     if (nrow(scores) != nrow(env)) {
       stop("`env` has ", nrow(env), " rows but the ordination has ",
            nrow(scores), " sites.", call. = FALSE)
     }
-    fit <- vegan::envfit(scores, env, permutations = permutations, ...)
+    fit <- vegan::envfit(scores, env, permutations = perm_arg, strata = strata, ...)
   }
   vectors <- NULL
   if (!is.null(fit$vectors)) {
@@ -132,7 +146,9 @@ EO_envfit <- function(object, env, permutations = 999, seed = NULL,
       variable = rownames(arrows),
       r2 = as.numeric(r2),
       p_value = as.numeric(p),
-      mc_se = eo_mc_se(as.numeric(p), permutations),
+      mc_se = eo_envfit_se(as.numeric(p), fit$vectors$permutations, permutations),
+      nperm = fit$vectors$permutations,
+      nperm_basis = "generated_not_verified_per_variable",
       p_adj = stats::p.adjust(as.numeric(p), method = p.adjust.method),
       stringsAsFactors = FALSE
     )
@@ -150,7 +166,9 @@ EO_envfit <- function(object, env, permutations = 999, seed = NULL,
       variable = names(r2),
       r2 = as.numeric(r2),
       p_value = as.numeric(p),
-      mc_se = eo_mc_se(as.numeric(p), permutations),
+      mc_se = eo_envfit_se(as.numeric(p), fit$factors$permutations, permutations),
+      nperm = fit$factors$permutations,
+      nperm_basis = "generated_not_verified_per_variable",
       p_adj = stats::p.adjust(as.numeric(p), method = p.adjust.method),
       stringsAsFactors = FALSE
     )
@@ -160,7 +178,8 @@ EO_envfit <- function(object, env, permutations = 999, seed = NULL,
     factors = factors,
     centroids = centroids,
     p.adjust.method = p.adjust.method,
-    permutations = permutations,
+    permutations = eo_perm_requested(permutations),
+    permutation_plan = if (inherits(permutations, "EO_permutation_plan")) permutations else NULL,
     seed = seed,
     choices = choices,
     fit = fit,

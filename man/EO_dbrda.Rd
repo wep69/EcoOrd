@@ -36,7 +36,7 @@ when `d` is a community matrix (e.g. `"bray"`).}
 \item{correction}{Correction for negative eigenvalues:
 `"lingoes"` (default), `"none"` or `"cailliez"`.}
 
-\item{permutations}{Number of permutations for the global and
+\item{permutations}{Positive requested number or a plan from \code{EO_permutation_plan()}. Number of permutations for the global and
 by-term tests.}
 
 \item{seed}{Seed for the random number generator (reproducibility
@@ -103,6 +103,10 @@ dissimilarity such as Bray-Curtis produces negative eigenvalues.
 Cailliez correction can inflate type I error in distance-based
 tests, so it should not be used in a testing context without a
 specific reason. The same warning class is used by `EO_pcoa()`.
+The fitted spectrum diagnostics in `geometry` distinguish real and
+imaginary axes. Negative eigenvalues imply signed inertia shares, not
+ordinary variance percentages. `correction_applied`, `correction_constant`
+and `sqrt_distance` record the engine settings actually used.
 
 **Contributions.** The contribution of constrained axis `k` is its
 eigenvalue divided by the total inertia, and also divided by the

@@ -1,0 +1,6 @@
+gate,criterion,status
+06F-collection,Export complete rows in requested formats with stable numbering and no mutation,pending_R
+06F-manifest,Verify file list byte counts MD5 and export session metadata,pending_R
+06F-failure,Reject existing directory and clean staged payload on failure,pending_R
+06F-report,Prepared report tables preserve formatted values and disclose truncation,pending_R
+06F-visual,Review report and exported tables for provenance correspondence and layout,pending_R_and_visual

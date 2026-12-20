@@ -58,27 +58,34 @@
 #' by chance), so `EO_cap()` prints a caution when the chosen `m` is
 #' at least half the number of sites, and the full
 #' `accuracy_by_m` table is always returned so the user can see the
-#' profile. Only axes with positive eigenvalues are candidates.
+#' profile. Posterior ties use the first factor level deterministically.
+#' Only positive axes with full within-group and leave-one-out
+#' training rank are candidates. Invalid candidates are recorded in the profile.
 #'
 #' **Canonical scores and correlations.** The final discriminant
 #' analysis (without cross-validation) on the first `m` axes gives
-#' the canonical scores (`predict(lda)$x`) and the singular values
-#' `svd` of `MASS::lda()`. The canonical correlations are
-#' `sqrt(svd^2 / (1 + svd^2))`. The trace statistic is the sum of
-#' the squared canonical correlations.
+#' the canonical scores (`predict(lda)$x`) from `MASS::lda()`. Canonical correlations
+#' are singular values of the cross-product of orthonormal bases of the
+#' centered coordinate space and group indicator space. The trace is the
+#' sum of squared canonical correlations (Pillai trace).
 #'
-#' **Permutation tests.** Group labels are permuted `permutations`
-#' times. For each permutation the whole `m`-selection is repeated
+#' **Permutation tests.** Group labels are permuted using the numeric count or supplied plan.
+#' For automatic m, the whole selection is repeated per permutation
 #' (as in the reference implementation) and the best leave-one-out
 #' classification success is recorded; the p-value of the observed
 #' success is `(1 + N_ge) / (1 + nperm)`, where `N_ge` is the number
 #' of permutations with a success at least as large as the observed
-#' one. The trace statistic is tested the same way, at the chosen
-#' `m`. Every
-#' p-value is reported with its Monte Carlo standard error
-#' `sqrt(p * (1 - p) / nperm)`. A multivariate analysis of variance
-#' of the first `m` axes on the grouping (Pillai's trace) is also
-#' reported, as in the reference implementation.
+#' one. Both statistics use the selected dimension of each permutation,
+#' or the prespecified dimension if `m` is fixed. A permutation with no
+#' estimable candidate makes the affected test unavailable. Monte Carlo SE
+#' is `sqrt(p * (1 - p) / nperm)` for complete usable sampled draws,
+#' zero for complete exact enumeration, and NA for incomplete tests.
+#' The supplementary parametric Pillai p-value is only returned for
+#' fixed m with numeric permutations, conditional on classical assumptions.
+#' LOO accuracy uses full-data PCoA and is not nested or external validation.
+#' The result also records dimension_selection, dimension_limit, permutation_plan,
+#' permutation_null and prediction_caution; tests include counts of generated,
+#' valid and failed draws and the sampling mode.
 #'
 #' @param d A `"dist"` object, a symmetric dissimilarity matrix, or a
 #'   community matrix (sites x species). In the last case `distance`
@@ -89,15 +96,15 @@
 #'   chosen by leave-one-out classification success over
 #'   `1..m_max`.
 #' @param m_max Maximum number of PCoA axes considered when `m` is
-#'   chosen automatically. Default: the smaller of 10 and the number
-#'   of positive eigenvalues.
+#'   chosen automatically. Default: at most 10 positive axes, bounded by n minus
+#'   the number of groups minus one; extended to a supplied fixed m.
 #' @param correction Correction for negative eigenvalues in the PCoA:
 #'   `"lingoes"` (default), `"none"` or `"cailliez"`. Passed to
 #'   `EO_pcoa()`; the Cailliez warning of class
 #'   `"EO_cailliez_warning"` applies.
 #' @param distance Dissimilarity method passed to `vegan::vegdist()`
 #'   when `d` is a community matrix (e.g. `"bray"`).
-#' @param permutations Number of permutations for the tests of the
+#' @param permutations Number of permutations (or an EO_permutation_plan) for the tests of the
 #'   classification success and of the trace statistic.
 #' @param seed Seed for the random number generator (reproducibility
 #'   of the permutation tests). If `NULL`, the global RNG state is
@@ -124,7 +131,7 @@
 #'       discriminant axes.}
 #'     \item{`trace_statistic`}{Sum of the squared canonical
 #'       correlations.}
-#'     \item{`variance_explained_m`}{Percentage of the total PCoA
+#'     \item{`variance_explained_m`}{Percentage of the positive PCoA
 #'       eigenvalue sum carried by the first `m` axes.}
 #'     \item{`tests`}{Data frame with the permutation tests of the
 #'       classification success and of the trace statistic: observed
@@ -132,7 +139,7 @@
 #'       permutations.}
 #'     \item{`manova_pillai_p`}{P-value of Pillai's trace from the
 #'       MANOVA of the first `m` axes on the grouping (supplementary;
-#'       `NA` if it cannot be computed).}
+#'       `NA` for selected m, an explicit plan, or if it cannot be computed).}
 #'     \item{`pcoa`}{The fitted `EO_pcoa()` object.}
 #'     \item{`permutations`, `seed`}{Settings used.}
 #'     \item{`method_note`}{Character string stating that this is the
@@ -185,135 +192,161 @@ EO_cap <- function(d, grouping, m = NULL, m_max = NULL,
                    distance = NULL, permutations = 999, seed = NULL) {
   call <- match.call()
   correction <- match.arg(correction)
-  permutations <- eo_validate_permutations(permutations)
+  plan <- eo_perm_input(permutations)
   pc <- EO_pcoa(d, correction = correction, distance = distance)
-  X_all <- pc$site_scores
   eig <- pc$eigenvalues
-  eps <- sqrt(.Machine$double.eps)
-  n_pos <- sum(eig > eps)
+  positive <- eig[is.finite(eig) & eig > sqrt(.Machine$double.eps)]
+  n_pos <- min(length(positive), ncol(pc$site_scores))
   if (n_pos < 1L) stop("PCoA has no positive eigenvalue.", call. = FALSE)
-  X <- X_all[, seq_len(n_pos), drop = FALSE]
+  X <- pc$site_scores[, seq_len(n_pos), drop = FALSE]
   n <- nrow(X)
-  grouping <- factor(grouping)
-  if (length(grouping) != n) {
-    stop("`grouping` must have one entry per site.", call. = FALSE)
-  }
-  if (nlevels(grouping) < 2L) {
-    stop("`grouping` must have at least two levels.", call. = FALSE)
-  }
+  grouping <- eo_validate_site_factor(grouping, n, rownames(X), "grouping")
+  G <- nlevels(grouping)
+  if (G < 2L) stop("`grouping` must have at least two levels.", call. = FALSE)
   if (any(table(grouping) < 2L)) {
-    stop("Every group must have at least two sites for leave-one-out ",
-         "cross-validation.", call. = FALSE)
+    stop("Every group must have at least two sites for leave-one-out cross-validation.", call. = FALSE)
   }
-  if (is.null(m_max)) m_max <- min(10L, n_pos)
-  m_max <- as.integer(m_max)
-  if (m_max < 1L || m_max > n_pos) {
-    stop("`m_max` must be between 1 and the number of positive PCoA axes (",
-         n_pos, ").", call. = FALSE)
-  }
-  ## Leave-one-out classification success for one value of m.
-  loo_accuracy <- function(Xm, g) {
-    ld_cv <- MASS::lda(Xm, grouping = g, CV = TRUE, tol = 1e-25)
-    mean(ld_cv$class == g)
-  }
-  acc_by_m <- vapply(seq_len(m_max), function(mm) {
-    loo_accuracy(X[, seq_len(mm), drop = FALSE], grouping)
-  }, numeric(1))
-  accuracy_by_m <- data.frame(
-    m = seq_len(m_max),
-    accuracy = acc_by_m,
-    percent = 100 * acc_by_m,
-    stringsAsFactors = FALSE
-  )
-  if (is.null(m)) {
-    m_chosen <- which.max(acc_by_m)  ## smallest m on ties
-  } else {
-    m_chosen <- as.integer(m)
-    if (length(m_chosen) != 1L || is.na(m_chosen) ||
-        m_chosen < 1L || m_chosen > n_pos) {
-      stop("`m` must be between 1 and the number of positive PCoA axes (",
-           n_pos, ").", call. = FALSE)
+  # One training observation is removed in each CV fold.
+  upper <- min(n_pos, n - G - 1L)
+  if (upper < 1L) stop("Insufficient residual degrees of freedom for CAP.", call. = FALSE)
+  fixed <- !is.null(m)
+  check_m <- function(v, name) {
+    if (!is.numeric(v) || length(v) != 1L || !is.finite(v) ||
+        v != floor(v) || v < 1L || v > upper) {
+      stop("`", name, "` must be an integer between 1 and ", upper,
+           " (positive axes and leave-one-out residual rank).", call. = FALSE)
     }
+    as.integer(v)
   }
+  if (fixed) m <- check_m(m, "m")
+  if (is.null(m_max)) m_max <- max(min(10L, upper), if (fixed) m else 1L)
+  m_max <- check_m(m_max, "m_max")
+  # Preserve support for fixed m outside the diagnostic profile.
+  candidates <- seq_len(m_max)
+  indices <- eo_perm_arg(plan, n, rownames(X))
+  # Dimension selection is deterministic given a grouping. Failed candidates
+  # are recorded rather than promoted to zero accuracy.
+  profile <- function(g, dims) {
+    lapply(dims, function(mm) eo_cap_candidate(X[, seq_len(mm), drop = FALSE], g))
+  }
+  observed <- profile(grouping, candidates)
+  acc <- vapply(observed, function(z) z$accuracy, numeric(1))
+  accuracy_by_m <- data.frame(m = candidates, accuracy = acc, percent = 100 * acc,
+    status = vapply(observed, function(z) z$status, character(1)))
+  if (!fixed && !any(is.finite(acc))) stop("No estimable CAP dimension.", call. = FALSE)
+  m_chosen <- if (fixed) m else which.max(acc)
+  chosen <- if (m_chosen <= m_max) observed[[m_chosen]] else profile(grouping, m_chosen)[[1L]]
+  if (!is.finite(chosen$accuracy)) stop("Selected CAP dimension is not estimable: ", chosen$status, call. = FALSE)
   Xm <- X[, seq_len(m_chosen), drop = FALSE]
-  ld_cv <- MASS::lda(Xm, grouping = grouping, CV = TRUE, tol = 1e-25)
-  ld <- MASS::lda(Xm, grouping = grouping, tol = 1e-25)
-  loo_accuracy_chosen <- mean(ld_cv$class == grouping)
-  confusion <- table(True = grouping, Predicted = ld_cv$class)
-  per_class <- 100 * diag(prop.table(confusion, margin = 1L))
-  names(per_class) <- rownames(confusion)
+  # Fit in the original coordinate units for compatibility with existing scores.
+  ld <- MASS::lda(Xm, grouping = grouping, tol = sqrt(.Machine$double.eps))
   canonical_scores <- stats::predict(ld, Xm)$x
   rownames(canonical_scores) <- rownames(Xm)
-  svd <- ld$svd
-  ## At most (n_groups - 1) discriminant axes exist; MASS::lda() with
-  ## a very small tolerance can return extra numerically-zero singular
-  ## values, which are dropped here.
-  n_canonical <- min(nlevels(grouping) - 1L, m_chosen)
-  svd <- svd[seq_len(n_canonical)]
-  canonical_correlations <- sqrt(svd^2 / (1 + svd^2))
+  canonical_correlations <- eo_cap_correlations(Xm, grouping)
   trace_statistic <- sum(canonical_correlations^2)
-  variance_explained_m <- 100 * sum(eig[seq_len(m_chosen)]) / sum(eig)
-  ## MANOVA of the first m axes on the grouping (supplementary).
-  manova_p <- tryCatch({
-    mv <- stats::manova(Xm ~ grouping)
-    sm <- summary(mv, test = "Pillai")
-    sm$stats["grouping", "Pr(>F)"]
-  }, error = function(e) NA_real_)
-  ## Permutation tests: whole m-selection repeated per permutation,
-  ## as in BiodiversityR::CAPdiscrim(); trace tested at chosen m.
+  confusion <- table(True = grouping, Predicted = chosen$predicted)
+  per_class <- 100 * diag(prop.table(confusion, margin = 1L))
+  names(per_class) <- rownames(confusion)
+  variance_explained_m <- 100 * sum(positive[seq_len(m_chosen)]) / sum(positive)
+  # A classical parametric p-value is supplementary only for prespecified m
+  # and independent rows. A plan is not a certificate of these assumptions.
+  manova_p <- if (fixed && !inherits(plan, "EO_permutation_plan")) tryCatch({
+    summary(stats::manova(Xm ~ grouping), test = "Pillai")$stats["grouping", "Pr(>F)"]
+  }, error = function(e) NA_real_) else NA_real_
   eo_set_seed(seed)
-  perm_acc <- numeric(permutations)
-  perm_trace <- numeric(permutations)
-  for (j in seq_len(permutations)) {
-    g_perm <- grouping[sample.int(n)]
-    acc_p <- vapply(seq_len(m_max), function(mm) {
-      loo_accuracy(X[, seq_len(mm), drop = FALSE], g_perm)
-    }, numeric(1))
-    perm_acc[j] <- max(acc_p)
-    ld_p <- tryCatch(
-      MASS::lda(Xm, grouping = g_perm, tol = 1e-25),
-      error = function(e) NULL)
-    perm_trace[j] <- if (is.null(ld_p)) NA_real_ else {
-      sum((ld_p$svd^2 / (1 + ld_p$svd^2)))
-    }
+  B <- if (is.matrix(indices)) nrow(indices) else indices
+  perm_acc <- perm_trace <- rep(NA_real_, B)
+  perm_m <- rep(NA_integer_, B)
+  for (j in seq_len(B)) {
+    g <- grouping[if (is.matrix(indices)) indices[j, ] else sample.int(n)]
+    dims <- if (fixed) m_chosen else candidates
+    prof <- profile(g, dims)
+    ap <- vapply(prof, function(z) z$accuracy, numeric(1))
+    if (!any(is.finite(ap))) next
+    k <- which.max(ap)
+    perm_m[j] <- dims[k]
+    perm_acc[j] <- ap[k]
+    perm_trace[j] <- tryCatch(sum(eo_cap_correlations(X[, seq_len(dims[k]), drop = FALSE], g)^2),
+                              error = function(e) NA_real_)
   }
-  p_acc <- (1 + sum(perm_acc >= loo_accuracy_chosen)) / (1 + permutations)
-  p_trace <- (1 + sum(perm_trace >= trace_statistic, na.rm = TRUE)) /
-    (1 + permutations)
-  tests <- data.frame(
-    statistic = c("loo_accuracy", "trace"),
-    observed = c(loo_accuracy_chosen, trace_statistic),
-    p_value = c(p_acc, p_trace),
-    mc_se = eo_mc_se(c(p_acc, p_trace), permutations),
-    nperm = permutations,
-    stringsAsFactors = FALSE
-  )
-  out <- list(
-    m = m_chosen,
-    m_max = m_max,
-    accuracy_by_m = accuracy_by_m,
-    loo_accuracy = loo_accuracy_chosen,
-    loo_percent = 100 * loo_accuracy_chosen,
-    confusion = confusion,
-    per_class_accuracy = per_class,
-    canonical_scores = canonical_scores,
-    canonical_correlations = canonical_correlations,
-    trace_statistic = trace_statistic,
-    variance_explained_m = variance_explained_m,
-    tests = tests,
-    manova_pillai_p = as.numeric(manova_p),
-    pcoa = pc,
-    permutations = permutations,
-    seed = seed,
-    method_note = paste0(
-      "CAP of Anderson & Willis (2003): PCoA followed by linear ",
-      "discriminant analysis on the first m axes, m chosen by ",
-      "leave-one-out classification success. This is NOT dbRDA ",
-      "(Legendre & Anderson 1999) and NOT vegan::capscale()."),
-    call = call
-  )
+  mode <- if (inherits(plan, "EO_permutation_plan")) plan$mode else "monte_carlo"
+  tests <- rbind(eo_cap_test("loo_accuracy", chosen$accuracy, perm_acc, mode),
+                 eo_cap_test("trace", trace_statistic, perm_trace, mode))
+  if (any(tests$n_failed > 0L)) warning("CAP permutation failures: affected p-values and MC SE are unavailable.", call. = FALSE)
+  out <- list(m = m_chosen, m_max = m_max, accuracy_by_m = accuracy_by_m,
+    loo_accuracy = chosen$accuracy, loo_percent = 100 * chosen$accuracy,
+    confusion = confusion, per_class_accuracy = per_class,
+    canonical_scores = canonical_scores, canonical_correlations = canonical_correlations,
+    trace_statistic = trace_statistic, variance_explained_m = variance_explained_m,
+    tests = tests, manova_pillai_p = as.numeric(manova_p), pcoa = pc,
+    permutations = eo_perm_requested(plan), seed = seed,
+    dimension_selection = if (fixed) "fixed" else "loo_selected",
+    dimension_limit = upper, permutation_plan = if (inherits(plan, "EO_permutation_plan")) plan else NULL,
+    permutation_null = data.frame(m = perm_m, loo_accuracy = perm_acc, trace = perm_trace),
+    prediction_caution = paste("LOO classification is conditional on full-data PCoA and, when selected, m tuning.",
+                               "It is not external or nested predictive validation."),
+    method_note = paste0("Group CAP of Anderson & Willis (2003): PCoA followed by linear ",
+      "discriminant analysis on the first m axes. This is NOT dbRDA ",
+      "(Legendre & Anderson 1999) and NOT vegan::capscale()."), call = call)
   class(out) <- "EO_cap"
   out
+}
+
+# Check full within-group rank and all leave-one-out training ranks. The
+# deletion of row i downdates the pooled scatter by n_g/(n_g-1) * r_i r_i'.
+eo_cap_candidate <- function(X, g) {
+  fail <- function(reason) list(accuracy = NA_real_, status = reason)
+  tryCatch({
+    Xc <- scale(X, center = TRUE, scale = FALSE)
+    sc <- sqrt(colSums(Xc^2))
+    if (any(!is.finite(sc) | sc <= 0)) return(fail("constant axis"))
+    Z <- sweep(Xc, 2L, sc, "/")
+    R <- Z
+    for (lev in levels(g)) {
+      at <- which(g == lev)
+      R[at, ] <- sweep(Z[at, , drop = FALSE], 2L, colMeans(Z[at, , drop = FALSE]), "-")
+    }
+    q <- qr(R, tol = sqrt(.Machine$double.eps))
+    if (q$rank < ncol(R)) return(fail("within-group rank deficiency"))
+    h <- rowSums(qr.Q(q)^2)
+    ng <- as.numeric(table(g)[as.character(g)])
+    if (any(h * ng / (ng - 1) >= 1 - sqrt(.Machine$double.eps))) {
+      return(fail("leave-one-out rank deficiency"))
+    }
+    cv <- MASS::lda(X, grouping = g, CV = TRUE, tol = sqrt(.Machine$double.eps))
+    if (any(!is.finite(cv$posterior))) return(fail("non-finite posterior"))
+    pred <- factor(colnames(cv$posterior)[max.col(cv$posterior, ties.method = "first")], levels = levels(g))
+    if (anyNA(pred)) return(fail("missing prediction"))
+    list(accuracy = mean(pred == g), status = "ok", predicted = pred)
+  }, error = function(e) fail(conditionMessage(e)),
+     warning = function(w) fail(conditionMessage(w)))
+}
+
+# Singular values of the cross-product of orthonormal bases are canonical
+# correlations. The centered coordinate basis is orthogonal to the intercept.
+# This avoids treating the MASS between/within mean-square ratio as H/E.
+eo_cap_correlations <- function(X, g) {
+  Z <- scale(X, center = TRUE, scale = FALSE)
+  q <- qr(Z, tol = sqrt(.Machine$double.eps))
+  if (q$rank != ncol(Z)) stop("Rank-deficient CAP coordinates.", call. = FALSE)
+  H <- stats::model.matrix(~ g - 1)
+  H <- sweep(H, 2L, sqrt(colSums(H)), "/")
+  d <- svd(crossprod(qr.Q(q), H), nu = 0L, nv = 0L)$d
+  pmin(1, pmax(0, d[seq_len(min(ncol(Z), nlevels(g) - 1L))]))
+}
+
+eo_cap_test <- function(name, observed, null, mode) {
+  B <- length(null)
+  valid <- sum(is.finite(null))
+  # Conditioning on successful permutations may invalidate exchangeability.
+  # Do not treat failures as non-exceedances or claim exactness on a subset.
+  p <- if (B > 0L && valid == B) {
+    (1 + sum(null >= observed - 64 * .Machine$double.eps * max(1, abs(observed)))) / (1 + B)
+  } else NA_real_
+  se <- if (is.na(p)) NA_real_ else if (identical(mode, "exact")) 0 else eo_mc_se(p, B)
+  data.frame(statistic = name, observed = observed, p_value = p, mc_se = se,
+    nperm = valid, n_generated = B, n_failed = B - valid,
+    mode = if (valid == B) mode else "incomplete", stringsAsFactors = FALSE)
 }
 
 #' @rdname EO_cap
@@ -329,9 +362,11 @@ print.EO_cap <- function(x, ...) {
               x$loo_percent))
   cat(sprintf("  Permutation test (classification): p = %.4f (Monte Carlo SE %.4f, %d permutations)\n",
               x$tests$p_value[1L], x$tests$mc_se[1L], x$tests$nperm[1L]))
-  cat(sprintf("  Permutation test (trace): p = %.4f; MANOVA (Pillai) p = %s\n",
-              x$tests$p_value[2L],
+  cat(sprintf("  Permutation test (trace): p = %.4f (Monte Carlo SE %.4f, %d permutations); MANOVA (Pillai) p = %s\n",
+              x$tests$p_value[2L], x$tests$mc_se[2L], x$tests$nperm[2L],
               if (is.na(x$manova_pillai_p)) "NA" else sprintf("%.4f", x$manova_pillai_p)))
+  if (!is.null(x$prediction_caution)) cat("  ", x$prediction_caution, "\n", sep = "")
+  if (!is.null(x$dimension_selection)) cat("  Dimension selection: ", x$dimension_selection, "\n", sep = "")
   if (x$m >= nrow(x$canonical_scores) / 2) {
     cat("  Caution: m is at least half the number of sites; the\n")
     cat("  classification success may be optimistic (overfitting).\n")

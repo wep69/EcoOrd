@@ -1,0 +1,11 @@
+{
+  "seed": 20261215,
+  "n": 20,
+  "dimension": 3,
+  "invariant_similarity_error": 4.440892098500626e-16,
+  "invariant_aligned_ss": 3.546238880724522e-31,
+  "perturbed_similarity": 0.999412883996838,
+  "residual_identity_error": 7.697835424647081e-17,
+  "orthogonality_error": 1.4432899320127035e-15,
+  "runtime": "Python/NumPy only"
+}

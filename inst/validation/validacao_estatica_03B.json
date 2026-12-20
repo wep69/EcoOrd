@@ -1,0 +1,65 @@
+{
+  "base": "EcoOrd_0.6.0.9017_03A.zip",
+  "base_sha256": "f8b53c0de185df602afbfdcba3c7f668f8db54ebdd4af148b9c16b3f2db64185",
+  "version": "0.6.0.9018",
+  "exports": 54,
+  "rd_pages": 54,
+  "test_files": 36,
+  "vignettes": 21,
+  "changed_before_audit": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/ca.R",
+    "R/dca.R",
+    "R/interpret-unrestricted.R",
+    "R/interpret.R",
+    "R/nmds.R",
+    "R/plot.R",
+    "R/table.R",
+    "README.md",
+    "man/EO_ca.Rd",
+    "man/EO_dca.Rd",
+    "man/EO_interpret.Rd",
+    "man/EO_nmds.Rd",
+    "man/EO_plot.Rd",
+    "man/EO_plot_3d.Rd",
+    "man/EO_table.Rd",
+    "tests/testthat/test-unrestricted-interpret.R",
+    "vignettes/v03-ca-dca-arch.Rmd",
+    "vignettes/v20-unrestricted-interpretation.Rmd"
+  ],
+  "deleted": [],
+  "lexical_balance": {
+    "R/ca.R": true,
+    "R/dca.R": true,
+    "R/interpret-unrestricted.R": true,
+    "R/interpret.R": true,
+    "R/nmds.R": true,
+    "R/plot.R": true,
+    "R/table.R": true,
+    "tests/testthat/test-unrestricted-interpret.R": true
+  },
+  "namespace_preserved": true,
+  "prior_tests_preserved": true,
+  "cookbook_preserved": true,
+  "references_preserved": true,
+  "validator_exit": 2,
+  "validator_summary": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "54 exports; 22 table classes; 54 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "R_tests": "not_run",
+  "R_CMD_check": "not_run"
+}

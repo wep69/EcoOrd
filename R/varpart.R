@@ -122,7 +122,7 @@ EO_varpart <- function(Y, ..., data, permutations = 999, seed = NULL) {
          call. = FALSE)
   }
   term_list <- lapply(formulas, eo_rhs_terms)
-  data <- eo_validate_env(data, nrow(Y), "data")
+  data <- eo_validate_env(data, nrow(Y), "data", rownames(Y))
   args <- c(list(Y = Y), formulas, list(data = data,
                                         permutations = permutations))
   fit <- do.call(vegan::varpart, args)

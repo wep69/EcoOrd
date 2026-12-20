@@ -1,0 +1,7 @@
+gate,criterion,status
+08A-reference,Gram identity and analytic covariance spectrum,pass_independent_python
+08A-simulation,Positive features and latent/observed dependence distinction,pass_independent_python
+08A-denominator,Whole-cluster size and unresolved coverage bounds,pass_independent_python
+08A-runtime,Native calibration smoke and actual EcoOrd intervals,pending_R
+08A-coverage,Outer simulation and scientific review,pending_R
+08A-vignette,Native vignette compilation,pending_R

@@ -1,0 +1,57 @@
+{
+  "base": "EcoOrd_0.6.0.9022_03F.zip",
+  "base_sha256": "d12a35937740cfa8131167f956ffd00c0d2bef5707ac08737da51ec481f42443",
+  "version": "0.6.0.9023",
+  "exports": 56,
+  "rd_pages": 56,
+  "test_files": 41,
+  "vignettes": 26,
+  "changed_before_audit": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/capabilities.R",
+    "R/interpret.R",
+    "R/report-bundle.R",
+    "README.md",
+    "inst/validation/RELATORIO_03G.md",
+    "inst/validation/VALIDACAO_LOCAL_03G.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/scientific-gates-03G.csv",
+    "man/EO_capabilities.Rd",
+    "man/EO_report_bundle.Rd",
+    "tests/testthat/test-interpret-report.R",
+    "vignettes/v25-integrated-interpretation-report.Rmd"
+  ],
+  "deleted": [],
+  "lexical_balance": {
+    "R/capabilities.R": true,
+    "R/interpret.R": true,
+    "R/report-bundle.R": true,
+    "inst/validation/check_candidate.R": true,
+    "tests/testthat/test-interpret-report.R": true
+  },
+  "namespace_unchanged": true,
+  "protected_unchanged": {
+    "inst/cookbook/": true,
+    "inst/references/": true
+  },
+  "existing_test_sources_unchanged": true,
+  "validator_exit": 2,
+  "validator_summary": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "56 exports; 22 table classes; 56 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "R_tests_executed": false
+}

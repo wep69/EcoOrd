@@ -1,10 +1,10 @@
 ---
-title: "Agronomic Case Study: Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic"
+title: "Agronomic Case Study. Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{Agronomic Case Study: Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic}
+  %\VignetteIndexEntry{Agronomic Case Study. Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -111,7 +111,8 @@ investigated, not edited away.
 The CAP discrimination (v04) completes the picture: with the
 groups defined by the design, leave-one-out accuracy measures
 whether the management systems are separable, not merely
-different on average. Here CAP chooses $m = 2$ with 100%
+different on average, conditional on full-data PCoA and m selection.
+In the historical 0.6.0 run, CAP chooses $m = 2$ with 100%
 leave-one-out accuracy: the three systems separate cleanly in
 this simulated example, which is expected given how the simulator
 was built, and is not evidence about real fields.

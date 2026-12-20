@@ -1,0 +1,42 @@
+{
+  "base": "0.6.0.9015",
+  "candidate": "0.6.0.9016",
+  "exports": 53,
+  "table_classes": 22,
+  "rd_pages": 53,
+  "new_help_examples": 18,
+  "test_files": 34,
+  "vignettes": 19,
+  "bib_records": 44,
+  "ris_records": 44,
+  "doi_fields": 44,
+  "preserved_exports": 52,
+  "prior_numeric_code_changes": [
+    "R/rlq.R",
+    "R/spatial.R"
+  ],
+  "cookbook_unchanged": true,
+  "lexical_balance": "PASS",
+  "r_parse": "NOT RUN",
+  "r_runtime": "NOT RUN",
+  "release": "PENDING",
+  "validator_without_R": {
+    "profile": "static",
+    "release_verdict": "PENDING_REVIEW",
+    "gates": [
+      {
+        "gate": "source-inventory",
+        "status": "PASS",
+        "detail": "53 exports; 22 table classes; 53 Rd pages; help examples and bibliography copies checked"
+      },
+      {
+        "gate": "R-runtime",
+        "status": "MISSING",
+        "detail": "R or Rscript not found; specify --r-bin"
+      }
+    ]
+  },
+  "validator_exit_code": 2,
+  "changed_files": 43,
+  "file_count": 364
+}

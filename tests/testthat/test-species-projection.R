@@ -1,0 +1,75 @@
+test_that("supplementary centroids, correlations and OLS match independent R references", {
+  z <- cbind(A=c(-2,-1,0,1,2,3), B=c(2,0,1,3,2,5))
+  rownames(z) <- paste0("s", 1:6)
+  x <- cbind(a=c(1,0,3,2,4,5), b=c(4,2,1,3,2,0), constant=2, absent=0, rare=c(0,0,0,1,0,0))
+  rownames(x) <- rownames(z)
+  f <- structure(list(site_scores=z, x=x), class="EO_nmds")
+  p <- EO_species_projection(f, axes=1:2, min_prevalence=.2, min_r2=.5)
+  v <- p$axis[p$axis$id == "a", ]
+  expect_equal(v$weighted_centroid, as.numeric(crossprod(x[,"a"],z)/sum(x[,"a"])))
+  expect_equal(v$correlation, as.numeric(stats::cor(x[,"a"],z)))
+  expect_equal(p$species$r2_selected[1], summary(stats::lm(x[,"a"] ~ z))$r.squared)
+  expect_equal(p$species$adj_r2_selected[1], summary(stats::lm(x[,"a"] ~ z))$adj.r.squared)
+  expect_equal(sum(v$centroid_directional_share), 1)
+  expect_true(all(is.na(p$species$r2_selected[3:4])))
+  expect_true(all(is.na(p$axis$centroid_directional_share[p$axis$id == "constant"])))
+  expect_true(p$species$rare[5]); expect_equal(nrow(p$species), ncol(x))
+  expect_false(isTRUE(all.equal(sum(v$correlation_squared), p$species$r2_selected[1])))
+  q <- EO_species_projection(f, axes=1)
+  expect_equal(q$axis$centroid_directional_share, p$axis$centroid_directional_share[p$axis$axis_index==1])
+  expect_equal(q$species$r2_full, p$species$r2_full)
+  expect_equal(q$species$r2_selected[1], v$correlation_squared[1])
+  expect_equal(EO_species_projection(f, x=x[6:1,], axes=1)$species, q$species)
+  expect_true(EO_species_projection(f, x=x[6:1,], axes=1)$reordered)
+  expect_error(EO_species_projection(f, x=x[-1,]), "Site identities")
+  expect_error(EO_species_projection(f, x=unname(x)), "explicit")
+})
+
+test_that("PCoA supplementary species do not become intrinsic and full basis can saturate", {
+  x <- matrix(c(1,2,4,1,5,3, 2,4,1,0,3,2, 3,1,2,4,5,1), 6,3,
+              dimnames=list(paste0("s",1:6), letters[1:3]))
+  f <- EO_pcoa(x, distance="euclidean")
+  a <- EO_species_projection(f, axes=1)
+  expect_equal(a$species$r2_full, rep(1,3), tolerance=1e-7)
+  expect_error(EO_contributions(f,"species"), "not intrinsic")
+  expect_error(EO_species_projection(EO_pcoa(stats::dist(x))), "No stored community")
+  z <- qr.Q(qr(cbind(1,diag(6)[,1:5])))[,2:6]
+  rownames(z) <- rownames(x)
+  q <- EO_species_projection(structure(list(site_scores=z,x=x),class="EO_pcoa"),axes=1)
+  expect_equal(q$full_residual_df,0)
+  expect_true(all(is.na(q$species$adj_r2_full)))
+  expect_equal(q$species$r2_full,rep(1,3),tolerance=1e-7)
+})
+
+test_that("dbRDA species projection uses the full positive LC basis", {
+  data(dune,package="vegan"); data(dune.env,package="vegan")
+  f <- EO_dbrda(dune, ~ A1 + Management, data=dune.env, permutations=19)
+  p <- EO_species_projection(f, axes=1)
+  a <- EO_contributions(f, "sites")
+  expect_equal(as.numeric(p$site_scores), a$coordinate)
+  expect_identical(p$basis, "positive_constrained_LC_principal")
+  expect_equal(p$species$r2_selected[1], stats::cor(dune[,1],p$site_scores[,1])^2, tolerance=1e-7)
+  expect_error(EO_contributions(f,"species"), "not intrinsic")
+})
+
+test_that("nonlinear CCA contributions follow the fitted SVD and not WA scores", {
+  w <- c(.2,.3,.5); v <- c(.4,.6)
+  y <- matrix(c(2,-1,0,1,-2,3),3,2,dimnames=list(letters[1:3],c("sp1","sp2")))
+  a <- EcoOrd:::eo_ncca_axes(y,y,w,v)
+  f <- structure(c(a,list(row_weights=w,col_weights=v)),class="EO_cca_nonlinear")
+  for (entity in c("sites","species")) {
+    p <- EO_contributions(f,entity)
+    expect_equal(as.numeric(tapply(p$contribution_absolute,p$axis_index,sum)),as.numeric(a$eigenvalues),tolerance=1e-7)
+    expect_equal(as.numeric(tapply(p$contribution_relative,p$axis_index,sum)),rep(1,length(a$eigenvalues)),tolerance=1e-7)
+  }
+})
+
+test_that("CAP supplementary projection is conditional on stored discriminant scores", {
+  z <- matrix(c(-2,-1,1,2),4,1,dimnames=list(letters[1:4],"CAP1"))
+  x <- matrix(c(0,1,2,3),4,1,dimnames=list(letters[1:4],"sp"))
+  f <- structure(list(canonical_scores=z,pcoa=list(x=x)),class="EO_cap")
+  p <- EO_species_projection(f)
+  expect_identical(p$basis,"stored_discriminant_coordinates")
+  expect_true(any(grepl("not cross-validated",p$cautions,fixed=TRUE)))
+  expect_error(EO_contributions(f),"No inertia")
+})

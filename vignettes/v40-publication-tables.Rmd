@@ -1,0 +1,70 @@
+---
+title: "Scientific publication tables / Tabelas científicas para publicação"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Scientific publication tables}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+`EO_publication_table()` preserves the original data frame, including its
+attributes and row order. The display data frame has the same keys and row
+names, but contains editorial strings. The schema identifies headers, stable
+units, translated unit labels, roles and missing counts. No percentages are
+converted automatically. Unrecognized fields retain their keys and unspecified
+units. A supplied table may be a subset; no denominators are recalculated.
+
+Choose fixed decimal places, significant digits or scientific notation.
+Nonzero values that would round to zero in fixed notation use scientific
+notation. Literal zero is retained, not interpreted as an exact probability.
+An adjustment column does not guarantee correction; inspect the source method
+and family. Interval endpoints and resampling counts are stored results, not
+recomputed estimates. The notes distinguish NA, NaN and infinities.
+
+## Português
+
+A função separa os dados originais (`data`), a apresentação textual (`display`)
+e o dicionário de colunas (`schema`). A seleção de idioma muda apenas os
+cabeçalhos, notas, unidades traduzidas e formatação padrão. O conteúdo textual
+original não é traduzido automaticamente. Não são realizadas transformações,
+novos testes, seleção de variáveis ou recálculo de intervalos. Valores-P muito
+pequenos não são arredondados para zero. Frações ajustadas negativas são
+preservadas. A unidade permanece a do resultado original; proporções não são
+convertidas para porcentagens.
+
+```{r}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_ca(dune)
+tab <- EO_publication_table(f, lang="pt", digits=3,
+                            title="Autovalores da CA")
+head(tab$display)
+tab$schema
+stopifnot(identical(tab$data, EO_table(f)))
+```
+
+```{r}
+# Explicit contribution view
+ctr <- EO_publication_table(f, "contributions",
+  table_args=list(entity="species",axes=1:2),lang="pt")
+head(ctr$display)
+```
+
+```{r}
+# Hypothetical values for formatting, not experimental results
+example <- data.frame(p_raw=c(.01234, 1e-9, NA),
+  p_adjusted=c(.02468, 2e-9, NA), mc_se=c(.003, NA, NA),
+  adj_r2=c(.13,-.02,NA), lower=c(.03,NA,NA), upper=c(.22,NA,NA))
+EO_publication_table(example,lang="pt",digits=3)$display
+EO_publication_table(example,lang="en",notation="significant",digits=4)$display
+```
+
+For actual inference, pass an explicit `EO_interpretation` object and choose
+`what="tests"`, or use a fitted object with `what="interpretation_tests"`.
+For a stored metric bootstrap, choose `what="summary"` or `what="audit"`.
+Keep the source metadata and notes when preparing the final document. The
+formatting interface does not yet write HTML, DOCX, XLSX, CSV or LaTeX files.
+Future exporters must escape literal text appropriately and keep machine-
+readable values separate from editorial strings.

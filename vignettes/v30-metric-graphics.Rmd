@@ -1,0 +1,61 @@
+---
+title: "Graphics of ordination metrics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Graphics of ordination metrics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Scientific contract / Contrato científico
+
+`EO_metric_plot()` draws unranked explicit metric tables with the same selection as `EO_rank_table()`. The signed values are retained, even when ranking by magnitude. Fractions are shown as percentages on the scales only. The displayed rows and selection metadata are available from the plot attributes. Heatmap blank cells indicate non-displayed entries, not zero. No model is refitted.
+
+O gráfico lollipop ou de barras apresenta contribuições, cos2, correlações, coeficientes nativos ou R² conforme a métrica declarada. Para R² conjunto, use `species_fit`, evitando repetir espécies por eixo. Os rótulos de coeficientes dependem da codificação dos contrastes. Os quadrados ponderados relativos da DCA não são inércia aditiva. O mapa de calor usa escala divergente quando há valores negativos e sequencial nos demais casos.
+
+For absolute cumulative contributions, use `style="cumulative"` and `metric="contribution_absolute"`. The input may be incomplete; values are not normalized. Para o acumulado absoluto, não são admitidos filtros além de Top N e tratamento de empates.
+
+Pareto requires finite, nonnegative relative shares whose sum per axis is one (within numerical tolerance). Only `top_n` and exact tie handling are allowed; no filtering or renormalization. Bars and cumulative points share one proportion scale. Included ties receive the end-of-tie cumulative share. A sum of one alone cannot prove that a caller has supplied the original table, so use the unmodified output of `EO_table()`.
+
+O círculo de correlações utiliza exclusivamente duas colunas LC e a matriz de correlações ponderadas entre eixos calculada a partir dos escores reais. Para vetores padronizados e ortogonais $u_1,u_2$, a desigualdade de Bessel fornece $r_1^2+r_2^2\leq 1$. O círculo não prova ortogonalidade por si só. A função exige metadados de geometria, verifica a matriz de Gram, os identificadores pareados e o limite unitário. Pares indefinidos não são exibidos. As setas representam correlações das colunas reconstruídas do modelo, não setas nativas de biplot, efeitos causais ou correlações entre os próprios preditores. Não há ajuste automático do comprimento das setas.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_ca(dune)
+d <- EO_table(f,"contributions",entity="species",axes=1:2)
+p <- EO_metric_plot(d,"contribution_relative",style="pareto",top_n=7,lang="pt")
+print(p)
+EO_metric_plot(d,"contribution_absolute",style="cumulative",top_n=7)
+EO_metric_plot(d,"cos2",style="heatmap",top_n=5,lang="pt")
+attr(p,"eo_metric_data")
+attr(p,"eo_metric_ranking")
+EO_plot_alt_text(p)
+```
+
+```{r, eval=FALSE}
+g <- EO_rda(dune,~ A1+Management,dune.env,permutations=99,seed=1)
+e <- EO_table(g,"environment_associations",axes=1:2)
+EO_metric_plot(e,"lc_correlation",style="circle",lang="pt")
+EO_metric_plot(e,"wa_correlation",absolute=TRUE,style="lollipop")
+```
+
+## Agronomic example / Exemplo agronômico
+
+Simulated independent plots, not field observations. Parcelas independentes simuladas, não observações de campo.
+
+```{r, eval=FALSE}
+set.seed(2026)
+x <- matrix(rpois(24*8,5),24,8,dimnames=list(paste0("P",1:24),paste0("S",1:8)))
+f <- EO_pcoa(x,distance="bray",correction="lingoes")
+d <- EO_table(f,"species_fit",axes=1:2)
+p <- EO_metric_plot(d,"r2_selected",top_n=5,min_prevalence=.1,lang="pt")
+EO_save_plot(p,"species-fit.png",dpi=600)
+EO_save_plot(p,"species-fit.pdf")
+if (capabilities("cairo")) EO_save_plot(p,"species-fit.svg")
+```
+
+Use larger figures when labels are dense. Aumente as dimensões da figura quando os rótulos forem numerosos. Exportação SVG usa Cairo quando disponível, ou um dispositivo SVG instalado. A execução em R, a inspeção visual e a compilação permanecem pendentes.

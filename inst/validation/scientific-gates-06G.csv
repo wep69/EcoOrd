@@ -1,0 +1,7 @@
+gate,criterion,status
+06G-consistency,Reject stale displays and missing counts before file writes,pending_R
+06G-caption,Single visible collection number in compiled LaTeX,pending_R_and_visual
+06G-security,Reject CSV formula prefixes including leading format characters,pending_R
+06G-roundtrip,Recover CSV and XLSX numeric data and identifiers using explicit types,pending_R
+06G-five-formats,Inspect all five exported files and verify manifest checksums,pending_R_and_visual
+06G-editorial,Verify provenance units probability fields interval methods and pagination,pending_manual_review

@@ -1,0 +1,41 @@
+{
+  "source": "EcoOrd_0.6.0.9032_05B.zip",
+  "candidate": "0.6.0.9033",
+  "exports": 71,
+  "rd_pages": 71,
+  "testthat_files": 51,
+  "vignettes": 36,
+  "changed_files": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/constrained-2d.R",
+    "README.md",
+    "inst/validation/RELATORIO_05C.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-05C.csv",
+    "inst/validation/verificacao_constrained_05C.json",
+    "inst/validation/verificar_constrained_05C.py",
+    "man/EO_constrained_2d.Rd",
+    "tests/testthat/test-constrained-2d.R",
+    "vignettes/v35-constrained-2d.Rmd"
+  ],
+  "removed_files": [],
+  "lexical_balance_R": [
+    "R/constrained-2d.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "tests/testthat/test-constrained-2d.R"
+  ],
+  "prior_R_tests_vignettes_bibliography": "byte-identical",
+  "structural_validator": "gate,status,detail\nsource-inventory,PASS,\"71 exports; 22 table classes; 71 Rd pages; metric registry, help examples and bibliography copies checked\"\nR-runtime,MISSING,R or Rscript not found; specify --r-bin\n",
+  "runtime": "not run: R and Rscript missing",
+  "independent_numeric_checks": {
+    "scope": "Independent numerical identities; not R package execution",
+    "arrow_length_ratio_error": 4.440892098500626e-16,
+    "arrow_angle_cosine_error": 2.220446049250313e-16,
+    "supplementary_centroid_error": 0.0,
+    "ncca_lc_scaling_error": 0.0
+  }
+}

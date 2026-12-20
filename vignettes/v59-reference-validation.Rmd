@@ -1,0 +1,40 @@
+---
+title: "Numerical reference checks and dependency compatibility"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Numerical reference checks and dependency compatibility}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The prospective 09C protocol supplements the package tests and phase 08 simulation studies. Two deterministic 12-site, five-species fixtures (positive counts and counts with zeros, neither with empty rows or columns) are assessed across 11 method/configuration combinations, with 158 prespecified scalar endpoints. Six paired blocks provide 63 non-observed exhaustive swaps. The EcoOrd-generated permutation plan is checked against an independent enumeration and sorted before all reference comparisons. This is a computational fixture, not proof of exchangeability for every tested statistic or model.
+
+| Method/configuration | Reference |
+|---|---|
+| Euclidean PCoA, Bray-Curtis PCoA with Lingoes/Cailliez | Centered distance Gram matrix; Cailliez constant from `stats::cmdscale(add=TRUE)`; reconstructed distances |
+| CA | SVD of standardized probability residuals; `vegan::cca()` without constraints |
+| Hellinger RDA | Centered transformed matrix and QR projection; direct `vegan::rda()` |
+| CCA and Lingoes dbRDA | Direct `vegan::cca()` and `vegan::dbrda()` |
+| PERMANOVA, ANOSIM, PERMDISP and Mantel | Direct vegan calls with identical permutation indices; independent Euclidean group-centroid distances for PERMDISP |
+
+Within each environment, ordered spectra are compared through rank, leading eigenvalue, sum and maximum absolute difference over the complete compared spectrum. PCoA uses positive eigenvalues above the existing engine tolerance. Across environments, ranks, leading eigenvalues, sums, discrepancy diagnostics and the remaining scalar endpoints are compared; this is not a full axis-by-axis comparison of stored spectra across environments. Distance reconstruction and spectra are insensitive to axis sign and arbitrary orientation of tied subspaces. The auditor requires exact rank and permutation counts, p-values on the 1/64 grid (absolute tolerance 1e-12 for equality), and numeric tolerance `1e-8 + 1e-7 * max(abs(a), abs(b))`, except PCoA reconstruction (absolute 2e-4, reflecting the existing engine truncation threshold). These are proposed numerical screening tolerances, not scientific equivalence margins. Warnings and errors are retained separately; review all warnings.
+
+```sh
+python inst/validation/run_local_validation.py --profile smoke --reference-check --output ../eo-ref-A
+```
+
+For a second separately provisioned R installation, use `--r-bin` and configure its `R_LIBS_USER`/`R_LIBS`/`R_LIBS_SITE` before running the same driver with a new output path. Explicitly provision the dependency versions yourself; neither driver installs dependencies nor changes an existing library. The driver installs only the candidate into a fresh output library. Verify actual resolved versions and paths from `reference-09C/versions.csv`, and verify the ordinary dependency gate and R CMD check separately. A suggested matrix is the oldest **jointly installable** set satisfying DESCRIPTION, then a recent supported set, and Windows/Linux when practical. The stated minimum of each dependency is not a guarantee that all minimum versions coexist on the declared minimum R version.
+
+```sh
+python inst/validation/reference_audit_09C.py --version 0.6.0.9057 --runs ../eo-ref-A ../eo-ref-B --output ../eo-ref-comparison.json
+```
+
+The matrix auditor requires the same source manifest, valid complete endpoints and fixtures, and at least two distinct recorded required-dependency/R version sets for a PASS. Identical versions produce `PENDING_DISTINCT_VERSIONS`, even if numerical values agree. A successful comparison is limited to the recorded combinations. Inspect actual paths, package versions, R/BLAS and platform metadata, and warnings; a PASS is not release authorization. Optional engines, NMDS stochastic optimization, nonlinear CCA, CAP, DCA, missing-data scenarios and graphics are outside this protocol; other tests remain applicable.
+
+## References for computational contracts
+
+- R stats, `cmdscale`: <https://search.r-project.org/R/refmans/stats/html/cmdscale.html>.
+- vegan, `adonis2`: <https://vegandevs.github.io/vegan/reference/adonis.html>.
+- vegan reference manual (HTML): <https://cran.r-project.org/web/packages/vegan/refman/vegan.html>.
+
+Native reference results and dependency matrix execution are pending.

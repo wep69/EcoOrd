@@ -15,7 +15,7 @@ community matrix (sites x species). In the last case `distance`
 must be supplied.}
 
 \item{correction}{Correction for negative eigenvalues:
-`"none"`, `"lingoes"` (default) or `"cailliez"`.}
+`"none"` (default), `"lingoes"` or `"cailliez"`.}
 
 \item{distance}{Dissimilarity method passed to `vegan::vegdist()`
 when `d` is a community matrix (e.g. `"bray"`, `"jaccard"`).
@@ -41,7 +41,7 @@ An object of class `"EO_pcoa"`, a list with:
       positive eigenvalues).}
     \item{`correction`}{Correction requested.}
     \item{`correction_constant`}{Additive constant of the correction
-      (`NA` if no correction was applied or needed).}
+      (`NA` if none was requested, zero if not needed).}
     \item{`n_negative_before`}{Number of negative eigenvalues before
       the correction.}
     \item{`correction_effect`}{`NULL` when no correction was applied;
@@ -79,9 +79,9 @@ scores (`vectors.cor`), and compares the corrected scores with the
 uncorrected ones on the axes common to both runs: for each axis, the
 maximum absolute difference after aligning signs, and the Procrustes
 correlation between the two configurations
-(`sqrt(1 - ss)` from `vegan::procrustes()`).
+(`sqrt(1 - ss)` from symmetric `vegan::procrustes()`).
 
-Lingoes correction adds a constant to the squared dissimilarities;
+Lingoes correction adds twice its reported constant to squared dissimilarities;
 it preserves the eigenvectors and only rescales the axes, so the
 absolute per-axis correlations between uncorrected and corrected
 scores are 1 (up to numerical error; signs may flip) while the
@@ -96,7 +96,13 @@ class `"EO_cailliez_warning"`.
 **Inertia.** Percentages of inertia are computed over the positive
 eigenvalues only (negative eigenvalues carry no inertia in the
 Euclidean representation). The denominator is stated in the object
-(`inertia_base`) and in `EO_table()`.
+(`inertia_base`) and in `EO_table()`. Negative rows have zero real-axis
+percentage and no broken-stick benchmark. `geometry` records positive
+inertia, absolute negative mass and its fraction of absolute inertia
+before and after correction. `correction_applied` identifies what was
+actually done. Corrected distances are checked against the requested
+geometry; a failed correction raises an error. The engine tolerance
+remains absolute, so very small distance units can affect axis detection.
 }
 \examples{
 # Ecological example: dune meadow vegetation, Bray-Curtis, Lingoes

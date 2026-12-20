@@ -13,7 +13,8 @@ EO_biplot(
   max_labels = 10,
   group = NULL,
   envfit_significant = TRUE,
-  ...
+  ...,
+  decimal_mark = c(".", ",")
 )
 }
 \arguments{
@@ -39,6 +40,8 @@ site), or `NULL`.}
 adjusted p < 0.05 (default `TRUE`).}
 
 \item{...}{Ignored.}
+
+\item{decimal_mark}{Decimal separator for method labels and continuous position ticks; does not translate the full plot.}
 }
 \value{
 A ggplot object with the alt text in its labels

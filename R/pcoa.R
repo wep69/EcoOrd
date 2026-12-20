@@ -18,9 +18,9 @@
 #' uncorrected ones on the axes common to both runs: for each axis, the
 #' maximum absolute difference after aligning signs, and the Procrustes
 #' correlation between the two configurations
-#' (`sqrt(1 - ss)` from `vegan::procrustes()`).
+#' (`sqrt(1 - ss)` from symmetric `vegan::procrustes()`).
 #'
-#' Lingoes correction adds a constant to the squared dissimilarities;
+#' Lingoes correction adds twice its reported constant to squared dissimilarities;
 #' it preserves the eigenvectors and only rescales the axes, so the
 #' absolute per-axis correlations between uncorrected and corrected
 #' scores are 1 (up to numerical error; signs may flip) while the
@@ -35,13 +35,19 @@
 #' **Inertia.** Percentages of inertia are computed over the positive
 #' eigenvalues only (negative eigenvalues carry no inertia in the
 #' Euclidean representation). The denominator is stated in the object
-#' (`inertia_base`) and in `EO_table()`.
+#' (`inertia_base`) and in `EO_table()`. Negative rows have zero real-axis
+#' percentage and no broken-stick benchmark. `geometry` records positive
+#' inertia, absolute negative mass and its fraction of absolute inertia
+#' before and after correction. `correction_applied` identifies what was
+#' actually done. Corrected distances are checked against the requested
+#' geometry; a failed correction raises an error. The engine tolerance
+#' remains absolute, so very small distance units can affect axis detection.
 #'
 #' @param d A `"dist"` object, a symmetric dissimilarity matrix, or a
 #'   community matrix (sites x species). In the last case `distance`
 #'   must be supplied.
 #' @param correction Correction for negative eigenvalues:
-#'   `"none"`, `"lingoes"` (default) or `"cailliez"`.
+#'   `"none"` (default), `"lingoes"` or `"cailliez"`.
 #' @param distance Dissimilarity method passed to `vegan::vegdist()`
 #'   when `d` is a community matrix (e.g. `"bray"`, `"jaccard"`).
 #'   Ignored (with a warning) when `d` is already a `"dist"` object.
@@ -61,7 +67,7 @@
 #'       positive eigenvalues).}
 #'     \item{`correction`}{Correction requested.}
 #'     \item{`correction_constant`}{Additive constant of the correction
-#'       (`NA` if no correction was applied or needed).}
+#'       (`NA` if none was requested, zero if not needed).}
 #'     \item{`n_negative_before`}{Number of negative eigenvalues before
 #'       the correction.}
 #'     \item{`correction_effect`}{`NULL` when no correction was applied;
@@ -135,6 +141,9 @@ EO_pcoa <- function(d, correction = c("none", "lingoes", "cailliez"),
   }
   d <- eo_as_dist(d, distance = distance, what = "d")
   n <- attr(d, "Size")
+  if (!any(as.numeric(d) > 0)) {
+    stop("PCoA requires nonzero dissimilarities.", call. = FALSE)
+  }
 
   if (correction == "cailliez") {
     msg <- paste0(
@@ -154,23 +163,45 @@ EO_pcoa <- function(d, correction = c("none", "lingoes", "cailliez"),
   eps <- sqrt(.Machine$double.eps)
   n_negative <- sum(eig0 < -eps)
   neg_values <- eig0[eig0 < -eps]
+  if (!any(eig0 > eps) || is.null(pc0$vectors) ||
+      !all(is.finite(pc0$vectors))) {
+    stop("No finite positive PCoA axes at the engine tolerance; check distance units.",
+         call. = FALSE)
+  }
 
   eigenvalues <- eig0
   site_scores <- pc0$vectors
   correction_constant <- NA_real_
   trace_corrected <- pc0$trace
   correction_effect <- NULL
+  correction_applied <- "none"
 
   if (correction != "none" && n_negative > 0L) {
     pc <- ape::pcoa(d, correction = correction)
     ## Corrected eigenvalues and scores live in Corr_eig / vectors.cor.
     if (!is.null(pc$values$Corr_eig) && !is.null(pc$vectors.cor) &&
-        all(is.finite(pc$vectors.cor))) {
+        all(is.finite(pc$vectors.cor)) &&
+        all(is.finite(pc$values$Corr_eig)) &&
+        !any(pc$values$Corr_eig < -eps)) {
       eigenvalues <- pc$values$Corr_eig
       trace_corrected <- pc$trace.cor
-      ## Parse the additive constant from the engine note.
-      correction_constant <- eo_parse_correction_constant(pc$note, correction)
       scores_cor <- pc$vectors.cor
+      # Recover the constant from the spectrum or full corrected geometry,
+      # not from the rounded text of the engine note.
+      observed <- as.numeric(d)
+      corrected <- as.numeric(stats::dist(scores_cor))
+      correction_constant <- if (correction == "lingoes") -min(eig0) else
+        max(0, stats::median(corrected - observed))
+      target <- if (correction == "lingoes") sqrt(observed^2 + 2 * correction_constant) else
+        observed + correction_constant
+      reconstruction_error <- max(abs(corrected - target))
+      # ape truncates eigenvalues near sqrt(machine epsilon).
+      if (!is.finite(reconstruction_error) ||
+          reconstruction_error > 10 * sqrt(eps) + 1e-8 * max(target)) {
+        stop("Corrected PCoA distances do not reconstruct the requested geometry.",
+             call. = FALSE)
+      }
+      correction_applied <- correction
       ## Compare on the axes common to both runs, after sign alignment.
       k_common <- min(ncol(site_scores), ncol(scores_cor))
       before <- site_scores[, seq_len(k_common), drop = FALSE]
@@ -190,12 +221,14 @@ EO_pcoa <- function(d, correction = c("none", "lingoes", "cailliez"),
           cor = axis_cor,
           max_abs_diff = max_abs_diff
         ),
-        procrustes_correlation = eo_procrustes_cor(before, after)
+        procrustes_correlation = eo_procrustes_cor(before, after),
+        n_common_axes = k_common,
+        reconstruction_max_abs_error = reconstruction_error
       )
       site_scores <- scores_cor
     } else {
-      warning("The ", correction, " correction did not produce finite corrected scores; ",
-              "the uncorrected solution is returned.", call. = FALSE)
+      stop("The ", correction, " correction did not produce a valid Euclidean solution.",
+           call. = FALSE)
     }
   } else if (correction != "none" && n_negative == 0L) {
     correction_constant <- 0
@@ -213,7 +246,10 @@ EO_pcoa <- function(d, correction = c("none", "lingoes", "cailliez"),
     cum_pct_inertia = cumsum(pct),
     inertia_base = inertia_base,
     correction = correction,
+    correction_applied = correction_applied,
     correction_constant = correction_constant,
+    geometry = list(before = eo_spectrum_geometry(eig0, eps),
+                    after = eo_spectrum_geometry(eigenvalues, eps)),
     n_negative_before = n_negative,
     negative_eigenvalues = neg_values,
     correction_effect = correction_effect,
@@ -257,7 +293,8 @@ print.EO_pcoa <- function(x, ...) {
   cat("EcoOrd principal coordinates analysis (PCoA)\n")
   cat("  Sites:", nrow(x$site_scores),
       " Axes kept:", ncol(x$site_scores), "\n")
-  cat("  Correction:", x$correction)
+  cat("  Requested correction:", x$correction)
+  if (!is.null(x$correction_applied)) cat("; applied:", x$correction_applied)
   if (!is.na(x$correction_constant)) {
     cat(sprintf(" (constant %.4g)", x$correction_constant))
   }

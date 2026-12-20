@@ -1,0 +1,56 @@
+---
+title: "Three-table RLQ and fourth-corner association"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Three-table RLQ and fourth-corner association}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The three input tables represent environment (R, sites by variables), community (L, sites by species) and traits (Q, species by variables). RLQ uses the CA masses of L to weight Hill-Smith analyses of R and Q. It summarizes co-inertia, not the percentage of abundance explained. Axes and signs are descriptive. No PCA API is added. The fourth-corner test combines two complementary null hypotheses [@dray2008fc; @terbraak2012fc]. Both site and species exchangeability require scientific justification; spatially dependent or phylogenetically structured data are not automatically admissible. Use Holm by default; BH requires appropriate dependence assumptions, while BY allows arbitrary dependence under valid individual p-values. The full family consists of all original environment-trait variable pairs; the global co-inertia test is separate. No factor-level tests, signed effects, or bootstrap intervals are produced by this version.
+
+## Observed ecological data
+
+`ade4::aravo` documents 75 sites and 82 alpine plant species, with environmental and trait tables. Here use the numeric columns only, explicitly, and respect the source's documented table order. This example is descriptive because exchangeability of field sites and species has not been established.
+
+```{r}
+library(EcoOrd)
+if (requireNamespace("ade4", quietly = TRUE)) {
+  data(aravo, package = "ade4")
+  L <- as.matrix(aravo$spe)
+  R <- aravo$env[, vapply(aravo$env, is.numeric, logical(1)), drop = FALSE]
+  Q <- aravo$traits[, vapply(aravo$traits, is.numeric, logical(1)), drop = FALSE]
+  # The source documents aligned rows and columns; use explicit IDs for that order.
+  rownames(L) <- rownames(R) <- paste0("Site", seq_len(nrow(L)))
+  colnames(L) <- rownames(Q) <- paste0("Species", seq_len(ncol(L)))
+  f <- EO_rlq(R, L, Q)
+  EO_table(f)
+  EO_plot_rlq(f, "environment")
+  EO_plot_rlq(f, "traits")
+}
+```
+
+## Exemplo agronômico simulado
+
+Parcelas independentes e espécies hipotéticas não aparentadas, sob um cenário didático de permutabilidade nos dois eixos. Os dados são simulados, não evidência de campo. A intensidade de associação é avaliada por r², razão de correlação ou qui-quadrado dividido pelo total de L, conforme o tipo de par. O valor-P combinado é o máximo dos valores-P dos modelos 2 e 4. O erro Monte Carlo de cada componente e do máximo é aproximado por distribuição binomial plug-in, sem confusão com incerteza amostral. Não há EP binomial dos valores-P ajustados. Resultados numéricos aguardam execução local.
+
+```{r}
+if (requireNamespace("ade4", quietly = TRUE)) {
+  set.seed(632)
+  site <- paste0("P", 1:20); species <- paste0("Sp", 1:12)
+  R <- data.frame(moisture = runif(20), pH = rnorm(20, 6, .4), row.names = site)
+  Q <- data.frame(height = rnorm(12), habit = factor(rep(c("A", "B"), each = 6)), row.names = species)
+  mu <- exp(2 + .7 * outer(R$moisture, Q$height))
+  L <- matrix(rpois(length(mu), mu) + 1L, 20, 12, dimnames = list(site, species))
+  f <- EO_rlq(R, L, Q, lang = "pt")
+  g <- EO_fourthcorner(R, L, Q, permutations = 199, exchangeable = TRUE,
+    rationale = "Cenário simulado com unidades independentes e espécies hipotéticas permutáveis",
+    seed = 2026, lang = "pt")
+  EO_table(f)
+  EO_table(g)
+  EO_table(g, "global")
+  EO_plot_fourthcorner(g, lang = "pt")
+  g$interpretation
+}
+```

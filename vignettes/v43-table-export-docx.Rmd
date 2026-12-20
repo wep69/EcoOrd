@@ -1,0 +1,75 @@
+---
+title: "Editable Word tables / Tabelas editáveis em Word"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Editable Word tables}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+The Word exporter accepts prepared publication tables and uses optional
+`officer` (>= 0.6.8) and `flextable` (>= 0.9.8). It creates editable cells,
+three horizontal rules, repeated headers and numeric superscript runs for
+scientific notation. The original display and numeric source are not changed.
+Text identifiers resembling scientific notation stay literal. Empty tables
+contain a visible message. No model, test, or resampling is run.
+
+New documents use A4 portrait by default, or explicit landscape orientation.
+A supplied DOCX template retains its existing content and layout; the table
+is appended, not placed at a bookmark. Do not specify an orientation with a
+template. Optional paragraph style names must exist in the document. The table
+has its own scientific formatting. `table_number` is an explicit literal
+number, not a Word automatic sequence. `table_width` is in inches; by default
+the page width minus left and right margins is used. Wide tables may require
+landscape or explicit column selection; complex templates (multiple columns,
+indents or unusual sections) need individual visual review. Word is required
+only for editing, not to generate the file. Inspect pagination, fonts and
+superscripts before publication.
+
+## Português
+
+O exportador utiliza as dependências opcionais `officer` (>= 0.6.8) e
+`flextable` (>= 0.9.8). As tabelas possuem células editáveis, três linhas
+horizontais, cabeçalhos repetidos e expoentes em sobrescrito na notação
+científica. A apresentação e os dados numéricos originais permanecem intactos.
+Identificadores textuais semelhantes à notação científica são preservados.
+Tabelas vazias recebem mensagem explícita. Nenhum teste ou ajuste é realizado.
+
+Documentos novos usam A4 em retrato por padrão, com opção paisagem. Um template
+DOCX fornecido conserva o conteúdo e a configuração de página, recebendo a
+tabela ao final. Não indique orientação junto a um template. Os estilos de
+parágrafo informados devem existir no arquivo. A tabela tem sua própria
+formatação científica. A numeração é literal, não um campo sequencial do Word.
+`table_width` é expresso em polegadas. O padrão considera a largura da página
+menos as margens laterais. Tabelas muito largas podem exigir seleção de colunas
+ou orientação paisagem. Templates com múltiplas colunas, recuos ou seções
+complexas requerem revisão individual. Confira paginação, fontes e expoentes
+antes da publicação.
+
+```{r}
+library(EcoOrd)
+z <- EO_publication_table(data.frame(term=c("pH", "P & K"),
+  r2=c(.31,.12), p_raw=c(1e-9,.045)), lang="pt", digits=3,
+  title="Associações ambientais", notes="Exemplo hipotético.")
+if (requireNamespace("officer",quietly=TRUE) &&
+    requireNamespace("flextable",quietly=TRUE) &&
+    utils::packageVersion("officer") >= "0.6.8" &&
+    utils::packageVersion("flextable") >= "0.9.8") {
+  f <- EO_export_table(z,tempfile(fileext=".docx"),
+    docx_options=list(orientation="landscape",table_number=1))
+  stopifnot(file.exists(f))
+  unlink(f)
+}
+```
+
+```{r, eval=FALSE}
+# Existing template / Template existente
+EO_export_table(z,"Tabela_01.docx",docx_options=list(
+  template="modelo_institucional.docx",table_number=1,
+  caption_style="Caption",font_family="Times New Roman",font_size=10))
+```
+
+Documentation / Documentação: [officer](https://davidgohel.github.io/officer/),
+[flextable](https://davidgohel.github.io/flextable/).

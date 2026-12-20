@@ -1,0 +1,34 @@
+{
+  "scope": "Independent Python numeric fixtures, not R execution",
+  "checks": {
+    "complete_rank_draws": true,
+    "metric_counts": true,
+    "competition_tie": true,
+    "top_frequency": true,
+    "spearman_extremes": true,
+    "kendall_extremes": true,
+    "zero_direction": true,
+    "orthogonal_direction": true,
+    "opposed_direction": true,
+    "missing_direction": true,
+    "sign_partition": true,
+    "frequency_mcse": true
+  },
+  "passed": 12,
+  "total": 12,
+  "top_frequency": [
+    0.6666666666666666,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "spearman": [
+    1.0,
+    -1.0,
+    0.8660254037844387
+  ],
+  "kendall": [
+    1.0,
+    -1.0,
+    0.816496580927726
+  ]
+}

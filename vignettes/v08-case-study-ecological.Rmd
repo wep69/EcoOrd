@@ -1,10 +1,10 @@
 ---
-title: "Ecological Case Study: The Dune Meadow, from Question to Report"
+title: "Ecological Case Study. The Dune Meadow, from Question to Report"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{Ecological Case Study: The Dune Meadow, from Question to Report}
+  %\VignetteIndexEntry{Ecological Case Study. The Dune Meadow, from Question to Report}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -144,10 +144,10 @@ selected first, then Moisture, and the procedure stops with reason
 
 CAP with $m$ chosen by leave-one-out accuracy (v04): $m = 9$,
 80% leave-one-out accuracy, per-class BF 66.67%, HF 80%, NM 83.33%,
-SF 83.33%, canonical correlations 0.997, 0.972 and 0.925. The
-groups are discriminable, and the discrimination generalises
-beyond the fitted sample -- which is what the leave-one-out
-validation establishes and what an in-sample separation would not.
+SF 83.33% in the historical 0.6.0 run. Recompute the profile and
+corrected canonical correlations for this version. Conditional LOO
+accuracy does not establish generalisation to independent sites,
+because PCoA and dimension selection use the full data.
 
 ```{r cap}
 cp <- EO_cap(dune, grouping = dune.env$Management, distance = "bray",
@@ -207,7 +207,7 @@ fraction, not about any single site.
   `vegan::dune.env`; no sites or species removed.
 - [ ] Pre-flight: gradient 3.70 SD, Bray-Curtis semimetric (5
   negative eigenvalues), Lingoes correction (constant 0.0968,
-  Procrustes correlation 0.9161).
+  Procrustes correlation 0.9161 (historical unnormalized result, superseded in 01F)).
 - [ ] PCoA: eigenvalues 1.8131/1.1192/0.5582, 29.54/18.23/9.10%,
   broken-stick retains axes 1--2.
 - [ ] NMDS: $k = 2$, 20 starts, seed 1, stress 0.1183 (min/median/

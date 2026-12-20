@@ -1,0 +1,7 @@
+gate,criterion,status
+09A-structure,Expected five study schemas and complete endpoint inventory,pass_python_fixture
+09A-integrity,Recompute outcomes and counts from synthetic attempts,pass_python_fixture
+09A-native,Execute all studies on local R,pending_R
+09A-empirical,Review coverage size power and unresolved outcomes,pending_R
+09A-benchmark,Measure elapsed local subprocess times,pending_R
+09A-release,Manual scientific and release review,pending

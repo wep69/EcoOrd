@@ -1,0 +1,25 @@
+---
+title: "Consolidated prospective scientific validation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Consolidated prospective scientific validation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The source-tree validation driver consolidates the five prospective studies introduced in v52--v56. Run from the source directory in a terminal with Python 3.9 or later and R available:
+
+```sh
+python inst/validation/run_local_validation.py --profile smoke --scientific-all smoke --output ../eo-smoke
+python inst/validation/run_local_validation.py --profile full --scientific-all calibration --output ../eo-full
+```
+
+Both output paths must be new. The first uses five outer simulations and 39 inner draws or permutations per configuration; it checks execution only. The second uses 1,000 outer simulations and 999 inner draws or permutations, and can be computationally expensive. Existing individual calibration flags retain their original defaults. Source-file SHA-256 hashes, logs and subprocess elapsed times are recorded separately. These timings are descriptive and depend on hardware and software; they are not a controlled comparative benchmark.
+
+The independent Python reviewer reconstructs endpoint counts and checks each observed coverage or rejection against the recorded interval or p-value. It reconciles summary bounds with attempted denominators, verifies all configuration and replicate keys, and checks the joint PERMANOVA/PERMDISP outcomes. It cannot establish the correctness of the native model fit from CSV alone.
+
+The proposed screening policy uses pointwise 95% Wilson intervals enveloping the worst-case classification of unresolved outcomes. For coverage, the working band is 0.92--0.98; for null rejection, 0.03--0.07. At least 1,000 outer attempts and at most 1% unresolved outcomes are required before screening. These are prospective descriptive tolerances, not universal standards or simultaneous guarantees. Power, negative controls and distribution sensitivity have no automatic pass threshold. A successful integrity check is not scientific approval. Review reference failures and warnings separately.
+
+## Nota em português
+
+Os resultados históricos não comprovam a versão candidata. O arquivo `scientific-review/review.json` identifica fases ausentes ou inconsistentes; `endpoints.csv` contém as triagens por célula. O parecer científico e o R CMD check continuam dependentes de execução local. Nenhum perfil publica automaticamente o pacote.

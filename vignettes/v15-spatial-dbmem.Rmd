@@ -1,0 +1,59 @@
+---
+title: "Spatial eigenfunctions and environmental variation partitioning"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Spatial eigenfunctions and environmental variation partitioning}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Distance-based Moran eigenvector maps represent spatial patterns at different scales [@dray2006]. The default truncation distance is the longest edge of a minimum spanning tree. Use projected or local Cartesian coordinates, not longitude and latitude in degrees. Coordinate units and the truncation threshold are recorded. The unit label alone does not validate the CRS. Repeated observations at one location require a separate dependence model and are not accepted here. Tied eigenvalues can rotate their eigenvectors, especially on regular grids. A sign change does not imply a different spatial pattern.
+
+## Ecological example with observed mite communities
+
+```{r}
+library(EcoOrd)
+if (requireNamespace("adespatial", quietly = TRUE)) {
+  data(mite, mite.xy, package = "vegan")
+  xy <- as.matrix(mite.xy)
+  # These data share the documented site order. Assign explicit IDs if needed.
+  if (!identical(rownames(xy), rownames(mite)) && !is.null(rownames(xy)) && !is.null(rownames(mite)))
+    stop("Check the documented mite site identities before analysis.")
+  ids <- paste0("M", seq_len(nrow(mite)))
+  rownames(xy) <- rownames(mite) <- ids
+  m <- EO_dbmem(xy, units = "m")
+  EO_table(m)
+  EO_spatial_screen(mite, m, transform = "hellinger")
+  EO_plot_mem(m, head(colnames(m$basis), 2L))
+}
+```
+
+## Exemplo agronômico simulado
+
+```{r}
+if (requireNamespace("adespatial", quietly = TRUE)) {
+  set.seed(2026)
+  xy <- as.matrix(expand.grid(x = seq(0, 40, 10), y = seq(0, 30, 10)))
+  xy <- xy + matrix(runif(length(xy), -.3, .3), ncol = 2)
+  ids <- paste0("P", seq_len(nrow(xy)))
+  rownames(xy) <- ids
+  env <- cbind(pH = 5.5 + 0.015 * xy[, 1] + rnorm(length(ids), 0, .2))
+  rownames(env) <- ids
+  mu <- exp(2 + 0.03 * xy[, 2] + 0.2 * (env[, 1] - 5.5))
+  y <- cbind(sp1 = rpois(length(ids), mu) + 1L,
+             sp2 = rpois(length(ids), rev(mu)) + 1L,
+             sp3 = rpois(length(ids), 7) + 1L)
+  rownames(y) <- ids
+  m <- EO_dbmem(xy, units = "m", lang = "pt")
+  # Explicit example subset, chosen by eigenfunction order, not response ranking.
+  selected <- head(colnames(m$basis), 2L)
+  fit <- EO_spatial_rda(y, env, m, selected, transform = "hellinger", lang = "pt")
+  EO_table(fit)
+  EO_table(fit, "moran")
+  fit$interpretation
+  EO_plot_mem(m, selected, lang = "pt")
+}
+```
+
+A partição utiliza RDA e R² ajustado [@peresneto2006]. As frações puras ambiental e espacial somadas à compartilhada e residual totalizam um; valores negativos são mantidos. A fração compartilhada não indica causalidade. A triagem marginal por R² é exploratória e não substitui seleção direta com dupla parada [@blanchet2008]. A escolha deve ser declarada, sem uso automático do ranking. A autocorrelação residual é um diagnóstico descritivo. Nenhum valor-P é emitido neste módulo, porque a permutabilidade espacial requer uma hipótese e um esquema específicos. Testes espaciais confirmatórios, bootstrap e seleção inferencial são etapas posteriores. Não há interpolação ou previsão espacial. A construção de dbMEM usa distâncias densas e não foi avaliada em alta dimensionalidade.

@@ -1,0 +1,55 @@
+---
+title: "Environmental geometry and conditional term effects"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Environmental geometry and conditional term effects}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Definitions / Definições
+
+The reconstructed design columns include contrasts. For a centered design column $x$ and LC score $u$, use $r_w(x,u)=\sum_i w_i(x_i-\bar x_w)(u_i-\bar u_w)/(\sqrt{\sum_i w_i(x_i-\bar x_w)^2}\sqrt{\sum_i w_i(u_i-\bar u_w)^2})$. CCA uses row masses; RDA and dbRDA use equal masses. The angular cos2 is $r_w^2$. Relative squared LC correlations divide each squared correlation by the sum across design columns on the same axis. This normalization is descriptive, coding dependent and not an additive partition of community inertia. WA correlations describe associations with the observed site scores. Partial correlations remove conditions by weighted QR projection. The native canonical coefficients, biplot arrows and factor centroids retain engine labels and scaling zero. They are not interchangeable with correlations.
+
+As colunas reconstruídas do modelo podem incluir contrastes de fatores. A correlação ponderada com LC é um coeficiente de estrutura; com WA é uma associação intra-conjunto no sentido definido pelas colunas reconstruídas. O quadrado da correlação LC é a qualidade angular de representação por eixo, não uma contribuição de inércia. A normalização entre colunas é sensível à codificação. Nas análises parciais, apresentam-se também correlações após remoção das condições. Os coeficientes canônicos, as setas e os centroides são extraídos diretamente do motor e mantêm rótulos próprios. Variáveis constantes ou resíduos de condicionamento numericamente nulos têm associação indefinida.
+
+See vegan [score scaling](https://vegandevs.github.io/vegan/reference/plot.cca.html), [ordination objects](https://vegandevs.github.io/vegan/reference/cca.object.html) and [diagnostics](https://vegandevs.github.io/vegan/reference/goodness.cca.html).
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_cca(dune, ~ Management + Condition(A1), dune.env,
+            permutations=99, seed=2026)
+z <- EO_environment_importance(f, axes=1:2, lang="pt")
+z$associations
+z$coefficients
+z$biplot
+z$centroids
+z$sequential
+z$vif
+```
+
+## Agronomic example / Exemplo agronômico
+
+Simulated independent plots, with a continuous covariate and three treatments. This is not field data.
+
+```{r, eval=FALSE}
+set.seed(2026)
+env <- data.frame(treatment=factor(rep(c("Control","Mulch","Cover"),each=6)),
+                  moisture=runif(18,10,30))
+rownames(env) <- paste0("P",1:18)
+x <- matrix(rpois(18*5,rep(c(9,5,3),each=6)),18,5,
+            dimnames=list(rownames(env),paste0("Weed",1:5)))
+f <- EO_rda(x, ~ treatment + moisture, env, permutations=99, seed=2026)
+z <- EO_environment_importance(f, permutations=999, seed=2026,
+                               adjust="holm", lang="pt")
+z$marginal
+z$cautions
+```
+
+Sequential effects depend on term order. Marginal tests remove an admissible term while retaining other terms under model hierarchy. They are conditional tests, not independent additive contributions or predictive permutation importance. The p-value and its Monte Carlo error use the engine evidence; missing valid counts remain unavailable. For restricted designs use a justified explicit permutation plan. No method, covariate or species is automatically selected.
+
+Efeitos sequenciais dependem da ordem. Os testes marginais avaliam a retirada de um termo admissível, mantendo os demais e respeitando a hierarquia do modelo. Não representam importância preditiva fora da amostra. A escolha do esquema de permutação continua sendo responsabilidade do pesquisador. Na dbRDA, as frações de inércia assinada não são variância ordinária. A execução dos exemplos e dos testes em R está pendente.

@@ -1,0 +1,9 @@
+{
+  "weighted_correlation": 0.7462492069119364,
+  "weighted_covariance_reference": 0.7462492069119365,
+  "absolute_error": 1.1102230246251565e-16,
+  "partial_qr": 0.5190272268302809,
+  "partial_formula_reference": 0.519027226830281,
+  "partial_absolute_error": 1.1102230246251565e-16,
+  "residual_orthogonality_max": 1.3454401019371464e-16
+}

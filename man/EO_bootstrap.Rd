@@ -9,13 +9,18 @@ EO_bootstrap(
   object,
   context = c("sites", "species", "strata", "residuals", "null"),
   B = 999,
-  type = c("percentile", "normal", "bca"),
+  type = c("percentile", "normal", "bca", "basic", "normal_bias_corrected"),
   level = 0.95,
   seed = NULL,
   strata = NULL,
   axes = NULL,
   nstarts = NULL,
-  ...
+  ...,
+  design = NULL,
+  require_convergence = !is.null(design),
+  alignment_policy = c("legacy", "ordered_scores"),
+  alignment_min_cor = 0.7,
+  alignment_gap = 0.05
 )
 
 \method{print}{EO_bootstrap}(x, ...)
@@ -35,8 +40,8 @@ is not defined.}
 
 \item{B}{Number of bootstrap replicates requested (default 999).}
 
-\item{type}{Interval type: `"percentile"` (default), `"normal"` or
-`"bca"`. All three interval columns are always returned when
+\item{type}{Interval type: `"percentile"` (default), `"normal"` (legacy uncorrected), `"basic"`, `"normal_bias_corrected"` or
+`"bca"`. The historical percentile, normal and BCa columns are returned when
 they can be computed; `type` selects the `lower` / `upper`
 columns. BCa columns are computed only when `type = "bca"`.}
 
@@ -56,9 +61,22 @@ the `nstarts` of the reference object).}
 
 \item{...}{Ignored.}
 
+\item{design}{Optional aligned \code{EO_design_audit()} declaration for
+\code{context = "sites"}. Supports independent sites, fixed blocks and
+whole independent clusters, including repeated observations. Spatial and
+crossed dependence are not implemented. Legacy contexts do not establish
+exchangeability.}
+
+\item{require_convergence}{Reject NMDS draws without a repeated best
+solution. Defaults to TRUE for explicit designs and FALSE otherwise.}
+
+\item{alignment_policy}{Legacy Procrustes geometry or ordered spectral scores (sign and translation only). Unidentified scores are set to NA. Ordered scores require positive spectral axes of PCoA, CA, RDA or CCA, non-BCa intervals and a non-null context.}
+\item{alignment_min_cor,alignment_gap}{Descriptive correlation and relative spectral separation thresholds for pre-rotation diagnostics.}
 \item{x}{An object of class `"EO_bootstrap"`.}
 }
 \value{
+The additional fields \code{axis_correspondence}, \code{subspace_diagnostics}, \code{alignment_policy} and \code{alignment_thresholds} describe unrotated scores by attempted draw with available finite scores. Legacy score intervals concern reference-oriented configuration geometry. Ordered score intervals additionally condition on spectral correspondence and may have fewer valid scores, without changing accepted eigenvalue draws. Angles use sampled matched rows, not population eigenspaces.
+
 An object of class `"EO_bootstrap"`, a list with:
   \describe{
     \item{`method`, `context`, `type`, `level`}{Settings used.}
@@ -90,15 +108,14 @@ An object of class `"EO_bootstrap"`, a list with:
       converged replicates; `NULL` otherwise.}
     \item{`procrustes`}{Data frame with one row per successful
       replicate: Procrustes sum of squares `ss`, correlation
-      `sqrt(1 - ss)`, and the number of flagged axes.}
+      (symmetric, dimensionless), and the number of flagged axes.}
     \item{`alignment_flags`}{Data frame with one row per replicate
       and axis: the correlation of the aligned axis with the
       reference axis, whether the alignment was flagged
       (`|cor| < 0.7` or non-finite) and whether the axis order
       swapped.}
     \item{`degenerate_axes`}{Pairs of consecutive reference axes
-      whose eigenvalues differ by less than 5% (relative), for
-      which Procrustes alignment is not unique; `NULL` when
+      whose eigenvalues differ by at most the selected relative gap, indicating possible individual-axis instability; `NULL` when
       there are none or the method has no eigenvalues.}
     \item{`indices`}{Matrix of resampled indices (sites, or
       residual rows) per successful replicate; for
@@ -118,6 +135,23 @@ follows `SK_bootstrap_ci()` (ScottKnottX): percentile, normal and
 BCa intervals, with `B.used`, `B.failed`, seed and method recorded.
 }
 \details{
+Explicit designs use the same sampling contract as \code{EO_metric_bootstrap()}.
+Whole-cluster draws retain all rows and within-unit order. With unequal cluster
+sizes, row counts vary and \code{indices} is a list of successful row draws.
+Explicit designs support non-BCa intervals; BCa requires
+an appropriate replay jackknife. Seeded calls restore the caller RNG state;
+unseeded calls advance it. Non-null indices are generated before stochastic
+refits. \code{audit}, \code{draw_indices}, and \code{draw_warnings} record
+attempted draws, including failures (null indices are not retained).
+An all-failed call signals an EO_bootstrap_failure condition containing the audit.
+Both score and eigenvalue intervals report effective \code{n_used}.
+The \code{resampling_summary} gives simulation precision of the valid-draw
+fraction, not an interval endpoint standard error. \code{sampling_scheme},
+\code{design} and \code{cautions} document scope. Legacy null probabilities
+are descriptive, not certified hypothesis-specific tests. No generic parametric
+or spatial bootstrap is implemented.
+
+
 **The five contexts.** Each context resamples a different unit, and
 therefore measures a different source of uncertainty:
 \describe{
@@ -178,26 +212,27 @@ therefore measures a different source of uncertainty:
     eigenvalues at least as large as the observed one.}
 }
 
-**Procrustes alignment (risk R3).** Ordination axes are only
-defined up to rotation, reflection and (for NMDS) an arbitrary
-orientation, so raw bootstrap scores are not comparable across
-replicates. Every successful replicate is aligned to the reference
+**Procrustes alignment (risk R3).** Configuration geometry is invariant to orthogonal changes of orientation;
+separated spectral axes are not freely rotatable. Under the legacy policy
+each successful replicate is aligned to the reference
 solution with `vegan::procrustes()`, which allows rotation AND
 reflection (a sign flip is a reflection with sum of squares
 essentially 0) and a single global scaling; the aligned scores are
 what the intervals are computed from. The per-replicate Procrustes
-sum of squares `ss` and correlation `sqrt(1 - ss)` are recorded.
+raw sum of squares `ss` and separately normalized symmetric correlation are recorded.
+The reference centroid is restored after alignment; rank-deficient cross-products are refused.
 Alignment can fail or mislead when: (1) two consecutive reference
 eigenvalues are nearly equal (degenerate axes -- the axes span a
 plane, not two directions, and any rotation within the plane is
 equivalent; such pairs are listed in `degenerate_axes`); (2) the
 axis order swaps between replicates (an axis whose best-matching
-reference axis is not itself is flagged `swapped`); (3) NMDS
+reference axis is not itself is flagged `swapped` in pre-rotation
+`axis_correspondence`); (3) NMDS
 stress is high (above about 0.2), so the configuration itself is
 unstable and the alignment chases noise. An axis whose aligned
 correlation with the reference is below 0.7 in absolute value (or
 not finite) is flagged in `alignment_flags`; flagged axes are
-reported, never hidden.
+reported. The ordered score policy additionally masks unidentified scores without changing accepted eigenvalue draws.
 
 **BCa intervals.** As in `SK_bootstrap_ci()`: the bias correction
 is `z0 = qnorm(mean(draws < theta_hat))` and the acceleration

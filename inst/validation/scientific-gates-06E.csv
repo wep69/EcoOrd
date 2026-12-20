@@ -1,0 +1,6 @@
+gate,criterion,status
+06E-csv,Round trip both locales with explicit types and 17-digit numeric formatting,pending_R
+06E-security,CSV refuses dangerous literal prefixes and XLSX contains no formula elements,pending_R
+06E-xlsx,Numeric raw cells and independent editorial strings with six sheets,pending_R
+06E-exceptions,NA NaN Inf and Excel range exceptions retain row and column identity,pending_R
+06E-visual,Inspect workbook in Excel for widths filters frozen headers and scientific formatting,pending_R_and_visual

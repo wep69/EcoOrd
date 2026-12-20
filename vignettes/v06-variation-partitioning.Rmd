@@ -1,10 +1,10 @@
 ---
-title: "Variation Partitioning: Pure, Shared and Unexplained Fractions"
+title: "Variation Partitioning. Pure, Shared and Unexplained Fractions"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{Variation Partitioning: Pure, Shared and Unexplained Fractions}
+  %\VignetteIndexEntry{Variation Partitioning. Pure, Shared and Unexplained Fractions}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

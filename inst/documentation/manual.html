@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>EcoOrd: manual t��cnico e roteiro de uso</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">EcoOrd: manual t��cnico e roteiro de uso</h1>
+<p class="subtitle">Candidata 0.6.0.9062 | Subfase 10C</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#escopo-e-requisitos" id="toc-escopo-e-requisitos">1.
+Escopo e requisitos</a></li>
+<li><a href="#do-delineamento-à-seleção-do-método"
+id="toc-do-delineamento-à-seleção-do-método">2. Do delineamento à
+seleção do método</a></li>
+<li><a href="#exemplo-mínimo-de-exploração"
+id="toc-exemplo-mínimo-de-exploração">3. Exemplo mínimo de
+exploração</a></li>
+<li><a href="#inferência-e-estabilidade"
+id="toc-inferência-e-estabilidade">4. Inferência e estabilidade</a></li>
+<li><a href="#tabelas-figuras-e-relatório"
+id="toc-tabelas-figuras-e-relatório">5. Tabelas, figuras e
+relatório</a></li>
+<li><a href="#validação-local-e-liberação"
+id="toc-validação-local-e-liberação">6. Validação local e
+liberação</a></li>
+<li><a href="#documentação-e-trilhas-de-estudo"
+id="toc-documentação-e-trilhas-de-estudo">7. Documentação e trilhas de
+estudo</a></li>
+</ul>
+</nav>
+<p><strong>Estado:</strong> documentação de desenvolvimento. O código R,
+a calibração, a compilação das vinhetas e o R CMD check desta versão não
+foram executados. Os resultados numéricos do cookbook e do atlas são
+históricos, não evidências da candidata.</p>
+<h1 id="escopo-e-requisitos">1. Escopo e requisitos</h1>
+<p>EcoOrd organiza análises de comunidades (sítios × espécies), com
+ordenações exploratórias e restritas, testes, diagnóstico, incerteza e
+apresentação científica. Os motores principais são <code>vegan</code> e
+<code>ape</code>; <code>glmnet</code> integra a CCA não linear. A versão
+mínima declarada de R é 4.1.0, ainda não verificada. As dependências e
+seus mínimos estão em <code>DESCRIPTION</code>; módulos opcionais exigem
+seus respectivos motores. A PCA convencional está fora do escopo do
+pacote.</p>
+<p>O ZIP contém a árvore-fonte, não um pacote binário para Windows nem
+um tarball já construído. Após provisionar o R e as dependências, use o
+roteiro de validação da seção 6. Para consulta em uma instalação
+aprovada, use <code>help(package = "EcoOrd")</code>,
+<code>vignette(package = "EcoOrd")</code> e
+<code>EO_capabilities()</code>. O catálogo HTML desta distribuição serve
+à árvore-fonte extraída; os caminhos para <code>man/</code> e
+<code>vignettes/</code> não são preservados na mesma forma na instalação
+R.</p>
+<h1 id="do-delineamento-à-seleção-do-método">2. Do delineamento à
+seleção do método</h1>
+<ol type="1">
+<li>Verifique unidades amostrais, esforço de coleta, zeros, espécies
+raras e correspondência exata entre identificadores de sítios e
+metadados. Declare a unidade experimental, blocos, conglomerados, tempo
+e coordenadas em <code>EO_design_audit()</code> quando pertinentes.</li>
+<li>Use <code>EO_preflight()</code> para a triagem e
+<code>EO_recommend()</code> para organizar as opções condicionais à
+pergunta científica. Nenhuma dessas funções certifica a troca de
+observações ou substitui o conhecimento do delineamento.</li>
+<li>Escolha transformação, dissimilaridade, modelo e inferência de
+acordo com a escala das variáveis, a hipótese e a dependência dos dados.
+Não selecione apenas pelo menor valor de p.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pergunta</th>
+<th style="text-align: left;">Interfaces de referência</th>
+<th style="text-align: left;">Cuidado principal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Estrutura de dissimilaridades</td>
+<td style="text-align: left;"><code>EO_pcoa</code>,
+<code>EO_nmds</code></td>
+<td style="text-align: left;">Inércia negativa; stress e
+convergência</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gradientes de abundância</td>
+<td style="text-align: left;"><code>EO_ca</code>,
+<code>EO_dca</code></td>
+<td style="text-align: left;">Geometria qui-quadrado; comprimento do
+gradiente</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Relação com ambiente</td>
+<td style="text-align: left;"><code>EO_rda</code>, <code>EO_cca</code>,
+<code>EO_dbrda</code></td>
+<td style="text-align: left;">Transformação, colinearidade, inércia
+restrita e residual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Discriminação de grupos</td>
+<td style="text-align: left;"><code>EO_cap</code></td>
+<td style="text-align: left;">LDA após PCoA; validação interna não é
+externa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Partição e seleção</td>
+<td style="text-align: left;"><code>EO_varpart</code>,
+<code>EO_forward_sel</code></td>
+<td style="text-align: left;">Frações ajustadas e inferência
+pós-seleção</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grupos e dispersão</td>
+<td style="text-align: left;"><code>EO_test</code>,
+<code>EO_permdisp</code>, <code>EO_permanova_diagnostic</code></td>
+<td style="text-align: left;">Hipóteses distintas; restrições de
+permutação</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resposta temporal e espaço</td>
+<td style="text-align: left;"><code>EO_prc</code>,
+<code>EO_dbmem</code>, <code>EO_spatial_rda</code></td>
+<td style="text-align: left;">Perfis completos; coordenadas cartesianas
+e dependência</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Atributos e associações</td>
+<td style="text-align: left;"><code>EO_rlq</code>,
+<code>EO_fourthcorner</code>, <code>EO_indicator</code>,
+<code>EO_simper</code></td>
+<td style="text-align: left;">Troca de sítios/espécies; decomposição não
+implica causalidade</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Modelos de comunidade</td>
+<td style="text-align: left;"><code>EO_gllvm</code>,
+<code>EO_mvabund</code></td>
+<td style="text-align: left;">Módulos opcionais; esforço e pressupostos
+do modelo</td>
+</tr>
+</tbody>
+</table>
+<p>CCA não linear é uma interface própria
+(<code>EO_cca_nonlinear</code>); sua comparação global com CCA linear
+não implica validação para todos os delineamentos. Consulte v11 e v12.
+CAP não é sinônimo de CCA nem de dbRDA.</p>
+<h1 id="exemplo-mínimo-de-exploração">3. Exemplo mínimo de
+exploração</h1>
+<p>O exemplo usa <code>dune</code> e <code>dune.env</code>,
+disponibilizados por vegan. Código para execução local; nenhuma saída
+numérica da candidata é apresentada aqui.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(EcoOrd)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(dune, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(dune.env, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">rownames</span>(dune), <span class="fu">rownames</span>(dune.env)))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">EO_preflight</span>(dune)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">EO_recommend</span>(dune, <span class="at">goal =</span> <span class="st">&quot;explore&quot;</span>, <span class="at">lang =</span> <span class="st">&quot;pt&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">EO_pcoa</span>(dune, <span class="at">distance =</span> <span class="st">&quot;bray&quot;</span>, <span class="at">correction =</span> <span class="st">&quot;lingoes&quot;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">EO_table</span>(fit)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">EO_interpret</span>(fit, <span class="at">lang =</span> <span class="st">&quot;pt&quot;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">EO_scree</span>(fit)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">EO_plot</span>(fit, <span class="at">group =</span> dune.env<span class="sc">$</span>Management)</span></code></pre></div>
+<p>A correção de Lingoes foi escolhida apenas para ilustrar a API, não
+como escolha universal. Compare alternativas com
+<code>EO_sensitivity_compare()</code> ou
+<code>EO_sensitivity_batch()</code> quando aplicáveis. NMDS deve ser
+interpretada por stress, não por percentuais de inércia. Em ordenações
+restritas, identifique o denominador da inércia, a origem dos escores e
+o escalonamento antes de comparar painéis.</p>
+<h1 id="inferência-e-estabilidade">4. Inferência e estabilidade</h1>
+<ul>
+<li><code>EO_permutation_plan()</code> requer uma declaração de
+delineamento. Para estruturas dependentes, forneça um controle explícito
+de <code>permute::how()</code> e justificativa de randomização. Não
+combine plano e estratos separados. Documente permutações admissíveis,
+efetivas e modo de enumeração ou amostragem. O plano não comprova
+permutabilidade.</li>
+<li>Não interprete PERMDISP como pré-teste obrigatório de PERMANOVA;
+diferenças de dispersão podem contribuir para a rejeição de hipóteses
+baseadas em dissimilaridades, especialmente com grupos
+desbalanceados.</li>
+<li>Use <code>EO_bootstrap()</code> apenas com contexto e esquema
+coerentes com a unidade de reamostragem.
+<code>EO_bootstrap_interval()</code> aceita percentil, básico, normal
+corrigido por viés e BCa sob requisitos próprios. Preserve tentativas
+inválidas como NA e informe contagens efetivas. BCa requer jackknife
+compatível; não há substituição automática do esquema.</li>
+<li><code>EO_axis_alignment()</code>,
+<code>EO_subspace_stability()</code>, <code>EO_metric_stability()</code>
+e <code>EO_third_axis_stability()</code> ajudam a distinguir
+estabilidade de eixos, subespaços, rankings e direções. Autovalores
+empatados podem tornar eixos individuais não identificáveis. Os limiares
+de estabilidade não são testes inferenciais.</li>
+<li>Contribuição relativa, cos², projeção suplementar e associação
+ambiental não são intercambiáveis. Use
+<code>EO_metric_dictionary()</code>, <code>EO_contributions()</code>,
+<code>EO_species_projection()</code> e
+<code>EO_environment_importance()</code> conforme a classe e a base
+geométrica.</li>
+</ul>
+<h1 id="tabelas-figuras-e-relatório">5. Tabelas, figuras e
+relatório</h1>
+<p><code>EO_publication_table()</code> prepara os valores e metadados
+editoriais; <code>EO_export_table()</code> exporta HTML, LaTeX, DOCX,
+XLSX e CSV. <code>EO_export_collection()</code> organiza coleções. Os
+formatos preservam os valores de origem dentro das limitações
+documentadas de cada formato. DOCX e XLSX requerem dependências
+opcionais. CSV brasileiro usa separador de campos ponto e vírgula e
+decimal vírgula, sem alterar os dados de origem.</p>
+<p>Em figuras, prefira os escores observados, identificação de eixos e
+escalas, legenda, unidades e texto alternativo.
+<code>EO_ordination_2d()</code> e <code>EO_constrained_2d()</code>
+oferecem visualizações específicas. <code>EO_ordination_3d()</code>
+requer justificativa de três dimensões por padrão; diferencie projeções,
+regiões de dispersão e regiões de confiança condicionais. Use
+<code>EO_save_plot()</code> para exportação e
+<code>EO_plot_alt_text()</code> para texto alternativo. A apresentação
+bilíngue e os separadores decimais devem ser conferidos no ambiente
+final.</p>
+<p><code>EO_report_bundle()</code> reúne tabelas, figuras e resultados
+disponibilizados, incluindo seções de métricas, estabilidade e tabelas
+preparadas. Use <code>bootstrap = FALSE</code> quando não desejar
+reamostragem automática. Não associe um resultado de teste ou de
+bootstrap de outro delineamento ao objeto analisado. Confira os
+artefatos com a vinheta v60 e o checklist editorial.</p>
+<h1 id="validação-local-e-liberação">6. Validação local e liberação</h1>
+<p>Na raiz da árvore-fonte, consulte
+<code>inst/validation/VALIDACAO_LOCAL_10B.md</code> para os comandos
+completos de PowerShell. O executor <code>windows_runner_10B.py</code>
+exige Python 3.9+ e executáveis R e Rscript da mesma instalação. Use
+diretório de saída novo e externo à fonte. O modo <code>--dry-run</code>
+apenas planeja. Os perfis static, smoke e full registram resultados por
+etapa; o perfil estático também precisa de R para concluir sua etapa
+nativa. Nenhum software é instalado pelo executor.</p>
+<p>A fase 08 preparou estudos prospectivos de cobertura, erro tipo I,
+poder e geometria. A fase 09 consolidou critérios, benchmarks,
+comparações de referência, revisão editorial e dossiê. A fase 10 prepara
+a candidata e a execução local. Inspecione <code>execution.json</code>,
+os logs de cada etapa, <code>dossier/dossier.json</code> e
+<code>dossier/review-template.csv</code>. A aprovação requer evidências
+da versão atual e revisão humana, inclusive compatibilidade entre
+ambientes; não há autorização automática de publicação.</p>
+<h1 id="documentação-e-trilhas-de-estudo">7. Documentação e trilhas de
+estudo</h1>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Trilha</th>
+<th style="text-align: left;">Vinhetas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fundamentos e casos aplicados</td>
+<td style="text-align: left;">v00 a v10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Métodos adicionais e interpretação</td>
+<td style="text-align: left;">v11 a v25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Métricas e incerteza</td>
+<td style="text-align: left;">v26 a v32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Figuras e exportação</td>
+<td style="text-align: left;">v33 a v46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Delineamento, alinhamento e
+estabilidade</td>
+<td style="text-align: left;">v47 a v51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Calibração científica</td>
+<td style="text-align: left;">v52 a v56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Validação, desempenho e liberação</td>
+<td style="text-align: left;">v57 a v64</td>
+</tr>
+</tbody>
+</table>
+<p>O catálogo de documentação da fonte (<code>catalogo.html</code> e
+<code>catalogo.csv</code>) associa cada item ao arquivo correspondente.
+As vinhetas são fontes R Markdown; não foram compiladas nesta candidata.
+O atlas, as nove fichas de consulta, o cookbook e o acervo bibliográfico
+foram preservados como materiais anteriores. A lista bibliográfica
+canônica está em <code>inst/references/EcoOrd-References.bib</code>, com
+cópia em <code>vignettes/references.bib</code>. Os metadados
+bibliográficos exigem revisão antes da submissão.</p>
+</body>
+</html>

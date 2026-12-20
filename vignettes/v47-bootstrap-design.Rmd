@@ -1,0 +1,76 @@
+---
+title: "Bootstrap sampling units and draw audit / Unidades de reamostragem e auditoria bootstrap"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bootstrap sampling units and draw audit}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+`EO_bootstrap()` and `EO_metric_bootstrap()` share the declared-design sampler.
+Independent sites can be resampled individually; independent sites in fixed
+blocks are resampled within each block; independent clusters are sampled as
+whole units, keeping the original sequence of rows. Unequal cluster sizes
+produce variable numbers of observations. The declaration does not prove
+independence. Three clusters is a computational minimum, not a guarantee of
+coverage. Repeated visits to the same experimental unit must not be sampled as
+independent units. Spatial, crossed and nested block-plus-cluster dependence
+and model-based parametric simulation require additional methods.
+
+## Português
+
+As duas interfaces compartilham a reamostragem por delineamento declarado.
+Sítios independentes podem ser sorteados individualmente; sítios independentes
+em blocos fixos são sorteados dentro dos blocos; grupos independentes são
+sorteados por inteiro, preservando a ordem das observações. Grupos de tamanhos
+diferentes produzem réplicas com números distintos de linhas. A declaração não
+comprova independência. Três grupos constituem um mínimo computacional, não
+uma garantia de cobertura. Medidas repetidas na mesma unidade não devem ser
+sorteadas como unidades independentes. Dependência espacial, cruzada, blocos
+com grupos aninhados e simulação paramétrica exigem métodos próprios.
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package = "vegan")
+f <- EO_pcoa(dune, distance = "bray", correction = "lingoes")
+# Illustrative grouping, not the actual dune sampling design.
+# Agrupe os sítios de forma ilustrativa, não como delineamento real de dune.
+u <- rep(letters[1:5], each = 4)
+d <- EO_design_audit(rownames(dune), unit_id = u, design = "clustered")
+b <- EO_bootstrap(f, design = d, B = 999, axes = 1:2, seed = 2026)
+b$audit
+b$resampling_summary
+b$ci_eigenvalues
+b$ci_scores
+```
+
+## Conditional precision / Precisão condicional
+
+With / Com $B$ attempted draws / tentativas and / e $B_v$ successful refits:
+
+$$\widehat{q}=B_v/B,\qquad SE_{MC}(\widehat{q})=\sqrt{\widehat{q}(1-\widehat{q})/B}.$$
+
+This is a binomial simulation precision approximation for the success rate,
+not the uncertainty of the interval endpoints. At zero or one it is zero by
+construction and does not prove a zero failure probability or exact coverage.
+Intervals are conditional on successful fits and, for site scores, inclusion
+in the resample and Procrustes reference alignment. Effective counts vary by
+axis and site. BCa for explicit designs is not yet implemented. Legacy null
+probabilities are descriptive, not certified hypothesis tests.
+
+Trata-se de uma aproximação binomial da precisão de Monte Carlo da proporção
+de sucesso, não da incerteza dos limites dos intervalos. Nos extremos zero e
+um ela é nula por construção, sem comprovar ausência de falhas ou cobertura
+exata. Os intervalos são condicionados aos ajustes bem-sucedidos e, para os
+escores dos sítios, à inclusão na réplica e ao alinhamento de referência.
+As contagens efetivas variam por eixo e sítio. O BCa para delineamentos
+explícitos ainda não foi implementado. As probabilidades nulas históricas
+são descritivas, não testes certificados.
+
+## Reference / Referência
+
+Field, C. A.; Welsh, A. H. (2007). Bootstrapping clustered data. Journal of the
+Royal Statistical Society Series B, 69(3), 369–390.
+<https://doi.org/10.1111/j.1467-9868.2007.00593.x>.

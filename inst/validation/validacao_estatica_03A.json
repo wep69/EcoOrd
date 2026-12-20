@@ -1,0 +1,27 @@
+{
+  "version": "0.6.0.9017",
+  "changed_files": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/interpret.R",
+    "README.md",
+    "inst/validation/RELATORIO_03A.md",
+    "inst/validation/check_candidate.R",
+    "man/EO_interpret.Rd",
+    "tests/testthat/test-interpret.R",
+    "vignettes/v19-scientific-interpretation.Rmd"
+  ],
+  "lexical_balance_only": {
+    "R/interpret.R": true,
+    "inst/validation/check_candidate.R": true,
+    "tests/testthat/test-interpret.R": true
+  },
+  "prior_R_tests_cookbook_references_byte_identical": true,
+  "exports": 54,
+  "contracts": 25,
+  "test_files": 35,
+  "vignettes": 20,
+  "R_runtime": "MISSING",
+  "validation": "source-inventory PASS; R-runtime MISSING; exit 2 (before final report addition and minor status handling); R tests not executed"
+}

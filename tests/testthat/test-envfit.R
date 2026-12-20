@@ -28,9 +28,10 @@ test_that("EO_envfit on an EcoOrd object matches envfit on its scores", {
   skip_if_not_installed("vegan")
   data(dune, package = "vegan")
   data(dune.env, package = "vegan")
-  eo_dbrda <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
+  ## Bray-Curtis is semimetric; the documented negative-eigenvalue warning is expected.
+  expect_warning(eo_dbrda <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
                        distance = "bray", correction = "none",
-                       permutations = 99, seed = 1)
+                       permutations = 99, seed = 1), "negative eigenvalues")
   env <- dune.env[, c("A1", "Management")]
   eo <- EO_envfit(eo_dbrda, env, permutations = 99, seed = 1)
   set.seed(1)

@@ -1,0 +1,21 @@
+id,scope,criterion,evidence,status
+01,all,Confirm version and source manifest; separate historical evidence,,PENDING
+02,scientific,Match fitted population and experimental unit to tables and figures,,PENDING
+03,scientific,Check distance correction and inertia denominator; do not treat NMDS stress as inertia,,PENDING
+04,scientific,Check exchangeability and permutation counts; separate dispersion and location,,PENDING
+05,scientific,Check interval estimand and level; resampling unit and failed draws,,PENDING
+06,tables,Compare raw and adjusted p values and correction family; verify notes and units,,PENDING
+07,tables,Inspect all rows and columns; verify missingness and negative estimates,,PENDING
+08,locale,Inspect decimal point and comma; identifiers and Unicode must survive,,PENDING
+09,figures,Inspect axis labels and units; scaling and aspect ratio; clipping,,PENDING
+10,figures,Inspect colors and redundant encodings; grayscale legibility and alt text,,PENDING
+11,figures,Inspect mathematical notation and scientific exponent; no false zero,,PENDING
+12,figures,Inspect resolution and vector PDF content; no text clipping,,PENDING
+13,report,Inspect embedded figures; failures and explicit truncation; no private data leakage,,PENDING
+14,latex,Compile with Unicode-capable engine; inspect pagination and table numbering,,PENDING
+15,word,Open DOCX; inspect editable cells and superscripts; verify values and repeated headers,,PENDING
+16,excel,Open XLSX; inspect raw and display sheets; compare types and numeric precision,,PENDING
+17,vignettes,Build all current vignettes; inspect warnings and figure outputs,,PENDING
+18,examples,Execute current Rd examples; review optional engines and skipped examples,,PENDING
+19,history,Review historical infographic and cookbook claims before any republication,,PENDING
+20,references,Verify bibliography metadata and link availability before publication,,PENDING

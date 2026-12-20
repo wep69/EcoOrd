@@ -1,0 +1,29 @@
+{
+  "version": "0.6.0.9047",
+  "base": "EcoOrd_0.6.0.9046_07B.zip",
+  "changed_files": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/bootstrap-interval.R",
+    "R/bootstrap.R",
+    "README.md",
+    "inst/validation/RELATORIO_07C.md",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-07C.csv",
+    "inst/validation/verificacao_intervalos_07C.json",
+    "inst/validation/verificar_intervalos_07C.py",
+    "man/EO_bootstrap.Rd",
+    "man/EO_bootstrap_interval.Rd",
+    "tests/testthat/test-bootstrap-interval.R",
+    "vignettes/v49-bootstrap-calibration.Rmd"
+  ],
+  "removed_files": [],
+  "exports": 82,
+  "rd": 82,
+  "testthat_files": 65,
+  "vignettes": 50,
+  "lexical_check": "passed for modified R scripts, not R parse",
+  "runtime": "not executed",
+  "source_inventory": "PASS"
+}

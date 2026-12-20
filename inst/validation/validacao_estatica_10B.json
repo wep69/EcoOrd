@@ -1,0 +1,30 @@
+{
+  "version": "0.6.0.9061",
+  "phase": "10B",
+  "native_R": "PENDING_LOCAL",
+  "native_Windows": "PENDING_LOCAL",
+  "runner_tests": 19,
+  "preflight_regression_tests": 13,
+  "release_regression_tests": 15,
+  "source_inventory": "PASS",
+  "editorial_source": "PASS",
+  "portability_preflight": "PASS",
+  "real_no_R_integration": "EXPECTED_BLOCKED_WITH_PENDING_DOSSIER",
+  "production_R_preserved": true,
+  "changed_previous_files": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "README.md",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/windows-11-validation-guide.md"
+  ],
+  "added_files": [
+    "inst/validation/RELATORIO_10B.md",
+    "inst/validation/VALIDACAO_LOCAL_10B.md",
+    "inst/validation/validacao_estatica_10B.json",
+    "inst/validation/verificar_runner_10B.py",
+    "inst/validation/windows_runner_10B.py",
+    "vignettes/v63-local-validation-runner.Rmd"
+  ],
+  "cran_check": "PENDING_LOCAL"
+}

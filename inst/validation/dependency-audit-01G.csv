@@ -1,0 +1,22 @@
+package,declared_minimum,classification,purpose,existence,decision,source
+ape,5.8-1,Imports,"PCoA, CAP",confirmed,retain,https://cran.r-project.org/package=ape
+vegan,2.7-8,Imports,ordination and tests,confirmed,retain; engine-object contract,https://cran.r-project.org/package=vegan
+ggplot2,3.4.0,Imports,linewidth; graphics,confirmed,retain; linewidth introduced in 3.4.0,https://cran.r-project.org/src/contrib/Archive/ggplot2/
+glmnet,5.2,Imports,NCCA LASSO and CV,confirmed,retain pending optional-route validation,https://cran.r-project.org/package=glmnet
+MASS,,Imports,CAP LDA,unversioned,retain,https://cran.r-project.org/package=MASS
+permute,,Imports,explicit permutation plans,unversioned,retain; explicit API use,https://cran.r-project.org/package=permute
+stats,,Imports,statistics,base,retain,
+utils,,Imports,utilities,base,retain,
+grDevices,,Imports,graphics devices,base,retain,
+tools,,Imports,file_path_sans_ext,base,add declaration,
+methods,,removed,no direct call identified,base,remove direct declaration; check locally,
+graphics,,removed,no direct call identified,base,remove direct declaration; check locally,
+ade4,1.7-24,Suggests,CA cross-check,confirmed,retain; minimal necessity unproven,https://cran.r-project.org/package=ade4
+adespatial,0.3-30,Suggests,forward selection cross-check,confirmed,retain; minimal necessity unproven,https://cran.r-project.org/package=adespatial
+BiodiversityR,2.18-1,Suggests,CAP cross-check,confirmed,retain; minimal necessity unproven,https://cran.r-project.org/package=BiodiversityR
+htmlwidgets,1.6.0,Suggests,HTML export,confirmed,retain,https://cran.r-project.org/src/contrib/Archive/htmlwidgets/
+plotly,4.10.0,Suggests,3D,confirmed,retain,https://cran.r-project.org/src/contrib/Archive/plotly/
+testthat,3.0.0,Suggests,edition 3 tests,confirmed,retain,https://cran.r-project.org/src/contrib/Archive/testthat/
+knitr,,Suggests,vignettes,unversioned,retain,
+rmarkdown,,Suggests,vignettes,unversioned,retain,
+R,4.1.0,Depends,language/runtime,historical release,retain; actual minimum pending matrix,https://cran.r-project.org/src/base/R-4/

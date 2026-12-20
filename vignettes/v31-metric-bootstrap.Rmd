@@ -1,0 +1,67 @@
+---
+title: "Bootstrap uncertainty of ordination metrics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bootstrap uncertainty of ordination metrics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Scope and sampling / Escopo e amostragem
+
+`EO_metric_bootstrap()` refits the ordination on the declared sampling units. It does not reuse permutation indices, test null hypotheses or automatically select axes. This interface complements rather than changes `EO_bootstrap()`. It currently covers species contributions for CA, RDA and CCA; supplementary species projection and selected-basis fit for PCoA, NMDS and dbRDA; and environmental associations for RDA, CCA and dbRDA. Standard fitting settings, stored community, and aligned predictors are required. Site-specific contributions, CAP, DCA, nonlinear CCA, model-based methods and spatial/crossed bootstrap are deferred.
+
+Declare as unidades amostrais independentes antes da reamostragem. Para observações independentes, sorteiam-se linhas com reposição. Para blocos fixos com linhas independentes, sorteiam-se unidades dentro de cada bloco, mantendo seu tamanho. Para grupos amostrais independentes ou medidas repetidas, sorteiam-se grupos inteiros com reposição, sem blocos adicionais. Todos os pares resposta/preditores são preservados. A validade da amostragem depende do delineamento; essa reamostragem de pares não substitui o bootstrap residual em delineamentos fixos, nem o teste de randomização. Dependência espacial ou cruzada exige uma estratégia específica.
+
+## Axis identification / Identificação dos eixos
+
+Spectral axes with distinct eigenvalues retain their order. On the matched resampled rows, a sign is chosen from the correlation of each corresponding axis. Low correlations, stronger cross-axis correspondence, lost axes and small adjacent relative eigenvalue gaps are rejected. The default gap of 0.05 and similarity threshold of 0.7 are configurable screening heuristics, not calibrated tests. Orthogonal Procrustes is only a diagnostic for eigenaxes, since rotation could change inertia attribution. For NMDS the complete configuration is centered and aligned by orthogonal rotation/reflection, without dilation, conditional on the reference orientation; the best solution must be repeated in the original and replicate fits.
+
+Se $X$ e $Y$ são as matrizes centradas dos escores de referência e da réplica nas linhas sorteadas, a decomposição $Y^\top X=U D V^\top$ fornece a transformação ortogonal $Q=UV^\top$. A similaridade descritiva é $\mathrm{tr}(D)/(\|X\|_F\|Y\|_F)$. Não há reescala dos autovalores. Os limiares são conservadores; não se produzem intervalos por eixo para subespaços quase empatados. Para cos2 e frações direcionais, a dimensão da base completa deve ser mantida, o que pode impedir a estimação na PCoA com reposição.
+
+## Effective denominators / Denominadores efetivos
+
+For each entity, the percentile interval is the empirical quantile at probabilities $(1-c)/2$ and $(1+c)/2$, with coverage target $c$. Missing or failed draws are not replaced. `B_valid` and `B_attempted` are per-metric counts. Intervals are suppressed unless both the minimum count and valid proportion are met. The frequency of Top N inclusion uses its own denominator `rank_valid`: if a finite reference competitor is missing, the whole ranking for that axis is unavailable in the replicate. Exact cutoff ties are included. The flag `rank_threshold_met` reports the same count/fraction screen, not a guarantee of reliability.
+
+Os intervalos são condicionais às réplicas válidas, não simultâneos e não calibrados para cobertura após seleção. Examine os motivos das falhas, a alteração do posto e a sensibilidade aos limiares. O padrão B=999 não garante precisão para quantis extremos. Espécies ausentes ou níveis de fatores perdidos podem invalidar ajustes. Não se atribui zero a estimativas ausentes. Frequências Top N não são probabilidades posteriores nem testes de hipótese.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_ca(dune)
+a <- EO_design_audit(rownames(dune), design="independent")
+b <- EO_metric_bootstrap(f,"contributions","contribution_relative",
+  axes=1,design=a,B=999,seed=2026,lang="pt")
+b$summary
+b$audit
+EO_metric_bootstrap_plot(b,top_n=10,lang="pt")
+```
+
+## Agronomic example / Exemplo agronômico
+
+Simulated repeated plots, not field observations. The plot is the sampling unit. Parcelas simuladas; não são observações de campo.
+
+```{r, eval=FALSE}
+set.seed(2026)
+unit <- rep(paste0("P",1:16),each=3)
+time <- rep(1:3,16)
+site <- paste0(unit,"_",time)
+mo <- rep(runif(16,1,4),each=3)+time/10
+x <- cbind(A=20+8*mo+rpois(48,2),B=40-5*mo+rpois(48,2),C=12+rpois(48,3))
+rownames(x) <- site
+a <- EO_design_audit(site,unit_id=unit,design="repeated",time=time)
+f <- EO_ca(x)
+b <- EO_metric_bootstrap(f,"contributions","cos2",
+  axes=1,design=a,B=999,seed=2,lang="pt")
+b$summary
+head(b$indices)
+```
+
+No permutation test is performed in this example. Nenhum teste de permutação é realizado neste exemplo.
+
+## References / Referências
+
+- Vegan documentation, Procrustes rotation: <https://vegandevs.github.io/vegan/reference/procrustes.html>.
+- R Journal, Bootstrapping Clustered Data in R using lmeresampler: <https://journal.r-project.org/articles/RJ-2023-015/>.

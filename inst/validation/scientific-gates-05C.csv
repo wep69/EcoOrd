@@ -1,0 +1,10 @@
+gate,criterion,status
+05C-scaling,Compare LC WA species biplot and factor centroids to vegan in scaling 1 and 2,pending_R
+05C-pairs,Verify exact site identity and LC WA paired geometry,pending_R
+05C-inertia,Check total and partial denominators with negative spectrum in dbRDA,pending_R
+05C-supplementary,Check weighted centroids in actual displayed basis and reject ambiguous site identities,pending_R
+05C-nonlinear,Check LC conversion and never draw unsigned strategy 2 as directions; suppress legacy frequencies,pending_R
+05C-CAP,Check canonical axes trace test and no inertia percentage,pending_R
+05C-rank,Confirm exact-name mapping and unchanged site/species points,pending_R
+05C-annotation,Verify global test source valid counts and bilingual plotmath rendering,pending_R
+05C-render,Inspect triplots and export PDF SVG PNG on Windows,pending_R

@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "positive_support_bound": true,
+    "constant_profile_totals": true,
+    "euclidean_pseudo_f_identity": true,
+    "chi_square_pseudo_f_identity": true,
+    "response_label_inverse_F": true,
+    "ANOSIM_label_direction": true,
+    "ANOSIM_ties": true,
+    "exact_whole_cluster_space": true,
+    "exact_null_superuniform": true,
+    "row_negative_control_inflation_example": true,
+    "blocked_exact_space": true,
+    "observed_once_plus_one": true,
+    "unresolved_rate_bounds": true,
+    "simulation_cell_count": true
+  },
+  "passed": 14,
+  "total": 14,
+  "exact_control_alpha": 0.1,
+  "exact_control_whole_cluster_rate": 0.1,
+  "exact_control_wrong_row_rate": 0.2,
+  "scope": "Independent Python only; EcoOrd R not run"
+}

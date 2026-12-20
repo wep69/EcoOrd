@@ -1,0 +1,16 @@
+PASS source-inventory: 87 exports; 22 table classes; 84 Rd pages; metric registry, help examples and bibliography copies checked
+PASS editorial-09D-source: exit=0; logs/editorial-09D-source.log
+PASS documentation-10C-source: exit=0; logs/documentation-10C-source.log
+PASS preflight-10A-source: exit=0; logs/preflight-10A-source.log
+PASS runtime-pair-10A: Compare logs/runtime-R-identity.log and logs/runtime-Rscript-identity.log
+PASS runtime: exit=0; logs/runtime.log
+PASS static-R: exit=0; logs/static-R.log
+PASS dependencies: exit=0; logs/dependencies.log
+PASS install: exit=0; logs/install.log
+PASS installed-smoke: exit=0; logs/installed-smoke.log
+PASS testthat: exit=0; logs/testthat.log
+MANUAL testthat-skip-review: Review per-file results and every skip, especially optional-engine tests; no skip constitutes a pass
+PASS build: exit=0; logs/build.log
+PASS tarball-sha256: 9c8ec1f8c6e1c80240d5749432ed2f0c26a8d17e6f214a6581a7750b905921c1
+PASS check: exit=0; Status: 3 NOTEs; review all NOTEs
+MANUAL notes-review: Review 00check.log and all NOTEs; no automatic release

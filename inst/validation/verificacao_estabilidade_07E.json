@@ -1,0 +1,22 @@
+{
+  "independent_python_not_R": true,
+  "checks": {
+    "rotation_scale_translation_similarity": true,
+    "rotation_angles": true,
+    "rotation_projector_distance": true,
+    "angles_external_scipy": true,
+    "projector_identity": true,
+    "rank_loss_not_zero_distance": true,
+    "rank_loss_common_angles_near_zero": true,
+    "rank_frequency": true,
+    "rank_support_attempted": true,
+    "joint_conditional": true,
+    "joint_attempted": true,
+    "unknowns_retained": true,
+    "third_axis_insufficient_attempted_support": true,
+    "all_pairs": true,
+    "validity_min_count": true
+  },
+  "passed": 15,
+  "total": 15
+}

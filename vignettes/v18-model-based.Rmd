@@ -1,0 +1,73 @@
+---
+title: "Model-based community analysis"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Model-based community analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The pilot separates latent-variable ordination [@korhonen2025] from species-wise GLM inference [@wang2012]. For independent rows with equal sampling effort, the GLLVM linear predictor is
+
+$$g(\mu_{ij})=\beta_{0j}+\mathbf{x}_i^\top\boldsymbol\beta_j+\mathbf{u}_i^\top\boldsymbol\theta_j.$$
+
+Latent scores are not eigenvalues, percentages of inertia, cos-squared or evidence of causal species interactions. Their orientation can change between fits. Choose the dimension and distribution explicitly; inspect gradients, engine convergence, residuals, sensitivity to starts and the native model. The pilot does not certify the Hessian or estimate uncertainty for latent scores.
+
+For manyglm, the joint likelihood-ratio statistic compares all supplied additive predictors with the intercept-only model. PIT-trap resamples under the null, not by simple permutation of treatment labels. Species-level tests use the same global hypothesis, with Holm by default; BH and BY are options. The approximate Monte Carlo error is $\sqrt{\widehat p(1-\widehat p)/B}$ for raw p only, conditional on complete engine-reported draws and finite null statistics. The engine result is retained when auditable p-values are withheld. No dependence, offset, or unequal sampling effort is supported.
+
+## Ecological example
+
+The spider data from mvabund can illustrate an analysis, but field independence and equal effort must be justified before running the model. This example is not evaluated because those sampling assumptions are not established here and optional engines require runtime validation.
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(spider, package = "mvabund")
+y <- as.matrix(spider$abund)
+e <- as.data.frame(spider$x)
+# Verify site identifiers independently before setting them, if necessary.
+stopifnot(identical(rownames(y), rownames(e)))
+# Only after verifying the original sampling protocol:
+# fit <- EO_gllvm(y, e, family = "negative.binomial", k = 2,
+#                 independent = TRUE, rationale = "Verified sampling protocol", seed = 2026)
+# EO_table(fit, "diagnostics")
+# EO_plot_model(fit, "sites")
+```
+
+## Simulated agronomic example
+
+```{r}
+set.seed(2026)
+tr <- factor(rep(c("Control", "Treatment"), each = 30))
+eta <- outer(as.numeric(tr) - 1, c(.2, -.4, .3, 0, .5)) + 1.5
+lv <- rnorm(length(tr))
+eta <- eta + outer(lv, c(.3, -.5, .4, .2, -.1))
+y <- matrix(rpois(length(eta), exp(eta)), nrow(eta), ncol(eta),
+            dimnames = list(paste0("Plot", seq_along(tr)), paste0("Weed", 1:5)))
+e <- data.frame(treatment = tr, row.names = rownames(y))
+```
+
+```{r, eval=FALSE}
+fit <- EO_gllvm(y, e, family = "poisson", k = 2, n_init = 3,
+  independent = TRUE, rationale = "Independent simulated plots with equal effort", seed = 2026, lang = "pt")
+EO_table(fit, "diagnostics")
+EO_table(fit, "observed")
+EO_plot_model(fit, "qq", lang = "pt")
+EO_plot_model(fit, "species", lang = "pt")
+# Compare an unconstrained latent fit with a classical configuration only descriptively.
+fit0 <- EO_gllvm(y, family = "poisson", k = 2, independent = TRUE,
+  rationale = "Independent simulated plots", seed = 2026)
+# Classical Bray-Curtis requires nonempty sites.
+stopifnot(all(rowSums(y) > 0))
+pco <- EO_pcoa(y, distance = "bray", correction = "lingoes")
+EO_compare_model_ordination(fit0, pco$site_scores[,1:2,drop=FALSE])
+mg <- EO_mvabund(y, e, family = "poisson", B = 999,
+  independent = TRUE, rationale = "Independent simulated plots", seed = 2026, lang = "pt")
+EO_table(mg, "tests")
+EO_table(mg, "species")
+EO_plot_model(mg, "residuals", lang = "pt")
+```
+
+## Interpretação em português
+
+O GLLVM representa padrões de associação por uma distribuição de resposta e variáveis latentes. O teste manyglm avalia conjuntamente os preditores incluídos; os testes por espécie não identificam qual preditor específico explica a associação. O índice de variância/média observado apenas sinaliza características dos dados e não constitui teste de sobredispersão condicional. Inspecione resíduos quantílicos aleatorizados e sensibilidade a novas sementes. Não compare diretamente inércia, log-verossimilhança de aproximações distintas ou significância entre métodos. Os exemplos de ajuste acima não foram executados nesta versão candidata; a validação em R é necessária.

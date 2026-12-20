@@ -1,0 +1,51 @@
+{
+  "version": "0.6.0.9030",
+  "stage": "04G",
+  "changed": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "R/capabilities.R",
+    "R/metric-bootstrap.R",
+    "R/report-bundle.R",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "man/EO_capabilities.Rd",
+    "man/EO_metric_bootstrap_plot.Rd",
+    "man/EO_report_bundle.Rd"
+  ],
+  "added": [
+    "R/report-metrics.R",
+    "inst/validation/RELATORIO_04G.md",
+    "inst/validation/VALIDACAO_LOCAL_04G.md",
+    "inst/validation/contribution-capabilities-04G.csv",
+    "inst/validation/scientific-gates-04G.csv",
+    "tests/testthat/test-metric-report.R",
+    "vignettes/v32-integrated-metric-report.Rmd",
+    "inst/validation/validacao_estatica_04G.json"
+  ],
+  "removed": [],
+  "exports": 64,
+  "rd": 64,
+  "tests": 48,
+  "vignettes": 33,
+  "test_blocks_added": 5,
+  "lexical": "PASS (not R parse)",
+  "lexical_files": [
+    "R/capabilities.R",
+    "R/metric-bootstrap.R",
+    "R/report-bundle.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "R/report-metrics.R",
+    "tests/testthat/test-metric-report.R"
+  ],
+  "source_inventory": "PASS",
+  "runtime": "MISSING",
+  "validator_exit": 2,
+  "new_dependencies": 0,
+  "R_tests": "NOT RUN",
+  "plot_rendering": "NOT RUN",
+  "coverage_calibration": "NOT RUN"
+}

@@ -1,0 +1,44 @@
+{
+  "version": "0.6.0.9032",
+  "stage": "05B",
+  "changed": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R"
+  ],
+  "added": [
+    "R/ordination-2d.R",
+    "inst/validation/RELATORIO_05B.md",
+    "inst/validation/scientific-gates-05B.csv",
+    "inst/validation/verificacao_ellipse_05B.json",
+    "inst/validation/verificar_ellipse_05B.py",
+    "man/EO_ordination_2d.Rd",
+    "tests/testthat/test-ordination-2d.R",
+    "vignettes/v34-unrestricted-2d.Rmd",
+    "inst/validation/validacao_estatica_05B.json"
+  ],
+  "removed": [],
+  "exports": 70,
+  "rd": 70,
+  "tests": 50,
+  "vignettes": 35,
+  "test_blocks_added": 5,
+  "lexical": "PASS (not R parse)",
+  "lexical_files": [
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "R/ordination-2d.R",
+    "tests/testthat/test-ordination-2d.R"
+  ],
+  "source_inventory": "PASS",
+  "runtime": "MISSING",
+  "validator_exit": 2,
+  "new_dependencies": 0,
+  "R_tests": "NOT RUN",
+  "plot_rendering": "NOT RUN",
+  "independent_formula_check": "PASS",
+  "prior_tests_modified": []
+}

@@ -1,0 +1,57 @@
+---
+title: "Integrated publication tables / Integração de tabelas científicas"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Integrated publication tables}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+Prepare the tables once, then supply them to the report and collection exporter.
+The report embeds numbered copies and discloses display truncation. The collection
+exports every row, one file per table and format, to a new directory. No tests or
+fits are run by the new routes. The caller must establish that supplied tables,
+figures and interpretations refer to the intended model and analysis population.
+The numbering is local to the supplied table sequence, not to the entire report.
+The manifest records relative filenames, dimensions, bytes and MD5 checksums;
+it does not authenticate authorship. Session information describes the export
+session, not necessarily the historical fitting session. Explicit tables and
+notes may disclose identifiers. Keep original R objects separately for exact
+reproduction. Optional Word and Excel engines are required only for those formats.
+
+## Português
+
+Prepare as tabelas uma única vez e forneça os objetos ao relatório e à coleção.
+O relatório incorpora cópias numeradas, com indicação de eventual limite de
+exibição. A coleção exporta todas as linhas, um arquivo por tabela e formato,
+em um diretório novo. As novas rotas não executam testes nem ajustes. Cabe ao
+usuário confirmar a correspondência entre tabelas, figuras, interpretação e
+população analisada. A numeração é local à sequência fornecida, não a todo o
+relatório. O manifesto contém nomes relativos, dimensões, bytes e MD5; não
+comprova autoria. A sessão registrada é a da exportação, não necessariamente a
+do ajuste histórico. Tabelas e notas podem divulgar identificadores. Guarde os
+objetos R originais separadamente para reprodução exata. Word e Excel exigem
+motores opcionais somente quando solicitados.
+
+```{r}
+ library(EcoOrd)
+ data(dune, package="vegan")
+ fit <- EO_ca(dune)
+ tabs <- list(
+   EO_publication_table(fit, lang="pt"),
+   EO_publication_table(fit, "contributions",
+      table_args=list(entity="species",axes=1:2),lang="pt"))
+ destination <- tempfile("ecoord-tables-")
+ z <- EO_export_collection(tabs,destination,formats=c("html","latex","csv"),lang="pt")
+ z$manifest
+ unlink(destination,recursive=TRUE)
+```
+
+```{r, eval=FALSE}
+EO_report_bundle(fit,bootstrap=FALSE,publication_tables=tabs,
+                 file="relatorio.html",lang="pt")
+EO_export_collection(tabs,"colecao",formats=c("html","latex","docx","xlsx","csv"),
+                     lang="pt",csv_options=list(locale="br"))
+```

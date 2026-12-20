@@ -1,0 +1,10 @@
+key,doi,status,source,note
+vanDenBrink1999,10.1002/etc.5620180207,DOI_TITLE_MATCH,https://academic.oup.com/etc/article-abstract/18/2/138/7829948,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+dray2014,10.1890/13-0196.1,DOI_TITLE_MATCH,https://esajournals.onlinelibrary.wiley.com/doi/10.1890/13-0196.1,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+deCaceres2009,10.1890/08-1823.1,DOI_TITLE_MATCH,https://esajournals.onlinelibrary.wiley.com/doi/10.1890/08-1823.1,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+warton2012,10.1111/j.2041-210X.2011.00127.x,DOI_TITLE_MATCH,https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00127.x,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+korhonen2025,10.7717/peerj.20338,DOI_TITLE_MATCH,https://pubmed.ncbi.nlm.nih.gov/41403760/,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+wang2012,10.1111/j.2041-210X.2012.00190.x,DOI_TITLE_MATCH,https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2012.00190.x,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+tikhonov2020,10.1111/2041-210X.13345,DOI_TITLE_MATCH,https://researchportal.helsinki.fi/en/publications/joint-species-distribution-modelling-with-the-r-package-hmsc/,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+hui2016,10.1111/2041-210X.12514,DOI_TITLE_MATCH,https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12514,Title/DOI and author sequence checked; optional volume/pages not added; typography normalized.
+dray2006,10.1016/j.ecolmodel.2006.02.015,RECONFIRMED,https://www.sciencedirect.com/science/article/pii/S0304380006000925,"Existing key retained, not duplicated."

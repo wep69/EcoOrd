@@ -198,5 +198,7 @@ test_that("Procrustes alignment of identical configurations gives ss ~ 0", {
   Y3 <- X + matrix(rnorm(40, sd = 0.5), 20, 2)
   al3 <- EcoOrd:::eo_align_procrustes(X, Y3, seq_len(20), 1:2)
   expect_gt(al3$ss, 0.05)
-  expect_lt(al3$correlation, 0.9)
+  expect_lt(al3$correlation, 1)
+  expect_equal(al3$correlation, sqrt(max(0, 1 -
+    vegan::procrustes(X, Y3, symmetric = TRUE)$ss)), tolerance = 1e-10)
 })

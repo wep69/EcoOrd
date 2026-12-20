@@ -1,0 +1,45 @@
+---
+title: "Release dossier / Dossiê da versão candidata"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Release dossier}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+Use the source tree and a new output directory for each run. The full suite
+includes installation, tests, build/check, calibration, benchmarks, numerical
+references, editorial artifacts and historical examples. Run the secondary
+reference suite in a separately provisioned environment with different R or
+required dependency versions. This is not a complete minimum-version matrix.
+
+```sh
+python inst/validation/run_local_validation.py --release-suite --output ../eo-primary
+python inst/validation/run_local_validation.py --profile smoke --reference-check --output ../eo-secondary
+python inst/validation/release_audit_09E.py --primary ../eo-primary --secondary ../eo-secondary --output ../eo-dossier
+```
+
+Keep the source unchanged. Review all files and complete a copy of
+`review-template.csv` with the reviewer, ISO date, rationale and exact evidence
+keys from `evidence.json` (semicolon separated). Use `ACCEPT` or `REJECT` only
+when justified. Repeat the audit with `--review` pointing to that CSV and a new
+output path. Changes to the evidence invalidate the previous review seal.
+A complete review record never grants automatic release. The historical
+criteria and numbers are not evidence of this candidate. Native results remain
+pending until execution.
+
+## Português
+
+Execute a suíte completa em uma pasta nova, preservando a fonte. Em um segundo
+ambiente provisionado separadamente, execute o ensaio de referência. Os comandos
+acima consolidam os resultados; a segunda execução não substitui a matriz de
+versões mínimas. Confira todos os resultados, inclusive as células fora das
+faixas exploratórias, os controles negativos, as falhas de reamostragem,
+convergência, avisos, skips, exemplos e a revisão visual. Preencha uma cópia da
+ficha com nome, data ISO, justificativa e chaves exatas de `evidence.json`
+(separadas por ponto e vírgula). Repita a auditoria usando `--review` e uma pasta
+nova. A aprovação de publicação é uma decisão humana separada. O selo garante
+rastreabilidade do conteúdo selecionado, não autenticação do revisor. Não há
+resultados nativos desta candidata no ambiente de desenvolvimento.

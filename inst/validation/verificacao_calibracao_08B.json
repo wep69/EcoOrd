@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "strictly_positive_profiles": true,
+    "constant_row_totals": true,
+    "uniform_population_margins": true,
+    "CA_analytic": true,
+    "CCA_analytic": true,
+    "RDA_dbRDA_population_equivalence": true,
+    "unbalanced_sample_RDA_dbRDA_equivalence": true,
+    "unbalanced_sample_CA_svd_equivalence": true,
+    "distance_scale_under_four": true,
+    "positive_separated_targets": true,
+    "denominators": true,
+    "unresolved_bounds": true
+  },
+  "passed": 12,
+  "total": 12,
+  "population_eigenvalues": {
+    "CA": [
+      0.0533333333333333,
+      0.01960000000000001,
+      0.010000000000000004
+    ],
+    "CCA": [
+      0.05333333333333329,
+      0.0196
+    ],
+    "RDA": [
+      0.014047771919152338,
+      0.0050740180499700815
+    ],
+    "dbRDA": [
+      0.014047771919152342,
+      0.005074018049970081
+    ]
+  },
+  "native_R": "NOT_RUN"
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Independent numerical identities; not R package execution",
+  "arrow_length_ratio_error": 4.440892098500626e-16,
+  "arrow_angle_cosine_error": 2.220446049250313e-16,
+  "supplementary_centroid_error": 0.0,
+  "ncca_lc_scaling_error": 0.0
+}

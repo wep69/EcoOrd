@@ -1,0 +1,73 @@
+---
+title: "Axis identifiability and subspace stability / Identificabilidade de eixos e estabilidade de subespaços"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Axis identifiability and subspace stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+A sign reversal does not change an eigenvector direction. A swap or a rotation
+within a tied eigenspace can preserve geometry while changing individual axes.
+The pre-rotation diagnostic reports mutually unique correlation maxima without
+reordering the spectrum. Adjacent relative spectral gaps are evaluated using
+the complete supplied spectra. Thresholds are descriptive, not hypothesis tests.
+
+For centered matched score matrices, let $Q_X,Q_Y$ span their column spaces.
+The principal angles satisfy $\cos\theta_i=\sigma_i(Q_X^\top Q_Y)$.
+Projection distance is $\sqrt{r_X+r_Y-2\sum_i\cos^2\theta_i}$, with ranks
+$r_X,r_Y$. A smaller space can have zero angles to a larger space, so ranks
+must be inspected. Repeated sampled rows retain their multiplicities.
+
+## Português
+
+Uma inversão de sinal não altera a direção de um autovetor. Uma troca ou
+rotação dentro de um subespaço associado a autovalores iguais pode preservar
+a geometria e modificar os eixos individuais. A comparação antes da rotação
+identifica máximos mútuos e únicos de correlação absoluta, sem reordenar os
+autovalores. Os limiares de correlação e separação espectral são descritivos.
+
+Os ângulos principais são calculados por decomposição em valores singulares
+entre bases ortonormais das configurações centradas. A distância entre
+projetores incorpora as diferenças de posto. Ângulos pequenos não bastam
+para demonstrar estabilidade de todos os eixos. Os resultados dependem das
+linhas amostradas, não constituem inferência sobre subespaços populacionais.
+
+```{r}
+library(EcoOrd)
+x <- cbind(c(-1,-1,1,1),c(-1,1,-1,1))
+a <- EO_axis_alignment(x,x[,2:1],reference_eigenvalues=c(4,1),
+                       replicate_eigenvalues=c(4,1))
+a$correspondence
+a$geometry$angles_deg
+```
+
+```{r, eval=FALSE}
+data(dune, package="vegan")
+f <- EO_pcoa(dune,distance="bray",correction="lingoes")
+b <- EO_bootstrap(f,B=999,axes=1:2,seed=2026,
+  alignment_policy="ordered_scores")
+b$axis_correspondence
+b$subspace_diagnostics
+b$ci_scores
+```
+
+The default legacy policy retains Procrustes geometry. The optional ordered
+policy corrects signs and restores the matched reference centroid without
+scaling. Unidentified scores are set to NA while eigenvalues of accepted
+refits retain their original order and denominator. It supports positive
+spectral axes of PCoA, CA, RDA and CCA. BCa and null contexts are excluded.
+NMDS, DCA, dbRDA and nonlinear CCA receive geometric diagnostics only in this
+subphase. No interval coverage is guaranteed by the diagnostic.
+
+A opção ordenada não altera os autovalores das réplicas aceitas; os escores
+inadequados tornam-se ausentes, e os intervalos condicionam-se à correspondência
+identificável. Não se trata de correção de cobertura. O bootstrap de métricas
+mantém a sua regra própria de aceitação e registra postos e ângulos adicionais.
+
+References / Referências: vegan documentation for Procrustes,
+<https://vegandevs.github.io/vegan/reference/procrustes.html>;
+SciPy documentation for principal angles,
+<https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.subspace_angles.html>.

@@ -1,0 +1,32 @@
+test_that('local calibration preserves population targets and attempted denominators', {
+  e <- new.env(parent=globalenv())
+  sys.source(system.file('validation','calibrate_pcoa_08A.R',package='EcoOrd'),envir=e)
+  set.seed(9)
+  s <- e$eo08a_generate(12L,4L,c(4,2,1),.65)
+  expect_equal(dim(s$x),c(48L,3L))
+  expect_equal(s$truth,c(4,2,1))
+  expect_true(all(s$x>0))
+  expect_equal(as.integer(table(s$unit)),rep(4L,12))
+  raw <- data.frame(scenario='s',scheme='cluster',axis=1L,interval='basic',truth=4,
+    covered=c(TRUE,FALSE,NA,TRUE),width=c(2,3,NA,4),n_used=c(99,98,NA,99),B=99)
+  t <- e$eo08a_summary(raw)
+  expect_equal(t$coverage_conditional,2/3)
+  expect_equal(t$coverage_attempt_lower,.5)
+  expect_equal(t$coverage_attempt_upper,.75)
+  expect_equal(t$inner_validity_known,3L)
+  expect_equal(t$mean_width,3)
+})
+
+test_that('PCoA calibration smoke runs native bootstrap without dropping attempts', {
+  e <- new.env(parent=globalenv())
+  sys.source(system.file('validation','calibrate_pcoa_08A.R',package='EcoOrd'),envir=e)
+  set.seed(10)
+  s <- e$eo08a_generate(24L,1L,c(4,2,1),0)
+  # Named fit argument is required by the replay contract.
+  fit <- EO_pcoa(d=s$x,distance='euclidean',correction='none')
+  expect_equal(unname(fit$eigenvalues[1:3]/23),unname(eigen(cov(s$x),symmetric=TRUE)$values),tolerance=1e-7)
+  r <- e$eo08a_one(s,39L,.95,31L,'iid')
+  expect_equal(nrow(r),9L)
+  expect_true(all(r$B==39L))
+  expect_true(all(r$status=='ok'),info=paste(unique(r$reason),collapse='; '))
+})

@@ -1,0 +1,41 @@
+{
+  "label_permutations_including_observed": 24,
+  "nonobserved_permutations": 23,
+  "R_executed": false,
+  "simper": {
+    "observed": [
+      "7/20",
+      "7/20"
+    ],
+    "extreme_including_observed": [
+      8,
+      8
+    ],
+    "exact_p": [
+      "1/3",
+      "1/3"
+    ],
+    "mc_se": [
+      0,
+      0
+    ]
+  },
+  "indval": {
+    "observed": [
+      "17/20",
+      "17/20"
+    ],
+    "extreme_including_observed": [
+      8,
+      8
+    ],
+    "exact_p": [
+      "1/3",
+      "1/3"
+    ],
+    "mc_se": [
+      0,
+      0
+    ]
+  }
+}

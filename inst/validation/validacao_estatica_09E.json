@@ -1,0 +1,25 @@
+{
+  "version": "0.6.0.9059",
+  "phase": "09E",
+  "native_R": "PENDING_LOCAL",
+  "source_inventory": "PASS",
+  "editorial_source": "PASS",
+  "synthetic_release_tests": 15,
+  "synthetic_reference_tests": 15,
+  "changed_previous_files": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "README.md",
+    "inst/validation/reference_audit_09C.py",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/verificar_reference_09C.py"
+  ],
+  "added_files": [
+    "inst/validation/RELATORIO_09E.md",
+    "inst/validation/release-review-09E.csv",
+    "inst/validation/release_audit_09E.py",
+    "inst/validation/verificar_release_09E.py",
+    "vignettes/v61-release-dossier.Rmd"
+  ],
+  "production_R_preserved": true
+}

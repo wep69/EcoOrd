@@ -1,0 +1,8 @@
+gate,criterion,status
+04G-report,Explicit sections preserve original metric values and plot audit rows; no refit or new metric draws,pending_R
+04G-denominators,Exact displayed bootstrap counts and conditional interval flags; no renormalization,pending_R
+04G-rank,Signed versus magnitude plot cutoff agrees with stored ranking policy; ties included,pending_R
+04G-geometry,Review source basis and scale; circle and Pareto retain existing guards,pending_R
+04G-provenance,Separate supplied sources; HTML escape and no internal raw matrices or draws,pending_R
+04G-capabilities,Registry class coverage matches EO_table S3 classes,static_checked_runtime_pending
+04G-graphics,Render embedded figures and compare plotted data with tables on Windows,pending_R

@@ -1,0 +1,17 @@
+# EcoOrd 0.6.0.9036
+
+## Subfase 05F
+
+Base: EcoOrd 0.6.0.9035, ZIP revisado da 05E. O código dos motores e todas as funções gráficas anteriores foram preservados. Foram acrescentadas duas interfaces: `EO_sensitivity_compare()` e `EO_diagnostic_plot()`. A segunda possui 12 modalidades, incluindo scree com referências heurísticas verificáveis, espectros assinados, Shepard e resíduos de pares, triagem dimensional, VIF, comparação de formas e resíduos alinhados, cenários de exclusão fornecidos, estabilidade e frequência de seleção bootstrap. A matriz de capacidades identifica sete classes de ordenação com diagnóstico direto; as classes auxiliares de sensibilidade e bootstrap são documentadas separadamente.
+
+### Decisões científicas
+
+A comparação Procrustes utiliza IDs coincidentes, centragem, normas de Frobenius unitárias e rotação/reflexão ortogonal. A similaridade é a soma dos valores singulares da matriz de produtos cruzados; a soma de quadrados dos resíduos unitários é 2(1-r), distinta de 1-r². As coordenadas utilizadas são as da interface gráfica (WA em métodos restritos, escala 1 quando suportada). A similaridade é descritiva e não significa concordância de eixos individuais. As comparações de NMDS exigem sua configuração completa. Subconjuntos precisam ser explicitamente autorizados e não podem incluir IDs externos à referência. A interpretação de exclusão de uma observação depende das unidades experimentais; o procedimento não refaz ajustes, não calcula Cook, nem realiza testes de influência. IDs posicionais podem não identificar as mesmas unidades e precisam ser confirmados pelo usuário.
+
+Nos scree plots não se recalcula o denominador após restringir a exibição. O espectro PCoA inclui os valores anteriores e posteriores à correção; dbRDA mostra as parcelas restrita e residual, não uma comparação de correções. Os intervalos do gráfico de triagem NMDS são mínimos e máximos descritivos; o ponto do ajuste final só é incluído se a comparabilidade estiver confirmada. O R² não métrico é mostrado apenas quando a escala e definição de estresse permitem. Os dados de Shepard não permitem recuperar qualidade por sítio sem o ajuste completo. VIF infinito é indicado no texto e na auditoria, sem truncamento. O gráfico de frequências oculta valores que não atendem ao limiar de validade armazenado; as contagens originais permanecem na tabela de auditoria. Nenhuma reamostragem nova é realizada.
+
+### Verificações
+
+O script NumPy `verificar_procrustes_05F.py` foi executado. Erro de invariância: 4,440892098500626e-16; erro da identidade residual: 7,697835424647081e-17; erro de ortogonalidade: 1,4432899320127035e-15. Os resultados não constituem execução do R. O validador Python retornou source-inventory PASS e R-runtime MISSING (código 2). Seis blocos testthat foram escritos, ainda não executados. A inspeção lexical não substitui parse. A renderização, a verificação em vegan, a compilação da vinheta, a matriz completa de métodos e o R CMD check aguardam o PC local. A montagem automática de painéis e a integração destas figuras no relatório são reservadas à 05G.
+
+Referências técnicas verificadas: [vegan Procrustes](https://vegandevs.github.io/vegan/reference/procrustes.html) e [vegan goodness e Shepard](https://vegandevs.github.io/vegan/reference/goodness.metaMDS.html). Não foram adicionadas dependências. Os procedimentos científicos foram aplicados manualmente, sem execução de skills personalizados.

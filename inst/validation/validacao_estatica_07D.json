@@ -1,0 +1,30 @@
+{
+  "version": "0.6.0.9048",
+  "base": "EcoOrd_0.6.0.9047_07C(1).zip",
+  "changed_files": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/metric-stability.R",
+    "README.md",
+    "inst/validation/RELATORIO_07D.md",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-07D.csv",
+    "inst/validation/verificacao_estabilidade_07D.json",
+    "inst/validation/verificar_estabilidade_07D.py",
+    "man/EO_metric_stability.Rd",
+    "tests/testthat/test-metric-stability.R",
+    "vignettes/v50-metric-stability.Rmd"
+  ],
+  "removed_files": [],
+  "exports": 83,
+  "rd": 83,
+  "testthat_files": 66,
+  "vignettes": 51,
+  "lexical_check": "passed for modified R scripts, not R parse",
+  "runtime": "not executed",
+  "source_inventory": "PASS",
+  "independent_python": "12/12",
+  "release_verdict": "PENDING_REVIEW"
+}

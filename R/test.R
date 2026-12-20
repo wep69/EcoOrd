@@ -31,7 +31,7 @@
 #' marginal (`"margin"`) tests.
 #'
 #' @param test Which test: `"permanova"`, `"anosim"`, `"mantel"` or
-#'   `"mantel_partial"`.
+#'   `"mantel_partial"` or `"permdisp"` (see `EO_permdisp()`).
 #' @param x For `"permanova"` and `"anosim"`, a community matrix
 #'   (sites x species) or a `"dist"` object; for `"mantel"` and
 #'   `"mantel_partial"`, the first dissimilarity object, symmetric
@@ -49,7 +49,8 @@
 #'   when `x` (or `y`, `z`) is a community matrix (e.g. `"bray"`).
 #' @param method Correlation method for the Mantel tests
 #'   (`"pearson"`, `"spearman"` or `"kendall"`).
-#' @param permutations Number of permutations.
+#' @param permutations Positive requested number or an explicit plan from
+#'   `EO_permutation_plan()`. For numeric input, number of permutations.
 #' @param seed Seed for the random number generator (reproducibility
 #'   of the permutation tests). If `NULL`, the global RNG state is
 #'   used.
@@ -124,7 +125,7 @@
 #'
 #' @export
 EO_test <- function(test = c("permanova", "anosim", "mantel",
-                             "mantel_partial"),
+                             "mantel_partial", "permdisp"),
                     x = NULL, y = NULL, z = NULL, grouping = NULL,
                     formula = NULL, data = NULL, distance = "bray",
                     method = c("pearson", "spearman", "kendall"),
@@ -132,33 +133,78 @@ EO_test <- function(test = c("permanova", "anosim", "mantel",
                     by = NULL, ...) {
   call <- match.call()
   test <- match.arg(test)
+  if (test == "permdisp") {
+    if (!is.null(formula) || !is.null(data) || !is.null(y) || !is.null(z) || !is.null(by))
+      stop("PERMDISP uses x and grouping only, not formula, data, y, z or by.", call. = FALSE)
+    return(EO_permdisp(x, grouping, distance = distance, permutations = permutations,
+                       seed = seed, strata = strata, ...))
+  }
   method <- match.arg(method)
-  permutations <- eo_validate_permutations(permutations)
+  permutations <- eo_perm_input(permutations)
   eo_set_seed(seed)
   statistic <- NA_real_
   p_value <- NA_real_
   table <- NULL
   perm <- NULL
   fit <- NULL
+  nperm <- NA_integer_
+  perm_arg <- permutations
   if (test == "permanova") {
     if (!is.null(formula)) {
-      fit <- vegan::adonis2(formula, data = data,
-                            permutations = permutations, method = distance,
-                            by = by, strata = strata, ...)
+      # Check identity for a simple response symbol without changing the formula.
+      response <- NULL
+      if (!is.null(data) && inherits(formula, "formula") && length(formula) == 3L &&
+          is.symbol(formula[[2L]])) {
+        response <- tryCatch(eval(formula[[2L]], data, environment(formula)),
+                             error = function(e) NULL)
+        if (inherits(response, "dist") || is.matrix(response) || is.data.frame(response)) {
+          n <- if (inherits(response, "dist")) attr(response, "Size") else nrow(response)
+          ids <- if (inherits(response, "dist")) attr(response, "Labels") else rownames(response)
+          data <- eo_validate_env(data, n, "data", ids)
+          if (!is.null(strata)) strata <- eo_validate_strata(strata, n, ids)
+          perm_arg <- eo_perm_arg(permutations, n, ids, strata)
+        }
+      }
+      if (inherits(perm_arg, "EO_permutation_plan")) {
+        stop("A permutation plan requires a simple, labelled formula response.", call. = FALSE)
+      }
+      # adonis2 evaluates the response symbol in its calling frame, where this
+      # function's formal argument `x` (NULL when only `formula` is supplied)
+      # would mask the data. Bind the evaluated response in that frame.
+      run_adonis <- function() {
+        if (!is.null(response) && is.symbol(formula[[2L]]))
+          assign(as.character(formula[[2L]]), response)
+        vegan::adonis2(formula, data = data,
+                       permutations = perm_arg, method = distance,
+                       by = by, strata = strata, ...)
+      }
+      fit <- run_adonis()
     } else {
       if (is.null(x) || is.null(grouping)) {
         stop("PERMANOVA needs `formula` + `data`, or `x` + `grouping`.",
              call. = FALSE)
       }
-      grouping <- factor(grouping)
-      d <- eo_as_dist(x, distance = distance, what = "x")
+      d <- eo_as_dist(x, distance = if (inherits(x, "dist")) NULL else distance, what = "x")
+      n <- attr(d, "Size")
+      ids <- attr(d, "Labels")
+      grouping <- eo_validate_site_factor(grouping, n, ids, "grouping", min_levels = 2L)
+      if (!is.null(strata)) strata <- eo_validate_strata(strata, n, ids)
+      perm_arg <- eo_perm_arg(permutations, n, ids, strata)
       dat <- data.frame(.EO_g = grouping)
       fit <- vegan::adonis2(d ~ .EO_g, data = dat,
-                            permutations = permutations, method = distance,
+                            permutations = perm_arg, method = distance,
                             by = by, strata = strata, ...)
     }
     table <- as.data.frame(fit)
-    table$mc_se <- eo_mc_se(table[["Pr(>F)"]], permutations)
+    table$nperm <- vapply(rownames(table), function(tr) {
+      if (is.na(table[tr, "Pr(>F)"])) return(NA_integer_)
+      eo_anova_nperm(fit, permutations, tr)
+    }, integer(1))
+    table$mc_se <- vapply(seq_len(nrow(table)), function(i) {
+      eo_perm_se(table[["Pr(>F)"]][i], table$nperm[i], permutations)
+    }, numeric(1))
+    counts <- unique(stats::na.omit(table$nperm))
+    nperm <- if (length(counts) == 1L) as.integer(counts) else NA_integer_
     if (is.null(by)) {
       statistic <- c(F = table["Model", "F"])
       p_value <- table["Model", "Pr(>F)"]
@@ -170,12 +216,20 @@ EO_test <- function(test = c("permanova", "anosim", "mantel",
     if (is.null(x) || is.null(grouping)) {
       stop("ANOSIM needs `x` and `grouping`.", call. = FALSE)
     }
-    grouping <- factor(grouping)
-    fit <- vegan::anosim(x, grouping, permutations = permutations,
+    d <- eo_as_dist(x, distance = if (inherits(x, "dist")) NULL else distance, what = "x")
+    n <- attr(d, "Size")
+    ids <- attr(d, "Labels")
+    grouping <- eo_validate_site_factor(grouping, n, ids, "grouping", min_levels = 2L)
+    if (!is.null(strata)) strata <- eo_validate_strata(strata, n, ids)
+    perm_arg <- eo_perm_arg(permutations, n, ids, strata)
+    fit <- vegan::anosim(x, grouping, permutations = perm_arg,
                          distance = distance, strata = strata, ...)
     statistic <- c(R = fit$statistic)
     p_value <- fit$signif
     perm <- fit$perm
+    nperm <- eo_null_nperm(perm)
+    if (inherits(permutations, "EO_permutation_plan") &&
+        !isTRUE(nperm == permutations$n_generated)) nperm <- NA_integer_
   } else if (test %in% c("mantel", "mantel_partial")) {
     if (is.null(x) || is.null(y)) {
       stop("The Mantel tests need `x` and `y`.", call. = FALSE)
@@ -184,29 +238,43 @@ EO_test <- function(test = c("permanova", "anosim", "mantel",
                       what = "x")
     yd <- eo_as_dist(y, distance = if (inherits(y, "dist")) NULL else distance,
                       what = "y")
+    n <- attr(xd, "Size")
+    ids <- attr(xd, "Labels")
+    eo_check_distance_pair(xd, yd, "y")
+    if (!is.null(strata)) strata <- eo_validate_strata(strata, n, ids)
+    perm_arg <- eo_perm_arg(permutations, n, ids, strata)
     if (test == "mantel") {
       fit <- vegan::mantel(xd, yd, method = method,
-                           permutations = permutations, strata = strata, ...)
+                           permutations = perm_arg, strata = strata, ...)
     } else {
       if (is.null(z)) {
         stop("The partial Mantel test needs `z`.", call. = FALSE)
       }
       zd <- eo_as_dist(z, distance = if (inherits(z, "dist")) NULL else distance,
                          what = "z")
+      eo_check_distance_pair(xd, zd, "z")
+      eo_check_distance_pair(yd, zd, "z")
       fit <- vegan::mantel.partial(xd, yd, zd, method = method,
-                                   permutations = permutations,
+                                   permutations = perm_arg,
                                    strata = strata, ...)
     }
     statistic <- c(r = fit$statistic)
     p_value <- fit$signif
     perm <- fit$perm
+    nperm <- eo_null_nperm(perm)
+    if (inherits(permutations, "EO_permutation_plan") &&
+        !isTRUE(nperm == permutations$n_generated)) nperm <- NA_integer_
   }
   out <- list(
     test = test,
+    by = by,
     statistic = statistic,
     p_value = p_value,
-    mc_se = if (is.na(p_value)) NA_real_ else eo_mc_se(p_value, permutations),
-    nperm = permutations,
+    mc_se = eo_perm_se(p_value, nperm, permutations),
+    nperm = nperm,
+    nperm_requested = eo_perm_requested(permutations),
+    permutation_mode = eo_perm_mode(permutations, nperm),
+    permutation_plan = if (inherits(permutations, "EO_permutation_plan")) permutations else NULL,
     table = table,
     perm = perm,
     seed = seed,
@@ -230,8 +298,11 @@ print.EO_test <- function(x, ...) {
   if (!is.na(x$p_value[1L])) {
     cat(sprintf("  p = %.4f (Monte Carlo SE %.4f, %d permutations)\n",
                 x$p_value, x$mc_se, x$nperm))
+  } else if (inherits(x, "EO_permdisp")) {
+    cat("  Permutation inference unavailable.\n")
   } else {
     cat("  Per-term p-values are in x$table (see the `by` argument).\n")
   }
+  if (!is.null(x$interpretation)) cat(paste(x$interpretation, collapse = "\n"), "\n")
   invisible(x)
 }

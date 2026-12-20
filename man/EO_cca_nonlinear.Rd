@@ -19,7 +19,8 @@ EO_cca_nonlinear(
   nperm = 999,
   epsilon = 0.001,
   nperm_check = 100,
-  seed = 1
+  seed = 1,
+  permutation_mode = c("corrected", "legacy")
 )
 
 \method{summary}{EO_cca_nonlinear}(object, ...)
@@ -66,15 +67,17 @@ species scores; `scaling` selects the scaling of
 `env_scores` (the scaling-2 scores are always stored in
 `biplot_scores` for the plots).}
 
-\item{nperm}{Number of permutations of the eq. 14 test
+\item{nperm}{An EO_permutation_plan in corrected mode, or number of permutations of the eq. 14 test
 (default 999). `0` skips the permutation test (used by
 `EO_bootstrap()` refits); the object then has
 `perm_test = NULL`.}
 
-\item{epsilon}{Early-stopping threshold on the binomial
+\item{permutation_mode}{Corrected (default) or legacy historical reproduction. Legacy frequency and historical SE are stored separately; p_value and mc_se are NA in legacy mode.}
+
+\item{epsilon}{Legacy-only early-stopping threshold on the binomial
 standard error of the permutation p-value (default 0.001).}
 
-\item{nperm_check}{Check the early-stopping rule every this
+\item{nperm_check}{Legacy only. Check the early-stopping rule every this
 many permutations (default 100).}
 
 \item{seed}{Seed for the random number generator
@@ -256,36 +259,10 @@ are multiplied by `sqrt(lambda_k)` (eq. 13); in scaling 2
 they are used as they are. The strategy is recorded in the
 object (`biplot_strategy`).
 
-**Permutation test (eq. 14).** The pseudo-F is
-`var(Y-hat) / (var(Y*) - var(Y-hat))`, with
-`var(U) = sum(U^2)`. At each permutation the rows of `Y*`
-are permuted and the full NCCA is re-run with `X_expand`
-unpermuted; the p-value is the literal frequency
-of permutations with F_perm > F, divided by N. The loop stops early when the binomial
-standard error of `p` over the permutations done so far
-falls below `epsilon` (checked every `nperm_check`
-permutations). Two EcoOrd decisions: the permutation refits
-re-run the LASSO selection with `glmnet` at the lambda.1se
-fitted on the observed data instead of a fresh
-cross-validation per permutation (a full cross-validation
-inside every permutation would make the default 999
-permutations unaffordable; the selection rule is unchanged),
-and in step 3 the pairs are ranked by the eq. 8 adjusted
-R^2 but a merge is accepted only when the refitted augmented
-model improves the adjusted R^2 of the current model (the
-literal comparison of the eq. 8 value with the eq. 5
-adjusted R^2 would compare a share of the remaining
-variance with a share of the total variance; Table 6 of
-Zhou et al. is only attainable under the augmented-model
-reading). Both decisions are recorded in the object
-(`$decisions`).
+**Permutation test (eq. 14).** In corrected mode the raw community rows are permuted, chi-square weights, screening, LASSO cross-validation and interactions are recomputed using fixed fold assignments. No selection in a null draw gives a zero statistic, not a fitted NCCA. The global exchangeability hypothesis must match the design. With b extreme draws (ties included) among B draws, p = (b + 1)/(B + 1). No early stopping. Invalid observed or null statistics withhold inference. Monte Carlo SE is approximate; full enumeration has zero simulation error. Legacy mode preserves the historical fixed expansion, observed lambda, strict frequency and stopping rule; the frequency may be zero and is stored separately, not as a calibrated p-value. Neither test establishes nonlinearity conditional on a linear association. Screening is exploratory and unadjusted for multiplicity.
 
-**Cost.** A fit runs one `cv.glmnet()` per species plus a
-full refit per permutation, so the cost grows with the
-number of species and with `nperm`; with the default
-`nperm = 999` a fit of a 28 x 12 community takes of the
-order of a minute. Use a small `nperm` (e.g. 19 or 99) in
-examples and exploratory runs, and 999 for a final analysis.
+**Cost.** Corrected refits rerun screening and cross-validation and can be substantially slower than the historical algorithm. Use small budgets for exploratory code and calibrate larger budgets locally.
+
 }
 \examples{
 # Ecological example: spruce forest floor vegetation (varespec)
@@ -300,7 +277,7 @@ if (requireNamespace("vegan", quietly = TRUE)) {
   data(varechem, package = "vegan")
   eo_nl <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
                             data = varechem, lambda = "min",
-                            nperm = 19, seed = 1)
+                            nperm = 3, seed = 1)
   eo_nl
   EO_table(eo_nl)
   EO_table(eo_nl, what = "terms")
@@ -313,20 +290,20 @@ sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
 env_ag <- data.frame(moisture = sim$env$x1,
                      fertiliser = sim$env$x2)
 eo_ag <- EO_cca_nonlinear(sim$x, ~ moisture + fertiliser,
-                          data = env_ag, nperm = 19, seed = 1)
+                          data = env_ag, nperm = 3, seed = 1)
 eo_ag$var_explained / eo_ag$tot_variance
 eo_ag$terms_table[, c("species", "r2adj_before", "r2adj_after")]
 
 # Diagnostic example: community simulated with known nonlinear
-# responses (sinusoidal and quadratic); the NCCA must beat the
-# linear CCA in the difference test
+# responses (sinusoidal and quadratic); compare the NCCA and the
+# linear CCA under the global null
 sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
 env_d <- data.frame(x1 = sim$env$x1, x2 = sim$env$x2)
 eo_nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d,
-                          nperm = 19, seed = 1)
+                          nperm = 3, seed = 1)
 eo_l <- EO_cca(sim$x, ~ x1 + x2, data = env_d,
                permutations = 99, seed = 1)
-cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 cmp
 
 }

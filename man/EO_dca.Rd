@@ -28,7 +28,9 @@ species rarer than `freq = 1 / 5` of the commonest.}
 An object of class `"EO_dca"`, a list with:
   \describe{
     \item{`eigenvalues`}{Eigenvalues (decorana values).}
-    \item{`axis_lengths`}{Axis lengths in standard deviation units.}
+    \item{`axis_lengths`}{Ranges of scores; approximate SD units only for a detrended, rescaled fit.}
+    \item{`additive_eigenvalues`, `axiswise_eigenvalues`}{Engine-derived additive and non-additive axiswise eigenvalues.}
+    \item{`rescaling`, `detrended`}{Recorded rescaling and detrending.}
     \item{`site_scores`}{Site scores (rescaled).}
     \item{`species_scores`}{Species scores.}
     \item{`total_inertia`}{Total inertia (scaled chi-square).}
@@ -60,8 +62,8 @@ hiding them, and the user is encouraged to check the sensitivity of
 the axis lengths and eigenvalues to them. DCA should be used when
 the gradient is long (see `EO_preflight()`), not by default.
 
-Axis lengths are the ranges of the rescaled site scores
-(`decorana()$rproj`) per axis, in standard deviation units. Species
+Axis lengths are the ranges of the site scores
+(`decorana()$rproj`) per axis, in approximate SD units only after rescaling and detrending. Species
 contributions for DCA are computed with the same weighted
 sum-of-squares formula as in `EO_ca()`, but because DCA scores are
 rescaled, they are descriptive, not CA contributions; see

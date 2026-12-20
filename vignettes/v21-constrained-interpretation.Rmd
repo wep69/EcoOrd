@@ -1,0 +1,58 @@
+---
+title: "Interpreting constrained ordination"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interpreting constrained ordination}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+RDA uses Euclidean geometry on the chosen transformation; dbRDA uses the chosen dissimilarity and any explicit distance correction; CCA denotes canonical correspondence analysis. In partial models, the conditioned component is distinct from the residual. Inertia shares use the original total as denominator. The semipartial R-squared is constrained inertia divided by total inertia, whereas the fraction after conditioning divides by the remaining inertia. Neither is cross-validated prediction. For dbRDA, signed inertia may not behave like ordinary variance.
+
+## Português
+
+A RDA usa geometria euclidiana após a transformação escolhida; a dbRDA usa a dissimilaridade e a correção explicitamente selecionadas; CCA significa análise de correspondência canônica. Nos modelos parciais, a inércia condicionada é distinta da residual. O R² semiparcial usa a inércia total como denominador. A fração após condicionamento usa a inércia remanescente. O R² ajustado da CCA é estimado por permutação, mediante solicitação explícita. Valores negativos não são truncados. Testes sequenciais dependem da ordem, enquanto os marginais avaliam cada termo marginal condicionado aos demais. Os testes por eixo condicionam nos eixos anteriores. As famílias são ajustadas separadamente; resultados não implicam seleção automática. A permutabilidade depende da hipótese e do delineamento.
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_cca(dune, ~ Management + Condition(A1), dune.env,
+            permutations=99, seed=1)
+# Only if unrestricted site exchangeability is defensible.
+f <- EO_constrained_diagnostics(f, permutations=999, seed=2, adjust="holm")
+EO_table(f, "inertia")
+EO_table(f, "constrained_axes")
+EO_table(f, "vif")
+EO_table(f, "inference")
+z <- EO_interpret(f, lang="pt")
+cat(z$text, sep="\n")
+z$ordination$additional$r2_adjustment
+z$ordination$dimension3
+```
+
+The effective permutation count is not inferred from the requested count. For CCA adjusted R-squared the engine does not expose the effective count or the computational standard error. For a partial model with positive constrained eigenvalues, broken-stick and mean-eigenvalue comparisons in `constrained_axes` refer only to the complete constrained spectrum. These are descriptive heuristics, not tests. The default legacy eigenvalue table remains available.
+
+## Exemplo agronômico simulado
+
+Parcelas de três tratamentos em quatro blocos, com seis espécies e um gradiente ambiental. Para inferência, um plano dentro de blocos deve ser cientificamente justificado para o teste específico. O condicionamento por bloco não torna automaticamente os resíduos permutáveis.
+
+```{r, eval=FALSE}
+set.seed(42)
+d <- expand.grid(trat=factor(c("A","B","C")), bloco=factor(1:4))
+d$pH <- runif(nrow(d),5,7)
+x <- matrix(rpois(nrow(d)*6,10),nrow(d),6,
+            dimnames=list(paste0("P",seq_len(nrow(d))),paste0("sp",1:6)))
+rownames(d) <- rownames(x)
+a <- EO_design_audit(rownames(x),design="blocked",block=d$bloco)
+p <- EO_permutation_plan(a, permutations=99,
+      control=permute::how(blocks=d$bloco),seed=3,
+      rationale="Parcelas casualizadas dentro dos blocos")
+f <- EO_rda(x, ~ trat + pH + Condition(bloco),d,permutations=p)
+f <- EO_constrained_diagnostics(f,p,seed=3)
+EO_interpret(f,lang="pt")$ordination
+```
+
+These examples are source examples pending execution in the local R validation environment. The 3D screening requires three real constrained axes and either a third displayed axis accounting for at least 5 percent of total inertia or exceeding its constrained broken-stick expectation. Indefinite fitted spectra are excluded from automatic justification.

@@ -1,5 +1,7 @@
 # EcoOrd — Critérios de liberação (Fases 6E/6F, atualizado Fase 7E)
 
+**Registro histórico da versão 0.6.0.** Os estados abaixo não certificam o candidato 0.6.0.9007. Consulte VALIDACAO_LOCAL_01G.md e gates_01G.csv.
+
 Versão canónica: `criteria.csv` (20 critérios). Esta é a versão legível,
 com o estado registado após a integração da Fase 6E e a corrida do executor
 em perfil full da Fase 6F (resumo em
@@ -71,3 +73,8 @@ defeito do pacote.
 **Fase 7E:** executor static 13 PASS / 0 FAIL e smoke 16 PASS / 0 FAIL;
 DOC-05 (ZIP 0.6.0) e o perfil full ficam para a consolidação. PUB-03
 (Windows 11) continua MANUAL.
+
+
+## Candidato 0.6.0.9055 (09A)
+
+Os estados históricos acima pertencem exclusivamente às versões indicadas. Para este candidato, ver `scientific-gates-09A.csv` e `RELATORIO_09A.md`. A execução nativa, a calibração, a revisão científica e o R CMD check estão pendentes; não há GO automático.

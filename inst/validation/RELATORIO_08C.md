@@ -1,0 +1,14 @@
+# EcoOrd 0.6.0.9052 | Subfase 08C
+
+Continuação proposta na 08B. Protocolo prospectivo para erro tipo I e poder dos testes globais PERMANOVA, ANOSIM, RDA de Hellinger, CCA e dbRDA euclidiana, com perfis positivos de quatro espécies, totais constantes, tratamentos balanceados e efeitos 0, 0,025 e 0,05 na escala de proporção. Três delineamentos: 36 sítios independentes; oito blocos de quatro sítios; 12 unidades independentes de três sítios com tratamento atribuído à unidade. Permutações dentro dos blocos ou de unidades inteiras e controle negativo por permutação livre de linhas. O modelo global não ajusta bloco como covariável; a restrição decorre da randomização. Não interpretar o pseudo-F por distribuição F paramétrica nos desenhos dependentes.
+
+Referências computacionais independentes: pseudo-F por somas de quadrados entre e dentro de grupos, ANOSIM por postos de distâncias, p-valor pela matriz efetivamente fornecida. ANOSIM permuta os rótulos diretamente, ao contrário dos testes pseudo-F que permutam as linhas da resposta. Fontes técnicas verificadas em 15/12/2026: https://vegandevs.github.io/vegan/reference/anova.cca.html e https://github.com/vegandevs/vegan/blob/master/R/anosim.R (conferir versão local). Métodos e esquemas compartilham dados; comparações descritivas, não testes entre proporções independentes. O R² ajustado incidental dos wrappers não é alvo do protocolo. Falhas, discrepâncias de referência e avisos registrados, contagens não verificadas do motor destacadas. Intervalos binomiais condicionais de 95%, erro Monte Carlo externo, limites de rejeição considerando todas as tentativas. Nenhum limiar de aprovação automático.
+
+```powershell
+Rscript inst/validation/calibrate_permutation_08C.R ../calibration08C 400 499 20261216 0.05
+python inst/validation/run_local_validation.py --pkg . --output ../validacao08C --profile full --calibration-permutation
+```
+
+Triagem rápida: M=2, B=39, sem interpretar tamanho/poder. Estudo padrão: 75 células e 30.000 ajustes externos; elevar M para maior precisão. Saída incremental de tentativas, sem retomada automática. As verificações independentes Python incluem um exemplo exato de pseudorreplicação (não representa estimativa do EcoOrd). Não foi alterada a API nem o código R de produção. R indisponível; execução dos wrappers, testes nativos, compilação e R CMD check pendentes. Não abrange Mantel, PERMDISP, testes por eixo, modelos parciais, dispersões heterogêneas isoladas, distâncias não euclidianas, dependência espacial/temporal ou tamanhos de unidades desiguais. Skills especializados e agentes independentes não empregados.
+
+Próxima subfase proposta: 08D, calibração da sensibilidade à heterogeneidade de dispersões e avaliação complementar de PERMDISP, com cenários de diferenças de localização e dispersão separados.

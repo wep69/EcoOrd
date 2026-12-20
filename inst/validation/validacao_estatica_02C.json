@@ -1,0 +1,31 @@
+{
+  "base": "EcoOrd_0.6.0.9009_02B.zip",
+  "version": "0.6.0.9010",
+  "files_changed_or_added_before_validation_record": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/permdisp.R",
+    "R/report-bundle.R",
+    "R/test.R",
+    "README.md",
+    "inst/validation/RELATORIO_02C.md",
+    "man/EO_permdisp.Rd",
+    "man/EO_plot_dispersion.Rd",
+    "man/EO_table.EO_permdisp.Rd",
+    "man/EO_test.Rd",
+    "tests/testthat/test-permdisp.R",
+    "vignettes/v10-state-of-the-art.Rmd",
+    "vignettes/v13-dispersion.Rmd"
+  ],
+  "deleted": [],
+  "exports_before": 32,
+  "exports_after": 35,
+  "test_files": 28,
+  "vignettes": 14,
+  "changed_R_lexical_balance": true,
+  "cookbook_and_pdfs_byte_identical": true,
+  "R_available": false,
+  "Rscript_available": false,
+  "runtime": "NOT_RUN"
+}

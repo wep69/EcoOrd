@@ -1,0 +1,54 @@
+---
+title: "Contribution geometry and representation quality"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Contribution geometry and representation quality}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Definitions / Definições
+
+Let $z_{ik}$ be principal coordinates in the declared real basis, with weights $w_i$ and axis inertia $\lambda_k$. The absolute inertia contribution is $a_{ik}=w_i z_{ik}^2$. Relative contribution is $a_{ik}/\sum_i a_{ik}$, and representation quality is $\cos^2_{ik}=z_{ik}^2/\sum_h z_{ih}^2$. In a verified weighted orthogonal basis $\sum_i a_{ik}=\lambda_k$. Zero denominators are undefined (NA). The sum over axes in cos2 uses all available real axes, not just those requested. Relative contributions and cos2 are proportions, not percentages.
+
+Sejam $z_{ik}$ as coordenadas principais na base real declarada, com pesos $w_i$ e inércia $\lambda_k$. A contribuição absoluta é $a_{ik}=w_i z_{ik}^2$, a relativa é $a_{ik}/\sum_i a_{ik}$ e a qualidade de representação é $\cos^2_{ik}=z_{ik}^2/\sum_h z_{ih}^2$. Em uma base ortogonal ponderada verificada, $\sum_i a_{ik}=\lambda_k$. Denominadores nulos são indefinidos (NA). O cos² usa todos os eixos reais disponíveis, não apenas os solicitados. As duas proporções não são percentuais.
+
+| Method / Método | Site / Sítio | Species / Espécie | Basis / Base |
+|---|---|---|---|
+| CA | inertia | inertia | chi-square, row and column masses |
+| DCA | descriptive | descriptive | centered rescaled scores, original masses |
+| PCoA | inertia | not intrinsic | positive principal coordinates, unit weights |
+| RDA | inertia | inertia | LC and species, fitted positive constrained space |
+| CCA | inertia | inertia | LC and species, fitted positive constrained space, masses |
+| dbRDA | inertia | not intrinsic | LC, fitted positive constrained space |
+| NMDS, CAP, nonlinear CCA, RLQ, PRC, GLLVM | not implemented here | not implemented here | distinct contracts required |
+
+Constrained results refer to fitted positive constrained axes, not total response inertia. A cos2 of one can arise simply because only one axis exists. Negative axes are not represented by real cos2. DCA has descriptive coordinate shares only, with no absolute inertia contribution. The original DCA masses need not be the weights used by the engine when downweighting is enabled. Tied eigenvalues permit rotations; contributions by individual axis can change. Environmental arrows, coefficients and correlations are not additive contributions to explained inertia. Species supplementary projections for distance-based methods are deferred. See the vegan documentation for score scaling, and Legendre and Legendre (2012), Numerical Ecology.
+
+Resultados restritos referem-se à base restrita real positiva, e não à inércia total da resposta. Cos² igual a um pode ocorrer simplesmente porque há um eixo. Eixos negativos não são representados por cos² real. A DCA possui apenas medidas descritivas, com massas originais que podem diferir das ponderações efetivas do motor. Autovalores empatados permitem rotações. Setas, coeficientes e correlações ambientais não são parcelas aditivas de inércia explicada. As projeções suplementares ficam para outra subfase. Os campos históricos permanecem inalterados.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+f <- EO_ca(dune)
+a <- EO_contributions(f, "species", lang="pt")
+aggregate(contribution_absolute ~ axis_index, a, sum)
+aggregate(contribution_relative ~ axis_index, a, sum)
+head(EO_contributions(f, "species", axes=1:2))
+```
+
+## Agronomic example / Exemplo agronômico
+
+```{r, eval=FALSE}
+set.seed(2026)
+x <- matrix(rpois(72, 5), 12, 6,
+            dimnames=list(paste0("plot",1:12),paste0("weed",1:6)))
+env <- data.frame(treatment=factor(rep(1:3, each=4)), row.names=rownames(x))
+f <- EO_rda(x, ~ treatment, data=env, permutations=99, seed=2026)
+EO_contributions(f, "sites", lang="pt")
+EO_contributions(f, "species", lang="pt")
+```
+
+Simulated data, code not executed in the development environment. / Dados simulados, código não executado no ambiente de desenvolvimento.

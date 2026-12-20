@@ -1,10 +1,10 @@
 ---
-title: "EcoOrd: Ordination for Ecological Data"
+title: "EcoOrd. Ordination for Ecological Data"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{EcoOrd: Ordination for Ecological Data}
+  %\VignetteIndexEntry{EcoOrd. Ordination for Ecological Data}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -122,7 +122,7 @@ pc
 The correction constant is 0.0968 and 5 eigenvalues were negative
 before correction. The correction changes the scores only slightly:
 the Procrustes correlation between corrected and uncorrected scores
-is 0.9161, with a maximum per-axis difference of 0.11 on axis 13.
+is 0.9161 (historical unnormalized result, superseded in 01F), with a maximum per-axis difference of 0.11 on axis 13.
 `EO_table()` is the consolidated reading of the result:
 
 ```{r pcoa-table}

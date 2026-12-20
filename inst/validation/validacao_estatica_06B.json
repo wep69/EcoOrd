@@ -1,0 +1,46 @@
+{
+  "source_version": "0.6.0.9038",
+  "version": "0.6.0.9039",
+  "source_sha256": "4f5e472091e62e5913b2de0546757e363b15ee6e0d8fec49a997638dc4555268",
+  "modified_or_added": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/publication-profiles.R",
+    "R/publication-table.R",
+    "README.md",
+    "inst/validation/RELATORIO_06B.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-06B.csv",
+    "inst/validation/validacao_estatica_06B.json",
+    "man/EO_publication_catalog.Rd",
+    "man/EO_publication_table.Rd",
+    "tests/testthat/test-publication-profiles.R",
+    "vignettes/v41-method-publication-tables.Rmd"
+  ],
+  "removed": [],
+  "lexical_balance_not_R_parse": {
+    "R/publication-profiles.R": true,
+    "R/publication-table.R": true,
+    "inst/validation/check_candidate.R": true,
+    "inst/validation/run_validation.R": true,
+    "tests/testthat/test-publication-profiles.R": true
+  },
+  "exports": 78,
+  "rd": 78,
+  "test_files": 57,
+  "vignettes": 42,
+  "catalog_routes_static": 175,
+  "new_test_blocks": 5,
+  "R_runtime": "missing",
+  "R_tests": "pending",
+  "file_count": 545,
+  "structural_driver": {
+    "source_inventory": "PASS",
+    "R_runtime": "MISSING",
+    "exit": 2
+  },
+  "previous_R_tests_cookbook_bibliography_preserved": true
+}

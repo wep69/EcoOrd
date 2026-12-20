@@ -1,0 +1,46 @@
+---
+title: "Scientific interpretation in two languages"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Scientific interpretation in two languages}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+`EO_interpret()` reads fitted EcoOrd objects. It does not refit, select a method or run a new hypothesis test. The same estimates are retained across languages; labels and narrative change. `metrics` holds descriptive quantities; `tests` records raw and adjusted p-values, raw Monte Carlo standard errors and count provenance. `cautions` gives method-specific limitations. `text` is a bounded narrative, not a replacement for the complete tables.
+
+The count basis distinguishes `requested_only`, `generated_only`, `engine_reported`, `engine_conditional` and `per_component`. A missing Monte Carlo error is not zero; the variation-partitioning wrapper's requested denominator is not certified here. The combined fourth-corner test uses a count per component, not a pooled count. Threshold comparisons are conditional readings, not new decisions. Stable identifiers and machine-readable column names are intentionally not translated.
+
+## Português
+
+A função lê o objeto ajustado sem executar novos testes. Os valores numéricos permanecem iguais nos dois idiomas. A interpretação distingue descrição, inferência e advertências. A falta de significância não demonstra igualdade, e associações não demonstram causalidade. O erro Monte Carlo diz respeito à precisão computacional do valor-P bruto, não à incerteza da estimativa de efeito. A interpretação de seleção direta permanece exploratória. Os critérios de dimensionalidade são heurísticos e não implicam retenção automática.
+
+### Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package = "vegan")
+fit <- EO_ca(dune)
+pt <- EO_interpret(fit, lang = "pt")
+en <- EO_interpret(fit, lang = "en")
+stopifnot(identical(pt$metrics$value, en$metrics$value))
+cat(pt$text, sep = "\n")
+```
+
+### Exemplo agronômico simulado
+
+```{r, eval=FALSE}
+set.seed(2026)
+y <- matrix(rpois(120, 6), 24, 5,
+            dimnames = list(paste0("plot", 1:24), paste0("sp", 1:5)))
+g <- factor(rep(c("A", "B"), each=12))
+# Simulated independent plots; no real treatment effect is asserted.
+fit <- EO_test("permanova", x=y, grouping=g, permutations=99, seed=2026)
+z <- EO_interpret(fit, lang="pt")
+z$tests
+cat(z$text, sep="\n")
+```
+
+These examples require local R validation. Detailed method-specific axis retention, stress classification, partial-model R-squared and reporting integration are subsequent work.

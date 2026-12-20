@@ -1,0 +1,15 @@
+{
+  "scope": "Python independent CSV specification, not R exporter",
+  "results": {
+    "international": {
+      "tested": 2005,
+      "binary64_exact": 2005,
+      "identifiers_preserved": true
+    },
+    "br": {
+      "tested": 2005,
+      "binary64_exact": 2005,
+      "identifiers_preserved": true
+    }
+  }
+}

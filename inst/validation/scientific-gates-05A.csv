@@ -1,0 +1,7 @@
+gate,criterion,status
+05A-theme,Default visual theme and group mappings preserved; presets do not mutate global options,pending_R
+05A-number,Decimal labels retain stored values and distinguish raw and adjusted statistics,pending_R
+05A-math,Plotmath expression renders superscripts and subscripts on PDF PNG and SVG,pending_R
+05A-geometry,PCoA positive spectrum and dbRDA signed total denominators; CAP squared canonical correlations; Shepard verified stress only,pending_R
+05A-export,Check dimensions metadata embedded fonts vector content UTF-8 alt sidecars and clipping on Windows,pending_R
+05A-3d,Check Plotly decimal separators and fallback rendering; no automatic 3D eligibility change,pending_R

@@ -1,0 +1,10 @@
+{
+  "version": "0.6.0.9055",
+  "source_inventory": "PASS",
+  "python_fixture_tests": 10,
+  "python_fixture_failures": 0,
+  "synthetic_endpoint_count": 384,
+  "R_runtime": "MISSING",
+  "native_calibration": "PENDING",
+  "release": "PENDING_REVIEW"
+}

@@ -1,0 +1,32 @@
+---
+title: "Documentation map / Mapa da documentação"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Documentation map}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+Start with v00 to v10 for introductory methods and applications, v11 to
+v25 for complementary methods and interpretation, v26 to v32 for metrics,
+v33 to v46 for graphics and publication tables, v47 to v51 for design and
+stability, v52 to v56 for prospective calibration, and v57 to v64 for
+validation and release documentation. The technical manual and the source
+catalog are in `inst/documentation/` in the extracted source distribution.
+The catalog links to source files, not installed help pages. Use
+`vignette(package = "EcoOrd")` and `help(package = "EcoOrd")` after installation.
+The historical cookbook, atlas and reference PDFs are not evidence of the
+current development candidate. The native build and scientific review are pending.
+
+## Português
+
+As vinhetas v00 a v10 tratam dos fundamentos e aplicações; v11 a v25, dos
+métodos complementares e interpretação; v26 a v32, das métricas; v33 a v46,
+das figuras e tabelas; v47 a v51, do delineamento e estabilidade; v52 a v56,
+da calibração prospectiva; v57 a v64, da validação e documentação de liberação.
+O manual técnico e o catálogo estão em `inst/documentation/` na fonte extraída.
+Os links do catálogo apontam para a árvore-fonte, não para a ajuda instalada.
+Os PDFs e os resultados históricos não comprovam a candidata atual. A compilação
+nativa e a revisão científica permanecem pendentes.

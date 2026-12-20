@@ -49,8 +49,8 @@ An object of class `"EO_ca"`, a list with:
 and adds the interpretation quantities that the engine leaves
 dispersed: row and column weights, absolute and relative
 contributions of sites and species per axis, quality of
-representation (squared cosines), and the identification of rare
-species that dominate axes.
+representation (squared cosines), and the identification of high-contribution
+species that dominate axes. The legacy rare_dominant field does not test rarity.
 }
 \details{
 **Contributions.** With scaling-1 scores, the absolute contribution

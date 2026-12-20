@@ -1,0 +1,40 @@
+{
+  "profile": "static",
+  "release_verdict": "PENDING_REVIEW",
+  "gates": [
+    {
+      "gate": "source-inventory",
+      "status": "PASS",
+      "detail": "59 exports; 22 table classes; 59 Rd pages; help examples and bibliography copies checked"
+    },
+    {
+      "gate": "R-runtime",
+      "status": "MISSING",
+      "detail": "R or Rscript not found; specify --r-bin"
+    }
+  ],
+  "previous_version": "0.6.0.9025",
+  "version": "0.6.0.9026",
+  "previous_exports_preserved": true,
+  "prior_R_tests_cookbook_references_unchanged": true,
+  "added_exports": [
+    "EO_environment_importance"
+  ],
+  "changed_files_before_manifest": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/environment-importance.R",
+    "README.md",
+    "inst/validation/RELATORIO_04C.md",
+    "inst/validation/contribution-capabilities-04C.csv",
+    "inst/validation/verificacao_environment_04C.json",
+    "inst/validation/verificar_environment_04C.py",
+    "man/EO_environment_importance.Rd",
+    "tests/testthat/test-environment-importance.R",
+    "vignettes/v28-environment-importance.Rmd"
+  ],
+  "new_test_blocks": 5,
+  "R_tests_executed": false,
+  "independent_python_verification": true
+}

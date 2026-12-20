@@ -1,0 +1,32 @@
+{
+  "version": "0.6.0.9011",
+  "changed_before_audit_record": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/prc.R",
+    "README.md",
+    "inst/references/EcoOrd-References.bib",
+    "inst/references/EcoOrd-References.ris",
+    "inst/validation/RELATORIO_02D.md",
+    "man/EO_plot_prc.Rd",
+    "man/EO_prc.Rd",
+    "man/EO_table.EO_prc.Rd",
+    "tests/testthat/test-prc.R",
+    "vignettes/references.bib",
+    "vignettes/v14-prc.Rmd"
+  ],
+  "removed": [],
+  "exports": 37,
+  "test_files": 29,
+  "vignettes": 15,
+  "previous_R_sources_preserved": true,
+  "cookbook_unchanged": true,
+  "lexical_checks": [
+    "R/prc.R",
+    "tests/testthat/test-prc.R"
+  ],
+  "bibliography_bib_equal": true,
+  "R_runtime": "not executed",
+  "R_CMD_check": "not executed"
+}

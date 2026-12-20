@@ -1,0 +1,9 @@
+{
+  "B": 19,
+  "p2": 0.3,
+  "p4": 0.7,
+  "sd_cdf": 0.09945456763981785,
+  "sd_joint": 0.09945456763981786,
+  "absolute_difference": 1.3877787807814457e-17,
+  "scope": "Independent identity only, not R runtime"
+}

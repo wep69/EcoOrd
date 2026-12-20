@@ -1,0 +1,31 @@
+---
+title: "Prospective calibration of Euclidean PCoA / Calibração prospectiva da PCoA euclidiana"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prospective calibration of Euclidean PCoA}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The local protocol `calibrate_pcoa_08A.R` targets **ordered population covariance eigenvalues**, not site scores or eigenvectors. For a Euclidean distance matrix, the positive eigenvalues of the centered Gram matrix divided by $n-1$ equal the corresponding sample covariance eigenvalues. This identity is checked at each outer simulation. Sample size is fixed in all inner draws (including equal-sized whole clusters).
+
+Three nonnegative lognormal features are generated independently across columns. Let $Z_{ij}=\sqrt{\rho}U_{g(i),j}+\sqrt{1-\rho}E_{ij}$ with independent standard normals. For variance $\lambda_j>0$, use
+
+$$X_{ij}=\sqrt{\lambda_j/(\exp(\sigma^2)-1)}\exp(\sigma Z_{ij}-\sigma^2/2).$$
+
+The marginal variance is exactly $\lambda_j$, so the population covariance spectrum is known. Scenarios: 48 independent rows with spectrum (4,2,1), 48 independent rows with spectrum (4,4,1), and 12 independent clusters of four rows with spectrum (4,2,1) and latent correlation 0.65. The last scenario also uses deliberately inappropriate row resampling as a negative control. This correlation is on the latent normal scale, not the observed scale.
+
+All three intervals (percentile, basic, bias-corrected normal) use the same accepted inner draws; invalid attempts remain missing. Coverage is conditional on finite intervals, with binomial simulation confidence limits, MCSE and all-attempt bounds $[k/M,(k+M-v)/M]$, where $v$ is the evaluable count. These bounds describe unresolved outcomes, not population confidence limits. No automatic acceptance threshold or ranking of intervals is applied. Tied eigenvalues are a nonregular stress scenario; coverage of ordered values cannot validate individual axes.
+
+Local command from the source package after installing the candidate:
+
+```{r, eval=FALSE}
+# In a terminal, not the R console:
+# Rscript inst/validation/calibrate_pcoa_08A.R ../pcoa-calibration 400 499 20261215 0.95
+```
+
+The script saves seeds, every outer attempt, warnings, interval widths, denominator audits, settings and session information. Results from the negative control must not be used as evidence of a valid row bootstrap for clustered data. No coverage results from EcoOrd itself are available until the local R script is executed. Other methods, unequal cluster sizes, non-Euclidean distances and BCa remain outside this calibration.
+
+## Nota em português
+
+O alvo é o espectro ordenado da covariância populacional, não os escores de sítios. O procedimento compara três intervalos e mantém as falhas no denominador. A avaliação empírica deve ser executada e interpretada no PC local; cobertura em um cenário não certifica outros métodos ou delineamentos.

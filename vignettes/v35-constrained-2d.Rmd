@@ -1,0 +1,62 @@
+---
+title: "Auditable constrained biplots and triplots"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Auditable constrained biplots and triplots}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Scores / Escores
+
+`EO_constrained_2d()` extracts positive constrained axes in RDA, dbRDA and CCA using a single native scaling (1 or 2). LC scores represent fitted constraints; WA scores represent the response-based positions. Paired segments connect identical site IDs and are descriptive. Species and factor centroids use the same engine scaling. In partial models, the denominator for axis percentages includes conditioned inertia. dbRDA uses signed total inertia, so positive-axis shares may exceed 100% in non-Euclidean geometry. Imaginary axes are not drawn. See [vegan plot.cca](https://vegandevs.github.io/vegan/reference/plot.cca.html) and [vegan dbrda](https://vegandevs.github.io/vegan/reference/dbrda.html).
+
+Na CCA não linear, os escores LC de escala 2 são obtidos dividindo os escores LC de escala 1 pela raiz quadrada dos autovalores correspondentes. A estratégia 1 usa correlações WA com termos expandidos, mesmo quando o mapa usa LC. A estratégia 2 contém magnitudes não negativas e não representa direções assinadas. Essas magnitudes são armazenadas na auditoria, sem vetores. CAP usa os escores discriminantes armazenados, sem percentuais de inércia nem vetores ambientais nativos.
+
+## Geometry / Geometria
+
+For a signed native arrow $a=(a_1,a_2)$, the plotted endpoint is $m a$, with explicit $m>0$ (default 1). The length ratio of any two nonzero arrows and their angle are unchanged. No site, species or centroid is enlarged. The same multiplier is needed to compare arrow lengths within compatible scaling and geometry; even then, they are not causal effects. For dbRDA and CAP, an optional supplementary species uses $a_j=\sum_i x_{ij}z_i/\sum_i x_{ij}$ in the actual single displayed site basis, not necessarily the principal basis used by `EO_species_projection()`. A zero species total makes the centroid unavailable.
+
+Os rankings ambientais por `lc_cos2` e `relative_lc_squared` usam as colunas do modelo, correspondentes por nome exato ao vetor nativo, e somam os dois eixos selecionados. Não representam importância causal, inércia explicada independente ou teste de significância. O Top N é descritivo e os empates são resolvidos pelo identificador. Os centroides de fatores não são incluídos no ranking das setas. Rótulos dos sítios por contribuição e cos² usam a base LC intrínseca mesmo quando WA é exibido; a seleção não elimina pontos. O texto pode ser suprimido na renderização para reduzir sobreposição.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_cca(dune, ~ A1 + Management, dune.env, permutations=999, seed=2026)
+p <- EO_constrained_2d(f, site_scores="both", scaling=2,
+  group=dune.env$Management, labels="species", max_labels=8, lang="pt")
+print(p)
+a <- attr(p,"eo_constrained_2d_data")
+a$inference
+a$environment_native
+EO_save_plot(p,"cca.pdf")
+```
+
+## Agricultural example / Exemplo agronômico
+
+```{r, eval=FALSE}
+# Dados simulados para demonstrar a interface, não resultados experimentais.
+set.seed(2026)
+n <- 24
+soil <- data.frame(pH=runif(n,5,7), P=runif(n,4,25), block=factor(rep(1:4,each=6)))
+rownames(soil) <- paste0("Plot",seq_len(n))
+community <- matrix(rpois(n*5,10)+1,n,5,dimnames=list(rownames(soil),paste0("Species",1:5)))
+# Exemplo simulado com unidades independentes dentro de blocos fixos.
+design <- EO_design_audit(rownames(soil), design="blocked", block=soil$block)
+plan <- EO_permutation_plan(design, permutations=99,
+  control=permute::how(blocks=soil$block), seed=2026,
+  rationale="Unidades simuladas permutáveis dentro de blocos")
+f <- EO_rda(community, ~ pH + P + Condition(block), soil, permutations=plan, seed=2026)
+p <- EO_constrained_2d(f, site_scores="lc", env_top_n=2,
+  env_metric="lc_cos2", annotation=FALSE, lang="pt")
+print(p)
+```
+
+## Inference / Inferência
+
+Only stored global tests or the CAP trace test are annotated. Additional explicit global tests take priority over original tests; the source is recorded. MCSE is shown only when the stored raw p and count are admissible. NCCA historical frequencies are excluded. NCCA fitted fraction is descriptive, not predictive R-squared. No new tests are run by plotting. Check exchangeability, design, model diagnostics and uncertainty before interpreting group separation.
+
+A inspeção visual e a execução em R permanecem pendentes na versão candidata. O atributo `eo_constrained_2d_data` registra coordenadas originais e exibidas, omissões, rankings, denominadores, escalas e inferência. A exportação vetorial deve ser conferida localmente.

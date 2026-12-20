@@ -1,0 +1,57 @@
+---
+title: "Integrated scientific reading and reporting"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Integrated scientific reading and reporting}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Workflow / Fluxo
+
+Guidance, fitting and reporting are distinct steps. `EO_recommend()` does not select or fit a model. `EO_interpret()` reads stored results. `EO_report_bundle()` displays the primary analysis, optional test and environmental fit, explicitly supplied supplementary objects, and method guidance.
+
+Orientação, ajuste e relatório são etapas distintas. A recomendação não seleciona nem ajusta modelos. A interpretação lê os resultados armazenados. O relatório identifica cada fonte, sem certificar que os objetos correspondem ao mesmo delineamento ou hipótese.
+
+```{r ecological, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+rec <- EO_recommend(dune, goal="explore", lang="pt")
+fit <- EO_pcoa(dune, distance="bray", correction="lingoes")
+reading <- EO_interpret(fit, lang="pt")
+# Explicit descriptive SIMPER, no inference.
+sim <- EO_simper(dune, grouping=dune.env$Management, lang="pt")
+file <- EO_report_bundle(fit, recommendation=rec, supplementary=list(sim),
+  group=dune.env$Management, bootstrap=FALSE, lang="pt",
+  file=file.path(tempdir(),"ecological-report.html"), overwrite=TRUE)
+```
+
+## Experimental example / Exemplo experimental
+
+Simulated positive counts from independent plots in a complete randomized block design. The example declares the block and restricts permutations within it; the report does not validate the randomization itself.
+
+```{r agronomic, eval=FALSE}
+set.seed(2026)
+block <- factor(rep(1:6, each=3))
+treatment <- factor(rep(c("Control","A","B"),6))
+ids <- paste0("P",seq_along(block))
+x <- matrix(rpois(18*5,lambda=12)+1,18,5,
+            dimnames=list(ids,paste0("sp",1:5)))
+env <- data.frame(treatment,block,row.names=ids)
+design <- EO_design_audit(ids,design="blocked",block=block)
+plan <- EO_permutation_plan(design,permutations=99,
+  control=permute::how(blocks=block),seed=2026,
+  rationale="Treatment randomized within independent complete blocks")
+rec <- EO_recommend(x,goal="environment",environment=env,design=design,lang="pt")
+fit <- EO_rda(x,~ treatment + Condition(block),env,permutations=plan,seed=2026)
+fit <- EO_constrained_diagnostics(fit,permutations=plan,seed=2026)
+EO_report_bundle(fit,bootstrap=FALSE,recommendation=rec,lang="pt",
+  file=file.path(tempdir(),"agronomic-report.html"),overwrite=TRUE)
+```
+
+## Reading and limits / Leitura e limites
+
+The new scientific sections use `lang`, `alpha`, `digits` and `max_rows`. The older headings, plots and native tables retain their language and formatting. Method guidance preserves its original language. `count_basis` and `status` distinguish effective or conditional counts from requested counts. MCSE concerns computational precision, not uncertainty of the biological effect. Additional diagnostics may use draws different from the original fit. The report retains both sources, not a pooled test.
+
+As seções complementares exibem somente interpretações, sem novos ajustes, figuras ou bootstrap. Use `bootstrap=FALSE` para evitar a reamostragem automática histórica do objeto principal. O HTML não inclui a matriz bruta por padrão, mas rótulos derivados podem identificar observações ou espécies. Consulte os objetos R para todas as linhas, pois o relatório limita a exibição. A validação de execução em R está pendente.

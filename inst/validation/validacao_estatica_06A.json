@@ -1,0 +1,42 @@
+{
+  "source_version": "0.6.0.9037",
+  "version": "0.6.0.9038",
+  "source_sha256": "8ae2f68388041b2abde57da393795bba0233753f098fccde37793e742983e085",
+  "modified_or_added": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/publication-table.R",
+    "README.md",
+    "inst/validation/RELATORIO_06A.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-06A.csv",
+    "inst/validation/validacao_estatica_06A.json",
+    "man/EO_publication_table.Rd",
+    "tests/testthat/test-publication-table.R",
+    "vignettes/v40-publication-tables.Rmd"
+  ],
+  "removed": [],
+  "lexical_balance_not_R_parse": {
+    "R/publication-table.R": true,
+    "inst/validation/check_candidate.R": true,
+    "inst/validation/run_validation.R": true,
+    "tests/testthat/test-publication-table.R": true
+  },
+  "exports": 77,
+  "rd": 77,
+  "test_files": 56,
+  "vignettes": 41,
+  "new_test_blocks": 5,
+  "R_runtime": "missing",
+  "R_tests": "pending",
+  "file_count": 538,
+  "structural_driver": {
+    "source_inventory": "PASS",
+    "R_runtime": "MISSING",
+    "exit": 2
+  },
+  "previous_R_tests_cookbook_bibliography_preserved": true
+}

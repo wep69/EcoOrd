@@ -1,0 +1,51 @@
+{
+  "version": "0.6.0.9027",
+  "stage": "04D",
+  "added": [
+    "R/contribution-tables.R",
+    "inst/validation/RELATORIO_04D.md",
+    "inst/validation/contribution-capabilities-04D.csv",
+    "inst/validation/verificacao_rank_04D.json",
+    "inst/validation/verificar_rank_04D.py",
+    "man/EO_metric_dictionary.Rd",
+    "man/EO_rank_table.Rd",
+    "tests/testthat/test-contribution-tables.R",
+    "vignettes/v29-metric-tables.Rmd",
+    "inst/validation/validacao_estatica_04D.json"
+  ],
+  "changed": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/table.R",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/method-capabilities-02I.csv",
+    "inst/validation/run_validation.R",
+    "man/EO_table.Rd"
+  ],
+  "removed": [],
+  "exports": 61,
+  "rd": 61,
+  "tests": 45,
+  "vignettes": 30,
+  "dictionary_lengths": {
+    "metric": 29,
+    "unit": 29,
+    "en": 29,
+    "pt": 29
+  },
+  "lexical": "PASS (not R parse)",
+  "lexical_files": [
+    "R/contribution-tables.R",
+    "tests/testthat/test-contribution-tables.R",
+    "R/table.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R"
+  ],
+  "source_inventory": "PASS",
+  "runtime": "MISSING",
+  "validator_exit": 2,
+  "python_specification": "PASS",
+  "R_tests": "NOT RUN"
+}

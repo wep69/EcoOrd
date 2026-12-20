@@ -1,0 +1,54 @@
+---
+title: "Editorial validation / Validação editorial"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Editorial validation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+The 09D audit separates historical material from current evidence. Source
+checks resolve bracketed citation keys against the shared bibliography,
+inspect the SVG catalog and check archived example hashes. This is not a
+verification of DOI metadata, SVG rendering, R syntax, or scientific results.
+The publication fixture uses an actual dune PCoA and a separate, explicitly
+artificial table with tiny p-values, missing values, negative R-squared,
+interval endpoints and UTF-8 identifiers. The artificial values do not describe
+the ordination and are not inferential results. Both language settings export
+complete tables while the report displays a deliberately truncated copy.
+
+```sh
+python inst/validation/run_local_validation.py --profile smoke --editorial-check --output ../eo-editorial-smoke
+```
+
+Use a new output path with `--profile full` to exercise Word and Excel too,
+along with the standard full validation. Open the outputs, inspect the checklist
+in `inst/validation/editorial-checklist-09D.csv`, and retain the completed checklist
+with the logs and source manifest. Verify all notes and warnings. Machine checks
+cover the CSV and HTML fixture, collection manifest, PNG dimensions, PDF signature,
+alt text, embedded report images and truncation; OOXML checks are structural only.
+PDF/LaTeX typography, numerical content of Word and Excel, current cookbook
+examples, scientific interpretation and accessibility require review. This is
+not a release authorization. Historical PDFs and quantitative infographics
+have not been regenerated.
+
+## Português
+
+A auditoria 09D distingue materiais históricos de evidência atual. As
+verificações de fonte confrontam as chaves de citações entre colchetes com a
+bibliografia, inspecionam o catálogo SVG e conferem hashes de exemplos
+arquivados. Não verificam metadados DOI, renderização SVG, sintaxe R ou
+resultados científicos. O ensaio editorial utiliza uma PCoA de dune e uma
+tabela artificial separada, com valores-P pequenos, ausências, R² negativo,
+limites de intervalos e identificadores UTF-8. Esses valores artificiais não
+descrevem a ordenação nem constituem inferência. Nos dois idiomas as tabelas
+são exportadas integralmente e o relatório exibe uma cópia limitada.
+
+Execute o comando acima; para Word e Excel use `--profile full` com outra
+pasta de saída. Abra os arquivos, preencha o roteiro de revisão e preserve os
+logs e manifesto de fonte. Confira as notas e avisos. A inspeção visual,
+interpretação científica, revisão dos exemplos atuais, compilação LaTeX e
+acessibilidade permanecem manuais. O protocolo não autoriza publicação.
+PDFs históricos e infográficos quantitativos não foram regenerados.

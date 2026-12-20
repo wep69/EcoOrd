@@ -1,0 +1,25 @@
+---
+title: "Controlled computational performance benchmarks"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Controlled computational performance benchmarks}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The 09B prospective benchmark measures ten workloads: Bray-Curtis distance construction (vegan reference workload, not an EcoOrd wrapper), PCoA with Lingoes correction, CA, Hellinger RDA, CCA, dbRDA with Lingoes correction, NMDS, PERMANOVA, centroid PERMDISP with Lingoes correction, and Euclidean PCoA bootstrap. Each attempt uses a fresh R process, paired deterministic synthetic positive count matrices and a seeded method. The bootstrap initial fit and design are outside the timed region; other fits include their usual wrapper diagnostics and distance construction where applicable. This is not a head-to-head engine comparison.
+
+```sh
+python inst/validation/run_local_validation.py --profile smoke --benchmark smoke --output ../eo-bench-smoke
+python inst/validation/run_local_validation.py --profile smoke --benchmark full --output ../eo-bench-full
+```
+
+The output directories must be new. Smoke executes 20 attempts (48 sites, 12 species, two seeds). Full executes 141 attempts across 47 cells with three seeds per cell. Full sizes are 48 x 12, 192 x 12, 48 x 48 and 192 x 48; effort increases from 39 to 199 permutations or bootstrap draws at the base size, and NMDS starts increase from 3 to 12. Smoke uses nine permutations/draws and three starts. The R wrapper may perform additional diagnostics or tests; requested effort is not the number of all internal operations. Default process timeouts are 120 and 600 seconds respectively; override with `--benchmark-timeout`. The timeout includes startup/setup. The driver requests single-threaded common BLAS settings but cannot guarantee compliance by all libraries.
+
+`benchmark-09B/attempts.csv` retains errors, warnings, timeouts, NMDS convergence and accepted counts where available. `summary.csv` contains median and range conditional on successful output diagnostics, with failure denominators. `scaling.csv` (full) contains median within-replicate ratios relative to the base shape/effort, excluding zero denominators and failed pairs. Ratios measure the tested workload only, not asymptotic computational complexity. `metadata.json`, source manifest, execution order and individual logs document the environment and schedule.
+
+R `proc.time()` measures the method's elapsed and self CPU time; Python measures total process time. `gc(reset=TRUE)` followed by `gc()` records maximum used Ncells and Vcells separately; their reported MiB maxima are summed descriptively, not necessarily simultaneous. These are not peak resident set size (RSS), native BLAS allocations or total system memory. `object.size()` estimates the returned object, not unique retained memory. No memory cap is enforced. Avoid extrapolating beyond the tested dimensions. All measurements remain pending native execution.
+
+## Nota em português
+
+Os dados são sintéticos e positivos, não representam todas as matrizes ecológicas esparsas. Os tempos, razões e memória dependem do hardware, versão do R, BLAS e dependências. Falhas e não convergência não devem ser ocultadas. Não há limiar universal de desempenho, aprovação científica ou publicação automática.

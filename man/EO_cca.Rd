@@ -26,7 +26,7 @@ starting point of `EO_forward_sel()`.}
 \item{data}{A data frame of explanatory variables, with one row per
 site.}
 
-\item{permutations}{Number of permutations for the global,
+\item{permutations}{Positive requested number or a plan from \code{EO_permutation_plan()}. Number of permutations for the global,
 by-axis and by-term tests.}
 
 \item{seed}{Seed for the random number generator (reproducibility

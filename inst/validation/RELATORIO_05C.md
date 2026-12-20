@@ -1,0 +1,11 @@
+# Subfase 05C
+
+Versão candidata 0.6.0.9033. Base cumulativa 0.6.0.9032. Nova função EO_constrained_2d para RDA, dbRDA, CCA, CCA não linear e CAP. Não altera ajustes nem funções gráficas legadas. LC e WA são extraídos na escala nativa comum 1 ou 2. O CAP é mantido em coordenadas discriminantes. A seleção de setas é descritiva, por comprimento ou métricas LC já documentadas, com correspondência exata de nomes. Pontos não são filtrados pela seleção de rótulos. O multiplicador positivo comum afeta exclusivamente vetores ambientais, e os valores originais permanecem na auditoria.
+
+As projeções suplementares de dbRDA e CAP utilizam médias ponderadas na base realmente exibida, distinta quando necessário da base principal da interface de projeções da Etapa 04. Centroides de fatores são extraídos do motor. Modelos parciais mantêm o denominador total da inércia. A CCA não linear na estratégia 2 conserva magnitudes sem sinal no atributo de auditoria; não é geometricamente justificável desenhá-las como direções. A estratégia 1 preserva o sinal das correlações WA. O CAP não recebe percentuais de inércia nem vetores ambientais nativos.
+
+O subtítulo matemático usa somente resultados armazenados: R² semiparcial e ajustado, quando disponíveis, fração ajustada no caso não linear, ou traço e acurácia interna no CAP. Valor-P global bruto e erro Monte Carlo são exibidos se disponíveis; a fonte e o denominador são registrados. Frequências históricas da CCA não linear não são valores-P inferenciais. O gráfico não refaz testes. A legenda e o texto alternativo são bilíngues. Não se garante ausência de sobreposição sem inspeção visual.
+
+Referências técnicas verificadas: https://vegandevs.github.io/vegan/reference/plot.cca.html e https://vegandevs.github.io/vegan/reference/dbrda.html. Não houve alteração das referências bibliográficas existentes.
+
+Validação independente de identidades em Python, verificador estrutural, comparação de inventários e integridade ZIP. Os cinco blocos de testes testthat e o smoke test atualizado não foram executados. R e Rscript indisponíveis. Validação científica, compilação, plotmath, exportações e revisão visual no Windows 11 local. Não há integração automática desta nova interface com relatório ou 3D nesta subfase. Procedimentos científicos manuais; não se alega execução de skills especializados ou agentes independentes.

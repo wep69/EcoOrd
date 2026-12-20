@@ -17,7 +17,8 @@ of one of the classes accepted by `EO_bootstrap()`.}
 is flagged unstable (default 0.9).}
 
 \item{ss_threshold}{Mean Procrustes sum of squares above which an
-axis is flagged unstable (default 0.1).}
+axis is flagged unstable (default 0.1). Axes without usable
+correlations are unassessable, not stable.}
 
 \item{...}{Ignored.}
 
@@ -51,9 +52,9 @@ case it runs `EO_bootstrap()` first with the arguments supplied in
 **Per-axis Procrustes.** For each replicate and each axis, the
 one-dimensional Procrustes sum of squares between the aligned
 bootstrap scores of that axis and the reference scores of the same
-axis is computed (a one-dimensional Procrustes fit is a sign flip
-plus a scaling, so this measures how far the axis moved after the
-full-configuration alignment). The correlation reported is the
+axis is computed in normalized form (one minus squared Pearson
+correlation); it is invariant to units and is distinct from the raw
+alignment sum of squares. The correlation reported is the
 absolute Pearson correlation between the aligned bootstrap axis
 and the reference axis, over the sites present in that replicate.
 

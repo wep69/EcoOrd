@@ -1,0 +1,27 @@
+---
+title: "Prospective calibration of multivariate dispersion"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prospective calibration of multivariate dispersion}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The local script `inst/validation/calibrate_dispersion_08D.R` evaluates the joint `EO_permanova_diagnostic()` interface with independent Gaussian coordinates in three dimensions. This is a controlled Euclidean geometry, not a simulated count community. Group A has mean zero and covariance $I_3$; group B has mean $(\delta,0,0)$ and covariance $r^2 I_3$. The population mean distance to either the centroid or spatial median is proportional to the scale, with ratio $r$ between groups. The four scenarios combine $\delta\in\{0,1\}$ and $r\in\{1,2\}$. Allocations (A,B) are (18,18), (24,12) and (12,24). The direction of imbalance is relevant when dispersions differ. Each simulated dataset and permutation matrix are reused for centroid and median, with and without bias adjustment. There are 48 joint configuration cells and 96 marginal endpoint summaries.
+
+For Euclidean centroid distances, the independent geometric reference is
+
+$$d_{ij}=\|z_{ij}-\bar z_i\|_2,\qquad d_{ij}^{*}=d_{ij}\sqrt{n_i/(n_i-1)}.$$
+
+The adjustment removes the Gaussian centroid distance scale bias in expectation; it is not an exact general correction for medians or non-Gaussian data. PERMDISP compares mean distances to the chosen centres, not all aspects of covariance. The reference calculates one-way F on the observed distances and on permutations of the full group-model residuals $e_{ij}=d_{ij}-\bar d_i$, following the [vegan implementation](https://raw.githubusercontent.com/vegandevs/vegan/master/R/permutest.betadisper.R). For spatial median, the distances are supplied by the engine, so the permutation statistic is independently checked but the median optimization is not. The PERMANOVA reference is the Euclidean between/within sum-of-squares pseudo-F on response rows and permuted rows. Both references use $(1+\#\{T_b\ge T_0-\sqrt{\epsilon_{machine}}\})/(1+B)$, with the actual permutation count. The local installed version must be checked against the reference.
+
+```{r, eval=FALSE}
+# After installing the candidate, run in a terminal:
+# Rscript inst/validation/calibrate_dispersion_08D.R ../calibration08D 400 499 20261217 0.05
+```
+
+The script records incremental attempts, marginal rates conditional on verified endpoints, exact binomial intervals, outer Monte Carlo standard errors and bounds including unresolved attempts. Joint counts distinguish neither, PERMANOVA only, PERMDISP only and both; incomplete pairs remain unresolved. The four configurations are paired, and PERMANOVA is repeated solely to check integration, not as independent evidence. Under equal dispersions, PERMANOVA rejection measures size or power according to the location effect; under unequal dispersions, it measures sensitivity to distributional differences and is **not** labelled location-specific type I error or power. PERMDISP size is examined also under location shifts. Neither nonsignificance nor a joint rejection pattern identifies a unique causal mechanism. PERMDISP is not a pretest for PERMANOVA. See [vegan dispersion documentation](https://vegandevs.github.io/vegan/reference/betadisper.html) and Anderson (2006), <https://doi.org/10.1111/j.1541-0420.2005.00440.x>.
+
+## Nota em português
+
+A calibração separa deslocamento de centro e alteração de escala, com tamanhos iguais e desiguais, comparando centroide e mediana espacial. A interpretação é conjunta, sem pré-teste ou decisão automática. A permutação residual pressupõe condições de permutabilidade próprias; não se presume validade universal. O estudo não abrange dependência espacial, temporal ou por conglomerados, distâncias não euclidianas, covariâncias anisotrópicas ou dados de contagem. R e a compilação desta vinheta permanecem pendentes no PC local.

@@ -19,12 +19,17 @@ This vignette is the worked guide to the nonlinear canonical
 correspondence analysis (NCCA) of Zhou et al.
 [-@zhou2023], implemented in `EcoOrd` as `EO_cca_nonlinear()` with
 its own five-step engine, and to the difference test
-`EO_cca_compare()` that decides between the NCCA and the linear CCA.
-The linear CCA, partial CCA and forward selection are in v11. Every
-number below is the executed value of the code in this vignette
-(19 permutations, seed 1, unless stated otherwise), except where a
-value is explicitly attributed to the cited paper or to the
-validation simulation of Phase 7C.
+`EO_cca_compare()` for comparing observed fits. The numerical examples and simulation frequencies below are historical 0.6.0 records; they are not validation of the corrected algorithm. Historical code uses `permutation_mode = "legacy"`. A zero historical frequency is not a valid inferential p-value. The corrected default redoes screening and tuning on raw permuted rows, with fixed CV folds; it counts ties, uses (b+1)/(B+1), and does not stop early. Eq. 15 tests global exchangeability, not nonlinearity conditional on a real linear association. No automatic recommendation is made.
+
+## Corrected workflow
+
+```{r corrected-ncca, eval=FALSE}
+sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
+fit <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env, nperm = 99, seed = 1)
+fit$perm_test[c("p_value", "mc_se", "nperm_valid", "nperm_failed", "mode")]
+```
+
+With 19 valid non-observed draws and no exceedance the corrected p-value is 0.05, not zero. With 999 draws it is 0.001. The corrected algorithm still requires calibration; numerical results from 0.6.0 must not be reused.
 
 ## Learning objectives
 
@@ -107,10 +112,10 @@ with the two documented deviations recorded in the object
 Two permutation tests close the procedure. The eq. 14 test is a
 permutation test of the NCCA fit itself, with pseudo-$F =
 \mathrm{var}(\hat{Y}) / (\mathrm{var}(Y^*) -
-\mathrm{var}(\hat{Y}))$; the $p$-value is the literal frequency
+\mathrm{var}(\hat{Y}))$; the historical frequency is the literal frequency
 of permutations with $F_\mathrm{perm} > F$, with early stopping
-on the binomial standard error. The eq. 15 test
-(`EO_cca_compare()`) is the test of the **difference** between the
+on the binomial standard error (legacy only). The eq. 15 test
+(`EO_cca_compare()`) is an exploratory global-null test of the **difference** between the
 NCCA and the linear CCA. The distinction matters more than
 anything else in this vignette, and Section 4 shows why with
 numbers.
@@ -135,7 +140,7 @@ diagnostic, not a fishing expedition.
 ```{r ncca-sim}
 sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
 nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env,
-                       lambda = "1se", nperm = 19, seed = 1)
+                       lambda = "1se", nperm = 19, seed = 1, permutation_mode = "legacy")
 nl
 nl$tot_variance
 nl$var_explained
@@ -178,15 +183,13 @@ lc <- EO_cca(sim$x, ~ x1 + x2, data = sim$env,
              permutations = 19, seed = 1)
 lc$constrained_inertia / lc$total_inertia
 nl$perm_test
-cmp <- EO_cca_compare(lc, nl, nperm = 19, seed = 1)
+cmp <- EO_cca_compare(lc, nl, nperm = 19, seed = 1, permutation_mode = "legacy")
 cmp
 ```
 
 The eq. 14 test of the NCCA fit gives $F = 2.6159$,
 $p = 0.0000$ (0 of 19 permutations). The difference test gives
-$F = 0.9218$, $p = 0.0000$, with the recommendation "Use the
-NCCA: it describes the data significantly better than the linear
-CCA". On data generated with nonlinear responses, both tests agree
+$F = 0.9218$, $p = 0.0000$, with the historical recommendation (withdrawn in 0.6.0.9005). On data generated with nonlinear responses, both tests agree
 --- which is the easy case. The hard case is next.
 
 ## Step 2: a case where the NCCA does not win --- spruce forest floor
@@ -194,14 +197,14 @@ CCA". On data generated with nonlinear responses, both tests agree
 ```{r ncca-varespec}
 nlv <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
                         data = varechem, lambda = "min",
-                        nperm = 19, seed = 1)
+                        nperm = 19, seed = 1, permutation_mode = "legacy")
 nlv
 nlv$var_explained / nlv$tot_variance
 lcv <- EO_cca(varespec, ~ pH + Humdepth + Baresoil, data = varechem,
               permutations = 19, seed = 1)
 lcv$constrained_inertia / lcv$total_inertia
 nlv$perm_test
-cmpv <- EO_cca_compare(lcv, nlv, nperm = 19, seed = 1)
+cmpv <- EO_cca_compare(lcv, nlv, nperm = 19, seed = 1, permutation_mode = "legacy")
 cmpv
 ```
 
@@ -211,10 +214,9 @@ explained variance, because the LASSO and the screening spend
 degrees of freedom that the data do not repay. The eq. 14 test
 still gives $p = 0.0000$ (0 of 19 permutations) --- the NCCA fit
 is significant --- but the difference test gives $F = -0.0279$,
-$p = 0.3158$, with the recommendation "Keep the linear CCA: the
-NCCA does not describe the data significantly better". A
+$p = 0.3158$, with the historical recommendation (withdrawn in 0.6.0.9005). A
 significant eq. 14 test is not a recommendation to use the NCCA;
-only the difference test recommends, and here it does not. This is
+the difference statistic is exploratory and does not establish a conditional nonlinear effect. This is
 an honest non-win, and it belongs in the vignette because a method
 that only ever wins in its documentation is not being tested.
 
@@ -227,7 +229,7 @@ almost nothing on these sparse 44-species data:
 ```{r ncca-varespec-1se}
 nl1 <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
                         data = varechem, lambda = "1se",
-                        nperm = 19, seed = 1)
+                        nperm = 19, seed = 1, permutation_mode = "legacy")
 nl1$var_explained / nl1$tot_variance
 sum(nl1$screening$selected)
 ncol(nl1$X_star)
@@ -245,7 +247,7 @@ changes the conclusion of the difference test on this data.
 ```{r ncca-biplot, fig.cap="NCCA biplots of the simulated nonlinear community: strategy 2 (default, one arrow per original variable) and strategy 1 (one arrow per column of X*)."}
 EO_biplot(nl, scaling = 2)
 EO_biplot(EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env,
-                           lambda = "1se", nperm = 19, seed = 1,
+                           lambda = "1se", nperm = 19, seed = 1, permutation_mode = "legacy",
                            biplot = "strategy1"), scaling = 2)
 ```
 
@@ -314,9 +316,7 @@ in 50 of 50 experiments --- it tests the **fit** of the NCCA
 (which includes the original linear terms and therefore fits
 linear data well), not the nonlinearity. Only the difference test
 discriminates: 0 of 50 rejections on linear data, 50 of 50 on
-nonlinear data. That is why `EO_cca_nonlinear()` never recommends
-the NCCA on its own, and why its `print()` says "not run --- run
-`EO_cca_compare()` before recommending".
+nonlinear data. Those historical results do not validate the corrected procedure or a conditional test of nonlinearity.
 
 ## Step 5: uncertainty of the NCCA
 
@@ -367,8 +367,7 @@ permutations.
   defensible.
 - **You need the eq. 14 $p$-value alone to claim nonlinearity.**
   It tests the fit, not the nonlinearity (Section 4, linear
-  control: 50/50 rejections). The claim of nonlinearity rests on
-  the difference test.
+  control: 50/50 rejections). Neither global permutation test establishes a nonlinear effect conditional on an existing linear association.
 - **You have not budgeted the permutations.** The default
   `nperm = 999` with a LASSO per species per permutation refit is
   expensive; exploratory runs use 19 or 99 permutations, and the
@@ -377,7 +376,7 @@ permutations.
 ```{r ncca-refusal}
 tryCatch(
   EO_cca_nonlinear(sim$x, ~ x1 + x2, data = sim$env,
-                   alpha = 1e-13, nperm = 9, seed = 1),
+                   alpha = 1e-13, nperm = 9, seed = 1, permutation_mode = "legacy"),
   error = function(e) conditionMessage(e)
 )
 ```

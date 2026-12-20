@@ -1,0 +1,50 @@
+---
+title: "Integrated scientific graphics and publication panels / Figuras científicas e painéis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Integrated scientific graphics and publication panels}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+The panel interface composes already-created static plots. It does not fit models,
+change coordinates, share scales or combine legends. Numeric tags are drawn in a
+separate strip. Inspect the original stored data and choose device dimensions
+that leave enough space for axes, captions and legends. An interactive Plotly
+widget is saved separately as HTML; static 3D projections can be used in a panel.
+PDF and SVG may retain vector geometry, but any inherently raster layer remains
+raster. Font embedding and availability depend on the device and platform.
+
+## Português
+
+A interface combina figuras estáticas previamente construídas. Não realiza ajustes,
+testes, mudanças de escalas ou união de legendas. A numeração é externa às figuras.
+A auditoria de dados armazenados é opcional e pode incluir identificadores de sítios.
+Não equivale a reconstruir todas as camadas do gráfico, especialmente após edições.
+Os painéis conservam as proporções de cada figura e requerem dimensões suficientes.
+
+```{r}
+library(EcoOrd)
+data(dune, package = "vegan")
+fit <- EO_pcoa(dune, distance = "bray", correction = "lingoes")
+p <- EO_ordination_2d(fit, lang = "pt")
+s <- EO_diagnostic_plot(fit, "scree", lang = "pt")
+a <- EO_plot_panel(list(Ordenacao = p, Espectro = s), ncol = 2, lang = "pt")
+a$layout
+```
+
+```{r, eval=FALSE}
+print(a)
+EO_save_plot(a, "painel.pdf", width = 10, height = 5)
+EO_save_plot(a, "painel.tiff", width = 10, height = 5, dpi = 600, compression = "lzw")
+EO_report_bundle(fit, bootstrap = FALSE, figure_sections = list(Painel = a),
+                 figure_audit = TRUE, width = 10, height = 5, lang = "pt",
+                 file = "relatorio.html")
+```
+
+The report uses PNG images and does not automatically associate supplied plots
+with the main fit. Existing figure captions and language are retained. Before
+publication, inspect PDF/SVG fonts, raster dimensions, mathematical labels,
+contrast, and the complete set of captions on the final device.

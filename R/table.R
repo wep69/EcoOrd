@@ -25,8 +25,12 @@
 #' 1/i for i = k, ..., p, where `p` is the number of axes in the table.
 #' An axis is retained when its observed percentage exceeds the
 #' expected one. This is the textbook definition, used identically for
-#' PCoA, CA and DCA; note that `ape::pcoa()` reports a different
+#' PCoA and CA; note that `ape::pcoa()` reports a different
 #' internal variant in its `Broken_stick` column.
+#'
+#' For DCA, eigenvalue retains the legacy decorana value; additive_eigenvalue
+#' supplies the numerator for percentages of total inertia. Retention flags
+#' are NA for the truncated spectrum. Historical objects need a refit.
 #'
 #' **Kaiser-Guttman.** An axis is retained when its eigenvalue exceeds
 #' the mean eigenvalue (total inertia divided by the number of axes).
@@ -35,7 +39,7 @@
 #' eigenvalues only; negative eigenvalues carry no inertia in the
 #' Euclidean representation. The table includes all eigenvalues of the
 #' reported run (corrected eigenvalues when a correction was applied),
-#' so the percentages of the negative axes are negative and the
+#' so the percentages of the negative axes are zero and the
 #' cumulative percentage is over the positive part only in the sense
 #' that the denominator is the sum of the positive eigenvalues.
 #'
@@ -47,7 +51,8 @@
 #'   fractions table; for `"EO_forward_sel"` the selection steps
 #'   (for CCA, with the marginal and conditional eigenvalues of
 #'   each step).
-#' @param what What to tabulate: `"eigenvalues"` (default),
+#' @param what For RDA, dbRDA and CCA, additional views are `inertia`,
+#'   `constrained_axes`, `vif` and `inference`. What to tabulate: `"eigenvalues"` (default),
 #'   `"species"` (species contributions; only for `"EO_ca"`,
 #'   `"EO_dca"`, `"EO_rda"`, `"EO_cca"` and
 #'   `"EO_cca_nonlinear"`) or `"optima"` (species optima and
@@ -55,8 +60,17 @@
 #'   nonlinear terms per species with adjusted R^2 before and
 #'   after the interactions; only for `"EO_cca_nonlinear"`,
 #'   the auditable equivalent of Table 6 of Zhou et al. 2023).
-#' @param axes Axes included in the species table (default `1:2`).
-#' @param ... Ignored.
+#'   New exact views: contributions, species_projection, species_fit,
+#'   environment_associations, environment_coefficients, environment_biplot,
+#'   environment_centroids, environment_sequential and environment_marginal.
+#'   Only applicable methods are supported; missing tests return an empty
+#'   table with metadata. Use EO_rank_table() for display filters.
+#' @param axes Axes included in legacy species tables (default `1:2`).
+#' @param ... Forwarded to the relevant metric interface for new views;
+#'   ignored for legacy views. New views use all available axes when axes
+#'   is omitted. See EO_contributions(), EO_species_projection() and
+#'   EO_environment_importance(). The contributions view also accepts
+#'   min_prevalence (default 0.05) for species rarity flags on original data.
 #'
 #' @return A data frame. For `what = "eigenvalues"`, one row per axis
 #'   with `axis`, `eigenvalue`, `pct_inertia`, `cum_pct_inertia`,
@@ -173,6 +187,8 @@ eo_species_table <- function(ctr, cos2, axes) {
 #' @export
 EO_table.EO_pcoa <- function(object, what = c("eigenvalues", "species"),
                              axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
   if (what == "species") {
     stop("Species contributions are not available for PCoA; ",
@@ -181,8 +197,15 @@ EO_table.EO_pcoa <- function(object, what = c("eigenvalues", "species"),
   tab <- eo_eigen_table(object$eigenvalues,
                         total = object$inertia_base,
                         axis_names = paste0("PCoA", seq_along(object$eigenvalues)))
+  pos <- object$eigenvalues > sqrt(.Machine$double.eps)
+  tab$pct_inertia <- object$pct_inertia
+  tab$cum_pct_inertia <- object$cum_pct_inertia
+  tab$broken_stick_pct <- NA_real_
+  tab$broken_stick_pct[pos] <- 100 * eo_broken_stick(sum(pos))
+  tab$retained_broken_stick <- pos & tab$pct_inertia > tab$broken_stick_pct
+  tab$retained_kaiser_guttman <- pos & object$eigenvalues > object$inertia_base / sum(pos)
   attr(tab, "note") <- paste0(
-    "Percentages over positive eigenvalues only (sum = ",
+    "Percentages and heuristic retention criteria over positive eigenvalues only (sum = ",
     sprintf("%.4f", object$inertia_base),
     "); correction: ", object$correction, ".")
   tab
@@ -192,6 +215,8 @@ EO_table.EO_pcoa <- function(object, what = c("eigenvalues", "species"),
 #' @export
 EO_table.EO_ca <- function(object, what = c("eigenvalues", "species"),
                            axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
   if (what == "species") {
     return(eo_species_table(object$species_ctr, object$species_cos2, axes))
@@ -205,20 +230,43 @@ EO_table.EO_ca <- function(object, what = c("eigenvalues", "species"),
 #' @export
 EO_table.EO_dca <- function(object, what = c("eigenvalues", "species"),
                             axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
   if (what == "species") {
     return(eo_species_table(object$species_ctr, object$species_cos2, axes))
   }
-  eo_eigen_table(object$eigenvalues,
-                 total = object$total_inertia,
-                 axis_names = paste0("DCA", seq_along(object$eigenvalues)))
+  # The four legacy decorana values do not partition inertia.
+  eig <- as.numeric(object$eigenvalues)
+  n <- length(eig)
+  additive <- object$additive_eigenvalues
+  if (length(additive) != n) additive <- rep(NA_real_, n)
+  valid <- length(object$total_inertia) == 1L &&
+    is.finite(object$total_inertia) && object$total_inertia > 0 &&
+    all(is.finite(additive)) && all(additive >= 0) &&
+    sum(additive) <= object$total_inertia * (1 + 1e-7)
+  pct <- if (valid) 100 * additive / object$total_inertia else rep(NA_real_, n)
+  tab <- data.frame(axis = paste0("DCA", seq_len(n)), eigenvalue = eig,
+    pct_inertia = pct, cum_pct_inertia = cumsum(pct),
+    broken_stick_pct = rep(NA_real_, n),
+    retained_broken_stick = rep(NA, n), retained_kaiser_guttman = rep(NA, n),
+    additive_eigenvalue = additive,
+    axis_length = if (length(object$axis_lengths) == n) as.numeric(object$axis_lengths) else rep(NA_real_, n),
+    stringsAsFactors = FALSE)
+  attr(tab, "note") <- paste("Legacy decorana values retained in eigenvalue.",
+    "Percentages use additive eigenvalues and total inertia, when available.",
+    "No retention criteria on the truncated DCA spectrum; refit historical objects for additive values.")
+  tab
 }
 
 #' @rdname EO_table
 #' @export
-EO_table.EO_dbrda <- function(object, what = c("eigenvalues", "species"),
+EO_table.EO_dbrda <- function(object, what = c("eigenvalues", "species", "inertia", "constrained_axes", "vif", "inference"),
                               axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
+  if (what %in% c("inertia", "constrained_axes", "vif", "inference")) return(eo_constrained_table(object, what))
   if (what == "species") {
     stop("Species contributions are not available for dbRDA; ",
          "use what = \"eigenvalues\".", call. = FALSE)
@@ -227,17 +275,32 @@ EO_table.EO_dbrda <- function(object, what = c("eigenvalues", "species"),
            object$eigenvalues_unconstrained)
   tab <- eo_eigen_table(eig, total = object$total_inertia,
                         axis_names = names(eig))
+  if (any(eig < 0)) {
+    tab$broken_stick_pct[] <- NA_real_
+    tab$retained_broken_stick[] <- NA
+    tab$retained_kaiser_guttman[] <- NA
+  }
+  if (isTRUE(eo_constrained_scalar(object$fit$pCCA$tot.chi) != 0)) {
+    tab$broken_stick_pct[] <- NA_real_
+    tab$retained_broken_stick[] <- NA
+    tab$retained_kaiser_guttman[] <- NA
+  }
   attr(tab, "note") <- paste0(
     "Constrained axes first, then unconstrained axes; correction: ",
-    object$correction, ".")
+    object$correction, ". Signed inertia shares; imaginary axes have no real scores. ",
+    if (any(eig < 0)) "Retention criteria unavailable for indefinite spectra." else
+      "Retention criteria are descriptive, not significance tests.")
   tab
 }
 
 #' @rdname EO_table
 #' @export
-EO_table.EO_rda <- function(object, what = c("eigenvalues", "species"),
+EO_table.EO_rda <- function(object, what = c("eigenvalues", "species", "inertia", "constrained_axes", "vif", "inference"),
                             axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
+  if (what %in% c("inertia", "constrained_axes", "vif", "inference")) return(eo_constrained_table(object, what))
   if (what == "species") {
     ## Descriptive contributions: scaling-1 species scores with the
     ## species weights of the (untransformed) community matrix.
@@ -249,15 +312,23 @@ EO_table.EO_rda <- function(object, what = c("eigenvalues", "species"),
            object$eigenvalues_unconstrained)
   tab <- eo_eigen_table(eig, total = object$total_inertia,
                         axis_names = names(eig))
+  if (isTRUE(eo_constrained_scalar(object$fit$pCCA$tot.chi) != 0)) {
+    tab$broken_stick_pct[] <- NA_real_
+    tab$retained_broken_stick[] <- NA
+    tab$retained_kaiser_guttman[] <- NA
+  }
   attr(tab, "note") <- paste0("Transformation: ", object$transform, ".")
   tab
 }
 
 #' @rdname EO_table
 #' @export
-EO_table.EO_cca <- function(object, what = c("eigenvalues", "species", "optima"),
+EO_table.EO_cca <- function(object, what = c("eigenvalues", "species", "optima", "inertia", "constrained_axes", "vif", "inference"),
                             axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
+  if (what %in% c("inertia", "constrained_axes", "vif", "inference")) return(eo_constrained_table(object, what))
   if (what == "species") {
     return(eo_species_table(object$species_ctr, object$species_cos2, axes))
   }
@@ -272,6 +343,11 @@ EO_table.EO_cca <- function(object, what = c("eigenvalues", "species", "optima")
            object$eigenvalues_unconstrained)
   tab <- eo_eigen_table(eig, total = object$total_inertia,
                         axis_names = names(eig))
+  if (isTRUE(eo_constrained_scalar(object$fit$pCCA$tot.chi) != 0)) {
+    tab$broken_stick_pct[] <- NA_real_
+    tab$retained_broken_stick[] <- NA
+    tab$retained_kaiser_guttman[] <- NA
+  }
   attr(tab, "note") <- paste0(
     "Constrained (CCA) axes first, then unconstrained (CA) axes. ",
     "Total inertia ", sprintf("%.4f", object$total_inertia),
@@ -289,6 +365,8 @@ EO_table.EO_cca_nonlinear <- function(object,
                                       what = c("eigenvalues", "species",
                                                "terms"),
                                       axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
   if (what == "species") {
     return(eo_species_table(object$species_ctr, object$species_cos2, axes))
@@ -302,8 +380,10 @@ EO_table.EO_cca_nonlinear <- function(object,
   perm_note <- if (!is.null(object$perm_test)) {
     paste0("Permutation test (eq. 14): F = ",
            sprintf("%.4f", object$perm_test$F), ", p = ",
-           sprintf("%.4f", object$perm_test$p_value), " (",
-           object$perm_test$nperm_done, " permutations). ")
+           sprintf("%.8g", object$perm_test$p_value), "; MC SE = ",
+           sprintf("%.4g", object$perm_test$mc_se), " (",
+           object$perm_test$nperm_done, " permutations). ",
+           if (identical(object$perm_test$mode, "legacy")) paste0("Historical frequency = ", object$perm_test$legacy_frequency, "; not calibrated. ") else "Global exchangeability; not a test of nonlinearity. ")
   } else {
     "Permutation test (eq. 14) not run. "
   }
@@ -321,6 +401,8 @@ EO_table.EO_cca_nonlinear <- function(object,
 #' @export
 EO_table.EO_cap <- function(object, what = c("eigenvalues", "species"),
                             axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   object$accuracy_by_m
 }
 
@@ -343,6 +425,8 @@ EO_table.EO_forward_sel <- function(object,
 #' @export
 EO_table.EO_nmds <- function(object, what = c("eigenvalues", "species"),
                              axes = 1:2, ...) {
+  if (length(what) == 1L && !is.na(what) && what %in% eo_metric_views())
+    return(eo_metric_view(object, what, if (missing(axes)) NULL else axes, ...))
   what <- match.arg(what)
   if (what == "species") {
     stop("Species contributions are not available for NMDS; ",

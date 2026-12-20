@@ -8,7 +8,7 @@ EO_plot_alt_text(plot)
 }
 \arguments{
 \item{plot}{A ggplot object returned by an `EO_*` plot function, a
-plotly object returned by `EO_plot_3d()`, or a list of them.}
+plotly object returned by `EO_plot_3d()`, an \code{EO_plot_panel}, or a list of them.}
 }
 \value{
 A single character string, a list of strings for a list of

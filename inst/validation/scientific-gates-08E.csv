@@ -1,0 +1,5 @@
+gate,criterion,status
+08E-reference,Independent algebraic geometry and F fixtures,pass_independent_python
+08E-native,Native PCoA PERMANOVA PERMDISP and dbRDA reference agreement,pending_R
+08E-calibration,Empirical null and alternative rejection rates and sensitivity,pending_R
+08E-vignette,Native vignette compilation,pending_R

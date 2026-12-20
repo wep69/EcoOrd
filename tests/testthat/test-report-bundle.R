@@ -9,7 +9,7 @@ test_that("EO_report_bundle writes a self-contained HTML with tables and figures
   out <- EO_report_bundle(eo, bootstrap = bt, group = dune.env$Management,
                           file = f)
   expect_s3_class(out, "EO_report_bundle")
-  expect_identical(paste0(out), f)
+  expect_identical(normalizePath(paste0(out), winslash = "/"), normalizePath(f, winslash = "/"))
   expect_true(file.exists(f))
   html <- paste(readLines(f, warn = FALSE), collapse = "\n")
   ## Size and required sections.

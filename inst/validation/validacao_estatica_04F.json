@@ -1,0 +1,45 @@
+{
+  "version": "0.6.0.9029",
+  "stage": "04F",
+  "changed": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R"
+  ],
+  "added": [
+    "R/metric-bootstrap.R",
+    "inst/validation/RELATORIO_04F.md",
+    "inst/validation/contribution-capabilities-04F.csv",
+    "inst/validation/scientific-gates-04F.csv",
+    "inst/validation/verificacao_bootstrap_04F.json",
+    "inst/validation/verificar_bootstrap_04F.py",
+    "man/EO_metric_bootstrap.Rd",
+    "man/EO_metric_bootstrap_plot.Rd",
+    "tests/testthat/test-metric-bootstrap.R",
+    "vignettes/v31-metric-bootstrap.Rmd",
+    "inst/validation/validacao_estatica_04F.json"
+  ],
+  "removed": [],
+  "exports": 64,
+  "rd": 64,
+  "tests": 47,
+  "vignettes": 32,
+  "test_blocks_added": 7,
+  "lexical": "PASS (not R parse)",
+  "lexical_files": [
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "R/metric-bootstrap.R",
+    "tests/testthat/test-metric-bootstrap.R"
+  ],
+  "source_inventory": "PASS",
+  "runtime": "MISSING",
+  "validator_exit": 2,
+  "python_specification": "PASS",
+  "R_tests": "NOT RUN",
+  "plot_rendering": "NOT RUN",
+  "coverage_calibration": "NOT RUN"
+}

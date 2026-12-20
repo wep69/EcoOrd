@@ -82,7 +82,7 @@ numbers below are the executed values, not illustrations.
 * Broken-stick axis 3: 10.49% (axis 3 not retained).
 * Negative eigenvalues before correction: 5.
 * Lingoes constant `c1`: 0.09678567.
-* Procrustes correlation (corrected vs uncorrected): 0.9161.
+* Procrustes correlation (corrected vs uncorrected): 0.9161 (historical unnormalized result, superseded in 01F).
 * Cailliez constant `c2` (for comparison): 0.286338.
 
 ## How to read the output

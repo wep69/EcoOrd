@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "group_translation_invariance": true,
+    "group_scaling": true,
+    "distance_pseudo_F": true,
+    "centroid_distances_from_pairwise": true,
+    "observed_ANOVA_QR": true,
+    "permuted_residual_ANOVA_QR": true,
+    "plus_one_p": true,
+    "gaussian_bias_scale_identity": true,
+    "allocation_correction_differs": true,
+    "joint_state_accounting": true,
+    "all_attempt_bounds": true,
+    "cell_counts": true
+  },
+  "passed": 12,
+  "total": 12,
+  "native_R": "NOT_RUN"
+}

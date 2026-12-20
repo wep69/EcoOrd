@@ -1,0 +1,27 @@
+{
+  "version": "0.6.0.9051",
+  "base": "EcoOrd_0.6.0.9050_08A.zip",
+  "changed_or_added": [
+    "DESCRIPTION",
+    "NEWS.md",
+    "README.md",
+    "inst/validation/RELATORIO_08B.md",
+    "inst/validation/calibrate_constrained_08B.R",
+    "inst/validation/run_local_validation.py",
+    "inst/validation/run_validation.R",
+    "inst/validation/scientific-gates-08B.csv",
+    "inst/validation/verificacao_calibracao_08B.json",
+    "inst/validation/verificar_calibracao_08B.py",
+    "tests/testthat/test-calibration-constrained.R",
+    "vignettes/v53-constrained-calibration.Rmd",
+    "inst/validation/validacao_estatica_08B.json"
+  ],
+  "removed": [],
+  "exports": 87,
+  "tests": 69,
+  "vignettes": 54,
+  "source_inventory": "PASS",
+  "independent_python": "12/12",
+  "runtime": "NOT_RUN",
+  "release_verdict": "PENDING_REVIEW"
+}

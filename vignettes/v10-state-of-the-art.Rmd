@@ -1,10 +1,10 @@
 ---
-title: "State of the Art: What EcoOrd Adds to vegan, ape and ade4"
+title: "State of the Art in Ecological Ordination"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{State of the Art: What EcoOrd Adds to vegan, ape and ade4}
+  %\VignetteIndexEntry{State of the Art in Ecological Ordination}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -17,12 +17,9 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height
 
 This vignette is the state-of-the-art review for `EcoOrd`: which
 packages implement the methods, what each one does and does not do,
-what `EcoOrd` adds, and what it deliberately does not do. The
-package versions below were verified on CRAN on 2026-12-09 (Phase 1
-report, section 3); the numerical comparisons were executed in the
-package validation (Phases 2--5) against the installed versions
-(`vegan` 2.7-8, `ape` 5.8-1, `ade4` 1.7-24). Nothing in this vignette
-is claimed without that execution.
+what `EcoOrd` adds, and what it deliberately does not do. The package versions below were observed on CRAN on 2026-12-15.
+Numerical comparisons listed below are historical evidence from the original
+0.6.0 snapshot, not fresh validation of 0.6.0.9016. R execution is pending.
 
 ## Learning objectives
 
@@ -36,22 +33,26 @@ After this vignette, the reader should be able to:
 5. state what the package excludes (PCA) and why, and that the
    original CCA exclusion was reversed in 0.6.0.
 
-## The ecosystem, verified on CRAN 2026-12-09
+## Ecosystem observed on CRAN 2026-12-15
 
-| Package | CRAN version | Role |
-|:--------|:-------------|:-----|
-| `vegan` | 2.7-8 | Main ordination and testing engine |
-| `ape` | 5.8-1 | `pcoa()` with Lingoes/Cailliez corrections; Mantel test |
-| `ade4` | 1.7-24 | Duality diagrams, `dudi.pco`, `dudi.coa`, Doubs data |
-| `adespatial` | 0.3-30 | MEM/dbMEM, forward selection, spatial partitioning |
-| `BiodiversityR` | 2.18-1 | `CAPdiscrim()` -- the original CAP |
-| `ecodist` | 2.1.3 | PCoA, NMDS, Mantel, dissimilarities |
-| `vegan3d` | 1.4-1 | 3D plots for `vegan` ordinations |
-| `ggvegan` | 0.2.1 | `ggplot2` for `vegan` objects |
-| `rdacca.hp` | 1.1-4 | Hierarchical and variation partitioning |
-| `ecodive` | GitHub only | `capda()` (original CAP) and `dbrda()` |
+| Package | Version observed | Role |
+|:--|:--|:--|
+| [vegan](https://cran.r-project.org/package=vegan) | 2.7-8 | Ordination, permutation inference and dispersion diagnostics |
+| [ape](https://cran.r-project.org/package=ape) | 5.8-1 | PCoA and distance correction |
+| [ade4](https://cran.r-project.org/package=ade4) | 1.7-24 | Duality diagrams and RLQ |
+| [adespatial](https://cran.r-project.org/package=adespatial) | 0.3-30 | Spatial eigenvectors and multiscale analysis |
+| [BiodiversityR](https://cran.r-project.org/package=BiodiversityR) | 2.18-1 | Community analysis and CAP comparator |
+| [ggvegan](https://cran.r-project.org/package=ggvegan) | 0.2.1 | ggplot2 methods for vegan objects |
+| [ggordiplots](https://cran.r-project.org/package=ggordiplots) | 0.4.3 | Group overlays and environmental bubbles |
+| [microeco](https://cran.r-project.org/package=microeco) | 2.5.0 | R6 microbiome analysis workflow |
+| [glmnet](https://cran.r-project.org/package=glmnet) | 5.2 | Regularized regression engine for NCCA |
+| [ecodist](https://cran.r-project.org/package=ecodist) | 2.1.3 | Dissimilarity-based ecological analysis |
+| [vegan3d](https://cran.r-project.org/package=vegan3d) | 1.4-1 | Static and interactive 3D |
+| [rdacca.hp](https://cran.r-project.org/package=rdacca.hp) | 1.1-4 | Hierarchical and variation partitioning |
 
-## Method by method: engine and added value
+Package versions are not proof of installation or minimum-version compatibility.
+
+## Methods, engines and added value
 
 ```{r load}
 library(EcoOrd)
@@ -66,14 +67,14 @@ data(dune.env)
 | NMDS | `vegan::monoMDS()` | stress distribution across starts and $k$, Shepard $R^2$, convergence report |
 | CA | `vegan::cca()` | weights, contributions, $\cos^2$, rare-dominant flag |
 | DCA | `vegan::decorana()` | axis lengths in SD, retention logic for detrended axes |
-| dbRDA | `vegan::dbrda()` | term shares, Monte Carlo SE on every $p$, Cailliez warning |
+| dbRDA | `vegan::dbrda()` | term shares, Monte Carlo SE where the effective count is known, Cailliez warning |
 | CAP | original implementation (LDA on PCoA axes) | the Anderson and Willis [-@andersonWillis2003] method itself: `vegan` has no equivalent; `vegan::capscale()` is dbRDA |
 | RDA | `vegan::rda()` + `vegan::decostand()` | Hellinger/chord transforms with the distance preserved, species--axis correlations (Legendre and Gallagher [-@legendreGallagher2001], eq. 14) |
 | Variation partitioning | `vegan::varpart()` | normalised fraction names, explicit testability flags |
-| PERMANOVA / ANOSIM / Mantel | `vegan::adonis2()`, `vegan::anosim()`, `vegan::mantel()` | Monte Carlo SE on every $p$, unified interface |
-| envfit | `vegan::envfit()` | multiplicity correction across the family, vectors only if significant |
+| PERMANOVA / ANOSIM / Mantel | `vegan::adonis2()`, `vegan::anosim()`, `vegan::mantel()` | Monte Carlo SE where the effective count is known, unified interface |
+| envfit | `vegan::envfit()` | multiplicity correction across the family, multiplicity-adjusted results and graphical selection |
 | CCA (linear and partial) | `vegan::cca()` | weights, contributions, $\cos^2$, rare-dominant flag, optima and tolerances, permutation tests with Monte Carlo SE, forward selection with marginal and conditional effects |
-| NCCA | own five-step engine (Zhou et al. 2023) | nonlinear expansion, correlation screening, per-species LASSO with OLS refit, cross-term interactions, biplot strategies 1 and 2, difference test against the linear CCA |
+| NCCA | own five-step engine (Zhou et al. 2023) | nonlinear expansion, correlation screening, per-species LASSO with OLS refit, cross-term interactions, biplot strategies 1 and 2, global-null comparison of fit improvement, not a conditional test for nonlinearity |
 | Forward selection | own implementation | double stopping criterion of Blanchet, Legendre and Borcard [-@blanchet2008] with the stopping reason recorded; `vegan::ordiR2step()` does not report the reason |
 | Bootstrap | own implementation | five contexts, Procrustes alignment, BCa, `B.used`/`B.failed`, stability summary |
 | Graphics | `ggplot2`, `plotly` | Okabe-Ito palette, 300/600 dpi and PDF/SVG themes, bootstrap ellipses, documented arrow scale, alternative text and `.alt.txt`, justified-only 3D |
@@ -83,16 +84,16 @@ estimation is delegated to the established engines, and `EcoOrd`
 adds interpretation, diagnostics and reporting around them. There
 are two deliberate own engines. CAP is one, because the only CRAN
 engine for the original method depends on a graphical interface,
-and `ecodive::capda()` is not on CRAN. The nonlinear CCA is the
+and other external comparators require separate verification. The nonlinear CCA is the
 other: no CRAN engine for the NCCA of Zhou et al. (2023) is known,
 so `EO_cca_nonlinear()` implements its five steps directly (v12);
 the linear CCA, by contrast, orchestrates `vegan::cca()`.
 
-## Numerical agreement with the engines
+## Historical numerical agreement with the engines
 
 Agreement was checked in the validation (Phases 2 and 3) against
 the installed engines, with the parameterisations harmonised first.
-Examples, all executed:
+Examples were executed for the original snapshot. They must be rerun for this candidate:
 
 ```{r agreement-pcoa}
 pc <- EO_pcoa(dune, correction = "lingoes", distance = "bray")
@@ -120,8 +121,7 @@ about ecology.
 
 ## The CAP naming problem, once more
 
-`vegan::capscale()` is dbRDA under another name. `BiodiversityR::
-CAPdiscrim()` and `ecodive::capda()` implement the original CAP of
+`vegan::capscale()` is dbRDA under another name. `BiodiversityR::CAPdiscrim()` implements the original CAP of
 Anderson and Willis [-@andersonWillis2003]. `EcoOrd::EO_cap()`
 implements the original CAP and says so in its `method_note`. A
 paper that reports a "CAP" from `capscale()` misattributes the
@@ -130,15 +130,13 @@ answer must be the method actually fitted.
 
 ## What EcoOrd does not do
 
-- **PCA is excluded by design.** PCA preserves Euclidean
-  distances, which the double-zero problem makes inadequate for
-  community data. CCA was excluded on the same grounds in the
-  original proposal, but the exclusion was reversed in version
-  0.6.0 (2026-12-10): CCA is the direct ordination for long
-  gradients with unimodal responses, and the nonlinear CCA (v12)
-  removes its central limitation. The methods in this package
-  cover the same objectives without the imposed geometries, except
-  where CCA itself is the method (v11, v12).
+- **PCA is excluded by design**, not because it is universally inappropriate.
+  Euclidean analysis may be meaningful after a suitable transformation
+  [@legendreGallagher2001]. PCA belongs to pcaLab; canonical correlation
+  belongs to CCAflow [@jiang2023]; canonical discriminant analysis belongs
+  to canonDiscrim. EcoOrd CCA is canonical correspondence analysis
+  [@terBraak1986; @terBraakVerdonschot1995]. NCCA [@zhou2023] is a candidate
+  extension, not a general solution to all nonlinear relationships.
 - **No supervised classification, neural networks or phylogenetic
   ordination.** Those belong to a future package, if there is
   demand.
@@ -146,9 +144,9 @@ answer must be the method actually fitted.
   result, `EcoOrd` changes with it; the comparison tests in the
   package exist to detect exactly that drift.
 
-## Documented limitations
+## Historical validation limitations
 
-1. **Two Suggests do not install on the validation machine.**
+1. **Two Suggests were unavailable on the historical validation machine.**
    `adespatial` needs the system library `libudunits2-dev`
    (and, in chain, GDAL/GEOS for `sf`); `BiodiversityR` needs
    Tcl/Tk, absent from this build of R. The two comparison tests
@@ -181,8 +179,7 @@ answer must be the method actually fitted.
 - **Duality diagrams and the Doubs data for teaching:** `ade4`.
 - **Spatial partitioning (MEM/dbMEM):** `adespatial`, once
   installed; `EcoOrd` does not implement spatial eigenvectors.
-- **The original CAP outside `EcoOrd`:** `BiodiversityR::
-  CAPdiscrim()`.
+- **The original CAP outside `EcoOrd`:** `BiodiversityR::CAPdiscrim()`.
 
 ## Common mistakes (state of the art)
 
@@ -202,7 +199,7 @@ answer must be the method actually fitted.
 ## Reporting checklist (state of the art)
 
 - [ ] Engine and version for every method (`vegan` 2.7-8, `ape`
-  5.8-1, `ade4` 1.7-24 as installed here).
+  5.8-1, `ade4` 1.7-24 historical installed versions).
 - [ ] Parameterisation harmonised before any cross-engine
   comparison; tolerance stated (1e-8 for eigenvalues).
 - [ ] CAP attributed to Anderson and Willis (2003), dbRDA to
@@ -211,4 +208,104 @@ answer must be the method actually fitted.
 - [ ] Exclusions (PCA) stated with the reason; the CCA reversal
   (0.6.0) stated with its date and reference.
 
+## Scientific safeguards and candidate extensions
+
+PERMDISP [@anderson2006] compares multivariate spread around group centers.
+A significant PERMANOVA is not automatically evidence of a centroid shift,
+particularly with unbalanced groups and heterogeneous dispersion
+[@andersonWalsh2013]. Report both diagnostics separately; a nonsignificant
+PERMDISP does not establish equal dispersion. An integrated wrapper is planned,
+not implemented in this phase. Permutation exchangeability is a design
+assumption; finite random permutation counts should be reported with Monte
+Carlo uncertainty [@phipsonSmyth2010]. Do not silently replace the user's
+chosen distance, transformation or test.
+
+Hierarchical partitioning is complementary to marginal and conditional
+constrained ordination effects; it is not the same as an axis contribution.
+PRC, MEM/dbMEM, RLQ/fourth-corner, indicator species, SIMPER and model-based
+ordination have been reviewed in checkpoint 02B and remain planned, not new features.
+The graphical packages ggvegan, ggordiplots and vegan3d offer useful
+comparators for plotting layers; the planned EcoOrd distinction is an audited
+workflow with uncertainty, rather than a claim of superior plots. microeco
+has a broader microbiome-specific workflow; it is not a direct numerical
+benchmark for all EcoOrd methods.
+
+## Complementary methods reviewed in checkpoint 02B
+
+The following extensions are proposed, not callable EcoOrd features. The core
+API and required dependencies have not changed. Each extension must use the
+existing engine, preserve the user-selected analysis, expose its estimand and
+record limitations before a release. The corresponding roadmap and acceptance
+criteria are in `inst/validation/method-roadmap-02B.csv` in the source tree.
+
+| Question | Candidate engine | Scientific limitation |
+|:--|:--|:--|
+| Does multivariate spread differ among groups? | `vegan::betadisper()` and `vegan::permutest()` | Distinct from location; matching distance geometry does not establish exchangeability |
+| How does community response change relative to a control over time? | `vegan::prc()` | Repeated sampling requires a design-specific randomization scheme |
+| Which spatial scales structure the data? | `adespatial::dbmem()` | Geographic units and weighting graph matter; no automatic selection |
+| Which traits are associated with environmental gradients? | `ade4::rlq()` and `ade4::fourthcorner()` | Match three tables and test the relevant null models |
+| Which species are associated with predefined groups? | `indicspecies::multipatt()` | Selection of combinations and multiplicity must be documented |
+| Which taxa account for Bray-Curtis dissimilarity? | `vegan::simper()` | Descriptive decomposition, not a unique causal contribution |
+| What latent structure is consistent with a specified response distribution? | `gllvm::gllvm()` | Model assumptions, identifiability and diagnostics govern interpretation |
+| Is there evidence of a multivariate abundance response? | `mvabund::manyglm()` | Not an ordination; resampling inference is engine-specific |
+| How do hierarchical processes relate to joint species responses? | `Hmsc::Hmsc()` or `boral::boral()` | Bayesian priors, sampling diagnostics and predictive checks are essential |
+
+PRC is a constrained RDA representation of temporal responses relative to a
+control [@vanDenBrink1999]. A treatment label is not an independent observation;
+randomization must follow the experimental unit and tested hypothesis. For
+example, repeated measurements of one plot cannot simply be shuffled as
+independent plots. A single restriction scheme is not valid for every term.
+
+Spatial eigenfunctions [@dray2006] may enter constrained ordination as spatial
+predictors, with explicit distance units, truncation and graph settings. Equal
+eigenvalues require comparison of subspaces, not arbitrary signs or a single
+basis. Neither selecting spatial predictors nor conditioning on them guarantees
+removal of all spatial dependence.
+
+RLQ and fourth-corner methods answer complementary trait-environment questions
+[@dray2014]. For the standard combined null, use model 6 under its design
+assumptions. A maximum of two valid component p-values is not a single
+binomial Monte Carlo estimate; retain component counts and uncertainties rather
+than attaching an unjustified standard error. Repeated or spatially dependent
+samples require further validation before claiming inferential support.
+
+Indicator analysis [@deCaceres2009] must distinguish groups defined a priori
+from clusters discovered from the same community matrix. The latter is
+exploratory unless selection is included in a valid inferential design. SIMPER
+may be dominated by abundant or variable taxa [@warton2012], even in the absence
+of location differences; it is not an axis contribution or a species-specific
+treatment effect.
+
+The model-based route is distinct from distance geometry. GLLVMs explicitly
+model response distributions and latent structure [@korhonen2025]. The gllvm
+2.0.15 CRAN record and its 2026-09-11 vignette on ordination with predictors
+(https://cran.stat.auckland.ac.nz/web/packages/gllvm/vignettes/vignette6.html)
+were consulted. `mvabund` supplies complementary model-based inference
+[@wang2012]. Hierarchical Bayesian approaches [@tikhonov2020; @hui2016] are
+lower-priority integrations, not substitutes for diagnostics. Eigenvalue
+retention rules, chi-square masses, and classical cos-squared contributions
+must not be imposed on arbitrary latent factors. Residual associations do not
+establish biotic interactions or causality. Optional engines must never be
+installed or selected silently.
+
+The observed CRAN versions on 2026-12-15 were gllvm 2.0.15, Hmsc 3.3-7,
+boral 2.0.3, mvabund 4.2.8 and indicspecies 1.8.0. These are observations,
+not validated minimum requirements. No engine was installed or run here.
+
+The development candidate now exposes `EO_permdisp()` and `EO_permanova_diagnostic()` for one-factor dispersion diagnostics. See the vignette on multivariate dispersion. The implementation is pending R validation.
+
 ## References
+
+### Three-table extension 02F
+
+`EO_rlq()` now wraps weighted RLQ and `EO_fourthcorner()` wraps `fourthcorner2` models 2 and 4, reporting their maximum p-value as model 6 [@terbraak2012fc]. These candidate functions are not execution-validated. The pairwise family uses original variables, not individual factor levels; the global test is separate. Unrestricted exchangeability of both sites and species must be justified. The engine remains optional, and PCA is not added as a standalone method.
+
+The 02G development candidate exposes `EO_indicator()` and `EO_simper()` as separate workflows. Indicator tests evaluate the maximum association across prespecified candidate combinations [@deCaceres2009; @deCaceres2010]. SIMPER defaults to descriptive decomposition [@clarke1993; @warton2012]. Permutation inference requires explicit justification. Both retain their full multiplicity families and raw-p Monte Carlo error where available. These candidates await R runtime validation.
+
+## Model-based pilot checkpoint
+
+`EO_gllvm()` and `EO_mvabund()` are now candidate adapters. The first exposes unconstrained latent scores and residual diagnostics; the second uses a global nested-model PIT-trap test and multiplicity across species. They are optional, restricted to independent equal-effort sites and not validated in R yet. See `v18-model-based`. Neither inherits classical axis contributions or bootstrap confidence regions. Hmsc and boral remain deferred.
+
+## Current implementation inventory
+
+`EO_capabilities()` distinguishes table-bearing workflows, engine availability, inference, plotting, bootstrap and report integration. In particular, PRC, spatial workflows, RLQ, fourth-corner, species association and model-based workflows have no generic bootstrap or primary report integration in this candidate. The historical PDF and cookbook do not certify these additions.

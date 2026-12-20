@@ -1,0 +1,59 @@
+{
+  "version": "0.6.0.9031",
+  "stage": "05A",
+  "changed": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/metric-bootstrap.R",
+    "R/metric-plot.R",
+    "R/plot.R",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "man/EO_biplot.Rd",
+    "man/EO_plot.Rd",
+    "man/EO_plot_3d.Rd",
+    "man/EO_shepard.Rd",
+    "tests/testthat/test-plot.R"
+  ],
+  "added": [
+    "R/graphic-style.R",
+    "inst/validation/RELATORIO_05A.md",
+    "inst/validation/scientific-gates-05A.csv",
+    "man/EO_plot_math.Rd",
+    "man/EO_plot_number.Rd",
+    "man/EO_plot_palette.Rd",
+    "man/EO_plot_profile.Rd",
+    "man/EO_plot_theme.Rd",
+    "tests/testthat/test-graphic-style.R",
+    "vignettes/v33-graphic-style.Rmd",
+    "inst/validation/validacao_estatica_05A.json"
+  ],
+  "removed": [],
+  "exports": 69,
+  "rd": 69,
+  "tests": 49,
+  "vignettes": 34,
+  "test_blocks_added": 5,
+  "lexical": "PASS (not R parse)",
+  "lexical_files": [
+    "R/metric-bootstrap.R",
+    "R/metric-plot.R",
+    "R/plot.R",
+    "inst/validation/check_candidate.R",
+    "inst/validation/run_validation.R",
+    "tests/testthat/test-plot.R",
+    "R/graphic-style.R",
+    "tests/testthat/test-graphic-style.R"
+  ],
+  "source_inventory": "PASS",
+  "runtime": "MISSING",
+  "validator_exit": 2,
+  "new_dependencies": 0,
+  "R_tests": "NOT RUN",
+  "plot_rendering": "NOT RUN",
+  "prior_tests_modified": [
+    "tests/testthat/test-plot.R (CAP label expectation only)"
+  ]
+}

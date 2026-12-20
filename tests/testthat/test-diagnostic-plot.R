@@ -1,0 +1,80 @@
+test_that("sensitivity matches IDs and removes translation, rotation and scale", {
+  z <- matrix(c(0,0, 1,0, 0,2, 2,1, 3,4),ncol=2,byrow=TRUE,
+    dimnames=list(letters[1:5],c("NMDS1","NMDS2")))
+  a <- structure(list(site_scores=z,k=2,stress=.1),class="EO_nmds")
+  rot <- matrix(c(0,1,-1,0),2)
+  b <- a; b$site_scores <- sweep(3*z %*% rot,2,c(5,-2),`+`)[5:1,,drop=FALSE]
+  s <- EO_sensitivity_compare(a,list(rotated=b))
+  expect_equal(s$summary$similarity,1,tolerance=1e-12)
+  expect_equal(s$summary$unit_norm_ss,0,tolerance=1e-12)
+  expect_identical(s$residuals$id,rownames(z))
+  b$site_scores[1,1] <- b$site_scores[1,1]+2
+  s <- EO_sensitivity_compare(a,list(changed=b))
+  expect_equal(s$summary$unit_norm_ss,2*(1-s$summary$similarity),tolerance=1e-12)
+  expect_equal(s$summary$similarity,EcoOrd:::eo_procrustes_cor(z,b$site_scores[rownames(z),]),tolerance=1e-10)
+  p <- EO_diagnostic_plot(s,"alignment",scenario="changed")
+  expect_equal(unname(attr(p,"eo_diagnostic_data")$plot_data$x),unname(s$aligned$changed$reference[,1]))
+  expect_gt(length(ggplot2::ggplot_build(p)$data),0)
+})
+
+test_that("omissions require permission and matched sites are audited", {
+  data(dune,package="vegan")
+  a <- EO_pcoa(dune,distance="bray",correction="lingoes")
+  b <- EO_pcoa(dune[-1,,drop=FALSE],distance="bray",correction="lingoes")
+  expect_error(EO_sensitivity_compare(a,list(omit=b)),"subset")
+  s <- EO_sensitivity_compare(a,list(omit=b),allow_subset=TRUE)
+  expect_identical(s$omitted$omit,rownames(dune)[1])
+  expect_equal(s$summary$n_matched,nrow(dune)-1)
+  expect_equal(attr(EO_diagnostic_plot(s,"omission"),"eo_diagnostic_data")$plot_data$discrepancy,1-s$summary$similarity)
+  expect_error(EO_sensitivity_compare(a,list(omit=b,omit=b)),"uniquely named")
+})
+
+test_that("scree retains full denominator and signed spectrum retains negative tail", {
+  data(dune,package="vegan")
+  a <- EO_pcoa(dune,distance="bray",correction="lingoes")
+  t <- EO_table(a)
+  p <- EO_diagnostic_plot(a,"scree",max_axes=2,lang="pt")
+  d <- attr(p,"eo_diagnostic_data")
+  expect_identical(d$source,t)
+  expect_equal(d$plot_data$value,t$pct_inertia[1:2])
+  expect_equal(attr(d$plot_data,"kaiser_reference"),100/sum(a$eigenvalues>sqrt(.Machine$double.eps)))
+  q <- EO_diagnostic_plot(a,"spectrum",max_axes=1)
+  z <- attr(q,"eo_diagnostic_data")$source
+  expect_equal(z$eigenvalue,c(a$eigenvalues_uncorrected,a$eigenvalues))
+  expect_true(any(z$eigenvalue<0))
+  expect_gt(length(ggplot2::ggplot_build(q)$data),0)
+  expect_true(nzchar(EO_plot_alt_text(p)))
+})
+
+test_that("NMDS pair residuals and dimensional screen preserve source data", {
+  sh <- data.frame(dissimilarity=1:4,ordination_distance=c(.2,.4,.6,.8),dhat=c(.3,.3,.7,.7))
+  st <- data.frame(k=1:3,stress_min=c(.2,.1,.05),stress_median=c(.25,.12,.08),stress_max=c(.3,.15,.10))
+  a <- structure(list(shepard=sh,stress_table=st,stress=.1,k=2,stress1_proportion=TRUE,stress_screen_comparable=FALSE),class="EO_nmds")
+  p <- EO_diagnostic_plot(a,"shepard_residuals")
+  expect_equal(attr(p,"eo_diagnostic_data")$plot_data$residual,sh$ordination_distance-sh$dhat)
+  q <- EO_diagnostic_plot(a,"stress")
+  expect_identical(attr(q,"eo_diagnostic_data")$source,st)
+  expect_equal(length(q$layers),2L)
+  expect_gt(length(ggplot2::ggplot_build(EO_diagnostic_plot(a,"shepard"))$data),0)
+})
+
+test_that("restricted scree and VIF use stored model diagnostics", {
+  data(dune,package="vegan"); data(dune.env,package="vegan")
+  a <- EO_rda(dune,~Management+A1,data=dune.env,permutations=19,seed=1)
+  p <- EO_diagnostic_plot(a,"scree")
+  expect_identical(attr(p,"eo_diagnostic_data")$source,EO_table(a,"constrained_axes"))
+  q <- EO_diagnostic_plot(a,"vif")
+  expect_identical(attr(q,"eo_diagnostic_data")$source,EO_table(a,"vif"))
+  expect_gt(length(ggplot2::ggplot_build(q)$data),0)
+})
+
+test_that("bootstrap stability retains missing attempts and rank validity", {
+  aud <- data.frame(draw=1:3,status=c("ok","failed","ok"),procrustes_similarity=c(.9,NA,.95))
+  su <- data.frame(id=c("a","b"),axis=c("Axis1","Axis1"),top_frequency=c(.8,.4),rank_threshold_met=c(TRUE,FALSE))
+  a <- structure(list(audit=aud,summary=su),class="EO_metric_bootstrap")
+  expect_identical(attr(EO_diagnostic_plot(a,"stability"),"eo_diagnostic_data")$source,aud)
+  p <- EO_diagnostic_plot(a,"rank_frequency")
+  expect_equal(attr(p,"eo_diagnostic_data")$plot_data$eligible_frequency,c(.8,NA_real_))
+  expect_identical(attr(p,"eo_diagnostic_data")$source,su)
+  expect_gt(length(ggplot2::ggplot_build(p)$data),0)
+})

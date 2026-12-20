@@ -1,0 +1,8 @@
+{
+  "threshold": 1.118033988749895,
+  "moran_dense": -0.10367800457998702,
+  "moran_neighbor_sum": -0.10367800457998706,
+  "moran_rescaled": -0.10367800457998708,
+  "absolute_difference": 4.163336342344337e-17,
+  "scope": "Independent Python illustration; not R or adespatial execution"
+}

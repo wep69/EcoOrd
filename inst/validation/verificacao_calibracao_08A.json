@@ -1,0 +1,27 @@
+{
+  "scope": "Independent Python reference only, not EcoOrd coverage or R execution",
+  "checks": {
+    "double_centering": true,
+    "covariance_spectrum": true,
+    "analytic_variance": true,
+    "positive_features": true,
+    "simulated_marginal_variance_within_3pct": true,
+    "observed_not_latent_correlation": true,
+    "equal_cluster_draw_size": true,
+    "whole_cluster_draw": true,
+    "coverage_denominators": true
+  },
+  "passed": 9,
+  "total": 9,
+  "observed_rho_theoretical": 0.6151310769112115,
+  "observed_rho_simulated": [
+    0.6206640823181906,
+    0.6237835814907553,
+    0.6164102569212242
+  ],
+  "marginal_variances_simulated": [
+    4.028422586595711,
+    2.01534953964446,
+    1.00649661597735
+  ]
+}

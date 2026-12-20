@@ -1,0 +1,7 @@
+gate,criterion,status
+06D-source,Prepared numeric source and editorial object unchanged,pending_R
+06D-word,Editable Word cells with literal identifiers and repeated headers,pending_R
+06D-math,Scientific mantissa preserved and exponent represented by superscript run,pending_R
+06D-template,Template retained and separate destination with preserved layout,pending_R
+06D-long,All 200 rows retained in order and correct landscape orientation,pending_R
+06D-visual,Inspect actual exported portrait and landscape tables in Word including page breaks and typography,pending_R_and_visual

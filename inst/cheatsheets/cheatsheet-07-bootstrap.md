@@ -76,10 +76,9 @@ question; the report records which was used and why.
 
 ## Stability --- the per-axis criterion
 
-For each replicate and each axis, the one-dimensional Procrustes sum
-of squares between the aligned bootstrap scores of that axis and the
-reference scores is computed, with the absolute Pearson correlation
-between them. An axis is flagged **unstable** when its mean absolute
+For each replicate and axis, the normalized residual (one minus squared
+Pearson correlation) is computed between aligned and reference scores.
+The raw alignment residual is separately recorded in the bootstrap object. An axis is flagged **unstable** when its mean absolute
 correlation with the reference is below `cor_threshold` (default
 0.9) **or** its mean Procrustes sum of squares exceeds
 `ss_threshold` (default 0.1). The thresholds are arguments, not
@@ -89,7 +88,8 @@ Unstable axes are flagged, never hidden.
 
 ## Frozen example --- dune meadow, PCoA, sites, B = 19
 
-`vegan::dune`, Bray-Curtis, Lingoes, seed 1. Executed in R 4.6.2.
+`vegan::dune`, Bray-Curtis, Lingoes, seed 1. Historical example executed in R 4.6.2 before the 01F geometry corrections.
+Recompute all numerical results in the development version.
 (B = 19 is the fast example size; use B = 999 for reporting.)
 
 * Site 1, axis 1: estimate $-$0.3646, bootstrap SE 0.0617, 95%

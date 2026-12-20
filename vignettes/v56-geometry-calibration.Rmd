@@ -1,0 +1,23 @@
+---
+title: "Prospective sensitivity to distance geometry"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prospective sensitivity to distance geometry}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The local script `inst/validation/calibrate_geometry_08E.R` compares raw, square-root, Lingoes and Cailliez dissimilarities for Bray-Curtis abundance and binary Jaccard. Independent multinomial counts of seven species have random totals from 8 to 30. Two groups have identical probabilities under the null and reversed species probabilities under the alternative. Group sizes are (12,12) or (16,8). The same community and permutation matrix are used in all eight settings per simulated dataset. There are 32 configuration cells and 96 endpoint summaries (PERMANOVA, centroid PERMDISP and global one-factor dbRDA); PCoA is checked as geometry, not a hypothesis test.
+
+Let $J=I-\mathbf{1}\mathbf{1}^T/n$ and $G=-JD^{\circ 2}J/2$. Lingoes uses $d'_{ij}=\sqrt{d_{ij}^2+2c}$, where $c=\max(0,-\lambda_{\min}(G))$. Cailliez uses $d'_{ij}=d_{ij}+c$ off diagonal. For an orthonormal basis $Q$ of the centred subspace, the Cailliez constant is obtained from the largest real root of the quadratic matrix pencil $Q^TGQ-cQ^TDQ+c^2I/2$. All diagonals remain zero. Square-root transformation may fail to eliminate negative eigenvalues for general dissimilarities. The independent reference uses the positive spectral Gram for PCoA (not axis signs), records negative inertia fraction and relative Frobenius distortion, and checks the correction constants. See [vegan documentation](https://vegandevs.github.io/vegan/reference/adonis.html) and the references in `EO_pcoa`.
+
+For a one-factor projection $H$, the signed distance to the centroid is obtained from the diagonal of $(I-H)G(I-H)$, with negative squared distances clipped to zero as in betadisper. The number of clipped cases is retained. The location pseudo-F uses constrained and residual traces of the signed Gram, and its permutation distribution reorders rows and columns jointly. The dispersion test uses the full group-model residuals of the centroid distances. dbRDA is checked using the F, p-value, actual permutation count and constrained-to-total inertia ratio, which is invariant to global distance scaling. Reference mismatches remain unresolved, not non-rejections. The summary gives exact binomial intervals, conditional rates, Monte Carlo standard errors and bounds over all attempts. The raw table permits paired comparison across settings; marginal rates are not independent. The alternative changes the count distribution and may alter both location and dispersion, so alternative rejection is not labelled pure location or pure dispersion power.
+
+```{r, eval=FALSE}
+# In a terminal after installing the candidate:
+# Rscript inst/validation/calibrate_geometry_08E.R ../calibration08E 200 199 20261218 0.05
+```
+
+## Nota em português
+
+A correção de distância altera o objeto geométrico e pode alterar a hipótese operacional. Não se escolhe uma correção pelo menor valor de p. Cailliez é incluída apenas como comparação de sensibilidade, não como recomendação inferencial. A transformação pela raiz quadrada não é garantia geral de euclideanização. O estudo é limitado a observações independentes, dois grupos, PERMDISP por centroide e testes globais; não calibra mediana espacial, dependência ou inferência multifatorial. A compilação da vinheta e os resultados nativos em R permanecem pendentes.

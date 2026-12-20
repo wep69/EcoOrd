@@ -1,0 +1,60 @@
+---
+title: "Interpretation of unrestricted ordination"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interpretation of unrestricted ordination}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Português
+
+CA descreve perfis comunitários na geometria qui-quadrado. Contribuições elevadas não demonstram raridade. PCoA representa dissimilaridades por coordenadas reais; a massa espectral negativa é um diagnóstico da geometria, não uma medida exata do erro das distâncias. Correções de Lingoes e Cailliez alteram as distâncias. Os critérios broken-stick e Kaiser-Guttman são heurísticas por eixo, sem seleção automática.
+
+DCA distingue três tipos de valores. O campo `eigenvalues` conserva os valores históricos decorana; `axiswise_eigenvalues` não é aditivo; `additive_eigenvalues` permite calcular a fração da inércia total. A tabela preserva `eigenvalue` e acrescenta `additive_eigenvalue`. Os critérios de retenção ficam indisponíveis para o espectro truncado da DCA. O comprimento do gradiente é interpretado em DP aproximados apenas quando há destendenciamento e reescalonamento. Limites de 3 e 4 DP são convenções exploratórias.
+
+NMDS não produz frações de inércia. As categorias muito baixo (abaixo de 0,05), baixo (0,05 a abaixo de 0,10), moderado (0,10 a abaixo de 0,20) e alto (a partir de 0,20) são heurísticas para estresse tipo 1 na escala de proporção do monoMDS global. Número de sítios, empates, soluções locais e dimensão alteram a interpretação. A triagem por dimensão é separada do ajuste final. O gráfico 3D requer ajuste com k = 3, mais de sete sítios, estresse final e mediano de k = 3 abaixo de 0,10, redução mediana de pelo menos 25% em relação a k = 2 e triagem comparável. A regra não prova validade científica. DCA não recebe aprovação automática para 3D nesta versão.
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package = "vegan")
+fits <- list(CA = EO_ca(dune), DCA = EO_dca(dune),
+             PCoA = EO_pcoa(dune, distance = "bray", correction = "lingoes"),
+             NMDS = EO_nmds(dune, distance = "bray", k = 3, nstarts = 20, seed = 2026))
+for (f in fits) {
+  r <- EO_interpret(f, lang = "pt")
+  cat(r$text, sep = "\n")
+  print(r$ordination$dimension3)
+  print(EO_plot(f))
+  if (isTRUE(r$ordination$dimension3$justified)) {
+    # The user decides whether to request this visualization.
+    print(EO_plot_3d(f, interactive = FALSE))
+  }
+}
+```
+
+## English
+
+CA and PCoA axis retention is exploratory. DCA legacy decorana values must not be interpreted as additive inertia; only the additive values supply the percentages of total inertia, and historical objects may need refitting. NMDS stress categories require known global stress-1 units. A small stress is not proof of a unique solution. The 3D screen is conditional on a comparable default geometry and actual stored dimensions. The user decides which representation is appropriate.
+
+```{r, eval=FALSE}
+# Simulated agronomic community, not observed field data.
+set.seed(2026)
+x <- matrix(stats::rpois(24 * 8, 8) + 1L, 24, 8)
+rownames(x) <- paste0("Plot", seq_len(nrow(x)))
+colnames(x) <- paste0("Species", seq_len(ncol(x)))
+f <- EO_pcoa(x, distance = "bray", correction = "lingoes")
+z <- EO_interpret(f, lang = "en")
+z$ordination$axes
+z$ordination$geometry
+z$ordination$dimension3
+```
+
+## Technical sources
+
+- [vegan decorana documentation](https://vegandevs.github.io/vegan/reference/decorana.html)
+- [vegan eigenvalue extraction](https://vegandevs.github.io/vegan/reference/eigenvals.html)
+- [vegan monoMDS documentation](https://vegandevs.github.io/vegan/reference/monoMDS.html)
+- [vegan FAQ](https://vegandevs.github.io/vegan/articles/FAQ-vegan)
+
+These examples are source code, not execution evidence. The candidate awaits local R validation.

@@ -1,0 +1,90 @@
+---
+title: "Choosing ecological ordination and inference methods"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Choosing ecological ordination and inference methods}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Decision flow / Fluxo de decisão
+
+```text
+Question / Pergunta
+        |
+        v
+Data and unit audit / Auditoria de dados e unidade
+        |
+        +-- Traits / Atributos quantitativos --> pcaLab or canonDiscrim
+        |
+        +-- Community / Comunidade
+                |
+                +-- Explore / Explorar ------> CA, DCA, PCoA, NMDS
+                +-- Environment / Ambiente --> RDA, dbRDA, CCA
+                +-- Groups / Grupos ---------> PERMANOVA, PERMDISP, CAP
+                +-- Time / Tempo ------------> PRC
+                +-- Space / Espaço ----------> dbMEM, spatial RDA
+                +-- Functional traits -------> RLQ, fourth corner
+                +-- Species associations ----> IndVal, SIMPER
+                +-- Count/binary models -----> GLLVM, mvabund
+                       |
+                       v
+                Check design and geometry / Conferir delineamento e geometria
+                       |
+                Explicit fit / Ajuste explícito
+                       |
+                Interpret and report / Interpretar e relatar
+```
+
+1. Identify the sampling unit, response and question / Identifique unidade, resposta e pergunta.
+2. Check missing values, empty sites, measurement scale, effort and matching IDs / Verifique ausências, sítios vazios, escala, esforço e identidade.
+3. Choose candidates from the table / Escolha candidatos do quadro.
+4. Justify geometry, transformations and design-specific resampling / Justifique geometria, transformações e reamostragem.
+5. Fit explicitly, inspect diagnostics and compare sensitivity / Ajuste explicitamente, examine diagnósticos e compare a sensibilidade.
+6. Interpret and report uncertainty / Interprete e relate a incerteza.
+
+| Question / Pergunta | Candidates / Candidatos | Main condition / Condição principal |
+|---|---|---|
+| Community structure / Estrutura | PCoA, NMDS, CA, DCA | Distance or chi-square geometry / Geometria |
+| Environment / Ambiente | RDA, dbRDA, CCA | Response scale and predictors / Escala e preditores |
+| Group differences / Grupos | PERMANOVA, PERMDISP | Hypothesis-specific randomization / Casualização específica |
+| Discrimination / Discriminação | CAP | External prediction separate / Predição externa separada |
+| Temporal response / Resposta temporal | PRC | Complete repeated profiles / Perfis completos |
+| Spatial structure / Espaço | dbMEM, spatial RDA | Cartesian coordinates / Coordenadas cartesianas |
+| Functional traits / Atributos funcionais | RLQ, fourth corner | Aligned R, L, Q and exchangeability / Alinhamento e permutabilidade |
+| Indicators / Indicadoras | IndVal | Specificity and fidelity / Especificidade e fidelidade |
+| Dissimilarity decomposition / Decomposição | SIMPER | Descriptive default / Padrão descritivo |
+| Latent structure / Estrutura latente | GLLVM | Count or binary, equal effort / Contagem ou binário, esforço igual |
+| Community inference / Inferência comunitária | mvabund | Independent sites, equal effort / Sítios independentes, esforço igual |
+
+PCA belongs to pcaLab; canonical correlation to CCAflow; canonical discrimination of quantitative traits to canonDiscrim. CCA here means canonical correspondence analysis. CAP is distinct. Hellinger transformation supports Euclidean RDA of species composition (Legendre and Gallagher 2001, DOI 10.1007/s004420100716). Bray-Curtis and binary Jaccard target different questions. Neither a high zero percentage nor a DCA gradient threshold automatically dictates a method. Negative PCoA eigenvalues require inspection rather than automatic correction. The guide does not run the DCA; supply a suitable gradient estimate explicitly if available. For raw continuous agronomic traits, specify `data_type = "traits"` even if all values are positive integers.
+
+Em português, ACP pertence ao pcaLab; correlação canônica ao CCAflow; discriminante canônica ao canonDiscrim. A CCA do EcoOrd significa correspondência canônica. CAP é distinto. Hellinger pode justificar a RDA de composição. Bray-Curtis e Jaccard binário respondem a perguntas distintas. Zeros e limiares de DCA não impõem um método. Examine os autovalores negativos antes de optar por uma correção. O guia não ajusta DCA nem transforma dados. Para atributos agronômicos contínuos, declare `data_type = "traits"`, mesmo se os números forem inteiros e positivos. O diagnóstico de desenho não certifica permutabilidade. Para modelos latentes e mvabund, o piloto exige unidades independentes declaradas e esforço igual. Para SIMPER, a contribuição não demonstra efeito específico de tratamento.
+
+## Ecological example / Exemplo ecológico
+
+```{r}
+library(EcoOrd)
+data(dune, package = "vegan")
+data(dune.env, package = "vegan")
+z <- EO_recommend(dune, goal = "environment", environment = dune.env,
+                  data_type = "abundance", lang = "pt")
+z$methods
+z$distances
+z$cautions
+```
+
+## Simulated agronomic example / Exemplo agronômico simulado
+
+```{r}
+x <- matrix(c(1,2,3,4,5,6,6,5,4,3,2,1),6,2,
+            dimnames=list(paste0("P",1:6),c("Sp1","Sp2")))
+g <- rep(c("Control","Treatment"),each=3)
+d <- EO_design_audit(rownames(x),design="independent")
+z <- EO_recommend(x, goal="groups", data_type="count", grouping=g,
+                  design=d, equal_effort=TRUE, lang="pt")
+z$methods
+z$next_steps
+```
+
+Conditional means a candidate for scientific review, not validated eligibility. Blocked means a missing preliminary input or installed engine. No new statistical tests are performed. Runtime validation of these examples remains pending.

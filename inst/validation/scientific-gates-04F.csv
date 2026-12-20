@@ -1,0 +1,8 @@
+gate,criterion,status
+04F-design,Complete cluster retention and fixed-block counts; reject inconsistent spatial or crossed dependence,pending_R
+04F-align,Sign and ordered eigenaxis correspondence; near ties and swaps rejected; NMDS rotation without dilation,pending_R
+04F-counts,Percentile intervals and rank frequencies use separate observed denominators; failures never redrawn,pending_R
+04F-replay,Identity draws recover reference geometry; verify model matrix and coding; no permutation test on refits,pending_R
+04F-repeatability,Same seed reproduces indices and metrics for deterministic engines,pending_R
+04F-graphics,Check displayed point estimates and intervals against summary; render PNG PDF SVG locally,pending_R
+04F-coverage,Simulate independent and clustered populations; assess conditional coverage and rejection rates; no claimed nominal calibration,pending_R

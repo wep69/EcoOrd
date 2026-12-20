@@ -1,0 +1,9 @@
+gate,criterion,status
+07B-sign,Correct sign and centroid without dilation,pending_R
+07B-swap,Pre-rotation mutual matching reports swapped axes without reordering,pending_R
+07B-gap,Exact ties and adjacent near ties including selected boundary are flagged,pending_R
+07B-rank,Missing dimensions and deficient matched rank are distinguished,pending_R
+07B-angles,Independent SVD versus SciPy and rank-loss projection distance,pass_independent_python
+07B-policy,Ordered scores mask uncertain axes without changing accepted eigenvalues,pending_R
+07B-metric,Metric audit records matched ranks and maximum angle,pending_R
+07B-coverage,Conditional score interval calibration and rank-selection bias,pending_scientific_review

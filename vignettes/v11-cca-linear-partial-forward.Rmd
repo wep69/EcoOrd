@@ -1,10 +1,10 @@
 ---
-title: "Canonical Correspondence Analysis: Linear CCA, Partial CCA and Forward Selection"
+title: "Canonical Correspondence Analysis. Linear CCA, Partial CCA and Forward Selection"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{Canonical Correspondence Analysis: Linear CCA, Partial CCA and Forward Selection}
+  %\VignetteIndexEntry{Canonical Correspondence Analysis. Linear CCA, Partial CCA and Forward Selection}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

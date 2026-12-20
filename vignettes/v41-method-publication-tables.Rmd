@@ -1,0 +1,61 @@
+---
+title: "Method-specific publication tables / Tabelas científicas por método"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Method-specific publication tables}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## English
+
+The catalog lists possible views, not results guaranteed to exist in a fit.
+Original fit-time inference is separate from additional diagnostics. Sequential
+terms depend on model order; marginal tests condition on the remaining terms.
+No new tests are executed by the table interface. Missing stored results cause
+an explicit error; empty stored tables remain empty. The native table may lack
+residual rows or effective counts, so it is not a reconstructed full ANOVA.
+See the [vegan documentation](https://vegandevs.github.io/vegan/reference/anova.cca.html).
+
+## Português
+
+O catálogo identifica as rotas disponíveis e não garante resultados em um
+objeto específico. As tabelas originais e os diagnósticos adicionais são
+mantidos separadamente. Efeitos sequenciais dependem da ordem dos termos;
+efeitos marginais condicionam aos demais termos. Não se executam novos testes.
+Tabelas armazenadas vazias permanecem vazias. As tabelas podem não conter
+resíduos ou contagens efetivas, portanto não são ANOVAs completas reconstruídas.
+Os percentuais e as proporções mantêm suas escalas. Contagens históricas da
+partição da variação são solicitadas, não verificadas; o EP histórico não deve
+ser usado como precisão certificada. A base matricial dbMEM exige conversão
+explícita pelo usuário. Os textos de origem podem manter seu idioma original.
+
+```{r}
+library(EcoOrd)
+catalog <- EO_publication_catalog("pt")
+subset(catalog, class == "EO_cca")
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_cca(dune, ~ Management + A1, data=dune.env, permutations=19, seed=2026)
+original <- EO_publication_table(f,"fit_global",lang="pt")
+original$display
+original$notes
+```
+
+```{r, eval=FALSE}
+# Explicitly request additional tests before presenting them.
+f2 <- EO_constrained_diagnostics(f, permutations=999, adjust="holm", seed=2026)
+EO_publication_table(f2,"diagnostic_marginal",lang="pt")$display
+EO_publication_table(f2,"fit_global",lang="pt")$display
+```
+
+## Agronomic example / Exemplo agronômico
+
+```{r, eval=FALSE}
+# Use the actual experimental design and response matrix before fitting.
+# For a fitted community model from a field experiment:
+EO_publication_table(f2,"diagnostic_sequential",lang="pt",digits=4)
+EO_publication_table(f2,"constrained_axes",lang="pt",digits=3)
+```
+
+The examples use existing data or explicit calls, not invented experimental results.

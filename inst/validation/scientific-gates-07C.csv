@@ -1,0 +1,9 @@
+gate,criterion,status
+07C-basic,Reflected percentile endpoints,pending_R
+07C-normal,Explicit bias correction while legacy normal unchanged,pending_R
+07C-bca,Complete compatible deletion series and no poles or silent fallback,pending_R
+07C-counts,Per-statistic attempted and valid counts,pending_R
+07C-family,Bonferroni over full declared vector,pending_R
+07C-ranks,Binomial rank bounds checked independently,pass_independent_python
+07C-coverage,Scalar mean simulation normal and exponential,pass_independent_python_execution
+07C-ordination-coverage,Method and design specific calibration,pending_R

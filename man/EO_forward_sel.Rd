@@ -34,7 +34,7 @@ the candidate set.}
 \item{alpha}{Significance level for the permutation test of a
 candidate (default 0.05).}
 
-\item{permutations}{Number of permutations for each candidate
+\item{permutations}{Positive requested number or a plan from \code{EO_permutation_plan()}. Number of permutations for each candidate
 test.}
 
 \item{seed}{Seed for the random number generator (reproducibility

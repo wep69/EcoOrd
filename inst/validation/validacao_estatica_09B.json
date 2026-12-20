@@ -1,0 +1,14 @@
+{
+  "version": "0.6.0.9056",
+  "source_inventory": "PASS",
+  "python_fixture_tests": 13,
+  "python_fixture_failures": 0,
+  "smoke_attempts": 20,
+  "full_attempts": 141,
+  "full_cells": 47,
+  "production_R_unchanged": true,
+  "previous_files_removed": 0,
+  "R_runtime": "MISSING",
+  "native_benchmark": "PENDING",
+  "release": "PENDING_REVIEW"
+}

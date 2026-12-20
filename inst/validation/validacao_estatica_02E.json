@@ -1,0 +1,33 @@
+{
+  "version": "0.6.0.9012",
+  "changed_before_audit_record": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/spatial.R",
+    "README.md",
+    "inst/validation/RELATORIO_02E.md",
+    "inst/validation/verificacao_moran_python.json",
+    "inst/validation/verificar_moran.py",
+    "man/EO_dbmem.Rd",
+    "man/EO_plot_mem.Rd",
+    "man/EO_spatial_rda.Rd",
+    "man/EO_spatial_screen.Rd",
+    "tests/testthat/test-spatial.R",
+    "vignettes/v15-spatial-dbmem.Rmd"
+  ],
+  "removed": [],
+  "exports": 41,
+  "test_files": 30,
+  "vignettes": 16,
+  "previous_R_sources_and_tests_preserved": true,
+  "cookbook_unchanged": true,
+  "lexical_checks": [
+    "R/spatial.R",
+    "tests/testthat/test-spatial.R"
+  ],
+  "bibliography_bib_equal": true,
+  "new_vignette_citations_present": true,
+  "R_runtime": "not executed",
+  "R_CMD_check": "not executed"
+}

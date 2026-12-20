@@ -1,0 +1,7 @@
+# Subfase 09B: desempenho computacional prospectivo
+
+Base 0.6.0.9055 (09A); candidato 0.6.0.9056. Escopo proposto no relatório da subfase anterior, não confirmado no planejamento original integral.
+
+Dez cargas, 20 tentativas smoke e 141 tentativas full (47 células, três sementes). O delineamento compara número de sítios, espécies e esforço de reamostragem/permutação/inicialização, com sementes pareadas e ordem pseudoaleatória fixa. Cada tentativa executa em processo R novo, registra tempo total, tempo do método, CPU, máximos separados de Ncells/Vcells e tamanho estimado do objeto, diagnóstico mínimo de saída e avisos. A soma dos máximos de heap não é pico simultâneo nem RSS; alocações nativas não são capturadas. Não há limite de memória. Tempo limite por processo configurável. Razões pareadas são condicionais aos pares válidos; zeros e falhas não são imputados.
+
+O protocolo cobre cargas EcoOrd usuais e uma referência de construção de distâncias vegan, não compara diretamente desempenho de engines com escopos diferentes. Não inclui exportações, métodos opcionais, dados esparsos, alta dimensionalidade extrema ou execução paralela. Não há metas de desempenho impostas. Revisar os logs e condições de hardware/BLAS antes de interpretar. O código R de produção foi preservado; R e Rscript não estão disponíveis neste ambiente, portanto os resultados empíricos e o R CMD check permanecem pendentes.

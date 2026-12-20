@@ -38,6 +38,7 @@ An object of class `"EO_nmds"`, a list with:
     \item{`species_scores`}{Species scores (weighted averages), or
       `NULL` when the input was a dissimilarity object.}
     \item{`stress`}{Final stress of the reported solution.}
+    \item{`stress1_proportion`, `stress_screen_comparable`, `stress_screen_engine`, `n_sites`}{Metadata for interpretation and dimensional screening.}
     \item{`stress_table`}{Data frame with the stress distribution
       over random starts for `k = 1, 2, 3`: minimum, median and
       maximum stress and number of converged starts.}
@@ -86,7 +87,7 @@ number of iterations was reached).
 As a rule of thumb (Kruskal 1964), stress below 0.05 is excellent,
 0.05-0.10 good, 0.10-0.20 usable with caution, and above 0.20 the
 configuration may be a poor representation of the dissimilarities;
-`EO_nmds()` warns when the final stress exceeds 0.20.
+`EO_nmds()` warns when the final stress exceeds 0.20 on the known global monoMDS stress-1 scale. These thresholds are sample-size-dependent heuristics.
 
 Species scores are weighted averages of the site scores (as computed
 by `vegan::metaMDS()`); they are only available when the input is a

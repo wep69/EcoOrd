@@ -1,0 +1,71 @@
+{
+  "seed": 20261215,
+  "datasets_per_model": 600,
+  "draws_per_dataset": 999,
+  "n": 30,
+  "nominal_level": 0.95,
+  "coverage": {
+    "normal": {
+      "percentile": {
+        "covered": 566,
+        "coverage": 0.9433333333333334,
+        "simulation_mcse": 0.009438887253940082
+      },
+      "basic": {
+        "covered": 565,
+        "coverage": 0.9416666666666667,
+        "simulation_mcse": 0.009568224805361021
+      },
+      "normal_bias_corrected": {
+        "covered": 567,
+        "coverage": 0.945,
+        "simulation_mcse": 0.009307255234493146
+      },
+      "bca": {
+        "covered": 565,
+        "coverage": 0.9416666666666667,
+        "simulation_mcse": 0.009568224805361021
+      }
+    },
+    "exponential": {
+      "percentile": {
+        "covered": 550,
+        "coverage": 0.9166666666666666,
+        "simulation_mcse": 0.011283386673105503
+      },
+      "basic": {
+        "covered": 541,
+        "coverage": 0.9016666666666666,
+        "simulation_mcse": 0.01215619793143186
+      },
+      "normal_bias_corrected": {
+        "covered": 547,
+        "coverage": 0.9116666666666666,
+        "simulation_mcse": 0.011585231658995544
+      },
+      "bca": {
+        "covered": 558,
+        "coverage": 0.93,
+        "simulation_mcse": 0.010416333327999827
+      }
+    }
+  },
+  "quantile_rank_checks": {
+    "20": {
+      "lower_rank": 0,
+      "upper_rank": 3,
+      "continuous_exact_coverage": 0.9870447149413407
+    },
+    "999": {
+      "lower_rank": 16,
+      "upper_rank": 36,
+      "continuous_exact_coverage": 0.9579249191297154
+    },
+    "2000": {
+      "lower_rank": 37,
+      "upper_rank": 65,
+      "continuous_exact_coverage": 0.9553841046514686
+    }
+  },
+  "scope": "Independent Python scalar mean simulation, not EcoOrd R runtime or ordination coverage."
+}

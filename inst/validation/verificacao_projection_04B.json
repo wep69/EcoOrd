@@ -1,0 +1,16 @@
+{
+  "weighted_centroid": [
+    1.5333333333333334,
+    2.933333333333333
+  ],
+  "centroid_max_error": 0.0,
+  "r2_qr": 0.7980553477935678,
+  "r2_lstsq": 0.7980553477935677,
+  "r2_absolute_error": 1.1102230246251565e-16,
+  "sum_squared_correlations": 1.2939601008942905,
+  "centroid_directional_share": [
+    0.6449664429530202,
+    0.3550335570469798
+  ],
+  "r_executed": false
+}

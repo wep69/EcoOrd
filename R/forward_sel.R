@@ -87,7 +87,8 @@
 #'   the candidate set.
 #' @param alpha Significance level for the permutation test of a
 #'   candidate (default 0.05).
-#' @param permutations Number of permutations for each candidate
+#' @param permutations Positive requested number or an explicit plan from
+#'   `EO_permutation_plan()`. For numeric input, number of permutations for each candidate
 #'   test.
 #' @param seed Seed for the random number generator (reproducibility
 #'   of the permutation tests). If `NULL`, the global RNG state is
@@ -199,7 +200,7 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
                            permutations = 999, seed = NULL,
                            trace = TRUE, ...) {
   call <- match.call()
-  permutations <- eo_validate_permutations(permutations)
+  permutations <- eo_perm_input(permutations)
   if (length(alpha) != 1L || is.na(alpha) || alpha <= 0 || alpha >= 1) {
     stop("`alpha` must be a single number between 0 and 1.", call. = FALSE)
   }
@@ -207,6 +208,8 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
   engine <- info$engine
   Y <- info$Y
   data <- info$data
+  ids <- if (inherits(Y, "dist")) attr(Y, "Labels") else rownames(Y)
+  perm_arg <- eo_perm_arg(permutations, nrow(data), ids)
   start_terms <- info$terms
   if (inherits(scope, "formula")) {
     scope_terms <- eo_rhs_terms(scope)
@@ -230,7 +233,8 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
   eo_set_seed(seed)
   ## Global model: all scope terms.
   global_fit <- eo_forward_fit(engine, Y, scope_terms, data, info)
-  global_r2 <- vegan::RsquareAdj(global_fit)
+  global_r2 <- if (engine == "cca" && inherits(permutations, "EO_permutation_plan"))
+    vegan::RsquareAdj(global_fit, permutations = perm_arg) else vegan::RsquareAdj(global_fit)
   global_r2adj <- eo_num0(global_r2$adj.r.squared)
   global_r2_val <- eo_num0(global_r2$r.squared)
   ## CCA marginal effects (ter Braak & Verdonschot 1995, Table 3):
@@ -248,7 +252,7 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
   selected <- start_terms
   steps <- data.frame(
     step = integer(0), variable = character(0), df = numeric(0),
-    F = numeric(0), p_value = numeric(0), mc_se = numeric(0),
+    F = numeric(0), p_value = numeric(0), mc_se = numeric(0), nperm = integer(0),
     r2 = numeric(0), r2adj = numeric(0),
     marginal_eigenvalue = numeric(0),
     conditional_eigenvalue = numeric(0),
@@ -271,15 +275,17 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
       trial_terms <- c(selected, cand)
       trial_fit <- eo_forward_fit(engine, Y, trial_terms, data, info)
       an <- stats::anova(trial_fit, by = "terms",
-                         permutations = permutations)
+                         permutations = perm_arg)
       r <- eo_anova_row(an, cand)
-      r2t <- vegan::RsquareAdj(trial_fit)
+      r2t <- if (engine == "cca" && inherits(permutations, "EO_permutation_plan"))
+        vegan::RsquareAdj(trial_fit, permutations = perm_arg) else vegan::RsquareAdj(trial_fit)
       cond_eig <- if (engine == "cca") {
         sum(trial_fit$CCA$eig %||% numeric(0)) - current_eig_sum
       } else {
         NA_real_
       }
       list(candidate = cand, df = r$df, F = r$F, p = r$p,
+           nperm = eo_anova_nperm(an, permutations, cand),
            r2 = eo_num0(r2t$r.squared),
            r2adj = eo_num0(r2t$adj.r.squared),
            marginal_eigenvalue = if (engine == "cca") {
@@ -290,7 +296,11 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
            conditional_eigenvalue = cond_eig)
     })
     p_vals <- vapply(cand_results, function(z) z$p, numeric(1))
-    best <- which.min(p_vals)
+    if (all(!is.finite(p_vals))) {
+      stop_reason <- "no_valid_candidate_p_value"
+      break
+    }
+    best <- which.min(replace(p_vals, !is.finite(p_vals), Inf))
     best_res <- cand_results[[best]]
     if (trace) {
       message(sprintf("Step %d: best candidate %s, p = %.4f, R2adj = %.4f (global R2adj = %.4f)",
@@ -310,7 +320,8 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
     steps <- rbind(steps, data.frame(
       step = step, variable = best_res$candidate, df = best_res$df,
       F = best_res$F, p_value = best_res$p,
-      mc_se = eo_mc_se(best_res$p, permutations),
+      mc_se = eo_perm_se(best_res$p, best_res$nperm, permutations),
+      nperm = best_res$nperm,
       r2 = best_res$r2, r2adj = best_res$r2adj,
       marginal_eigenvalue = best_res$marginal_eigenvalue,
       conditional_eigenvalue = best_res$conditional_eigenvalue,
@@ -345,7 +356,8 @@ EO_forward_sel <- function(object, scope, alpha = 0.05,
       NULL
     },
     alpha = alpha,
-    permutations = permutations,
+    permutations = eo_perm_requested(permutations),
+    permutation_plan = if (inherits(permutations, "EO_permutation_plan")) permutations else NULL,
     seed = seed,
     final_model = final_model,
     call = call
@@ -391,6 +403,7 @@ eo_forward_info <- function(object) {
       condition_terms = character(0),
       transform = NULL,
       distance = object$distance, correction = object$correction,
+      sqrt_distance = isTRUE(object$fit$sqrt.dist),
       x = NULL
     ))
   }
@@ -490,7 +503,7 @@ eo_forward_fit <- function(engine, Y, terms, data, info) {
     add <- switch(info$correction %||% "lingoes",
                   none = FALSE, lingoes = "lingoes", cailliez = "cailliez")
     vegan::dbrda(fml, data = data, distance = info$distance %||% "bray",
-                 add = add)
+                 add = add, sqrt.dist = isTRUE(info$sqrt_distance))
   }
 }
 
@@ -515,6 +528,7 @@ eo_forward_refit <- function(engine, info, fml, permutations, seed) {
     return(EO_dbrda(info$Y, fml, data = info$data,
                     distance = NULL,
                     correction = info$correction %||% "lingoes",
+                    sqrt.dist = isTRUE(info$sqrt_distance),
                     permutations = permutations, seed = seed))
   }
   if (engine == "cca" && !is.null(info$x)) {

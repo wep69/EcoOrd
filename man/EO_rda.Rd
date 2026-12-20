@@ -30,7 +30,7 @@ site.}
 \item{transform}{Transformation of the community data:
 `"hellinger"` (default), `"chord"` or `"none"`.}
 
-\item{permutations}{Number of permutations for the global and
+\item{permutations}{Positive requested number or a plan from \code{EO_permutation_plan()}. Number of permutations for the global and
 by-term tests.}
 
 \item{seed}{Seed for the random number generator (reproducibility

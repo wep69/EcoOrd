@@ -1,6 +1,6 @@
 # EcoOrd
 
-**EcoOrd 0.6.0** — ordination for ecological data, with interpretation,
+**EcoOrd 0.6.0.9064 (development candidate)** — ordination for ecological data, with interpretation,
 diagnostics, auditable reporting, bootstrap uncertainty and publication
 graphics.
 
@@ -11,18 +11,39 @@ orchestrates them and adds what they do not deliver: a pre-flight
 diagnostic, a consolidated interpretation table, and a report of what a
 correction for negative eigenvalues actually changed in the scores.
 
+Use `EO_interpret(fit, lang = "pt")` for a bilingual structured summary of stored results, with descriptive metrics, reported tests and cautions. See the scientific interpretation vignette and `v20-unrestricted-interpretation` for axis diagnostics and dimensional screening. See also `v23-complementary-interpretation` for method-specific complementary diagnostics. Runtime validation is pending.
+
 Methods follow Legendre & Legendre (2012), *Numerical Ecology*, 3rd ed.,
 chapters 7 and 9. Principal components analysis (PCA) is deliberately
 out of scope. Canonical correspondence analysis (CCA) was deliberately
 out of scope in the original proposal, but the exclusion was reversed
 on 2026-12-10 for the linear and partial CCA: CCA is the direct
 ordination for long gradients with unimodal species responses, the case
-in which RDA/dbRDA are inadequate (see `Proposta-CCA-EcoOrd.md`, based
-on ter Braak & Verdonschot 1995 and Greenacre's stacked tables). The
+in which RDA/dbRDA are inadequate (see vignette v11). The
 nonlinear CCA is a separate, later phase. Note that `EO_cap()` is the
 canonical analysis of principal coordinates of Anderson & Willis
 (2003) — PCoA followed by linear discriminant analysis — a different
 method from CCA, not a variant of it.
+
+Use `EO_recommend(x, goal = "explore", lang = "pt")` for conditional method guidance without fitting. See `v24-method-decision`.
+
+Use `EO_environment_importance(fit, lang = "pt")` for native environmental scores, weighted LC/WA correlations and conditional term effects in linear constrained ordination. Additional marginal tests require an explicit request; see `v28-environment-importance`.
+
+Use `EO_metric_plot()` with unranked explicit metric tables for lollipops, bars, heatmaps, cumulative contributions, qualified Pareto displays and verified LC correlation circles. Original values, ranking provenance and alt text remain accessible; see `v30-metric-graphics`.
+
+Use `EO_metric_bootstrap()` with an explicit `EO_design_audit()` declaration for conditional metric intervals and Top N frequency; inspect effective counts and failures. `EO_metric_bootstrap_plot()` draws the available intervals. See `v31-metric-bootstrap`. Use `EO_metric_stability()` for rank distributions, Top N, concordance, sign and signed-profile direction diagnostics; see `v50-metric-stability`. Supply precomputed metric tables and metric bootstrap results explicitly to `EO_report_bundle(metric_sections=..., metric_bootstraps=...)`; see `v32-integrated-metric-report`.
+
+## Source distribution integrity
+
+See the [final 10E validation guide](inst/validation/VALIDACAO_FINAL_10E.md) for external SHA-256 verification, local validation and evidence-bound review. The source ZIP is not an R CMD build artifact.
+
+## Documentation of the source candidate
+
+See the [technical manual](inst/documentation/manual.html), [PDF manual](inst/documentation/manual.pdf), [source catalog](inst/documentation/catalogo.html) and [article proposal](inst/documentation/proposta-artigo.md). The source catalog links to extracted package files; vignette compilation and candidate numerical validation remain pending. Archived figures and cookbook outputs are historical.
+
+## Local validation
+
+For the current development candidate, follow `inst/validation/VALIDACAO_LOCAL_10B.md` for the staged Windows-friendly runner. Native validation and scientific review remain pending.
 
 ## Installation
 
@@ -38,7 +59,7 @@ Quick install (no vignettes):
 remotes::install_github("wep69/EcoOrd")
 ```
 
-Full install, with the 11 vignettes (requires pandoc; slower):
+Full install, with the 65 vignette sources (requires pandoc; slower):
 
 ```r
 remotes::install_github("wep69/EcoOrd", build_vignettes = TRUE)
@@ -60,9 +81,11 @@ each upgrade interactively. A short `pak` alternative:
 pak::pkg_install("wep69/EcoOrd")
 ```
 
+Use `EO_plot_theme()`, `EO_plot_palette()`, `EO_plot_number()`, `EO_plot_math()` and `EO_plot_profile()` for explicit styling and export settings. Main ordination plots accept `decimal_mark` without changing numeric data. See `v33-graphic-style`. Runtime and visual validation pending.
+
 ## Infographics
 
-The 24 infographics of the package are collected in a single PDF atlas,
+The 28 SVG infographics of the package are collected in a single PDF atlas,
 [`inst/infographics/atlas-infograficos.pdf`](inst/infographics/atlas-infograficos.pdf),
 with the editable SVG files in `inst/infographics/svg/`, an HTML index
 (`inst/infographics/indice.html`) and a catalogue
@@ -76,6 +99,7 @@ and catalogue are in this repository.
 library(EcoOrd)
 
 data(dune, package = "vegan")
+data(dune.env, package = "vegan")
 
 EO_preflight(dune)          # zeros, rare species, gradient length
 eo <- EO_pcoa(dune, distance = "bray", correction = "lingoes")
@@ -90,7 +114,7 @@ EO_varpart(dune, ~ Management, ~ A1, data = dune.env)
 EO_test("permanova", formula = dune ~ Management, data = dune.env)
 EO_bootstrap(eo, context = "sites", B = 999)   # CIs for eigenvalues and scores
 EO_stability(eo)                               # per-axis stability
-EO_cca(dune, ~ Management + A1, data = dune.env) # CCA, linear; + Condition() for partial CCA
+eo_cca <- EO_cca(dune, ~ Management + A1, data = dune.env) # CCA, linear; + Condition() for partial CCA
 EO_cca_species(eo_cca)                         # species optima and tolerances
 EO_nmds_stress(dune, distance = "bray", k = 2) # stress over random starts
 EO_plot(eo, group = dune.env$Management)       # ordination plot (Okabe-Ito, alt text)
@@ -240,11 +264,12 @@ eo_cap <- EO_cap(comm, grouping = moisture_class, distance = "bray",
                  permutations = 99, seed = 1)
 eo_cap$m                        # 2 axes chosen
 eo_cap$loo_accuracy             # 1.000 (leave-one-out classification)
-eo_cap$trace_statistic          # 0.994
-eo_cap$tests                    # permutation p = 0.01 for both
-                                # loo_accuracy and trace (99 permutations)
-eo_cap$manova_pillai_p          # 5.03e-12
-eo_cap$confusion                # perfect: 15/15 "low" and 15/15 "high"
+eo_cap$trace_statistic          # corrected canonical trace
+eo_cap$tests                    # permutation results and MC SE
+eo_cap$manova_pillai_p          # NA because m was selected
+eo_cap$confusion                # conditional LOO confusion matrix
+# Numeric comments for m and accuracy are historical 0.6.0 results.
+# Recompute with the development candidate before citing.
 ```
 
 ### 6. CCA — `EO_cca()`
@@ -313,9 +338,157 @@ cor(eo_cca$site_scores1[, 1], grad) # 0.9834: axis 1 recovers the gradient
 | `EO_biplot()` | Biplot / triplot (sites + species + environment) | `ggplot2` |
 | `EO_dist_heatmap()` | Ordered dissimilarity heatmap | `ggplot2` |
 | `EO_contrib_plot()` | Species contributions per axis | `ggplot2` |
+| `EO_metric_plot()` | Table-driven metric graphics with auditable rows | `ggplot2` |
 | `EO_plot_3d()` | Interactive 3D plot, justified only (static fallback) | `plotly` / `ggplot2` |
 | `EO_report_bundle()` | Self-contained HTML report bundle | — |
 
 ## License
 
 GPL (>= 2).
+
+## Experimental-unit audit (development checkpoint 01B)
+
+Use `EO_design_audit(site_id, unit_id, design, block, time, coordinates)` to declare observation identity and inspect repeated units before fitting. The diagnostic does not create a permutation scheme. Row-wise permutation and within-block site bootstrap do not automatically respect repeated, clustered or spatial observations. Check randomization and exchangeability for the specific hypothesis. Named inputs with incompatible site order are rejected when the identities are informative; positional legacy inputs cannot establish correspondence. Align data explicitly.
+
+## Explicit permutation plans (development 0.6.0.9003)
+
+Use `EO_design_audit()` followed by `EO_permutation_plan()` to declare the
+site-index permutation design and record its size. Supply the plan in
+`permutations` to `EO_test()`, `EO_rda()`, `EO_dbrda()`, `EO_cca()`,
+`EO_envfit()` or `EO_forward_sel()`. The engine still computes the test.
+See `?EO_permutation_plan` and `inst/validation/permutation-contracts.md`
+for restrictions and unresolved gates. Runtime validation is pending.
+
+### Nonlinear CCA inference in development version 0.6.0.9005
+
+The corrected default reruns selection and tuning under raw-row permutation. `permutation_mode = "legacy"` reproduces the historical approximation only; `legacy_frequency` is not a calibrated p-value. Eq. 15 is exploratory under global exchangeability. Historical cookbook and printed cheatsheets are not current numerical evidence.
+
+### Geometry audit 01F (development candidate)
+
+Procrustes concordance is now symmetric and normalized, while bootstrap alignment preserves the sampled reference centroid. PCoA and dbRDA record actual distance corrections and negative inertia diagnostics. Frozen cookbook outputs predate these changes; regenerate after local R validation. See `inst/validation/RELATORIO_01F.md`.
+
+
+## Local validation of the development candidate
+
+Use the portable Python driver documented in `inst/validation/VALIDACAO_LOCAL_01G.md`. The historical cookbook and compiled PDFs refer to earlier releases. A successful structural check alone does not certify numerical correctness.
+
+## Multivariate dispersion diagnostics
+
+`EO_permdisp()` tests group dispersion; `EO_permanova_diagnostic()` reports one-factor PERMANOVA and PERMDISP together. See `v13-dispersion`. Neither test automatically authorizes or invalidates the other. Development candidate, R validation pending.
+
+`EO_prc()` wraps principal response curves for complete repeated profiles, with explicit reference treatment, optional whole-profile permutation plan, and species weights. `EO_plot_prc()` displays curves or weights. See `v14-prc`. Runtime validation pending.
+
+## Spatial eigenfunctions
+
+Use `EO_dbmem()` with explicit Cartesian site coordinates and distance units, `EO_spatial_screen()` for exploratory marginal ranking, `EO_spatial_rda()` for a user-selected subset and adjusted environmental/spatial partition, and `EO_plot_mem()` for observed-site maps. The optional engine is `adespatial`. No automatic selection, spatial permutation inference, interpolation or prediction is performed. See `v15-spatial-dbmem`. R validation remains pending.
+
+## Three-table analysis
+
+`EO_rlq()` uses optional `ade4` for weighted RLQ. `EO_fourthcorner()` uses models 2 and 4 and their maximum p-value, with explicit justification of unrestricted site and species exchangeability. See `v16-rlq-fourthcorner`. Candidate functions await R validation.
+
+## Indicator species and SIMPER
+
+`EO_indicator()` delegates IndVal to optional `indicspecies`. `EO_simper()` describes Bray-Curtis contributions via `vegan`; permutation inference is opt-in and requires an exchangeability rationale. `EO_plot_species_association()` draws bars, lollipops and heatmaps. See `v17-species-association`. Runtime validation pending.
+
+### Model-based pilot
+
+`EO_gllvm()` provides latent scores and diagnostics; `EO_mvabund()` provides additive species GLMs with optional global PIT-trap resampling. Both require a declared independent-site design. See `v18-model-based`. These optional workflows are development candidates, not validated R results.
+
+## Method capabilities
+
+`EO_capabilities()` inventories the 22 table-bearing classes, engine versions, inference, plots, bootstrap and report support. Availability is not scientific validation. See `inst/validation/RELATORIO_02I.md` and `VALIDACAO_LOCAL_02I.md`.
+
+For constrained ordinations, `EO_interpret()` reports conditioned, constrained and residual inertia separately. Explicit `EO_constrained_diagnostics()` adds marginal and axis tests and permutation-adjusted CCA R-squared. See `v21-constrained-interpretation`. Runtime validation pending.
+
+Detailed CAP, nonlinear CCA and multivariate test interpretation is available in `EO_interpret()$inference`; see `v22-inference-interpretation`. Runtime validation pending.
+
+The report now embeds `EO_interpret()` for the primary fit and supplied auxiliary analyses. Pass `recommendation = EO_recommend(...)` explicitly and `supplementary = list(...)` for additional scientific readings. `lang` controls the new sections, not legacy figure labels; `bootstrap = FALSE` avoids new resampling. See `v25-integrated-interpretation-report`. Runtime validation pending.
+
+### Contribution geometry
+
+`EO_contributions()` distinguishes absolute inertia, relative contributions and cos2 in a declared real basis. DCA summaries are descriptive; constrained site contributions use LC scores. See `v26-contribution-geometry`.
+
+`EO_species_projection()` supplies descriptive species centroids, correlations and selected/full-basis R-squared for PCoA, NMDS, dbRDA and CAP. Nonlinear CCA also supports fitted inertia via `EO_contributions()`. See `v27-species-projection`. Runtime validation is pending.
+
+`EO_table(fit, "contributions", entity = "species")` exposes intrinsic or descriptive contributions where applicable. `species_projection` and `species_fit` expose supplementary species results; `environment_associations` and related environmental views retain their original metrics. `EO_rank_table()` ranks by a declared metric, with display-only filters and no renormalization. `EO_metric_dictionary()` documents the units and additive scope. See `v29-metric-tables`.
+
+For auditable unconstrained 2D plots, use `EO_ordination_2d()`; see `v34-unrestricted-2d`. Conditional mean ellipses require a declared independent-unit design and ignore axis uncertainty.
+
+For auditable constrained biplots and triplots, use `EO_constrained_2d()`; see `v35-constrained-2d`. LC/WA are distinguished, and NCCA unsigned strategy 2 magnitudes are not directions.
+
+For equal-unit interactive 3D ordination and vector-exportable orthogonal projections, use `EO_ordination_3d()`; see `v36-ordination-3d`. Projected hulls are planar, not 3D hulls.
+
+For complementary graphics, `EO_complementary_plot()` provides method-specific views with stored source and pre-statistic plot data, signed adjusted fractions, spatial diagnostics and bilingual captions. See `v37-complementary-graphics`. No additional tests are performed.
+
+`EO_diagnostic_plot()` provides bilingual diagnostic graphics from stored results; `EO_sensitivity_compare()` compares explicitly supplied fits by matched site IDs and standardized shape. See `v38-diagnostic-sensitivity`. No automatic refit, removal or inference.
+
+`EO_plot_panel()` composes existing static figures with external tags. Supply figures or panels to `EO_report_bundle(figure_sections = ...)`; opt in to stored graphical tables with `figure_audit = TRUE`. Widgets remain separate HTML exports. See `v39-graphic-integration`.
+
+`EO_publication_table()` separates unchanged numeric source data, editorial display strings and bilingual column metadata. Supports explicit stored inference and metric bootstrap views without new tests; see `v40-publication-tables`. HTML and LaTeX export is provided by `EO_export_table()`.
+
+`EO_publication_catalog()` lists method-specific publication views, including original and additional stored tests. See `v41-method-publication-tables`. No tests are run to produce these views.
+
+`EO_export_table()` writes prepared publication displays to HTML or LaTeX, with literal text escaping and optional standalone documents. See `v42-table-export-html-latex`. LuaLaTeX or XeLaTeX is recommended; no compiler is called by R.
+
+`EO_export_table()` also writes editable Word tables using optional `officer` and `flextable`. See `v43-table-export-docx` for layout, numbering and template options.
+
+`EO_export_table()` exports XLSX (optional `openxlsx`) with six separate data and documentation sheets and UTF-8 CSV with international or Brazilian locale. See `v44-table-export-xlsx-csv` for precision, literal text and import limitations.
+
+Use `EO_export_collection()` to export prepared tables in multiple formats into a new directory with an integrity manifest and session metadata. Use `EO_report_bundle(publication_tables=...)` to embed the same editorial tables; see `v45-publication-integration`.
+
+Editorial audit: prepared table exports reject stale display strings and missing counts; numbered collections avoid duplicate LaTeX caption labels. See `v46-editorial-audit` and `inst/validation/VALIDACAO_LOCAL_06G.md`.
+
+Use `EO_bootstrap(fit, design = EO_design_audit(...))` for declared independent sites, fixed blocks or whole independent clusters, with percentile or normal intervals. Inspect `audit`, `draw_indices`, `resampling_summary` and effective counts. See `v47-bootstrap-design`. Parametric and spatial simulation require additional model-specific development. Runtime validation pending.
+
+Use `EO_axis_alignment()` to compare explicitly matched configurations before rotation. `EO_bootstrap(..., alignment_policy = "ordered_scores")` optionally masks uncertain ordered positive spectral scores for supported methods while retaining accepted eigenvalues. See `v48-axis-identifiability`.
+
+Use `EO_bootstrap_interval()` for stored statistics, explicit BCa deletion inputs, conditional quantile Monte Carlo rank bounds and Bonferroni families. See `v49-bootstrap-calibration`.
+
+### Joint ordination stability (07E)
+
+`EO_subspace_stability()` summarizes pre-rotation bootstrap geometry. `EO_sensitivity_batch()` compares all pairs of explicitly fitted scenarios on identical site sets. `EO_third_axis_stability()` combines descriptive support with the existing method-specific 3D screen. `EO_stability_plot()` and `EO_report_bundle(stability_sections = list(...))` expose stored results. R validation remains pending.
+
+### Prospective calibration (08A)
+
+Local protocol `inst/validation/calibrate_pcoa_08A.R` evaluates ordered covariance eigenvalue intervals for Euclidean PCoA using known population spectra. See `v52-pcoa-calibration`. Run only after installing the candidate; coverage results remain pending.
+
+### Prospective calibration (08B)
+
+`inst/validation/calibrate_constrained_08B.R` extends the prospective experiment to CA, CCA, Hellinger RDA and Euclidean dbRDA. See `v53-constrained-calibration`; use `--calibration-constrained` in the local validation driver. Empirical coverage remains pending.
+
+### Prospective permutation calibration (08C)
+
+`inst/validation/calibrate_permutation_08C.R` evaluates global test size and power with declared randomization units and independently calculated statistics. See `v54-permutation-calibration`; use `--calibration-permutation` in the local driver. Empirical EcoOrd results remain pending.
+
+### Prospective dispersion calibration (08D)
+
+`inst/validation/calibrate_dispersion_08D.R` evaluates joint PERMANOVA/PERMDISP rejection patterns under crossed location and scale effects, including imbalance and bias adjustment. See `v55-dispersion-calibration`; use `--calibration-dispersion` in the local driver. Native calibration pending.
+
+### Prospective geometry calibration (08E)
+
+`inst/validation/calibrate_geometry_08E.R` compares four geometry settings for Bray-Curtis and binary Jaccard with paired datasets and permutation plans. See `v56-geometry-calibration`; use `--calibration-geometry` in the local driver. Native calibration pending.
+
+
+### Local prospective scientific validation (09A)
+
+From the package source root, run `python inst/validation/run_local_validation.py --profile smoke --scientific-all smoke --output ../eo-smoke` for a workflow check, or `python inst/validation/run_local_validation.py --profile full --scientific-all calibration --output ../eo-full` for the full prospective studies. Output directories must be new. See `vignettes/v57-scientific-validation.Rmd` for limits and review requirements. Neither mode grants automatic scientific or release approval.
+
+### Controlled performance benchmark (09B)
+
+Use `python inst/validation/run_local_validation.py --profile smoke --benchmark smoke --output ../eo-bench-smoke` or replace `--benchmark smoke` with `--benchmark full` for 141 prospective attempts. See `v58-performance-benchmarks`. Times and R heap maxima are not yet measured; the benchmark is not a scientific or release gate.
+
+### Numerical reference checks and version compatibility (09C)
+
+Run `python inst/validation/run_local_validation.py --profile smoke --reference-check --output ../eo-ref-A` for 22 fixed method/fixture combinations and 158 endpoints. Repeat in a separately provisioned R/dependency environment and compare with `python inst/validation/reference_audit_09C.py --version 0.6.0.9057 --runs ../eo-ref-A ../eo-ref-B --output ../eo-ref-comparison.json`. See `v59-reference-validation`. Native results and cross-version evidence are pending; no dependency versions are installed automatically.
+
+### Editorial validation (09D)
+
+Run `python inst/validation/run_local_validation.py --profile smoke --editorial-check --output ../eo-editorial-smoke` for the bilingual prospective publication fixture; use a new output directory with `--profile full` for DOCX/XLSX as well. See `v60-editorial-validation` and `inst/validation/editorial-checklist-09D.csv`. Archived cookbook and infographic values are not current numerical evidence. Source checks and synthetic auditor tests are not R execution or visual certification.
+
+### Release dossier (09E)
+
+Use `python inst/validation/run_local_validation.py --release-suite --output ../eo-primary` for the prospective full suite. Run a secondary `--profile smoke --reference-check` in a different dependency environment and use `python inst/validation/release_audit_09E.py --primary ../eo-primary --secondary ../eo-secondary --output ../eo-dossier`. See `v61-release-dossier`. Historical criteria and outputs are not current evidence. No automatic release authorization.
+
+### Candidate environment (10A)
+
+For Windows 11, use `inst/validation/VALIDACAO_LOCAL_10A.md` and vignette v62. The legacy Windows guide is historical. `--dependency-lib` selects pre-provisioned libraries; R/Rscript identity, dependency versions and source portability are checked locally. R >= 4.1.0 remains declared, not validated.

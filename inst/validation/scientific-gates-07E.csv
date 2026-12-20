@@ -1,0 +1,8 @@
+gate,criterion,status
+07E-geometry,Independent principal angles and projector distance with rank loss,pass_independent_python
+07E-denominator,Conditional and attempted support with unknown attempts,pass_independent_python
+07E-batch,All-pairs sensitivity with exact ID matching,partial_python_pending_R
+07E-third,Method screen and ordered-axis eligibility with matched reference,pending_R
+07E-report,Stored section and embedded plot,pending_R
+07E-runtime,Native tests and vignette execution,pending_R
+07E-calibration,Method and design specific calibration,pending_R

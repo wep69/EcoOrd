@@ -19,23 +19,13 @@ test_that("EO_plot_3d is justified for dune PCoA (axis 3: 9.1%)", {
   expect_equal(round(just$pct3, 1), 9.1)
 })
 
-test_that("EO_plot_3d refuses an unjustified 3D plot (dune dbRDA)", {
-  skip_if_not_installed("vegan")
+test_that("EO_plot_3d uses only constrained axes for automatic dbRDA justification", {
   data(dune, package = "vegan")
   data(dune.env, package = "vegan")
-  edb <- EO_dbrda(dune, ~ Management + A1, data = dune.env,
-                  distance = "bray")
-  ## Axis 3 carries 4.27% of the inertia, below 5%, and is not retained
-  ## by broken-stick (10.78%).
-  err <- expect_error(EO_plot_3d(edb), "not justified")
-  expect_s3_class(err, "EO_plot3d_not_justified")
-  expect_true(grepl("4.27%", conditionMessage(err)))
-  expect_true(grepl("10.78%", conditionMessage(err)))
-  ## With require_justification = FALSE it warns (same class) and draws.
-  p <- NULL
-  expect_warning(
-    p <- EO_plot_3d(edb, require_justification = FALSE, interactive = FALSE),
-    class = "EO_plot3d_not_justified")
+  edb <- EO_dbrda(dune, ~ A1, data = dune.env, distance = "bray", permutations = 19, seed = 1)
+  expect_false(EcoOrd:::eo_justify_3d(edb)$justified)
+  expect_error(EO_plot_3d(edb), "not justified", class = "EO_plot3d_not_justified")
+  expect_warning(p <- EO_plot_3d(edb, require_justification = FALSE, interactive = FALSE), class = "EO_plot3d_not_justified")
   expect_s3_class(p, "ggplot")
 })
 

@@ -1,0 +1,64 @@
+---
+title: "Auditable graphics for complementary ecological methods"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Auditable graphics for complementary ecological methods}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Numerical contracts / Contratos numéricos
+
+`EO_complementary_plot()` applies a common theme and localized numeric labels to stored results. The audit `attr(p,"eo_complementary_data")` contains the source table and pre-statistic plot data. Derived boxplot summaries, jitter positions and Q-Q quantiles are computed by ggplot layers; they are not stored as observed data. There is no refitting, permutation or bootstrap in this interface. The original method-specific plot functions remain available.
+
+| Class / Classe | Views / Visualizações |
+|---|---|
+| PRC | curves, species, inertia, axes |
+| PERMDISP / joint diagnostic | dispersion |
+| dbMEM | spectrum, moran, map |
+| Spatial RDA | fractions, moran, combined |
+| RLQ | axes, environment, traits, sites, species |
+| Fourth corner | heatmap |
+| IndVal | components, lollipop, bar, heatmap |
+| SIMPER | cumulative, lollipop, bar, heatmap |
+| GLLVM | residuals, qq, sites, species, observed |
+| mvabund | residuals, qq, observed, coefficients, species_p |
+| Variation partitioning | fractions |
+
+O gráfico das frações ajustadas mantém sinal e magnitude, inclusive quando negativas. Frações compartilhadas não são efeitos causais. O gráfico de Moran usa o mesmo eixo para os três modelos, sem substituir valores ausentes nem declarar independência. Os mapas MEM mostram sítios observados, sem interpolação e sem seleção automática.
+
+PRC displays the reference treatment and ordered categories. The inertia and axis panels identify their separate denominators. RLQ shares are co-inertia, not response variance. Coordinate panels are separate, with their native scaling. Fourth-corner cells use the adjusted-p column for colour and the unsigned statistic for the text. Statistic types are faceted, missing results are marked `?`, and `*` marks the stored value at or below the supplied alpha without a new test. When adjustment is `none`, the adjusted column contains unadjusted values and the legend explicitly labels them as such. Unknown adjustment metadata are labelled stored p. See [vegan varpart](https://vegandevs.github.io/vegan/reference/varpart.html) and [ade4 fourthcorner](https://adeverse.github.io/ade4/reference/fourthcorner.html).
+
+IndVal apresenta A, B e A × B para a combinação selecionada; não são testes separados. SIMPER usa a contribuição acumulada original de cada par e não renormaliza após Top N. Nos modelos multivariados, resíduos quantílicos aleatorizados são diagnósticos descritivos; o preditor armazenado pode estar na escala do elo ou da resposta. Coeficientes do mvabund são estimativas pontuais sem IC; o teste por espécie se refere à hipótese global, não aos termos individuais. A linha de referência de alfa é descritiva e não realiza um novo teste. Os eixos latentes não são parcelas de inércia.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+d <- EO_permdisp(dune, dune.env$Management, permutations=99, seed=2026)
+p <- EO_complementary_plot(d, lang="pt")
+attr(p,"eo_complementary_data")$source
+EO_save_plot(p,"dispersao.pdf")
+```
+
+## Agronomic example / Exemplo agronômico
+
+The following simulated dataset is illustrative and is not a field result. The variation partition uses two sets, soil and management, not causal attribution.
+
+```{r, eval=FALSE}
+set.seed(2026)
+n <- 24
+x <- matrix(rpois(n*6,lambda=12)+1,n,6,
+  dimnames=list(paste0("P",seq_len(n)),paste0("sp",1:6)))
+e <- data.frame(pH=runif(n,5,7), phosphorus=runif(n,5,30),
+  system=factor(rep(c("A","B","C"),each=8)),row.names=rownames(x))
+f <- EO_varpart(vegan::decostand(x,"hellinger"),~pH+phosphorus,~system,
+  data=e,permutations=99,seed=2026)
+p <- EO_complementary_plot(f,"fractions",lang="pt",decimal_mark=",")
+attr(p,"eo_complementary_data")$plot_data
+EO_save_plot(p,"fracoes.svg")
+```
+
+Optional engines are needed to create some fitted objects, not to draw the stored numerical tables. The examples and runtime graphics must be checked on the local R installation. SVG export requires a working compatible device. See the local validation gates for the complete test matrix.

@@ -13,7 +13,8 @@ EO_cca_compare(
   nperm = 999,
   epsilon = 0.001,
   nperm_check = 100,
-  seed = 1
+  seed = 1,
+  permutation_mode = c("corrected", "legacy")
 )
 
 \method{summary}{EO_cca_compare}(object, ...)
@@ -29,12 +30,14 @@ without `Condition()`).}
 \item{alpha}{Significance level of the difference test
 (default 0.05).}
 
-\item{nperm}{Number of permutations (default 999).}
+\item{nperm}{An EO_permutation_plan in corrected mode, or number of permutations (default 999).}
 
-\item{epsilon}{Early-stopping threshold on the binomial
+\item{permutation_mode}{Corrected (default) or legacy historical reproduction. Legacy frequency and historical SE are stored separately; p_value and mc_se are NA in legacy mode.}
+
+\item{epsilon}{Legacy-only early-stopping threshold on the binomial
 standard error of the p-value (default 0.001).}
 
-\item{nperm_check}{Check the early-stopping rule every this
+\item{nperm_check}{Legacy only. Check the early-stopping rule every this
 many permutations (default 100).}
 
 \item{seed}{Seed for the random number generator. If `NULL`,
@@ -52,18 +55,14 @@ An object of class `"EO_cca_compare"`, a list with:
     \item{`F`, `p_value`, `count`, `nperm_done`,
       `nperm_requested`, `mc_se`, `early_stop`}{The
       pseudo-F of eq. 15, the permutation p-value, the count
-      of permutations with `F_perm > F`, the permutations done
+      of permutations at least as extreme as observed (strict inequality in legacy mode), the permutations done
       and requested, the Monte Carlo standard error of the
       p-value and whether the loop stopped early.}
     \item{`var_total`, `var_ncca`, `var_lcca`}{`var(Y*)`,
       `var(Y-hat)` of the NCCA and of the linear CCA.}
     \item{`alpha`}{Significance level used.}
     \item{`conclusion`, `recommendation`}{The conclusion
-      ("NCCA significantly better than the linear CCA" or
-      "No significant difference between the NCCA and the
-      linear CCA") and the recommendation ("Use the NCCA"
-      when the test rejects, "Keep the linear CCA"
-      otherwise).}
+      (global-null comparison and caution; no automatic selection).}
     \item{`ncca`}{A copy of the NCCA object with the result
       of this test attached in `$comparison`, so its
       `print()` / `summary()` reports it.}
@@ -72,15 +71,8 @@ An object of class `"EO_cca_compare"`, a list with:
   }
 }
 \description{
-`EO_cca_compare()` tests whether the nonlinear CCA describes the
-data better than the linear CCA (Zhou et al. 2023, eq. 15). Both
-models can reject their own null hypothesis on nonlinear data
-(Table 2 of Zhou et al.: at alpha = 0.01 the linear CCA rejects
-in 96.8% of the nonlinear simulations), so a significant NCCA
-alone does not justify reporting it instead of the linear CCA:
-only this difference test separates the two. The recommendation
-is therefore: use the NCCA only when this test rejects its null
-hypothesis of no difference at `alpha`.
+`EO_cca_compare()` compares the observed fits using the eq. 15 statistic. The corrected reference distribution tests global exchangeability, not incremental nonlinearity conditional on a genuine linear relationship. It never automatically recommends either model.
+
 }
 \details{
 The pseudo-F of the difference (eq. 15) is
@@ -93,12 +85,7 @@ row-weighted) design matrix of the linear model -- the fitted
 values stored in an `EO_cca` object live in a different metric
 (`vegan::fitted.cca()` through the decostand transformation)
 and must not be used for this test. The permutation procedure
-is the same as for the eq. 14 test (Zhou et al. 2023, p. 5):
-at each permutation the rows of `Y*` are permuted and *both*
-models are refitted (the NCCA with its fast refit, see
-`EO_cca_nonlinear()`), the p-value is the literal frequency
-of permutations with F_perm > F, divided by N, and the loop stops early when the
-binomial standard error of `p` falls below `epsilon`.
+uses the corrected fixed-budget refit of eq. 14, with both models recomputed in the permuted chi-square metric. A draw with no selected nonlinear model has zero improvement statistic. The legacy approximation is available only for historical reproduction. Corrected comparisons require identical predictors, observations and stored CV folds.
 A partial (linear) CCA -- a model with `Condition()` -- is
 refused: the difference test compares two models on the same
 unconditioned response.
@@ -106,8 +93,7 @@ unconditioned response.
 \examples{
 # Ecological example: spruce forest floor vegetation (varespec),
 # NCCA vs linear CCA on soil pH, humus depth and bare soil
-# (varechem); on this data the NCCA does not beat the linear
-# CCA, and the test says so -- that is the point of the test
+# (varechem); compare observed fits; no automatic selection
 if (requireNamespace("vegan", quietly = TRUE)) {
   data(varespec, package = "vegan")
   data(varechem, package = "vegan")
@@ -115,8 +101,8 @@ if (requireNamespace("vegan", quietly = TRUE)) {
                  data = varechem, permutations = 99, seed = 1)
   eo_nl <- EO_cca_nonlinear(varespec, ~ pH + Humdepth + Baresoil,
                             data = varechem, lambda = "min",
-                            nperm = 19, seed = 1)
-  cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+                            nperm = 3, seed = 1)
+  cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
   cmp
   cmp$ncca
 }
@@ -129,19 +115,19 @@ env_ag <- data.frame(moisture = sim$env$x1,
 eo_l <- EO_cca(sim$x, ~ moisture + fertiliser, data = env_ag,
                permutations = 99, seed = 1)
 eo_nl <- EO_cca_nonlinear(sim$x, ~ moisture + fertiliser,
-                          data = env_ag, nperm = 19, seed = 1)
-cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+                          data = env_ag, nperm = 3, seed = 1)
+cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 cmp$recommendation
 
 # Diagnostic example: community simulated with known nonlinear
-# responses; the NCCA must beat the linear CCA here
+# responses; compare the NCCA and the linear CCA here
 sim <- EcoOrd:::eo_sim_nonlinear(seed = 20261210)
 env_d <- data.frame(x1 = sim$env$x1, x2 = sim$env$x2)
 eo_l <- EO_cca(sim$x, ~ x1 + x2, data = env_d,
                permutations = 99, seed = 1)
 eo_nl <- EO_cca_nonlinear(sim$x, ~ x1 + x2, data = env_d,
-                          nperm = 19, seed = 1)
-cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 19, seed = 1)
+                          nperm = 3, seed = 1)
+cmp <- EO_cca_compare(eo_l, eo_nl, nperm = 3, seed = 1)
 cmp$F
 cmp$p_value
 

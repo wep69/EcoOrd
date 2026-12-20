@@ -1,0 +1,235 @@
+category,identifier,title,path,status
+Vinhetas,v00,EcoOrd. Ordination for Ecological Data,vignettes/v00-overview.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v01,"PCoA and Dissimilarities. Choosing the Distance, Correcting Negative Eigenvalues",vignettes/v01-pcoa-distances.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v02,"NMDS and Stress. Preserving Rank Order, Not Magnitudes",vignettes/v02-nmds-stress.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v03,"CA and DCA. Correspondence Analysis, Rare Species and the Arch Effect",vignettes/v03-ca-dca-arch.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v04,"dbRDA and CAP. Constrained Ordination on Distances, and the Original CAP",vignettes/v04-dbrda-cap.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v05,"RDA on Transformed Data. Hellinger, Chord, Biplots and Forward Selection",vignettes/v05-rda-transformations.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v06,"Variation Partitioning. Pure, Shared and Unexplained Fractions",vignettes/v06-variation-partitioning.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v07,"Uncertainty and Bootstrap. Five Contexts, Three Intervals, One Stability Summary",vignettes/v07-uncertainty-bootstrap.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v08,"Ecological Case Study. The Dune Meadow, from Question to Report",vignettes/v08-case-study-ecological.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v09,"Agronomic Case Study. Weed Flora (DIC), Soil Microbiota (DBC) and a Factorial Diagnostic",vignettes/v09-case-study-agronomic.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v10,State of the Art in Ecological Ordination,vignettes/v10-state-of-the-art.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v11,"Canonical Correspondence Analysis. Linear CCA, Partial CCA and Forward Selection",vignettes/v11-cca-linear-partial-forward.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v12,Nonlinear Canonical Correspondence Analysis (NCCA),vignettes/v12-cca-nonlinear.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v13,Multivariate dispersion and PERMANOVA,vignettes/v13-dispersion.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v14,Principal response curves for repeated community profiles,vignettes/v14-prc.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v15,Spatial eigenfunctions and environmental variation partitioning,vignettes/v15-spatial-dbmem.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v16,Three-table RLQ and fourth-corner association,vignettes/v16-rlq-fourthcorner.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v17,Indicator species and SIMPER,vignettes/v17-species-association.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v18,Model-based community analysis,vignettes/v18-model-based.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v19,Scientific interpretation in two languages,vignettes/v19-scientific-interpretation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v20,Interpretation of unrestricted ordination,vignettes/v20-unrestricted-interpretation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v21,Interpreting constrained ordination,vignettes/v21-constrained-interpretation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v22,Interpreting CAP and multivariate inference,vignettes/v22-inference-interpretation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v23,Interpreting complementary ecological methods,vignettes/v23-complementary-interpretation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v24,Choosing ecological ordination and inference methods,vignettes/v24-method-decision.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v25,Integrated scientific reading and reporting,vignettes/v25-integrated-interpretation-report.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v26,Contribution geometry and representation quality,vignettes/v26-contribution-geometry.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v27,Supplementary species projections and species fit,vignettes/v27-species-projection.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v28,Environmental geometry and conditional term effects,vignettes/v28-environment-importance.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v29,Metric tables and reproducible rankings,vignettes/v29-metric-tables.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v30,Graphics of ordination metrics,vignettes/v30-metric-graphics.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v31,Bootstrap uncertainty of ordination metrics,vignettes/v31-metric-bootstrap.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v32,Integrated ordination metric reports,vignettes/v32-integrated-metric-report.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v33,Scientific graphic style and export,vignettes/v33-graphic-style.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v34,Auditable two-dimensional unconstrained ordination,vignettes/v34-unrestricted-2d.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v35,Auditable constrained biplots and triplots,vignettes/v35-constrained-2d.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v36,Auditable 3D ordination and orthogonal projections,vignettes/v36-ordination-3d.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v37,Auditable graphics for complementary ecological methods,vignettes/v37-complementary-graphics.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v38,Diagnostic and sensitivity graphics for ecological ordination,vignettes/v38-diagnostic-sensitivity.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v39,Integrated scientific graphics and publication panels / Figuras científicas e painéis,vignettes/v39-graphic-integration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v40,Scientific publication tables / Tabelas científicas para publicação,vignettes/v40-publication-tables.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v41,Method-specific publication tables / Tabelas científicas por método,vignettes/v41-method-publication-tables.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v42,HTML and LaTeX table export / Exportação de tabelas em HTML e LaTeX,vignettes/v42-table-export-html-latex.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v43,Editable Word tables / Tabelas editáveis em Word,vignettes/v43-table-export-docx.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v44,Spreadsheet and CSV exports / Exportações XLSX e CSV,vignettes/v44-table-export-xlsx-csv.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v45,Integrated publication tables / Integração de tabelas científicas,vignettes/v45-publication-integration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v46,Editorial audit of scientific tables / Auditoria editorial de tabelas científicas,vignettes/v46-editorial-audit.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v47,Bootstrap sampling units and draw audit / Unidades de reamostragem e auditoria bootstrap,vignettes/v47-bootstrap-design.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v48,Axis identifiability and subspace stability / Identificabilidade de eixos e estabilidade de subespaços,vignettes/v48-axis-identifiability.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v49,Bootstrap interval calibration / Calibração dos intervalos bootstrap,vignettes/v49-bootstrap-calibration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v50,Species and environmental metric stability / Estabilidade de métricas,vignettes/v50-metric-stability.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v51,Joint ordination stability and sensitivity / Estabilidade conjunta das ordenações,vignettes/v51-joint-stability.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v52,Prospective calibration of Euclidean PCoA / Calibração prospectiva da PCoA euclidiana,vignettes/v52-pcoa-calibration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v53,"Prospective calibration of CA, CCA, RDA and dbRDA",vignettes/v53-constrained-calibration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v54,Prospective permutation-test calibration,vignettes/v54-permutation-calibration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v55,Prospective calibration of multivariate dispersion,vignettes/v55-dispersion-calibration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v56,Prospective sensitivity to distance geometry,vignettes/v56-geometry-calibration.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v57,Consolidated prospective scientific validation,vignettes/v57-scientific-validation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v58,Controlled computational performance benchmarks,vignettes/v58-performance-benchmarks.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v59,Numerical reference checks and dependency compatibility,vignettes/v59-reference-validation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v60,Editorial validation / Validação editorial,vignettes/v60-editorial-validation.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v61,Release dossier / Dossiê da versão candidata,vignettes/v61-release-dossier.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v62,Candidate environment / Ambiente da versão candidata,vignettes/v62-windows-candidate.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v63,Staged local validation / Validação local em etapas,vignettes/v63-local-validation-runner.Rmd,Fonte R Markdown; compilação pendente
+Vinhetas,v64,Documentation map / Mapa da documentação,vignettes/v64-documentation-map.Rmd,Fonte R Markdown; compilação pendente
+Funções exportadas,EO_axis_alignment,Diagnose axis correspondence and subspace stability,man/EO_axis_alignment.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_biplot,Biplot and triplot,man/EO_biplot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_bootstrap,Bootstrap uncertainty for ordinations,man/EO_bootstrap.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_bootstrap_interval,Calibration diagnostics for stored bootstrap statistics,man/EO_bootstrap_interval.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_ca,Correspondence analysis (CA),man/EO_ca.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_cap,Canonical analysis of principal coordinates (CAP),man/EO_cap.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_capabilities,Method capabilities and installed engine versions,man/EO_capabilities.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_cca,"Canonical correspondence analysis (CCA), linear and partial",man/EO_cca.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_cca_compare,Difference test between the nonlinear and the linear CCA,man/EO_cca_compare.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_cca_nonlinear,Nonlinear canonical correspondence analysis (NCCA),man/EO_cca_nonlinear.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_cca_species,Species optima and tolerances of a CCA,man/EO_cca_species.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_compare_model_ordination,Descriptive agreement with a classical configuration,man/EO_compare_model_ordination.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_complementary_plot,Auditable graphics for complementary ecological methods,man/EO_complementary_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_constrained_2d,Auditable constrained ordination biplots and triplots,man/EO_constrained_2d.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_constrained_diagnostics,Additional diagnostics for constrained ordination,man/EO_constrained_diagnostics.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_contrib_plot,Contributions of species to the axes,man/EO_contrib_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_contributions,Contributions and representation in ordination space,man/EO_contributions.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_dbmem,Distance-based Moran eigenvector maps,man/EO_dbmem.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_dbrda,Distance-based redundancy analysis (dbRDA),man/EO_dbrda.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_dca,Detrended correspondence analysis (DCA),man/EO_dca.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_design_audit,Audit site identity and declared experimental units,man/EO_design_audit.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_diagnostic_plot,Auditable diagnostic and sensitivity plots,man/EO_diagnostic_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_dist_heatmap,Ordered heatmap of a dissimilarity matrix,man/EO_dist_heatmap.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_envfit,Fit environmental vectors and factors onto an ordination,man/EO_envfit.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_environment_importance,Environmental geometry and term effects in constrained ordination,man/EO_environment_importance.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_export_collection,Export a collection of prepared scientific tables,man/EO_export_collection.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_export_table,Export a prepared scientific table,man/EO_export_table.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_forward_sel,Forward selection of explanatory variables (Blanchet double criterion),man/EO_forward_sel.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_fourthcorner,Fourth-corner association tests with model 6,man/EO_fourthcorner.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_gllvm,Pilot model-based community analysis,man/EO_gllvm.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_indicator,Indicator species and SIMPER,man/EO_indicator.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_interpret,Bilingual scientific interpretation of fitted results,man/EO_interpret.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_metric_bootstrap,Bootstrap uncertainty of species and environmental ordination metrics,man/EO_metric_bootstrap.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_metric_bootstrap_plot,Plot bootstrap estimates and percentile intervals,man/EO_metric_bootstrap_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_metric_dictionary,Dictionary of ordination ranking metrics,man/EO_metric_dictionary.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_metric_plot,Plot declared ordination metrics,man/EO_metric_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_metric_stability,Stability of stored species and environmental metrics,man/EO_metric_stability.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_mvabund,Pilot model-based community analysis,man/EO_gllvm.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_nmds,Non-metric multidimensional scaling (NMDS),man/EO_nmds.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_nmds_stress,Distribution of NMDS stress over random starts,man/EO_nmds_stress.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_ordination_2d,Auditable two-dimensional unconstrained ordination,man/EO_ordination_2d.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_ordination_3d,Auditable three-dimensional ordination and orthogonal projections,man/EO_ordination_3d.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_pcoa,Principal coordinates analysis (PCoA),man/EO_pcoa.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_permanova_diagnostic,Multivariate dispersion and joint one-factor PERMANOVA diagnostics,man/EO_permdisp.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_permdisp,Multivariate dispersion and joint one-factor PERMANOVA diagnostics,man/EO_permdisp.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_permutation_plan,Construct an explicit site permutation plan,man/EO_permutation_plan.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot,Ordination plot (2D),man/EO_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_3d,Interactive 3D ordination plot (justified only),man/EO_plot_3d.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_alt_text,Retrieve the alt text of an EcoOrd plot,man/EO_plot_alt_text.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_dispersion,Plot observed multivariate dispersion,man/EO_plot_dispersion.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_fourthcorner,Fourth-corner association heatmap,man/EO_plot_fourthcorner.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_math,Plotmath labels for stored statistical results,man/EO_plot_math.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_mem,Map observed spatial eigenvector scores,man/EO_plot_mem.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_model,Model-based diagnostic and latent score graphics,man/EO_plot_model.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_number,Format numeric plot labels without changing values,man/EO_plot_number.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_palette,Accessible colour and symbol palette,man/EO_plot_palette.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_panel,Compose a publication panel from existing static figures,man/EO_plot_panel.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_prc,Plot principal response curves or species weights,man/EO_plot_prc.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_profile,Publication export dimensions and raster resolution,man/EO_plot_profile.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_rlq,RLQ score panels,man/EO_plot_rlq.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_species_association,Species association and contribution graphics,man/EO_plot_species_association.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_plot_theme,Publication theme for EcoOrd graphics,man/EO_plot_theme.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_prc,Principal response curves for complete repeated profiles,man/EO_prc.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_preflight,Pre-flight diagnostic of a community matrix,man/EO_preflight.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_publication_catalog,Catalog of scientific publication table views,man/EO_publication_catalog.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_publication_table,Prepare a scientific publication table,man/EO_publication_table.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_rank_table,Rank and filter ordination metrics without renormalization,man/EO_rank_table.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_rda,Redundancy analysis (RDA) on transformed community data,man/EO_rda.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_recommend,Conditional method guidance without fitting,man/EO_recommend.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_report_bundle,Self-contained HTML report bundle for an ordination,man/EO_report_bundle.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_rlq,Three-table RLQ ordination,man/EO_rlq.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_save_plot,Save an EcoOrd plot for publication,man/EO_save_plot.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_scree,Scree plot with the broken-stick criterion,man/EO_scree.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_sensitivity_batch,Joint ordination stability and sensitivity,man/EO_subspace_stability.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_sensitivity_compare,Compare explicitly fitted ordination configurations,man/EO_sensitivity_compare.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_shepard,Shepard diagram of an NMDS solution,man/EO_shepard.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_simper,Indicator species and SIMPER,man/EO_indicator.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_spatial_rda,Environmental and spatial variation partitioning,man/EO_spatial_rda.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_spatial_screen,Descriptive screening of spatial eigenfunctions,man/EO_spatial_screen.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_species_projection,Supplementary species associations in an ordination,man/EO_species_projection.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_stability,Stability of an ordination across bootstrap replicates,man/EO_stability.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_stability_plot,Joint ordination stability and sensitivity,man/EO_subspace_stability.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_subspace_stability,Joint ordination stability and sensitivity,man/EO_subspace_stability.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_table,Consolidated interpretation table,man/EO_table.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_test,"Permutation tests of community differences (PERMANOVA, ANOSIM, Mantel)",man/EO_test.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_third_axis_stability,Joint ordination stability and sensitivity,man/EO_subspace_stability.Rd,Ajuda Rd; execução pendente
+Funções exportadas,EO_varpart,Variation partitioning,man/EO_varpart.Rd,Ajuda Rd; execução pendente
+Infográficos,1,A tabela sitios x especies e o duplo-zero,inst/infographics/svg/INFOGRAFICO-01-a-tabela-sitios-x-especies-e-o-duplozero.svg,Esquemático de versão anterior
+Infográficos,2,Distancias ecologicas: por que nao euclidiana,inst/infographics/svg/INFOGRAFICO-02-distancias-ecologicas-por-que-nao-euclidiana.svg,Esquemático de versão anterior
+Infográficos,3,Pre-voo: EO_preflight() antes de ordenar,inst/infographics/svg/INFOGRAFICO-03-prevoo-eopreflight-antes-de-ordenar.svg,Esquemático de versão anterior
+Infográficos,4,PCoA: a geometria da dupla centragem,inst/infographics/svg/INFOGRAFICO-04-pcoa-a-geometria-da-dupla-centragem.svg,Esquemático de versão anterior
+Infográficos,5,Autovalores negativos e as correcoes Lingoes/Cailliez,inst/infographics/svg/INFOGRAFICO-05-autovalores-negativos-e-as-correcoes-lingoescailliez.svg,Esquemático de versão anterior
+Infográficos,6,Especies suplementares: a correlacao especie-eixo,inst/infographics/svg/INFOGRAFICO-06-especies-suplementares-a-correlacao-especieeixo.svg,Esquemático de versão anterior
+Infográficos,7,"Scree da PCoA dune: 29,54 / 18,23 / 9,10%",inst/infographics/svg/INFOGRAFICO-07-scree-da-pcoa-dune-2954-1823-910.svg,Histórico quantitativo
+Infográficos,8,"NMDS: stress 0,1183 e Shepard com R2 0,986",inst/infographics/svg/INFOGRAFICO-08-nmds-stress-01183-e-shepard-com-r2-0986.svg,Histórico quantitativo
+Infográficos,9,CA e o efeito de arco; DCA remove a tendencia,inst/infographics/svg/INFOGRAFICO-09-ca-e-o-efeito-de-arco-dca-remove-a-tendencia.svg,Esquemático de versão anterior
+Infográficos,10,dbRDA: distancia + ambiente na mesma analise,inst/infographics/svg/INFOGRAFICO-10-dbrda-distancia-ambiente-na-mesma-analise.svg,Esquemático de versão anterior
+Infográficos,11,CAP: discriminar grupos no espaco de PCoA,inst/infographics/svg/INFOGRAFICO-11-cap-discriminar-grupos-no-espaco-de-pcoa.svg,Esquemático de versão anterior
+Infográficos,12,Variancia explicada: CA e dbRDA dune,inst/infographics/svg/INFOGRAFICO-12-variancia-explicada-ca-e-dbrda-dune.svg,Histórico quantitativo
+Infográficos,13,RDA com transformacao de Hellinger,inst/infographics/svg/INFOGRAFICO-13-rda-com-transformacao-de-hellinger.svg,Esquemático de versão anterior
+Infográficos,14,Particao de variacao: fracoes puras e compartilhadas,inst/infographics/svg/INFOGRAFICO-14-particao-de-variacao-fracoes-puras-e-compartilhadas.svg,Esquemático de versão anterior
+Infográficos,15,"Testes: PERMANOVA, ANOSIM e Mantel",inst/infographics/svg/INFOGRAFICO-15-testes-permanova-anosim-e-mantel.svg,Esquemático de versão anterior
+Infográficos,16,Os cinco contextos de bootstrap,inst/infographics/svg/INFOGRAFICO-16-os-cinco-contextos-de-bootstrap.svg,Esquemático de versão anterior
+Infográficos,17,Estabilidade Procrustes entre replicas,inst/infographics/svg/INFOGRAFICO-17-estabilidade-procrustes-entre-replicas.svg,Esquemático de versão anterior
+Infográficos,18,Elipses de confianca bootstrap nos escores,inst/infographics/svg/INFOGRAFICO-18-elipses-de-confianca-bootstrap-nos-escores.svg,Esquemático de versão anterior
+Infográficos,19,"EO_plot(): sitios, especies e vetores ambientais",inst/infographics/svg/INFOGRAFICO-19-eoplot-sitios-especies-e-vetores-ambientais.svg,Esquemático de versão anterior
+Infográficos,20,"Validacao: cobertura 1,000 e CAP com 80%",inst/infographics/svg/INFOGRAFICO-20-validacao-cobertura-1000-e-cap-com-80.svg,Histórico quantitativo
+Infográficos,21,3D justificado: quando o terceiro eixo vale a pena,inst/infographics/svg/INFOGRAFICO-21-3d-justificado-quando-o-terceiro-eixo-vale-a-pena.svg,Esquemático de versão anterior
+Infográficos,22,Contribuicoes e qualidade de representacao,inst/infographics/svg/INFOGRAFICO-22-contribuicoes-e-qualidade-de-representacao.svg,Esquemático de versão anterior
+Infográficos,23,Selecao progressiva com duplo criterio de parada,inst/infographics/svg/INFOGRAFICO-23-selecao-progressiva-com-duplo-criterio-de-parada.svg,Esquemático de versão anterior
+Infográficos,24,Checklist de relato de uma ordenacao,inst/infographics/svg/INFOGRAFICO-24-checklist-de-relato-de-uma-ordenacao.svg,Esquemático de versão anterior
+Infográficos,25,CCA: a geometria da correspondencia canonica,inst/infographics/svg/INFOGRAFICO-25-cca-a-geometria-da-correspondencia-canonica.svg,Histórico quantitativo
+Infográficos,26,Centroide e tolerancia: o otimo e a amplitude de nicho,inst/infographics/svg/infografico-26-centroide-e-tolerancia.svg,Histórico quantitativo
+Infográficos,27,CCA parcial: parcializar o incomodo antes de explicar,inst/infographics/svg/INFOGRAFICO-27-cca-parcial-parcializar-o-incomodo-antes-de-explicar.svg,Histórico quantitativo
+Infográficos,28,NCCA: a CCA nao linear e o teste de diferenca,inst/infographics/svg/INFOGRAFICO-28-ncca-a-cca-nao-linear-e-o-teste-de-diferenca.svg,Histórico quantitativo
+Fichas de consulta,cheatsheet-01-pcoa,cheatsheet-01-pcoa,inst/cheatsheets/cheatsheet-01-pcoa.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-02-nmds,cheatsheet-02-nmds,inst/cheatsheets/cheatsheet-02-nmds.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-03-ca-dca,cheatsheet-03-ca-dca,inst/cheatsheets/cheatsheet-03-ca-dca.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-04-dbrda-cap,cheatsheet-04-dbrda-cap,inst/cheatsheets/cheatsheet-04-dbrda-cap.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-05-rda,cheatsheet-05-rda,inst/cheatsheets/cheatsheet-05-rda.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-06-varpart,cheatsheet-06-varpart,inst/cheatsheets/cheatsheet-06-varpart.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-07-bootstrap,cheatsheet-07-bootstrap,inst/cheatsheets/cheatsheet-07-bootstrap.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-08-graficos-3d,cheatsheet-08-graficos-3d,inst/cheatsheets/cheatsheet-08-graficos-3d.pdf,PDF anterior; não regenerado
+Fichas de consulta,cheatsheet-09-cca,cheatsheet-09-cca,inst/cheatsheets/cheatsheet-09-cca.pdf,PDF anterior; não regenerado
+Exemplos,EO_biplot,EO_biplot,inst/cookbook/ex/EO_biplot.R,Fonte histórica; reexecução pendente
+Exemplos,EO_bootstrap,EO_bootstrap,inst/cookbook/ex/EO_bootstrap.R,Fonte histórica; reexecução pendente
+Exemplos,EO_ca,EO_ca,inst/cookbook/ex/EO_ca.R,Fonte histórica; reexecução pendente
+Exemplos,EO_cap,EO_cap,inst/cookbook/ex/EO_cap.R,Fonte histórica; reexecução pendente
+Exemplos,EO_cca,EO_cca,inst/cookbook/ex/EO_cca.R,Fonte histórica; reexecução pendente
+Exemplos,EO_cca_compare,EO_cca_compare,inst/cookbook/ex/EO_cca_compare.R,Fonte histórica; reexecução pendente
+Exemplos,EO_cca_nonlinear,EO_cca_nonlinear,inst/cookbook/ex/EO_cca_nonlinear.R,Fonte histórica; reexecução pendente
+Exemplos,EO_cca_species,EO_cca_species,inst/cookbook/ex/EO_cca_species.R,Fonte histórica; reexecução pendente
+Exemplos,EO_contrib_plot,EO_contrib_plot,inst/cookbook/ex/EO_contrib_plot.R,Fonte histórica; reexecução pendente
+Exemplos,EO_dbrda,EO_dbrda,inst/cookbook/ex/EO_dbrda.R,Fonte histórica; reexecução pendente
+Exemplos,EO_dca,EO_dca,inst/cookbook/ex/EO_dca.R,Fonte histórica; reexecução pendente
+Exemplos,EO_dist_heatmap,EO_dist_heatmap,inst/cookbook/ex/EO_dist_heatmap.R,Fonte histórica; reexecução pendente
+Exemplos,EO_envfit,EO_envfit,inst/cookbook/ex/EO_envfit.R,Fonte histórica; reexecução pendente
+Exemplos,EO_forward_sel,EO_forward_sel,inst/cookbook/ex/EO_forward_sel.R,Fonte histórica; reexecução pendente
+Exemplos,EO_nmds-dontrun,EO_nmds-dontrun,inst/cookbook/ex/EO_nmds-dontrun.R,Fonte histórica; reexecução pendente
+Exemplos,EO_nmds,EO_nmds,inst/cookbook/ex/EO_nmds.R,Fonte histórica; reexecução pendente
+Exemplos,EO_nmds_stress,EO_nmds_stress,inst/cookbook/ex/EO_nmds_stress.R,Fonte histórica; reexecução pendente
+Exemplos,EO_pcoa,EO_pcoa,inst/cookbook/ex/EO_pcoa.R,Fonte histórica; reexecução pendente
+Exemplos,EO_plot,EO_plot,inst/cookbook/ex/EO_plot.R,Fonte histórica; reexecução pendente
+Exemplos,EO_plot_3d,EO_plot_3d,inst/cookbook/ex/EO_plot_3d.R,Fonte histórica; reexecução pendente
+Exemplos,EO_plot_alt_text,EO_plot_alt_text,inst/cookbook/ex/EO_plot_alt_text.R,Fonte histórica; reexecução pendente
+Exemplos,EO_preflight,EO_preflight,inst/cookbook/ex/EO_preflight.R,Fonte histórica; reexecução pendente
+Exemplos,EO_rda,EO_rda,inst/cookbook/ex/EO_rda.R,Fonte histórica; reexecução pendente
+Exemplos,EO_report_bundle,EO_report_bundle,inst/cookbook/ex/EO_report_bundle.R,Fonte histórica; reexecução pendente
+Exemplos,EO_save_plot,EO_save_plot,inst/cookbook/ex/EO_save_plot.R,Fonte histórica; reexecução pendente
+Exemplos,EO_scree,EO_scree,inst/cookbook/ex/EO_scree.R,Fonte histórica; reexecução pendente
+Exemplos,EO_shepard,EO_shepard,inst/cookbook/ex/EO_shepard.R,Fonte histórica; reexecução pendente
+Exemplos,EO_stability,EO_stability,inst/cookbook/ex/EO_stability.R,Fonte histórica; reexecução pendente
+Exemplos,EO_table,EO_table,inst/cookbook/ex/EO_table.R,Fonte histórica; reexecução pendente
+Exemplos,EO_test,EO_test,inst/cookbook/ex/EO_test.R,Fonte histórica; reexecução pendente
+Exemplos,EO_varpart,EO_varpart,inst/cookbook/ex/EO_varpart.R,Fonte histórica; reexecução pendente
+Documentos centrais,manual.html,Manual técnico HTML,inst/documentation/manual.html,Base 10C preservada; renderização estática
+Documentos centrais,manual.pdf,Manual técnico PDF,inst/documentation/manual.pdf,Base 10C preservada; renderização estática
+Documentos centrais,manual.md,Manual técnico Markdown,inst/documentation/manual.md,Base 10C preservada; fonte
+Documentos centrais,proposta-artigo.md,Proposta de artigo,inst/documentation/proposta-artigo.md,Prospectiva; sem resultados novos
+Documentos centrais,atlas-infograficos.pdf,Atlas de infográficos,inst/infographics/atlas-infograficos.pdf,PDF histórico
+Documentos centrais,indice.html,Índice de infográficos,inst/infographics/indice.html,Histórico
+Documentos centrais,cookbook.html,Cookbook HTML,inst/cookbook/cookbook.html,Resultados históricos
+Documentos centrais,EcoOrd-References.bib,Referências BibTeX,inst/references/EcoOrd-References.bib,Metadados a revisar
+Documentos centrais,EcoOrd-References.ris,Referências RIS,inst/references/EcoOrd-References.ris,Metadados a revisar
+Documentos centrais,EcoOrd-References.pdf,Referências PDF,inst/references/EcoOrd-References.pdf,PDF anterior
+Documentos centrais,VALIDACAO_LOCAL_10B.md,Guia de execução local,inst/validation/VALIDACAO_LOCAL_10B.md,Interface mantida; execução nativa pendente
+Documentos centrais,DISTRIBUICAO_10D.md,Guia de distribuição,inst/validation/DISTRIBUICAO_10D.md,Histórico 10D; integridade estática
+Documentos centrais,VALIDACAO_FINAL_10E.md,Guia final da candidata,inst/validation/VALIDACAO_FINAL_10E.md,Atual; execução nativa pendente
+Documentos centrais,release-review-09E.csv,Critérios de revisão,inst/validation/release-review-09E.csv,Revisão humana pendente

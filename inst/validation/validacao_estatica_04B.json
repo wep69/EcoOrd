@@ -1,0 +1,37 @@
+{
+  "profile": "static",
+  "release_verdict": "PENDING_REVIEW",
+  "gates": [
+    {
+      "gate": "source-inventory",
+      "status": "PASS",
+      "detail": "58 exports; 22 table classes; 58 Rd pages; help examples and bibliography copies checked"
+    },
+    {
+      "gate": "R-runtime",
+      "status": "MISSING",
+      "detail": "R or Rscript not found; specify --r-bin"
+    }
+  ],
+  "previous_tests_cookbook_references_unchanged": true,
+  "exports_preserved": true,
+  "changed_before_report": [
+    "DESCRIPTION",
+    "NAMESPACE",
+    "NEWS.md",
+    "R/contributions.R",
+    "R/species-projection.R",
+    "README.md",
+    "inst/validation/check_candidate.R",
+    "inst/validation/contribution-capabilities-04B.csv",
+    "inst/validation/verificacao_projection_04B.json",
+    "inst/validation/verificar_projection_04B.py",
+    "man/EO_contributions.Rd",
+    "man/EO_species_projection.Rd",
+    "tests/testthat/test-species-projection.R",
+    "vignettes/v27-species-projection.Rmd"
+  ],
+  "R_tests_executed": false,
+  "python_reference_executed": true,
+  "removed_files": []
+}

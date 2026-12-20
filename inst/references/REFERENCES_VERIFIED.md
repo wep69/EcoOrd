@@ -1,3 +1,39 @@
+# Consolidation 02I
+
+The candidate contains 44 unique BibTeX keys and 44 RIS records. The DOI fields agree between formats, and the vignette bibliography is byte-identical to the central BibTeX file. This is a structural comparison of previously audited records, not new external DOI verification. The unresolved historical book DOI and metadata limitations from 02A remain. No historical PDF has been regenerated.
+
+# Update 02F (2026-12-15)
+
+Two additional title, author and DOI records confirmed in PubMed. Total 42 bibliographic records; historical book DOI remains unresolved.
+
+- Dray, Stéphane and Legendre, Pierre (2008). Testing the species traits-environment relationships: the fourth-corner problem revisited. Ecology 89, 3400-3412. https://doi.org/10.1890/08-0349.1. Source: https://pubmed.ncbi.nlm.nih.gov/19137946/
+- ter Braak, Cajo J. F. and Cormont, Anouk and Dray, Stéphane (2012). Improved testing of species traits-environment relationships in the fourth-corner problem. Ecology 93, 1525-1526. https://doi.org/10.1890/12-0126.1. Source: https://pubmed.ncbi.nlm.nih.gov/22919899/
+
+# Update 02B (2026-12-15)
+
+Eight additional article DOI/title pairs were checked against publisher, PubMed or institutional records. The existing Dray et al. (2006) record was reconfirmed, not duplicated. See `doi-audit-02B.csv` for sources and `cran-versions-02B.csv` for five additional observed CRAN versions. Metadata checking is not a full-text systematic review. Bibliographic totals are now 40 records. The historic unresolved book DOI and other 02A limitations remain. PDF reference materials have not been regenerated.
+
+## Added articles
+
+- Van den Brink, Paul J.; ter Braak, Cajo J. F. (1999). Principal response curves: Analysis of time-dependent multivariate responses of biological community to stress. *Environmental Toxicology and Chemistry*. https://doi.org/10.1002/etc.5620180207. Source: https://academic.oup.com/etc/article-abstract/18/2/138/7829948
+- Dray, S.; Choler, P.; Dolédec, S.; Peres-Neto, P. R.; Thuiller, W.; Pavoine, S.; ter Braak, C. J. F. (2014). Combining the fourth-corner and the RLQ methods for assessing trait responses to environmental variation. *Ecology*. https://doi.org/10.1890/13-0196.1. Source: https://esajournals.onlinelibrary.wiley.com/doi/10.1890/13-0196.1
+- De Cáceres, Miquel; Legendre, Pierre (2009). Associations between species and groups of sites: indices and statistical inference. *Ecology*. https://doi.org/10.1890/08-1823.1. Source: https://esajournals.onlinelibrary.wiley.com/doi/10.1890/08-1823.1
+- Warton, D. I.; Wright, S. T.; Wang, Y. (2012). Distance-based multivariate analyses confound location and dispersion effects. *Methods in Ecology and Evolution*. https://doi.org/10.1111/j.2041-210X.2011.00127.x. Source: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2011.00127.x
+- Korhonen, Pekka; Hui, Francis K. C.; Niku, Jenni; Taskinen, Sara; van der Veen, Bert (2025). gllvm 2.0: fast fitting of advanced ordination methods and joint species distribution models. *PeerJ*. https://doi.org/10.7717/peerj.20338. Source: https://pubmed.ncbi.nlm.nih.gov/41403760/
+- Wang, Y.; Naumann, U.; Wright, S. T.; Warton, D. I. (2012). mvabund: an R package for model-based analysis of multivariate abundance data. *Methods in Ecology and Evolution*. https://doi.org/10.1111/j.2041-210X.2012.00190.x. Source: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.2041-210X.2012.00190.x
+- Tikhonov, Gleb; Opedal, Øystein H.; Abrego, Nerea; Lehikoinen, Aleksi; de Jonge, Melinda M. J.; Oksanen, Jari; Ovaskainen, Otso (2020). Joint species distribution modelling with the R-package Hmsc. *Methods in Ecology and Evolution*. https://doi.org/10.1111/2041-210X.13345. Source: https://researchportal.helsinki.fi/en/publications/joint-species-distribution-modelling-with-the-r-package-hmsc/
+- Hui, Francis K. C. (2016). boral: Bayesian Ordination and Regression Analysis of Multivariate Abundance Data in R. *Methods in Ecology and Evolution*. https://doi.org/10.1111/2041-210X.12514. Source: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12514
+
+# EcoOrd | Auditoria bibliográfica 02A
+
+Data: 2026-12-15. Versão 0.6.0.9008.
+
+O inventário histórico contém 28 registros. Nesta fase, 27 tiveram correspondência entre título e DOI em fontes externas (19 registros com fonte editorial, institucional ou bibliográfica primária e 8 em índices secundários); o livro Numerical Ecology foi reconfirmado pelo ISBN e pela editora, mas o DOI do livro não pôde ser resolvido novamente. A API Crossref não estava acessível neste ambiente. Os quatro registros adicionais foram confrontados com PubMed ou a editora. A correspondência título/DOI não equivale a uma revisão integral do texto ou confirmação exaustiva de todos os campos.
+
+A matriz `doi-audit-02A.csv` identifica as fontes e limitações por registro; `cran-versions-02A.csv` registra as versões observadas. O BibTeX das vinhetas foi sincronizado com o central, com 32 chaves únicas; RIS contém os mesmos DOIs. O registro anterior abaixo permanece histórico, inclusive suas pendências e caminhos de logs não disponíveis no ZIP. O PDF de referências permanece histórico e não foi recompilado.
+
+## Registro histórico preservado (não representa nova execução)
+
 # EcoOrd — Verificação de DOIs (Fases 6D e 7E)
 
 Verificação de todos os DOIs do pacote contra o Crossref (`api.crossref.org`) em 2026-12-09 (Fase 6D, 24 DOIs) e 2026-12-10 (Fase 7E, 4 DOIs). Registros brutos: `../doi-verification.json`, `../doi-verification-2.json`, `../doi-verification-3.json` (6D) e `working/logs/7E-doi-verification.json` (7E). Companheiro de referências: `EcoOrd-References.md` (+ `.bib` e `.ris`).
@@ -73,3 +109,27 @@ As duas correções foram feitas na Fase 2; esta fase as **re-verificou** consul
 - Sincronizar os DOIs corrigidos/verificados em `pkg/vignettes/references.bib` (Lingoes, Cailliez e Gower & Legendre estão sem DOI nesse arquivo).
 - Licenças de BiodiversityR e codep (pendência da Fase 1 §12) continuam sem verificação — nenhum dos dois é dependência do pacote.
 - O EcoOrd ainda não tem DOI próprio (repositório GitHub inexistente; NOTE do CRAN incoming).
+
+
+## Conferência incremental em 14/12/2026
+
+Os 28 registros acima são evidência histórica, não foram todos reverificados nesta etapa. Novas referências conferidas em fontes públicas:
+
+* Anderson, M. J. (2006). Distance-based tests for homogeneity of multivariate dispersions. Biometrics 62, 245-253. https://doi.org/10.1111/j.1541-0420.2005.00440.x. Fonte: https://pubmed.ncbi.nlm.nih.gov/16542252/
+* Phipson, B.; Smyth, G. K. (2010). Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn. Statistical Applications in Genetics and Molecular Biology 9, Article 39. https://doi.org/10.2202/1544-6115.1585. Fonte: https://pubmed.ncbi.nlm.nih.gov/21044043/
+* vegan, documentação de Procrustes e PROTEST: https://vegandevs.github.io/vegan/reference/procrustes.html
+* vegan, extração de resultados permutacionais: https://vegandevs.github.io/vegan/reference/permustats.html
+
+A existência das versões declaradas de vegan 2.7-8, ape 5.8-1, glmnet 5.2, BiodiversityR 2.18-1, adespatial 0.3-30 e ade4 1.7-24 foi confirmada nas respectivas páginas CRAN. A necessidade das versões mínimas ainda requer testes em ambientes com dependências antigas.
+
+### Incremental verification 01E
+
+- Zhou L, Liu Z, Liu F, Peng J, Zhou T (2023). Nonlinear canonical correspondence analysis and its application. Scientific Reports 13, 7518. https://doi.org/10.1038/s41598-023-34515-y. Publisher article checked for equations 14 and 15.
+- Phipson B, Smyth GK (2010). Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn. Statistical Applications in Genetics and Molecular Biology 9, Article 39. https://doi.org/10.2202/1544-6115.1585. PubMed PMID 21044043 checked.
+
+## Incremental verification 02G
+
+- De Cáceres, Legendre and Moretti (2010). Improving indicator species analysis by combining groups of sites. Oikos 119, 1674-1684. https://doi.org/10.1111/j.1600-0706.2010.18334.x (publisher record).
+- Clarke, K. R. (1993). Non-parametric multivariate analyses of changes in community structure. Australian Journal of Ecology 18, 117-143. https://doi.org/10.1111/j.1442-9993.1993.tb00438.x (publisher record).
+- De Cáceres and Legendre (2009) and Warton et al. (2012), already in BibTeX and RIS, reconfirmed via PubMed and publisher respectively.
+- Engine documentation: https://emf-creaf.github.io/indicspecies/reference/multipatt.html and https://vegandevs.github.io/vegan/reference/simper.html. Source snapshots inspected at https://rdrr.io/cran/indicspecies/src/R/multipatt.R and https://rdrr.io/cran/vegan/src/R/simper.R; installed-version behavior awaits local validation.

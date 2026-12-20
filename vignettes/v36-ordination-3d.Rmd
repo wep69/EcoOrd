@@ -1,0 +1,65 @@
+---
+title: "Auditable 3D ordination and orthogonal projections"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Auditable 3D ordination and orthogonal projections}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+## Geometry / Geometria
+
+`EO_ordination_3d()` uses one stored numerical coordinate contract. The default output contains three orthogonal projections with equal coordinate units and common panel scales; there is no size encoding of the third coordinate. The optional Plotly output uses `aspectmode="data"` and an orthographic camera by default. Perspective is optional and can visually foreshorten distances. A planar figure does not preserve all 3D distances. See the [Plotly scene reference](https://plotly.com/r/reference/layout/scene/).
+
+O critério exploratório de dimensionalidade da Etapa 03 continua obrigatório por padrão. Apenas os três primeiros eixos podem receber aprovação automática. Um pedido explícito com `require_justification=FALSE` gera advertência e registro de exceção, mas não permite eixos inexistentes, não finitos ou de posto insuficiente. A aprovação não demonstra uma vantagem preditiva ou inferencial do gráfico. Nos métodos restritos, a base usa eixos canônicos positivos; os escores LC ou WA são escolhidos explicitamente. CAP não recebe percentuais de inércia. O NMDS não recebe percentuais de variância explicada. Para NCCA, as magnitudes sem sinal da estratégia 2 são auditadas sem vetores.
+
+Environmental endpoints are multiplied by the same positive scalar, never by different axis-specific factors. Supplementary species use unexpanded abundance-weighted averages in the actual site basis, not intrinsic inertia. Label selection only changes text; it does not remove points. Intrinsic rankings are descriptive sums across the chosen axes and are rejected when the basis is unsupported.
+
+`hover_metrics=TRUE` optionally adds the original per-axis contribution and cos2 tables to the audit and tooltip, where the intrinsic contract is available. These values are not recomputed from the plotted coordinates. Supplementary species, NMDS, CAP and WA sites do not receive intrinsic metrics. The `hover_status` field records unavailable cases, including calculation errors. Group membership is shown in the tooltip.
+
+As métricas interativas são opcionais e mantêm os denominadores originais. Os escores WA e as projeções suplementares não recebem métricas intrínsecas artificialmente.
+
+## Regions / Regiões
+
+Given the observed mean $\bar z$ and covariance $S$ of three coordinates, a region has boundary
+
+$$ (z-\bar z)^\top S^{-1}(z-\bar z)=h. $$
+
+For descriptive normal dispersion, $h=\chi^2_{3;\gamma}$. For the conditional mean region, $h=3(n-1)F_{3,n-3;\gamma}/[n(n-3)]$. The latter requires a matching independent-unit design declaration and assumes normality in a fixed coordinate map, not uncertainty of the estimated ordination itself. See [NIST Hotelling T squared](https://www.itl.nist.gov/div898/handbook/pmc/section5/pmc543.htm). The widget draws three principal great circles, not a filled surface. Each orthogonal projection uses the corresponding covariance submatrix and the same three-dimensional multiplier, not a newly computed two-dimensional confidence region. Rank-deficient covariance and insufficient group size are recorded rather than repaired.
+
+Envoltórias convexas são calculadas somente nas projeções planas. Elas não são superfícies convexas tridimensionais. Sobreposição de regiões não constitui teste de tratamentos. Não são realizados novos ajustes, testes ou sorteios.
+
+## Ecological example / Exemplo ecológico
+
+```{r, eval=FALSE}
+library(EcoOrd)
+data(dune, package="vegan")
+data(dune.env, package="vegan")
+f <- EO_pcoa(dune, distance="bray", correction="lingoes")
+p <- EO_ordination_3d(f, species="supplementary", group=dune.env$Management,
+  centroid=TRUE, region="dispersion", labels="species", max_labels=6,
+  require_justification=FALSE, lang="pt")
+attr(p,"eo_3d_data")$justification
+attr(p,"eo_3d_projection_data")$regions
+EO_save_plot(p,"projecoes.pdf",width=12,height=5)
+if (requireNamespace("plotly",quietly=TRUE)) {
+  w <- EO_ordination_3d(f, output="interactive", camera="orthographic",
+    require_justification=FALSE, hover_metrics=TRUE, lang="pt")
+  EO_save_plot(w,"ordenacao.html")
+}
+```
+
+## Agronomic example / Exemplo agronômico
+
+```{r, eval=FALSE}
+set.seed(2026)
+y <- matrix(rpois(24*8,5)+1,24,8,dimnames=list(paste0("P",1:24),paste0("sp",1:8)))
+e <- data.frame(pH=runif(24,5,7),P=runif(24,10,40),K=runif(24,40,150),row.names=rownames(y))
+f <- EO_rda(y, ~ pH + P + K, e, permutations=99, seed=2026)
+p <- EO_ordination_3d(f, site_scores="lc", scaling=2, arrow_multiplier=1,
+  labels="species", label_metric="cos2", require_justification=FALSE, lang="pt")
+attr(p,"eo_3d_data")$arrows_raw
+EO_save_plot(p,"rda_projecoes.svg",width=12,height=5)
+```
+
+Interactive HTML requires Plotly/htmlwidgets and a working self-contained export toolchain. Static PDF/SVG are vector projections, not WebGL screenshots. Runtime rendering, accessibility and calibration must be checked locally.

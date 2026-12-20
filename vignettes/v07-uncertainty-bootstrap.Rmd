@@ -1,10 +1,10 @@
 ---
-title: "Uncertainty and Bootstrap: Five Contexts, Three Intervals, One Stability Summary"
+title: "Uncertainty and Bootstrap. Five Contexts, Three Intervals, One Stability Summary"
 output: rmarkdown::html_vignette
 bibliography: references.bib
 link-citations: true
 vignette: >
-  %\VignetteIndexEntry{Uncertainty and Bootstrap: Five Contexts, Three Intervals, One Stability Summary}
+  %\VignetteIndexEntry{Uncertainty and Bootstrap. Five Contexts, Three Intervals, One Stability Summary}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -191,8 +191,9 @@ head(bt_null$ci_eigenvalues, 3)
 
 `EO_stability()` aligns each bootstrap replicate to the reference
 ordination by Procrustes rotation and reports, per axis, the
-correlation and the sum of squares, flagging axes below the
-thresholds (correlation 0.9, sum of squares 0.1 by default):
+absolute correlation and normalized residual (one minus squared correlation).
+An axis is flagged when mean correlation is below 0.9 or mean normalized
+residual is above 0.1. Missing information is not evidence of stability:
 
 ```{r stability}
 st <- EO_stability(pc, B = 99, seed = 1)
