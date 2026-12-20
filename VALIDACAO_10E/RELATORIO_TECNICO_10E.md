@@ -1,5 +1,11 @@
 # Relatório técnico — EcoOrd 0.6.0.9064 (candidata dist5)
 
+> **Nota (20/12 02:10):** relatório escrito em 19/12 ~21:00, antes do
+> desfecho. A execução 15 foi encerrada (ver `NOTA_INTERRUPCAO_FULL_15.md`);
+> houve a execução 16 (`NOTA_INTERRUPCAO_FULL_16.md`, interrompida em 08A a
+> 41,6%) e uma tentativa de calibração complementar no Colab (parcial). Para
+> o estado final e o veredito, ver `RELATORIO_FINAL_VALIDACAO_10E.md`.
+
 Data: 19–20/12/2026 (America/Sao_Paulo). Ambiente primário: Windows 11
 (build 26300), R 4.6.2, x86_64-w64-mingw32, Python 3.14.10.
 Autorização de publicação: **NONE**.

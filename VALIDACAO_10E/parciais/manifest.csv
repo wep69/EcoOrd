@@ -1,0 +1,11 @@
+file,bytes,sha256,rows,detail
+15_execution_snapshot.json,4615,239d2e74705729d3c8d487dd34f6de03c63922e2ffaf796e38635f2feaffe8c6,,
+15_oficial_full_08A_attempts.csv.gz,802640,afee61e9b01cc300dac9ff72f7d00fd9504fc3e81806ce326d4c3ff1102428c5,24444,linhas de dados (sem cabecalho)
+16_execution_snapshot.json,4615,629b519bdb02770e6be2556e00cd69196e81014d5c94a936a70592866bb94539,,
+16_oficial_full_08A_attempts.csv.gz,498034,03dcbb59c8c5c39c6491b9a9229ec6623f40b0a6a0f3c2eabef647af9d1fe595,14985,linhas de dados (sem cabecalho)
+colab_L4_v3_08A_parts.tar.gz,364098,f366af487ec6fb7cfead992bdc613ce47f12a0f71430f1654f2384835f588a92,24,"arquivos: ./part_02001_02025.csv, ./part_02026_02050.csv, ./part_02051_02075.csv, ./part_02076_02100.csv, ./part_02101_02125.csv ..."
+harness.tar.gz,6022,62c0370fe922d1c4c2ea29025e8aceb90b1d7e6909675af7b576f3b055df3eaa,3,"arquivos: harness/merge.R, harness/orchestrator.py, harness/worker.R"
+local_08B_parts.tar.gz,210287,3fc2993ad3a5f60c76616123362efc3e2515dd514d980292ed6906543dda3a1a,8,"arquivos: ./part_01001_01020.csv, ./part_01021_01040.csv, ./part_01041_01060.csv, ./part_01061_01080.csv, ./part_01081_01100.csv ..."
+progress_snapshot_colab.json,13145,a2f1640529480ab90042a01ae2c1d83be2bb01ba439656a66d4f02e1d5b083b4,,
+progress_snapshot_local_08B.json,2451,8342f19293e9483732b405c49292d2de0c93e9bfc5384762b03769714d131010,,
+tools.tar.gz,3318,32e2edab15f19f45ea2161d41c021419e2152e3e760aada4e795a797bd249d69,3,"arquivos: sincronizar.py, colab_http.py, baixar_auditar.py"

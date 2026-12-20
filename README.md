@@ -45,6 +45,8 @@ See the [technical manual](inst/documentation/manual.html), [PDF manual](inst/do
 
 For the current development candidate, follow `inst/validation/VALIDACAO_LOCAL_10B.md` for the staged Windows-friendly runner. Native validation and scientific review remain pending.
 
+**Validation evidence for candidate 0.6.0.9064 (dist5, 20/12/2026):** technical validation PASS — `R CMD check --as-cran` 3 NOTEs / 0 ERROR / 0 WARNING, testthat 2,847 passed, win-builder R-release 3 NOTEs, macOS (arm64 + x86_64) 3 NOTEs; the official `--release-suite` scientific calibration was **not completed** (PENDING_EVIDENCE; partial results saved for future work). See [`VALIDACAO_10E/README.md`](VALIDACAO_10E/README.md) and the [final report](VALIDACAO_10E/RELATORIO_FINAL_VALIDACAO_10E.md).
+
 ## Installation
 
 Install from GitHub with `remotes` (install it first if needed):

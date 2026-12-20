@@ -1,0 +1,114 @@
+{
+  "started_utc": "2026-12-20T00:06:17.661423+00:00",
+  "source_sha256": "ea068f6f8408984a5c2d121b47779000c46b9387303f054f87a9716c9fe19c5d",
+  "package": "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd",
+  "version": "0.6.0.9064",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "stages": [
+    {
+      "stage": "static",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd\\inst\\validation\\run_local_validation.py",
+        "--pkg",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd",
+        "--output",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\16_oficial_full\\run\\static",
+        "--profile",
+        "static",
+        "--r-bin",
+        "C:\\R\\R-4.6.2\\bin\\x64",
+        "--dependency-lib",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\00_preparacao\\libs-extra",
+        "--dependency-lib",
+        "D:\\RLibrary"
+      ],
+      "status": "PASS",
+      "started_utc": "2026-12-20T00:06:18.208476+00:00",
+      "log": "static.log",
+      "exit_code": 0,
+      "elapsed_seconds": 4.542,
+      "finished_utc": "2026-12-20T00:06:22.750752+00:00",
+      "issues": [],
+      "required_not_passed": []
+    },
+    {
+      "stage": "smoke",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd\\inst\\validation\\run_local_validation.py",
+        "--pkg",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd",
+        "--output",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\16_oficial_full\\run\\smoke",
+        "--profile",
+        "smoke",
+        "--reference-check",
+        "--editorial-check",
+        "--r-bin",
+        "C:\\R\\R-4.6.2\\bin\\x64",
+        "--dependency-lib",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\00_preparacao\\libs-extra",
+        "--dependency-lib",
+        "D:\\RLibrary"
+      ],
+      "status": "PASS",
+      "started_utc": "2026-12-20T00:06:23.989056+00:00",
+      "log": "smoke.log",
+      "exit_code": 0,
+      "elapsed_seconds": 96.677,
+      "finished_utc": "2026-12-20T00:08:00.666553+00:00",
+      "issues": [],
+      "required_not_passed": []
+    },
+    {
+      "stage": "primary",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd\\inst\\validation\\run_local_validation.py",
+        "--pkg",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd",
+        "--output",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\16_oficial_full\\run\\primary",
+        "--release-suite",
+        "--r-bin",
+        "C:\\R\\R-4.6.2\\bin\\x64",
+        "--dependency-lib",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\00_preparacao\\libs-extra",
+        "--dependency-lib",
+        "D:\\RLibrary"
+      ],
+      "status": "RUNNING",
+      "started_utc": "2026-12-20T00:08:01.933616+00:00",
+      "log": "primary.log"
+    },
+    {
+      "stage": "secondary",
+      "command": [
+        "C:\\Python313\\python.exe",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd\\inst\\validation\\run_local_validation.py",
+        "--pkg",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\07_nova_candidata\\fonte5\\EcoOrd",
+        "--output",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\16_oficial_full\\run\\secondary",
+        "--profile",
+        "smoke",
+        "--reference-check",
+        "--r-bin",
+        "C:\\R\\R-4.6.2\\bin\\x64",
+        "--dependency-lib",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\00_preparacao\\libs-secundaria",
+        "--dependency-lib",
+        "D:\\Walter\\R\\Pacotes_criados\\EcoOrd\\V1.0.0\\validacao_10E\\00_preparacao\\libs-extra"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "dossier",
+      "status": "NOT_RUN"
+    }
+  ],
+  "verdict": "IN_PROGRESS",
+  "authorization": "NONE"
+}
